@@ -352,3 +352,24 @@ does not depend on the choice.
   - In the new freeze, each such record comes the moment a compaction ends. It re-lists a skill that ran earlier,
     so it is a mention, not a skill running.
   - With it left out, all three folders print what they printed with it.
+
+## The read of 2.7.0 in this repo (registered 2026-11-29, before the scan)
+
+- *Why:* the user asked to check this session and the previous one, on the newest release, for how the plugin
+  performs and how usable it is. 2.7.0 is the newest; neither field repo runs it yet (both on 2.6.0).
+- *Corpus:* this repo's two human main sessions that ran 2.7.0, with their subagent folders: the one of 2026-11-27,
+  whole, and the one that moved from 2.6.2 to 2.7.0 on 2026-11-27, frozen at the start of this read. Epochs are
+  reported by the scanner's build label, 2.7.0 apart from earlier. Not a field repo: both sessions build or test the
+  plugin, so every epoch is primed (D24's rule). n is 2, and timings ran partly under outside load (06, 11 (d)).
+- *Frozen* under `research/raw/2l-field/read-2026-11-29/` (gitignored).
+- *Steps:*
+  - **scan:** `count.mjs` once (C1 to C9);
+  - **two measures `field.mjs` does not make,** from the frozen copies, counting only rows whose hook command names
+    second-brain: (a) each hook event's duration (`durationMs`: count, median, max, exit codes); (b) the characters
+    of context each event adds, per event and per typed prompt;
+  - **each plugin command typed** (setup, dream, tailor, the trial, map-review): did it complete, retry or deviate
+    from its skill, by reading;
+  - **read:** the loop's step 3;
+  - **record:** 06, counts only;
+  - **ask:** skipped. The 2026-11-27 session is offline, and this one is the asker.
+- *Triage* by the loop's step 6; candidates go to the map issue. Not a pass or fail.
