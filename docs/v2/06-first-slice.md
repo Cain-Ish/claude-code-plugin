@@ -11033,3 +11033,38 @@ any counted run:
 - **Not done here:** the user's installs were not moved; the other two repos are on 2.6.0, and each updates from inside
   it. D18's quiet-machine bench stays #115 item 35, now owed for 2.6.2 and 2.7.0.
 - **Cleaned:** the release worktree and branch, the build copies, the throwaway install, older build copies of 9 and 10.
+
+### The read of 2.7.0 in this repo (2026-11-29)
+
+Registered in `docs/v2/probes/V2-D17-field/README.md` before the scan. The corpus is 2 sessions, 3 epochs on 2.7.0:
+one whole session of 2026-11-27, and the 2.7.0 part of a longer one, cut at this read's request. Both are primed, and
+some timings ran under outside load. The scan is `count.mjs`, plus `hooks.mjs` for the timings and the context.
+
+- **C1 arrival:** the plugin's start ran in 3 of 3 epochs, and its context was recorded in 2. The third was a resume
+  with the same text, which passes by C1's amendment.
+- **C2 forces:** 5 forces, all on typed prompts. **2 of the 3 epochs got a second force** with no session start
+  recorded between the two, and so did one earlier epoch on 2.6.2. The cause is not in the transcripts: a start that
+  ran without a record (the host resuming its process) is likely but not shown. This is a C2 defect, not yet
+  diagnosed (#115).
+- **C3:** the per-directory answer was given in 0 of 5 forces. All 5 were on a plugin command (setup, tailor, the
+  review) or on a prompt that changes no file, so none is in-claim and no D22 trigger fires. The earlier field read
+  had 7 of 7.
+- **The closing line** (name the decisions followed): given in 0 of the 7 turns with a reply.
+- **C5:** 1 call showed map entries, 11 entries, all 11 labelled. **C6, C7:** no entry written and no source named
+  in the 2.7.0 epochs. **C8:** 0 hook errors, every run exit 0. **C9:** 1 subagent, the dream's analyzer; no repo
+  writes.
+- **Hook time** (recorded only for runs that print something; never for `UserPromptSubmit`): `SessionStart` 413,
+  416 and 145 ms (startup, compact, resume); a labelled `PostToolUse` 102 ms.
+- **Context added:** the start's text 5,451 characters (about 1,360 tokens) once per epoch; the force 227 characters
+  per force; a label block 514 characters on the one map-showing call. Against about 4.4 to 4.9 million cached input
+  tokens per session.
+- **The plugin commands, by reading:**
+  - setup: 0.2 min, nothing to change;
+  - dream: 2.7 min, 19 tool calls, 1 analyzer, about 25,000 output tokens (87% of its session's). Its one proposal
+    was dropped on the quote form of a chosen answer (#115 item 37), so the review had nothing from it;
+  - tailor's `show`: printed the trial in full; the relay shortened the three check scripts, though the skill says
+    to give the output as it is;
+  - the trial: 18 sessions, 0 failed, about 21 min, "adds nothing" (#115 item 38);
+  - the review: discarded the draft and its cases. Its commit failed once: `git add` refused paths already removed
+    with `git rm`, and the commit was redone without them. The discarded draft's verdict file stays in `.trial/`.
+- **Asked:** no one; the earlier session is offline, and this one is the asker.
