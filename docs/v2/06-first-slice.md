@@ -11068,3 +11068,211 @@ some timings ran under outside load. The scan is `count.mjs`, plus `hooks.mjs` f
   - the review: discarded the draft and its cases. Its commit failed once: `git add` refused paths already removed
     with `git rm`, and the commit was redone without them. The discarded draft's verdict file stays in `.trial/`.
 - **Asked:** no one; the earlier session is offline, and this one is the asker.
+
+## The audit of 2.7.0 (2026-12-02), on the user's word
+
+> we need to rerun audit and check if we do not research code again and fix
+
+An earlier run of this audit (2026-12-01, a cloud session, ids PA-1 to PA-24) was lost before it reached GitHub, and
+only its summary survives. This is the rerun, with `/ponytail:ponytail-audit`'s rules. Its target is 2.7.0's product
+(`plugin/` without `plugin/test`; the tree is the same as tag `v2.7.0`'s). Five readers had not seen the earlier
+summary, the AU register or #115: four Claude readers (tailor and trial; the dream; the hooks and the map; setup,
+status and lean) and Gemini (`gemini-4-hydrogen-high` through `agy`, plan mode, read only). A reconcile step then
+matched each finding to the earlier records. Skeptics then tried to refute each finding by reproducing it in scratch
+repos: in a first pass the new ones and the earlier run's unmatched claims, in a second pass the ten that matched a
+record. Gemini's findings were reproduced in this way before they were kept. Ids: AV-n.
+
+**Not researched again, already recorded:** AV-18 is #115 item 37 (the Q-line quote form). AV-40 and AV-44's lean
+are in the 2.6.1 list (8o) and #115 items 30 and 34.
+
+**Partial fixes:** these earlier fixes are still open in 2.7.0.
+- AV-2 (must, security; X-3): a tool entry `"Read, Bash"` passes `validate` as one string. Claude Code splits it on
+  the comma, so a real trial session ran Bash with no warning on `show`. `"Read, Write"` gets past `FILE_TOOLS` the
+  same way.
+- AV-3 (should; AU-9): `show`'s bare-Bash warning misses `Bash(**)` and `PowerShell(**)`. A real run with `Bash(**)`
+  ran `node -e`.
+- AV-4 (should, the earlier run's PA-3; AU-1): two front-matter forms that Claude Code loads, a closing `---` with
+  text after it and a mapping indented as a whole, make `powersIn` return nothing. `draft` writes an agent with
+  `permissionMode: bypassPermissions`, and `show` prints the line but no warning. The dream's gates hold.
+- AV-6 (should, PA-4): `PRIVATE` missed 12 of 13 common forms: a prose password, `Authorization: Basic`,
+  `password=`, `DB_PASSWORD=`, `aws_secret_access_key`, a short Bearer token, `Password=` and `AccountKey=` in
+  connection strings, `API_KEY=`, `X-Api-Key:`, Discord webhooks and `curl -u`. The cut before `redact` (8o's 2.6.1
+  list) is still there, so half a token stays in a digest. Graded should: every entry goes through review before a
+  commit.
+- AV-8 (should, PA-10; Q-6): a dream stopped with Esc keeps the dream span open. Everything typed after it in that
+  session is never read, and the next finished dream moves `seen` past it.
+- AV-16 (should; AU-2): a file added beside a skill draft after its trial is named in no blob, so the verdict reads
+  current and the file ships on promotion.
+- AV-9 (nice, PA-14; B-3), AV-13 (nice, PA-11: any git error reads as "git was not found"), AV-14 (nice; Q-12: a map
+  path in another letter case, or `.MD`, gets no label), AV-31 (nice; Q-7: typed text beside a document block is
+  dropped, a form not seen in real transcripts).
+
+**New, confirmed:**
+- AV-1 (should, security, PA-2): a case file's prompt or tool entry can print forged lines on `show`'s consent screen,
+  including a second `! node … run` line at column 0, and ANSI escapes can hide the warnings. The skill tells the
+  model to relay the screen as printed. Reproduced at the script level. The model's relay was judged by reading.
+- AV-7 (should, PA-8 and PA-9): a proposal that is not a plain file (a folder named `*.md`, a 600 MB file; a FIFO, by
+  reading) makes finish throw after it has written. The lock stays. A retry fails the same way. Once the odd item is
+  removed, the retry reports "Undone… restored" for a file it had written.
+- AV-10 (should, PA-12): labels grow with the square of the map-file count. 200 map files with a 1.6 MB source make
+  one Bash label run take 8.9 s, close to the 10 s hook timeout, and it emits only the closing line. Fix: share the
+  refinder across `labels()` calls, as `status.mjs` does.
+- AV-11 (should, PA-13): a repo at a drive root or at `/` fails every `inRepo` (`base + sep` becomes `C:\\`). Every
+  label fails closed, and setup, the trial and the dream refuse. AV-12 (nice): `rootsIn` for such a root leaves
+  absolute paths in digests on Windows and rewrites `//` in URLs on Unix.
+- AV-19 (should): a quote can join the end of one typed prompt to the start of the next. "should we drop support for
+  node 18" followed by "no. keep it…" passes as `> we drop support for node 18 no`.
+- AV-22 (should): setup run in a `~/.claude` that is a git repo writes the user-level `CLAUDE.md`. The home guard
+  compares with `os.homedir()` only.
+- AV-23 (should): setup and onboard crash with a stack trace (absolute paths, exit 1) when `.claude` or
+  `.project-map` is a file. A setup that stops partway does not say what it already wrote.
+- AV-17 (nice): a verdict file written by hand, or one with `"blobs": {}`, passes map-review's "current" rule.
+- Nice: AV-15 (`inRepo` re-resolves the root per call, 10 to 20 ms per 200 files), AV-20 (`headText` drops entries
+  silently past 1 GB of tracked text), AV-24 (status spawns one `git log` per cited source, 4 s for 200), AV-25
+  (onboard miscounts a file name holding ", "), AV-27 (status exits 1 on an empty `CLAUDE_PLUGIN_DATA`, against its
+  own rule), AV-29 (300 or more `index.ignore` lines exceed the Windows command line, and 1000 or more branches break
+  `lastDream`), AV-32 (finish removes the snapshot before `state.json` is written; `lock()`'s stat race), AV-33 (a
+  second `- id:` line is neither checked nor registered), AV-34 (status insertion misses an earlier status line and
+  reads `c.live` before the link check), AV-35 (a `.dream-run` that is a file makes every prepare STUCK), AV-36
+  (`entries()` splits at a `#` inside a code fence), AV-37 (`shown()` matches `### Auth` inside
+  `### Authorization`), AV-39 (trial output over 4 MiB is cut, so a valid session is "not judged"), AV-41
+  (`sourcePath` loses the folder for `\` and `@` paths), AV-43 (status counts narrowed entries as retired).
+- Not reproduced here (this Windows machine refuses symlinks and has no FIFOs; the path is in the code, by reading):
+  AV-26 (setup reads a kept FIFO or a link to `/dev/zero` forever), AV-42 (`exe()` picks a non-executable `git` on
+  POSIX).
+- Lean: AV-44 (front matter parsed five or more ways, which is how AV-4 arose; three `cat-file` parsers; trial's own
+  `git`; status's copy of the stale checks; four `readJson`s) and AV-45 (four copies of the draft-write tail in
+  finish, three readdir guards beside `list()`), together about 100 lines.
+
+**Graded down:**
+- AV-5 (nice, PA-1): an argument that holds tailor's heredoc end word runs extra commands at the shell level only.
+  Through the real skill, Claude Code's permission check refuses the compound command ("requires approval"), as 8o's
+  probe found.
+
+**Refuted:**
+- AV-21 (`copyHead` past 1 GiB), AV-28 (a directory link past setup and draft), AV-30 (resumed slices with no `cwd`
+  skipped), AV-38 (quadratic scans at session start and prepare). All four are Gemini's.
+- The earlier run's dropped claim ("tests ship to users") stays dropped: `main` has no tests.
+
+**The user's call:** PA-3's other half, that `/map-review` does not show a draft's powers again before it promotes,
+touches D34's locked boundary. No reopen trigger has fired, so it needs the user's word. AV-4's fix only makes the
+AU-1 warning that D34 already chose come true.
+
+- **Next:** section 12 registers the fixes: AV-1 to AV-4, AV-6 to AV-8, AV-10, AV-11, AV-16, AV-19, AV-22 and AV-23
+  first, then the nice ones and the lean.
+
+## 12: 2.7.1, the audit's fixes (registered 2026-12-02, before the code)
+
+> we need to rerun audit and check if we do not research code again and fix
+
+The user, 2026-12-02. **Scope:** the audit's must and should items (the audit of 2.7.0 above): AV-1 to AV-4, AV-6 to
+AV-8, AV-10, AV-11 with AV-12, AV-16, AV-19, AV-22 and AV-23. **Out, kept in #115 item 40:** the nice items, the lean
+(AV-44, AV-45), AV-18 (item 37), and PA-3's other half (the user's call, D34). No release to `main` without the
+user's word. Built in a copy of `plugin/` outside the repo, with one fix file per script group; each fix with the pass
+condition below.
+1. **AV-1:** `show` prints every string from a case file (prompt, tools, check paths) with no line break or control
+   character of its own: the prompt goes through `quote()`, which splits on every line break, and control characters
+   show as `\xNN`. *Pass:* a case prompt holding a line break, a `! node … run` line and an ANSI escape prints none
+   of them at column 0 or raw; the real `! node … run` line is the only one starting with `!`.
+2. **AV-2:** `validate` refuses a tool entry that is not one tool name with an optional pattern in parentheses.
+   *Pass:* `"Read, Bash"`, `"Read,Write"` and `"Write\n! x"` are refused; `Read`, `Bash(git status)` and
+   `mcp__x__y` pass.
+3. **AV-3:** `show` warns for `Bash` and `PowerShell` with no pattern or a pattern made only of `*`, `:` and spaces.
+   *Pass:* `Bash(**)`, `Bash(:*)`, `PowerShell(**)` warn once each; `Bash(git status)` and `Bash(npm:*)` do not.
+4. **AV-4:** `powersIn` fails closed: front matter it cannot read as plain `key: value` lines (a closing `---` with
+   text after it, or an indented first line) counts as a power. `trial.mjs draft` refuses those forms too. *Pass:*
+   both forms with `permissionMode: bypassPermissions` are refused by `draft` and warned by `show`; a plain agent with
+   `memory: project` is written.
+5. **AV-6:** `PRIVATE` also catches a key-name assignment (`password`, `passwd`, `pwd`, `secret`, `api_key`,
+   `access_key`, `account_key`, `token`, `auth`, followed by `=`, `:` or ` is `, then a value of six or more
+   characters that holds a digit or a symbol), `Authorization: Basic`, `curl -u user:pw` and Discord webhooks; and
+   `tag()` redacts before it cuts. *Pass:* the 12 forms the audit used are private; `password reset flow`,
+   `token budget`, `api_key_name: string` and `auth: required` do not match; a token crossing the 80-character cut
+   leaves no fragment.
+6. **AV-7:** finish reads a proposal only when it is a plain file of 1 MB or less, else drops it with "not a plain
+   file"; nothing is written before every proposal has been read. *Pass:* a folder named `rules/evil.md` and a 2 MB
+   file among proposals are dropped with that reason, the valid proposal is written, the lock is released.
+7. **AV-8:** the dream span ends at an interrupt record (`interruptedMessageId`), and a typed prompt only starts the
+   span when the dream's prepare ran (its "Dream prepared:" line). *Pass:* typed, `/second-brain:dream`, prepared,
+   Esc, typed: both typed lines reach the digest; Q-6's earlier cases pass.
+8. **AV-10:** the labels in one hook run share one source refinder and id cache across map files. *Pass:* 200 map
+   files with a 1.6 MB source: one Bash label run under 2 s here (8.9 s on 2.7.0), output equal to 2.7.0's on a
+   50-file map; D18's bench before the release.
+9. **AV-11, AV-12:** `inRepo` and `rootsIn` treat a root that ends in a separator (`C:\`, `/`) as its own prefix.
+   *Pass:* `inRepo(path.parse(cwd).root, <a file under it>)` is true; `rootsIn('D:\\')` strips `D:\src\a.js` and
+   `rootsIn('/')` leaves `https://example.com/x` as it is.
+10. **AV-16:** map-review's template calls a verdict stale when the draft's folder holds a file its blobs do not name;
+    setup's list gains 2.7.0's template text. *Pass:* the sentence pinned; setup updates an unchanged 2.7.0 copy.
+11. **AV-19:** a quote's pieces must each be found within one typed line. *Pass:* the audit's two-prompt case is
+    dropped; a quote within one prompt still passes.
+12. **AV-22:** setup refuses when the repo root is the user's home or Claude's config folder, by real path. *Pass:*
+    with `CLAUDE_CONFIG_DIR` set to a git repo, setup there writes nothing and says why.
+13. **AV-23:** setup and onboard stop with one line (`second-brain setup stopped: <message>`, no stack, no absolute
+    path, exit 0), and setup's report names the files it already wrote. *Pass:* `.claude` as a file and
+    `.project-map` as a file.
+
+**The checks:** each case above fails on 2.7.0's product (`git archive v2.7.0 plugin`) and passes on the build; a
+mutation of each new guard fails its case; the self-test; `claude plugin validate`; CI on Windows and macOS (Linux
+skipped, the user's word of 2026-11-24); D18's bench before a release.
+
+**12a, amendment before the code (2026-12-02, the decision-checker's review):**
+- PM7 first: the count and two new keep-or-kill entries (the trial's consent screen; the dream's digest) are in the
+  ledger (DECISIONS, D18's record, "PM7 keep or kill, 2026-12-02"), with every existing trigger read against the
+  items. **AV-16 leaves 2.7.1:** it changes map-review's text, which fires the templates' trigger (D33 reopens on
+  moving the review into the plugin). It goes to the user with PA-3's other half.
+- Item 4 refuses only front matter that cannot be read as plain lines; a plain `permissionMode` line is still written
+  with `show`'s warning, as D34 (T) chose. `powersIn` is shared with the dream's gates, so 8d's check 3
+  (`dream8d.mjs`) runs again on the build.
+- Item 8: the 200-file map is outside D18's bench fixture, a stated weakness; the bar stays "under 2 s" there, and
+  D18's bench before the release must hold its 100 ms.
+- The checks read "each positive case fails on 2.7.0"; the negative halves pass on both by design. Three attempts per
+  item, then it leaves 2.7.1 for #115. An independent review of the diff by Gemini through `agy` (plan mode) before
+  the move into `plugin/`. S7's check 2 (D31's recall) runs again before a release, since items 5, 7 and 11 change
+  the digest and finish's evidence check. The build copy and its temp repos are removed at the end.
+
+**12b, attempt 1's review (2026-12-02), and the amendments for attempt 2:**
+- Attempt 1 (three builders in one copy, then a reviewer): 21 cases, each fails on 2.7.0 and passes on the build;
+  mutations caught every guard but four with no case. The review found: AV-16 built though 12a moved it out (reverted);
+  AV-6's key-name form misses a value inside a tool call's JSON (`\"`), a key with a suffix (`SECRET_KEY`), `=>`, `:=`,
+  `--password X` and `curl -su`, and now calls code such as `process.env.GH_TOKEN` private, which would drop drafts;
+  AV-12 strips `s:` inside `https://` for a repo at `S:\`; AV-1's error path still echoes a case id raw; AV-22 misses
+  a config folder inside the repo; AV-19's pieces can still come from two prompts; AV-7 drops a `SKILL.MD` 2.7.0 read;
+  `powersIn` reads a lone CR as no line break.
+- **Amended:** item 5's value is eight or more characters holding a digit or a symbol other than `_`, `-`, `.` and
+  `$`, after a key name with any prefix or suffix, and `=`, `:`, `=>`, `:=`, ` is ` or a space after a `--` flag;
+  JSON's escaped quote is read as a quote. *Pass adds:* the review's six forms are private; `process.env.GH_TOKEN`,
+  `settings.SECRET_KEY` and `auth: oauth2` are not. Item 7's second clause is dropped: it contradicts the registered
+  "Q-6's earlier cases pass" (fix8m-dream's case 1 and R6-R10 start the span with no prepare line); a typed
+  `/second-brain:dream` that never prepares still hides the rest of its session, recorded in #115 item 40. Item 11:
+  every piece of a quote from one typed prompt. Item 12: also refuse when Claude's config folder is at or under the
+  repo root. Item 1: every message `show` prints, errors included.
+- New, recorded in #115 item 40: `PRIVATE`'s e-mail part backtracks on a long run of one letter (a 1 MB proposal does
+  not finish in 120 s; 20 KB takes 0.5 s), on 2.7.0 too.
+
+**12c, attempt 2's review (2026-12-02; a Claude reviewer and Gemini through `agy`), and attempt 3, the last:**
+- Attempt 2 closed AV-1's error path, AV-22's config folder under the root, the URL schemes, `SKILL.MD` and the lone CR,
+  and reverted AV-16. Both reviewers broke AV-6 again: the cut's 1,000-character window lets a fragment through when an
+  earlier long token shrinks; the key-name form calls prose such as "Authentication: OAuth2/OIDC" private (so finish
+  would drop entries and drafts) and still misses backtick values and a quoted `Authorization` header; the `curl` form
+  spans the whole line. AV-19's 12b clause fails Q-16's registered case 5 (fix8m-dream), which passes on 2.7.0. AV-8's
+  interrupt end lets a dream's own lines into the next digest when the person presses Esc and then lets it go on.
+  Regressions against 2.7.0: `TOOL` tests the entry without 2.7.0's trim; `draft` refuses a comment or blank first
+  line that `powersIn` reads as plain; `stopped()` mangles its message at a drive root.
+- **Attempt 3, amended:**
+  - AV-6: two attempts widened the denylist and each review found it leakier and broader, as the dream digest's PM7
+    entry foresaw. Attempt 3 narrows it: a form ships only with no new hit on this repo's own Markdown (the map,
+    `docs/v2`, the plugin's skills, templates and agents) against 2.7.0's `PRIVATE`, pinned as a case; the quoted
+    `Authorization` header is tried; the rest goes to #115 as the PM7 rethink (drop a key-name line whole). The cut is
+    checked by a sweep: the secret at every offset around the cut, with and without a long hidden token before it,
+    timed on a 100 KB line.
+  - AV-19: back to attempt 1 (each piece within one typed line, as item 11 registered); the `…` stitch across two
+    prompts goes to #115, since Q-16 chose that a quote may span one session's prompts.
+  - AV-8: after an interrupt inside a dream span, typed lines and chosen answers are read again, and the dream's own
+    lines stay out until finish or abort. *Pass:* Esc, "go on", finish: none of the dream's own lines in the next
+    digest; Esc, abandoned: a later typed line and a later chosen answer are read; Q-6's cases pass.
+  - AV-2: a tool entry with a comma inside its parentheses is refused (not checked against Claude Code, so refused);
+    `TOOL` tests the trimmed entry. `draft` reads the first line as `powersIn` does. `stopped()` handles a root that
+    ends in its separator.
+- To #115 item 40, not built: bidi and zero-width characters in `show`; `Skill(pattern)` against NEEDS and an empty
+  rule `tools`; `key()`'s case folding on a case-sensitive volume; `rootsIn` through a subst drive; `show`'s front
+  matter with lone CRs.
