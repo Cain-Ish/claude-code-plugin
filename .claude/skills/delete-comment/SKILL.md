@@ -7,7 +7,7 @@ description: Deletes code comments under the no-comments ratchet. Each comment i
 
 This codebase has no code comments. `plugin/test/comments.mjs` is the lint, and CI runs it. It fails when a file has
 more comment lines than `plugin/test/comments-baseline.json` allows, or fewer (then lock the drop in). `docs/v2/probes/`
-is out of scope: probes are frozen records of their checks. The why of the code lives in `docs/v2/DECISIONS.md`
+is out of scope: probes are frozen records of their checks (those up to 2.7.0 are at tag `probes-archive`). The why of the code lives in `docs/v2/DECISIONS.md`
 (decisions) and `docs/v2/06-first-slice.md` (build steps), never in ADR files (`.claude/CLAUDE.md`).
 
 1. **Branch off `v2`**, never `main` (main holds only released products, and a release copies `plugin/` from v2).

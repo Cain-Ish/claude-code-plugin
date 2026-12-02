@@ -13,7 +13,8 @@ written before it runs, and the step gate at the end of every step.
 - A LOCKED decision is not re-argued. Cite its id. It reopens only when one of its triggers fired.
 - Research goes in `docs/v2/research/<date>-<topic>.md`, with sources. The repo is public: no secrets, session ids,
   absolute local paths, email addresses or transcript quotes.
-- Probes go in `docs/v2/probes/<decision-id>-<name>/`. A change to `plugin/` is a build step in
+- Probes go in `docs/v2/probes/<decision-id>-<name>/`. The probes up to 2.7.0 were removed from the branch: the ledger's
+  `probes/` links resolve at tag `probes-archive` (`git show probes-archive:docs/v2/probes/<path>`). A change to `plugin/` is a build step in
   `docs/v2/06-first-slice.md`: its checks are registered before it is built, and it runs from a copy until they pass.
 
 ## Check your work

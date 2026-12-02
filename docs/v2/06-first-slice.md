@@ -11263,3 +11263,20 @@ with no note.
   passes; CI on the PR.
 - **Found:** this file says at its 8m record that `prepare` exits 1 when it refuses, and later that every error it
   throws exits 0, as the self-test asserts (to #115).
+
+### 12: the cleanup (2026-12-02), on the user's word
+
+The user asked that the probes and everything made for probing and testing that the plugin does not need be removed,
+and chose: tag, then delete the probes; keep the test suite the self-test runs; delete the leftovers outside the repo.
+- `docs/v2/probes/` (561 files) is removed from the branch; tag `probes-archive` (at `79dc7049`) holds it, and the
+  ledger's head names the tag. The three probe-only workflows (`v2-n5`, `v2-d26`, `v2-paired`) are removed.
+- Kept, moved: the field count's scripts and README (`V2-D17-field`, with `V2-D22-selection/scope-probe.mjs` it
+  imports), which `/field-check` runs, now in `.claude/skills/field-check/field/`; they join the comment baseline at
+  their counts (93 lines).
+- `plugin/test/smoke.mjs` and `live.mjs` are removed: no procedure or check runs them (only past records here). Every
+  other test file stays: the self-test runs them.
+- Outside the repo (not tracked): the self-test's and the trial's leftover folders in the system TEMP, the
+  `second-brain-live` plugin cache no install used, `.project-map/.trial/`, a stack dump, a detached audit worktree,
+  and four local branches whose commits are all on `v2`, `main` or a remote.
+- The self-test passes after the removal and leaves no folder in TEMP; `validate` passes; the lint stands at 930 lines
+  in 22 files.

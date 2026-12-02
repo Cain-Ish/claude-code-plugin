@@ -1,4 +1,10 @@
 {
+ ".claude/skills/field-check/field/c4.mjs": 5,
+ ".claude/skills/field-check/field/count.mjs": 3,
+ ".claude/skills/field-check/field/field-scope.mjs": 17,
+ ".claude/skills/field-check/field/field.mjs": 45,
+ ".claude/skills/field-check/field/hooks.mjs": 7,
+ ".claude/skills/field-check/field/scope-probe.mjs": 16,
  "plugin/test/bench.mjs": 11,
  "plugin/test/benchmap.mjs": 4,
  "plugin/test/dream8c.mjs": 25,
@@ -12,9 +18,7 @@
  "plugin/test/fix8m-dream.mjs": 54,
  "plugin/test/fix8o.mjs": 19,
  "plugin/test/fixture.mjs": 7,
- "plugin/test/live.mjs": 7,
  "plugin/test/selftest.mjs": 346,
- "plugin/test/smoke.mjs": 17,
  "plugin/test/trial-stub8e.mjs": 14,
  "plugin/test/trial8e.mjs": 72
 }
