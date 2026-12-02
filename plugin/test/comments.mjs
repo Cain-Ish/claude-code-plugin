@@ -14,31 +14,33 @@ const REGEX_BEFORE = /(^|[(,=:[!&|?{};+\-*%<>~^]|\b(return|typeof|case|do|else|i
 
 export function jsComments(src) {
   const out = [];
+  const mask = new Uint8Array(src.length);
   const stack = [];
   let i = 0;
-  let line = 1;
   let code = '';
   const lineAt = (k) => src.slice(0, k).split('\n').length;
+  const lit = (from, to) => mask.fill(1, from, Math.min(to, src.length));
   if (src.startsWith('#!')) i = src.indexOf('\n') === -1 ? src.length : src.indexOf('\n');
   while (i < src.length) {
     const c = src[i];
     const n = src[i + 1];
     if (c === '/' && n === '/') {
       const end = src.indexOf('\n', i) === -1 ? src.length : src.indexOf('\n', i);
-      out.push({ start: lineAt(i), end: lineAt(i), text: src.slice(i, end) });
+      out.push({ start: lineAt(i), end: lineAt(i), text: src.slice(i, end), from: i, to: end });
       i = end;
       continue;
     }
     if (c === '/' && n === '*') {
       const close = src.indexOf('*/', i + 2);
       const end = close === -1 ? src.length : close + 2;
-      out.push({ start: lineAt(i), end: lineAt(end - 1), text: src.slice(i, end) });
+      out.push({ start: lineAt(i), end: lineAt(end - 1), text: src.slice(i, end), from: i, to: end });
       i = end;
       continue;
     }
     if (c === '"' || c === "'") {
       let j = i + 1;
       while (j < src.length && src[j] !== c && src[j] !== '\n') j += src[j] === '\\' ? 2 : 1;
+      lit(i, j + 1);
       code += 'x';
       i = j + 1;
       continue;
@@ -47,7 +49,7 @@ export function jsComments(src) {
       if (c === '}') stack.pop();
       let j = i + 1;
       while (j < src.length && src[j] !== '`' && !(src[j] === '$' && src[j + 1] === '{')) j += src[j] === '\\' ? 2 : 1;
-      if (src[j] === '$') { stack.push(0); i = j + 2; code += '('; } else { i = j + 1; code += 'x'; }
+      if (src[j] === '$') { lit(i, j + 2); stack.push(0); i = j + 2; code += '('; } else { lit(i, j + 1); i = j + 1; code += 'x'; }
       continue;
     }
     if (c === '/' && REGEX_BEFORE.test(code.slice(-12))) {
@@ -59,6 +61,7 @@ export function jsComments(src) {
         else if (src[j] === ']') cls = false;
         j++;
       }
+      lit(i, j + 1);
       code += 'x';
       i = j + 1;
       continue;
@@ -68,26 +71,53 @@ export function jsComments(src) {
     if (!/\s/.test(c) || c === '\n') code += c === '\n' ? ' ' : c;
     i++;
   }
+  out.mask = mask;
   return out;
 }
 
-export function hashComments(src) {
+export function hashComments(src, yaml = false) {
   const out = [];
-  src.split('\n').forEach((l, k) => {
-    let q = '';
+  const mask = new Uint8Array(src.length);
+  const lines = src.split('\n');
+  let off = 0;
+  let q = '';
+  let here = null;
+  let block = null;
+  for (let k = 0; k < lines.length; off += lines[k].length + 1, k++) {
+    const l = lines[k];
+    const lit = () => mask.fill(1, off, Math.min(off + l.length + 1, src.length));
+    if (block && !(l.trim() === '' || l.match(/^ */)[0].length > block.indent)) { block = null; q = ''; here = null; }
+    if (block && !block.shell) { lit(); continue; }
+    if (here) { lit(); if ((here.dash ? l.trim() : l) === here.word) here = null; continue; }
+    const shell = !yaml || !!block;
+    if (!shell) q = '';
+    let end = l.length;
     for (let j = 0; j < l.length; j++) {
-      if (q) { if (l[j] === q) q = ''; continue; }
-      if (l[j] === '"' || l[j] === "'") q = l[j];
-      else if (l[j] === '#' && (j === 0 || /\s/.test(l[j - 1]))) { out.push({ start: k + 1, end: k + 1, text: l.slice(j) }); break; }
+      const c = l[j];
+      if (q) {
+        mask[off + j] = 1;
+        if (c === '\\' && q === '"') { mask[off + j + 1] = 1; j++; } else if (c === q) q = '';
+        continue;
+      }
+      if (c === '\\' && shell) { j++; continue; }
+      if (c === '"' || c === "'") { q = c; mask[off + j] = 1; continue; }
+      if (c === '#' && (j === 0 || /\s/.test(l[j - 1]))) { out.push({ start: k + 1, end: k + 1, text: l.slice(j), from: off + j, to: off + l.length }); end = j; break; }
     }
-  });
+    if (q && shell) mask[off + l.length] = 1;
+    else q = '';
+    const h = shell && l.slice(0, end).match(/<<(-?)\s*['"]?(\w+)['"]?/);
+    if (h) here = { word: h[2], dash: h[1] === '-' };
+    const m = yaml && !block && l.slice(0, end).match(/^(\s*)(?:-\s+)?([\w-]+):\s*[|>][-+0-9]*\s*$/);
+    if (m) block = { indent: m[1].length, shell: m[2] === 'run' };
+  }
+  out.mask = mask;
   return out;
 }
 
 function scan(file) {
   const src = fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
   const lines = src.split('\n');
-  const found = JS.test(file) ? jsComments(src) : hashComments(src);
+  const found = JS.test(file) ? jsComments(src) : hashComments(src, /\.ya?ml$/.test(file));
   return found.map((c) => {
     const first = lines[c.start - 1];
     const whole = first.trimStart().startsWith(c.text.split('\n')[0].trimStart()) && lines[c.end - 1].trimEnd().endsWith(c.text.split('\n').at(-1).trimEnd());
@@ -110,17 +140,37 @@ function selfCheck() {
   assert.deepEqual(t('const d = a / b / c; // e'), ['// e']);
   assert.deepEqual(t('#!/usr/bin/env node\nx(); // f'), ['// f']);
   assert.deepEqual(hashComments("run: echo '#x' # g\n# h").map((c) => c.text), ['# g', '# h']);
+  const y = (s) => hashComments(s, true).map((c) => c.text);
+  assert.deepEqual(y('body: |\n  # heading\n  text\nkey: 1 # i'), ['# i']);
+  assert.deepEqual(y('- run: |\n    echo "a\n    # lit"\n    # j\n    cat <<EOF\n    # doc\nEOF\nk: 2'), ['# j']);
+  assert.deepEqual(hashComments('echo "a\n# lit"\n# k').map((c) => c.text), ['# k']);
+  const same = (a, b, f = 'a.mjs') => stripped(a, f) === stripped(b, f);
+  assert.ok(same('a(); // x\n// y\nb();', 'a();\nb();'));
+  assert.ok(same('a(); /* note */ b();', 'a(); b();'));
+  assert.ok(!same('a(); /* note */ b(1);', 'a(); /* note */ b(2);'));
+  assert.ok(!same('const t = `a\n\nb`;', 'const t = `a\nb`;'));
+  assert.ok(!same('const t = `a  \nb`;', 'const t = `a\nb`;'));
+  assert.ok(!same("const t = 'a  b';", "const t = 'a b';"));
+  assert.ok(!same('a(1); // x', 'a(2);'));
+  assert.ok(!same('body: |\n  a\n\n  b\n', 'body: |\n  a\n  b\n', 'a.yml'));
+  assert.ok(same('a: 1 # x\n\nb: 2\n', 'a: 1\nb: 2\n', 'a.yml'));
 }
 
 const count = (cs) => cs.reduce((n, c) => n + c.lines, 0);
 
 export function stripped(src, file) {
-  const lines = src.replace(/\r\n/g, '\n').split('\n');
-  for (const c of (JS.test(file) ? jsComments : hashComments)(lines.join('\n')).reverse()) {
-    if (c.start !== c.end) for (let k = c.start; k <= c.end; k++) lines[k - 1] = lines[k - 1].replace(k === c.start ? /\/\*.*$/ : k === c.end ? /^.*\*\// : /^.*$/, '');
-    else lines[c.start - 1] = lines[c.start - 1].slice(0, lines[c.start - 1].lastIndexOf(c.text));
+  const s = src.replace(/\r\n/g, '\n');
+  const js = JS.test(file);
+  const cs = js ? jsComments(s) : hashComments(s, /\.ya?ml$/.test(file));
+  const cut = new Uint8Array(s.length);
+  for (const c of cs) cut.fill(1, c.from, c.to);
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (cut[i] || (js && !cs.mask[i] && (ch === ' ' || ch === '\t'))) { if (js && !/[ \0]$/.test(out)) out += ' '; continue; }
+    out += !cs.mask[i] && ch === '\n' ? '\0' : ch;
   }
-  return lines.map((l) => l.trimEnd()).filter((l) => l !== '').join('\n');
+  return out.split('\0').map((l) => (js ? l.trim() : l.trimEnd())).filter((l) => l !== '').join('\n');
 }
 
 function sameCode(rev) {
@@ -137,8 +187,6 @@ function sameCode(rev) {
 
 function main(arg, rev) {
   selfCheck();
-  assert.equal(stripped('a(); // x\n// y\nb();', 'a.mjs'), stripped('a();\nb();', 'a.mjs'));
-  assert.notEqual(stripped('a(1); // x', 'a.mjs'), stripped('a(2);', 'a.mjs'));
   if (arg === '--same-code') return sameCode(rev);
   const all = files().flatMap(scan);
   const by = {};
