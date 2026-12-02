@@ -11453,10 +11453,15 @@ and chose: tag, then delete the probes; keep the test suite the self-test runs; 
 - Kept, moved: the field count's scripts and README (`V2-D17-field`, with `V2-D22-selection/scope-probe.mjs` it
   imports), which `/field-check` runs, now in `.claude/skills/field-check/field/`; they join the comment baseline at
   their counts (93 lines).
+- Kept, restored from the tag on the user's word: the release tooling the steps rerun, `product.mjs` and `check1.mjs`
+  (8n: build `main`'s tree, check it against the allowlist) and `pairbench.mjs` and `benchprep.mjs` (D18's bench and
+  its 300-transcript state), now in `plugin/test/` beside `bench.mjs`, `benchmap.mjs` and `fixture.mjs`; their old
+  `probes/` paths above resolve at the tag. Each runs from there: `product.mjs` builds 29 files and check 1 passes;
+  `benchprep.mjs` writes its 300 transcripts. They join the comment baseline at their counts (14 lines).
 - `plugin/test/smoke.mjs` and `live.mjs` are removed: no procedure or check runs them (only past records here). Every
   other test file stays: the self-test runs them.
 - Outside the repo (not tracked): the self-test's and the trial's leftover folders in the system TEMP, the
   `second-brain-live` plugin cache no install used, `.project-map/.trial/`, a stack dump, a detached audit worktree,
   and four local branches whose commits are all on `v2`, `main` or a remote.
-- The self-test passes after the removal and leaves no folder in TEMP; `validate` passes; the lint stands at 930 lines
-  in 22 files.
+- The self-test passes after the removal and leaves no folder in TEMP; `validate` passes; the lint stands at 944 lines
+  in 26 files.

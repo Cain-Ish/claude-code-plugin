@@ -7,6 +7,8 @@
  ".claude/skills/field-check/field/scope-probe.mjs": 16,
  "plugin/test/bench.mjs": 11,
  "plugin/test/benchmap.mjs": 4,
+ "plugin/test/benchprep.mjs": 4,
+ "plugin/test/check1.mjs": 2,
  "plugin/test/dream8c.mjs": 25,
  "plugin/test/dream8d.mjs": 35,
  "plugin/test/dream8f.mjs": 31,
@@ -18,6 +20,8 @@
  "plugin/test/fix8m-dream.mjs": 54,
  "plugin/test/fix8o.mjs": 19,
  "plugin/test/fixture.mjs": 7,
+ "plugin/test/pairbench.mjs": 6,
+ "plugin/test/product.mjs": 2,
  "plugin/test/selftest.mjs": 346,
  "plugin/test/trial-stub8e.mjs": 14,
  "plugin/test/trial8e.mjs": 72
