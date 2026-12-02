@@ -11229,3 +11229,22 @@ skipped, the user's word of 2026-11-24); D18's bench before a release.
   item, then it leaves 2.7.1 for #115. An independent review of the diff by Gemini through `agy` (plan mode) before
   the move into `plugin/`. S7's check 2 (D31's recall) runs again before a release, since items 5, 7 and 11 change
   the digest and finish's evidence check. The build copy and its temp repos are removed at the end.
+
+**12b, attempt 1's review (2026-12-02), and the amendments for attempt 2:**
+- Attempt 1 (three builders in one copy, then a reviewer): 21 cases, each fails on 2.7.0 and passes on the build;
+  mutations caught every guard but four with no case. The review found: AV-16 built though 12a moved it out (reverted);
+  AV-6's key-name form misses a value inside a tool call's JSON (`\"`), a key with a suffix (`SECRET_KEY`), `=>`, `:=`,
+  `--password X` and `curl -su`, and now calls code such as `process.env.GH_TOKEN` private, which would drop drafts;
+  AV-12 strips `s:` inside `https://` for a repo at `S:\`; AV-1's error path still echoes a case id raw; AV-22 misses
+  a config folder inside the repo; AV-19's pieces can still come from two prompts; AV-7 drops a `SKILL.MD` 2.7.0 read;
+  `powersIn` reads a lone CR as no line break.
+- **Amended:** item 5's value is eight or more characters holding a digit or a symbol other than `_`, `-`, `.` and
+  `$`, after a key name with any prefix or suffix, and `=`, `:`, `=>`, `:=`, ` is ` or a space after a `--` flag;
+  JSON's escaped quote is read as a quote. *Pass adds:* the review's six forms are private; `process.env.GH_TOKEN`,
+  `settings.SECRET_KEY` and `auth: oauth2` are not. Item 7's second clause is dropped: it contradicts the registered
+  "Q-6's earlier cases pass" (fix8m-dream's case 1 and R6-R10 start the span with no prepare line); a typed
+  `/second-brain:dream` that never prepares still hides the rest of its session, recorded in #115 item 40. Item 11:
+  every piece of a quote from one typed prompt. Item 12: also refuse when Claude's config folder is at or under the
+  repo root. Item 1: every message `show` prints, errors included.
+- New, recorded in #115 item 40: `PRIVATE`'s e-mail part backtracks on a long run of one letter (a 1 MB proposal does
+  not finish in 120 s; 20 KB takes 0.5 s), on 2.7.0 too.
