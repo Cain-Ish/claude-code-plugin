@@ -11214,3 +11214,18 @@ condition below.
 **The checks:** each case above fails on 2.7.0's product (`git archive v2.7.0 plugin`) and passes on the build; a
 mutation of each new guard fails its case; the self-test; `claude plugin validate`; CI on Windows and macOS (Linux
 skipped, the user's word of 2026-11-24); D18's bench before a release.
+
+**12a, amendment before the code (2026-12-02, the decision-checker's review):**
+- PM7 first: the count and two new keep-or-kill entries (the trial's consent screen; the dream's digest) are in the
+  ledger (DECISIONS, D18's record, "PM7 keep or kill, 2026-12-02"), with every existing trigger read against the
+  items. **AV-16 leaves 2.7.1:** it changes map-review's text, which fires the templates' trigger (D33 reopens on
+  moving the review into the plugin). It goes to the user with PA-3's other half.
+- Item 4 refuses only front matter that cannot be read as plain lines; a plain `permissionMode` line is still written
+  with `show`'s warning, as D34 (T) chose. `powersIn` is shared with the dream's gates, so 8d's check 3
+  (`dream8d.mjs`) runs again on the build.
+- Item 8: the 200-file map is outside D18's bench fixture, a stated weakness; the bar stays "under 2 s" there, and
+  D18's bench before the release must hold its 100 ms.
+- The checks read "each positive case fails on 2.7.0"; the negative halves pass on both by design. Three attempts per
+  item, then it leaves 2.7.1 for #115. An independent review of the diff by Gemini through `agy` (plan mode) before
+  the move into `plugin/`. S7's check 2 (D31's recall) runs again before a release, since items 5, 7 and 11 change
+  the digest and finish's evidence check. The build copy and its temp repos are removed at the end.

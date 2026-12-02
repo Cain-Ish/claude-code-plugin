@@ -2443,6 +2443,26 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   control, 200 calls per kind: every hook kind within 100 ms, the largest a Grep that names the map at 8 concurrent
   (83.6 ms), 0 errors (`probes/V2-9-fixes/results/pairbench-reference.json`). A Bash read naming 8 topic files, over the
   budget on 2.6.0 (151.6 ms), adds 45.8 ms (AU-7). No trigger fired; D18 stays LOCKED.
+- **PM7 keep or kill, 2026-12-02, before 2.7.1's fixes** (06, 12a). The count of fix commits from 2026-11-02 to
+  2026-12-02: `trial.mjs` 5 (over the line for the first time), tailor's skill 1; `dream.mjs` 16, `map.mjs` 25,
+  `hook.mjs` 20 and `setup.mjs` 11 already have entries (2026-11-27). The audit of 2.7.0 also found six partial
+  fixes (X-3, AU-9, AU-1's warning, AU-2, Q-6, the private filter), each a regression in PM7's sense.
+  - *The trial's consent screen and its case check* (AV-1 to AV-4; X-3, AU-1, AU-9 before them). Metric: D34's "the
+    person sees what runs", and a trial session runs only the tools its case lists. Kill: no trial, so tailor's drafts
+    and the dream's go to review untested (D10 needs the test). **Keep.** The warnings were a denylist of shapes and
+    grew three times; 2.7.1 turns the tool check into an allowlist of shapes (one name, an optional pattern). Trigger:
+    a further fix to `show`'s warnings or `validate`'s tool check: then a case may list only tool names from a fixed
+    set, with no patterns.
+  - *The dream's digest: the private filter and the dream span* (AV-6, AV-8; Q-6 and 8k's forms before them). Metric:
+    no secret reaches a proposal, and every typed line since the last dream is read. Kill: no digest of typed lines
+    (D31). **Keep.** Trigger: a further fix to `PRIVATE`'s forms: then a typed line holding any key-name assignment is
+    dropped from the digest whole, not redacted.
+  - **The existing entries' triggers, read:** the templates' entry fires on AV-16 (a change to map-review's text), so
+    AV-16 leaves 2.7.1 and goes to the user with D33's reopen. The others do not fire: AV-10 changes how labels share
+    their caches, not the command check; AV-11 fixes `inRepo`, the repo-boundary test every script shares, not the
+    read hook's matching of a tool's path to a map file; AV-4's forms got past `show`'s warning, not the dream's
+    gates, which held; AV-7 changes how finish reads a proposal, not the lock or the pending record (the lock is
+    released because finish no longer throws); AV-22 and AV-23 make setup refuse or stop, not append.
 
 ### V2-D19 — Measurement at scale
 - **Question:** A1 (D17) runs on a 16-file fixture. How is value measured where the user's projects actually are: a
