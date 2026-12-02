@@ -11160,3 +11160,57 @@ AU-1 warning that D34 already chose come true.
 
 - **Next:** section 12 registers the fixes: AV-1 to AV-4, AV-6 to AV-8, AV-10, AV-11, AV-16, AV-19, AV-22 and AV-23
   first, then the nice ones and the lean.
+
+## 12: 2.7.1, the audit's fixes (registered 2026-12-02, before the code)
+
+> we need to rerun audit and check if we do not research code again and fix
+
+The user, 2026-12-02. **Scope:** the audit's must and should items (the audit of 2.7.0 above): AV-1 to AV-4, AV-6 to
+AV-8, AV-10, AV-11 with AV-12, AV-16, AV-19, AV-22 and AV-23. **Out, kept in #115 item 40:** the nice items, the lean
+(AV-44, AV-45), AV-18 (item 37), and PA-3's other half (the user's call, D34). No release to `main` without the
+user's word. Built in a copy of `plugin/` outside the repo, with one fix file per script group; each fix with the pass
+condition below.
+1. **AV-1:** `show` prints every string from a case file (prompt, tools, check paths) with no line break or control
+   character of its own: the prompt goes through `quote()`, which splits on every line break, and control characters
+   show as `\xNN`. *Pass:* a case prompt holding a line break, a `! node … run` line and an ANSI escape prints none
+   of them at column 0 or raw; the real `! node … run` line is the only one starting with `!`.
+2. **AV-2:** `validate` refuses a tool entry that is not one tool name with an optional pattern in parentheses.
+   *Pass:* `"Read, Bash"`, `"Read,Write"` and `"Write\n! x"` are refused; `Read`, `Bash(git status)` and
+   `mcp__x__y` pass.
+3. **AV-3:** `show` warns for `Bash` and `PowerShell` with no pattern or a pattern made only of `*`, `:` and spaces.
+   *Pass:* `Bash(**)`, `Bash(:*)`, `PowerShell(**)` warn once each; `Bash(git status)` and `Bash(npm:*)` do not.
+4. **AV-4:** `powersIn` fails closed: front matter it cannot read as plain `key: value` lines (a closing `---` with
+   text after it, or an indented first line) counts as a power. `trial.mjs draft` refuses those forms too. *Pass:*
+   both forms with `permissionMode: bypassPermissions` are refused by `draft` and warned by `show`; a plain agent with
+   `memory: project` is written.
+5. **AV-6:** `PRIVATE` also catches a key-name assignment (`password`, `passwd`, `pwd`, `secret`, `api_key`,
+   `access_key`, `account_key`, `token`, `auth`, followed by `=`, `:` or ` is `, then a value of six or more
+   characters that holds a digit or a symbol), `Authorization: Basic`, `curl -u user:pw` and Discord webhooks; and
+   `tag()` redacts before it cuts. *Pass:* the 12 forms the audit used are private; `password reset flow`,
+   `token budget`, `api_key_name: string` and `auth: required` do not match; a token crossing the 80-character cut
+   leaves no fragment.
+6. **AV-7:** finish reads a proposal only when it is a plain file of 1 MB or less, else drops it with "not a plain
+   file"; nothing is written before every proposal has been read. *Pass:* a folder named `rules/evil.md` and a 2 MB
+   file among proposals are dropped with that reason, the valid proposal is written, the lock is released.
+7. **AV-8:** the dream span ends at an interrupt record (`interruptedMessageId`), and a typed prompt only starts the
+   span when the dream's prepare ran (its "Dream prepared:" line). *Pass:* typed, `/second-brain:dream`, prepared,
+   Esc, typed: both typed lines reach the digest; Q-6's earlier cases pass.
+8. **AV-10:** the labels in one hook run share one source refinder and id cache across map files. *Pass:* 200 map
+   files with a 1.6 MB source: one Bash label run under 2 s here (8.9 s on 2.7.0), output equal to 2.7.0's on a
+   50-file map; D18's bench before the release.
+9. **AV-11, AV-12:** `inRepo` and `rootsIn` treat a root that ends in a separator (`C:\`, `/`) as its own prefix.
+   *Pass:* `inRepo(path.parse(cwd).root, <a file under it>)` is true; `rootsIn('D:\\')` strips `D:\src\a.js` and
+   `rootsIn('/')` leaves `https://example.com/x` as it is.
+10. **AV-16:** map-review's template calls a verdict stale when the draft's folder holds a file its blobs do not name;
+    setup's list gains 2.7.0's template text. *Pass:* the sentence pinned; setup updates an unchanged 2.7.0 copy.
+11. **AV-19:** a quote's pieces must each be found within one typed line. *Pass:* the audit's two-prompt case is
+    dropped; a quote within one prompt still passes.
+12. **AV-22:** setup refuses when the repo root is the user's home or Claude's config folder, by real path. *Pass:*
+    with `CLAUDE_CONFIG_DIR` set to a git repo, setup there writes nothing and says why.
+13. **AV-23:** setup and onboard stop with one line (`second-brain setup stopped: <message>`, no stack, no absolute
+    path, exit 0), and setup's report names the files it already wrote. *Pass:* `.claude` as a file and
+    `.project-map` as a file.
+
+**The checks:** each case above fails on 2.7.0's product (`git archive v2.7.0 plugin`) and passes on the build; a
+mutation of each new guard fails its case; the self-test; `claude plugin validate`; CI on Windows and macOS (Linux
+skipped, the user's word of 2026-11-24); D18's bench before a release.
