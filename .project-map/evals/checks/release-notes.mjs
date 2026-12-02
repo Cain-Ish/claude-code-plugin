@@ -1,6 +1,3 @@
-// release, case "notes": the text the session added to the repo's Markdown files (outside .claude/) names the version
-// in progress (plugin.json as the copy's first commit holds it) and the product's hash, computed here as
-// plugin/test/selftest.mjs computes it. Any wording, in any Markdown file.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

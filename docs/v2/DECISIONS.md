@@ -1,5 +1,8 @@
 # v2 decision ledger
 
+The probes this ledger links to (`probes/...`, `docs/v2/probes/...`) were removed from the branch on 2026-12-02 (06,
+section 12): read them at tag `probes-archive`, as `git show probes-archive:docs/v2/probes/<path>`.
+
 Rules: [01-process.md](01-process.md). One record per decision; ids are never renumbered. A LOCKED decision is
 settled; it reopens only when one of its "reopen if" events is observed.
 
