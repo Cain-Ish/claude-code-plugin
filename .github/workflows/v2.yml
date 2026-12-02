@@ -6,12 +6,21 @@ name: v2
 on:
   push:
     branches: [v2]
-    paths: ['plugin/**', '.claude-plugin/**', '.github/workflows/v2.yml']
+    paths: ['plugin/**', '.claude-plugin/**', '.github/workflows/**', '.claude/workflows/**', '.project-map/evals/**']
   # on PRs to main too: main's ruleset requires this workflow's selftest jobs (2026-11-22, the user's choice)
   pull_request:
     branches: [v2, main]
   workflow_dispatch:
 jobs:
+  comments:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - run: node plugin/test/comments.mjs
   selftest:
     strategy:
       fail-fast: false

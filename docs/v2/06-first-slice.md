@@ -11068,3 +11068,30 @@ some timings ran under outside load. The scan is `count.mjs`, plus `hooks.mjs` f
   - the review: discarded the draft and its cases. Its commit failed once: `git add` refused paths already removed
     with `git rm`, and the commit was redone without them. The discarded draft's verdict file stays in `.trial/`.
 - **Asked:** no one; the earlier session is offline, and this one is the asker.
+
+## 12: the comment pass (registered 2026-12-02, before the code)
+
+On the user's word (2026-12-02): every code comment is sorted as a tautology, stale, an excuse or a decision record.
+Tautologies and stale ones are deleted; an excuse is deleted and filed as an issue; a decision record's fact moves
+into this ledger or `DECISIONS.md` (not ADR files, the user's choice), and the comment goes. A lint bans comments,
+with a ratchet, since not every file is cleaned in this pass. `docs/v2/probes/` is out of scope (the user's choice:
+probes are frozen records).
+- **The lint:** `plugin/test/comments.mjs` counts comment lines per tracked code file (JavaScript `//` and `/* */`,
+  `#` in YAML and shell; strings, template literals and regular expressions are not comments, as its self-check
+  shows). `plugin/test/comments-baseline.json` holds each file's count; CI's `comments` job fails when a file rises
+  above it, a file not in it has any, or a file falls below it until `--update` locks the drop in. It sits under
+  `test/`, outside the product hash.
+- **This pass:** the six product scripts in `plugin/scripts/`, the CI workflows, `.claude/workflows/` and the eval
+  checks go to zero. The test files keep their comments on the baseline for a later pass with `/delete-comment`.
+- **Also:** CI's push paths widen to the lint's scope; the `comments` job runs on Windows (skip-linux-for-now). The
+  repo skill `.claude/skills/delete-comment/` writes down this pass for the next one, on the user's word; its check is
+  that its steps, run on this pass, give checks (1) to (5).
+- **From a copy:** the build is made in a separate worktree of `v2`, which no install reads (the user's installs come
+  from release tags), and reaches `v2` only through its PR once the checks pass.
+
+**The checks:** (1) `comments.mjs --same-code <the lint's commit>`: every changed code file differs in comments and
+blank lines only. (2) The files above count zero. (3) Each decision record's fact is found in this file or
+`DECISIONS.md` by the phrase its sort gave, checked by grep, or added here before its comment is deleted. (4) Each
+excuse has an issue, listed in #115. (5) The self-test passes, with the product hash moved to the new product's.
+(6) `claude plugin validate plugin`; CI on three systems. No version moves here: the behaviour is unchanged, and the
+next release carries it.

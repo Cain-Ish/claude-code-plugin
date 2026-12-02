@@ -19,6 +19,7 @@ written before it runs, and the step gate at the end of every step.
 ## Check your work
 - Test: `node plugin/test/selftest.mjs` (CI runs it on Linux, macOS and Windows)
 - Lint: `claude plugin validate plugin` (the manifests)
+- No code comments: `node plugin/test/comments.mjs` (CI runs it; its baseline only falls; `/delete-comment` lowers it)
 
 ## Team memory (this repo runs its own plugin)
 v2's decisions (`V2-Dnn`) live only in `docs/v2/DECISIONS.md`, as above. `.project-map/` is the plugin's team memory
