@@ -11248,3 +11248,31 @@ skipped, the user's word of 2026-11-24); D18's bench before a release.
   repo root. Item 1: every message `show` prints, errors included.
 - New, recorded in #115 item 40: `PRIVATE`'s e-mail part backtracks on a long run of one letter (a 1 MB proposal does
   not finish in 120 s; 20 KB takes 0.5 s), on 2.7.0 too.
+
+**12c, attempt 2's review (2026-12-02; a Claude reviewer and Gemini through `agy`), and attempt 3, the last:**
+- Attempt 2 closed AV-1's error path, AV-22's config folder under the root, the URL schemes, `SKILL.MD` and the lone CR,
+  and reverted AV-16. Both reviewers broke AV-6 again: the cut's 1,000-character window lets a fragment through when an
+  earlier long token shrinks; the key-name form calls prose such as "Authentication: OAuth2/OIDC" private (so finish
+  would drop entries and drafts) and still misses backtick values and a quoted `Authorization` header; the `curl` form
+  spans the whole line. AV-19's 12b clause fails Q-16's registered case 5 (fix8m-dream), which passes on 2.7.0. AV-8's
+  interrupt end lets a dream's own lines into the next digest when the person presses Esc and then lets it go on.
+  Regressions against 2.7.0: `TOOL` tests the entry without 2.7.0's trim; `draft` refuses a comment or blank first
+  line that `powersIn` reads as plain; `stopped()` mangles its message at a drive root.
+- **Attempt 3, amended:**
+  - AV-6: two attempts widened the denylist and each review found it leakier and broader, as the dream digest's PM7
+    entry foresaw. Attempt 3 narrows it: a form ships only with no new hit on this repo's own Markdown (the map,
+    `docs/v2`, the plugin's skills, templates and agents) against 2.7.0's `PRIVATE`, pinned as a case; the quoted
+    `Authorization` header is tried; the rest goes to #115 as the PM7 rethink (drop a key-name line whole). The cut is
+    checked by a sweep: the secret at every offset around the cut, with and without a long hidden token before it,
+    timed on a 100 KB line.
+  - AV-19: back to attempt 1 (each piece within one typed line, as item 11 registered); the `…` stitch across two
+    prompts goes to #115, since Q-16 chose that a quote may span one session's prompts.
+  - AV-8: after an interrupt inside a dream span, typed lines and chosen answers are read again, and the dream's own
+    lines stay out until finish or abort. *Pass:* Esc, "go on", finish: none of the dream's own lines in the next
+    digest; Esc, abandoned: a later typed line and a later chosen answer are read; Q-6's cases pass.
+  - AV-2: a tool entry with a comma inside its parentheses is refused (not checked against Claude Code, so refused);
+    `TOOL` tests the trimmed entry. `draft` reads the first line as `powersIn` does. `stopped()` handles a root that
+    ends in its separator.
+- To #115 item 40, not built: bidi and zero-width characters in `show`; `Skill(pattern)` against NEEDS and an empty
+  rule `tools`; `key()`'s case folding on a case-sensitive volume; `rootsIn` through a subst drive; `show`'s front
+  matter with lone CRs.
