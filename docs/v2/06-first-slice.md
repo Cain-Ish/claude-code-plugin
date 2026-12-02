@@ -11068,3 +11068,95 @@ some timings ran under outside load. The scan is `count.mjs`, plus `hooks.mjs` f
   - the review: discarded the draft and its cases. Its commit failed once: `git add` refused paths already removed
     with `git rm`, and the commit was redone without them. The discarded draft's verdict file stays in `.trial/`.
 - **Asked:** no one; the earlier session is offline, and this one is the asker.
+
+## The audit of 2.7.0 (2026-12-02), on the user's word
+
+> we need to rerun audit and check if we do not research code again and fix
+
+An earlier run of this audit (2026-12-01, a cloud session, ids PA-1 to PA-24) was lost before it reached GitHub, and
+only its summary survives. This is the rerun, with `/ponytail:ponytail-audit`'s rules. Its target is 2.7.0's product
+(`plugin/` without `plugin/test`; the tree is the same as tag `v2.7.0`'s). Five readers had not seen the earlier
+summary, the AU register or #115: four Claude readers (tailor and trial; the dream; the hooks and the map; setup,
+status and lean) and Gemini (`gemini-4-hydrogen-high` through `agy`, plan mode, read only). A reconcile step then
+matched each finding to the earlier records. Skeptics then tried to refute each finding by reproducing it in scratch
+repos: in a first pass the new ones and the earlier run's unmatched claims, in a second pass the ten that matched a
+record. Gemini's findings were reproduced in this way before they were kept. Ids: AV-n.
+
+**Not researched again, already recorded:** AV-18 is #115 item 37 (the Q-line quote form). AV-40 and AV-44's lean
+are in the 2.6.1 list (8o) and #115 items 30 and 34.
+
+**Partial fixes:** these earlier fixes are still open in 2.7.0.
+- AV-2 (must, security; X-3): a tool entry `"Read, Bash"` passes `validate` as one string. Claude Code splits it on
+  the comma, so a real trial session ran Bash with no warning on `show`. `"Read, Write"` gets past `FILE_TOOLS` the
+  same way.
+- AV-3 (should; AU-9): `show`'s bare-Bash warning misses `Bash(**)` and `PowerShell(**)`. A real run with `Bash(**)`
+  ran `node -e`.
+- AV-4 (should, the earlier run's PA-3; AU-1): two front-matter forms that Claude Code loads, a closing `---` with
+  text after it and a mapping indented as a whole, make `powersIn` return nothing. `draft` writes an agent with
+  `permissionMode: bypassPermissions`, and `show` prints the line but no warning. The dream's gates hold.
+- AV-6 (should, PA-4): `PRIVATE` missed 12 of 13 common forms: a prose password, `Authorization: Basic`,
+  `password=`, `DB_PASSWORD=`, `aws_secret_access_key`, a short Bearer token, `Password=` and `AccountKey=` in
+  connection strings, `API_KEY=`, `X-Api-Key:`, Discord webhooks and `curl -u`. The cut before `redact` (8o's 2.6.1
+  list) is still there, so half a token stays in a digest. Graded should: every entry goes through review before a
+  commit.
+- AV-8 (should, PA-10; Q-6): a dream stopped with Esc keeps the dream span open. Everything typed after it in that
+  session is never read, and the next finished dream moves `seen` past it.
+- AV-16 (should; AU-2): a file added beside a skill draft after its trial is named in no blob, so the verdict reads
+  current and the file ships on promotion.
+- AV-9 (nice, PA-14; B-3), AV-13 (nice, PA-11: any git error reads as "git was not found"), AV-14 (nice; Q-12: a map
+  path in another letter case, or `.MD`, gets no label), AV-31 (nice; Q-7: typed text beside a document block is
+  dropped, a form not seen in real transcripts).
+
+**New, confirmed:**
+- AV-1 (should, security, PA-2): a case file's prompt or tool entry can print forged lines on `show`'s consent screen,
+  including a second `! node … run` line at column 0, and ANSI escapes can hide the warnings. The skill tells the
+  model to relay the screen as printed. Reproduced at the script level. The model's relay was judged by reading.
+- AV-7 (should, PA-8 and PA-9): a proposal that is not a plain file (a folder named `*.md`, a 600 MB file; a FIFO, by
+  reading) makes finish throw after it has written. The lock stays. A retry fails the same way. Once the odd item is
+  removed, the retry reports "Undone… restored" for a file it had written.
+- AV-10 (should, PA-12): labels grow with the square of the map-file count. 200 map files with a 1.6 MB source make
+  one Bash label run take 8.9 s, close to the 10 s hook timeout, and it emits only the closing line. Fix: share the
+  refinder across `labels()` calls, as `status.mjs` does.
+- AV-11 (should, PA-13): a repo at a drive root or at `/` fails every `inRepo` (`base + sep` becomes `C:\\`). Every
+  label fails closed, and setup, the trial and the dream refuse. AV-12 (nice): `rootsIn` for such a root leaves
+  absolute paths in digests on Windows and rewrites `//` in URLs on Unix.
+- AV-19 (should): a quote can join the end of one typed prompt to the start of the next. "should we drop support for
+  node 18" followed by "no. keep it…" passes as `> we drop support for node 18 no`.
+- AV-22 (should): setup run in a `~/.claude` that is a git repo writes the user-level `CLAUDE.md`. The home guard
+  compares with `os.homedir()` only.
+- AV-23 (should): setup and onboard crash with a stack trace (absolute paths, exit 1) when `.claude` or
+  `.project-map` is a file. A setup that stops partway does not say what it already wrote.
+- AV-17 (nice): a verdict file written by hand, or one with `"blobs": {}`, passes map-review's "current" rule.
+- Nice: AV-15 (`inRepo` re-resolves the root per call, 10 to 20 ms per 200 files), AV-20 (`headText` drops entries
+  silently past 1 GB of tracked text), AV-24 (status spawns one `git log` per cited source, 4 s for 200), AV-25
+  (onboard miscounts a file name holding ", "), AV-27 (status exits 1 on an empty `CLAUDE_PLUGIN_DATA`, against its
+  own rule), AV-29 (300 or more `index.ignore` lines exceed the Windows command line, and 1000 or more branches break
+  `lastDream`), AV-32 (finish removes the snapshot before `state.json` is written; `lock()`'s stat race), AV-33 (a
+  second `- id:` line is neither checked nor registered), AV-34 (status insertion misses an earlier status line and
+  reads `c.live` before the link check), AV-35 (a `.dream-run` that is a file makes every prepare STUCK), AV-36
+  (`entries()` splits at a `#` inside a code fence), AV-37 (`shown()` matches `### Auth` inside
+  `### Authorization`), AV-39 (trial output over 4 MiB is cut, so a valid session is "not judged"), AV-41
+  (`sourcePath` loses the folder for `\` and `@` paths), AV-43 (status counts narrowed entries as retired).
+- Not reproduced here (this Windows machine refuses symlinks and has no FIFOs; the path is in the code, by reading):
+  AV-26 (setup reads a kept FIFO or a link to `/dev/zero` forever), AV-42 (`exe()` picks a non-executable `git` on
+  POSIX).
+- Lean: AV-44 (front matter parsed five or more ways, which is how AV-4 arose; three `cat-file` parsers; trial's own
+  `git`; status's copy of the stale checks; four `readJson`s) and AV-45 (four copies of the draft-write tail in
+  finish, three readdir guards beside `list()`), together about 100 lines.
+
+**Graded down:**
+- AV-5 (nice, PA-1): an argument that holds tailor's heredoc end word runs extra commands at the shell level only.
+  Through the real skill, Claude Code's permission check refuses the compound command ("requires approval"), as 8o's
+  probe found.
+
+**Refuted:**
+- AV-21 (`copyHead` past 1 GiB), AV-28 (a directory link past setup and draft), AV-30 (resumed slices with no `cwd`
+  skipped), AV-38 (quadratic scans at session start and prepare). All four are Gemini's.
+- The earlier run's dropped claim ("tests ship to users") stays dropped: `main` has no tests.
+
+**The user's call:** PA-3's other half, that `/map-review` does not show a draft's powers again before it promotes,
+touches D34's locked boundary. No reopen trigger has fired, so it needs the user's word. AV-4's fix only makes the
+AU-1 warning that D34 already chose come true.
+
+- **Next:** section 12 registers the fixes: AV-1 to AV-4, AV-6 to AV-8, AV-10, AV-11, AV-16, AV-19, AV-22 and AV-23
+  first, then the nice ones and the lean.
