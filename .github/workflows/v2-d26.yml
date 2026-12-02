@@ -1,6 +1,3 @@
-# second-brain v2, V2-D26's probe: v1's statusline and timer installed by v1's own code on an ephemeral runner, D25's
-# move, then the README's "Coming from v1" route. A push of this file or the probe also runs it, since GitHub
-# dispatches only workflows it knows from the default branch or from a run.
 name: v2-d26
 on:
   push:

@@ -8,23 +8,6 @@ export const meta = {
   ],
 }
 
-// ---------------------------------------------------------------------------
-// THE PROCESS (why it is shaped this way)
-//
-// 1. PRESUMPTION OF BROKENNESS. Each lens is told the work is guilty until proven
-//    innocent. "Looks fine" is not a finding; only defects are.
-// 2. FIVE LENSES THAT CANNOT COLLAPSE INTO EACH OTHER. Redundant reviewers agree with
-//    each other and miss the same things. These five fail differently on purpose:
-//    connectivity, adversarial input, contract drift, history, and over-build.
-// 3. REFUTE-FIRST VERIFICATION. Every finding faces a skeptic whose job is to KILL it,
-//    defaulting to refuted when uncertain. This is what keeps the output actionable
-//    instead of a wall of plausible noise.
-// 4. THE SINGLE-AXIS TRAP IS EXPLICIT. A fix that satisfies one lens can violate
-//    another (closing a security bypass once caused silent data loss here). Lenses are
-//    therefore told to state the cross-axis cost of their own proposed fix.
-// ---------------------------------------------------------------------------
-
-// the agents run in the repo's checkout, so the repo is their working directory (no local path in a public repo)
 const REPO = '.'
 
 const scope = (() => {

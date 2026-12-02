@@ -1,7 +1,3 @@
-# second-brain v2 (06, section 4, 4a): N5, the macOS self-test hang, located in fs.readFileSync(0) on a socket stdin. This
-# round checks the fix (hook.mjs reads with a readSync loop): the full lane must run 70 of 70 clean, and the hook's
-# probe arms must not hang, with T25 (a bare readFileSync reader) as the positive control. watch.mjs runs beside both
-# and captures ps, lsof and sample of any hook still alive after 5 seconds.
 name: v2-n5
 on:
   push:
@@ -32,7 +28,6 @@ jobs:
           for i in 1 2 3 4 5 6 7; do
             : > "$RUNNER_TEMP/trace.txt"
             start=$(date +%s)
-            # output stays on the step's pipe, as in v2.yml, so the conditions match the runs that hung
             SELFTEST_TRACE="$RUNNER_TEMP/trace.txt" node plugin/test/selftest.mjs || { echo "run $i failed"; exit 1; }
             echo "run $i ok in $(( $(date +%s) - start )) s, $(wc -l < "$RUNNER_TEMP/trace.txt") calls"
           done
