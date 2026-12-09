@@ -11465,3 +11465,37 @@ and chose: tag, then delete the probes; keep the test suite the self-test runs; 
   and four local branches whose commits are all on `v2`, `main` or a remote.
 - The self-test passes after the removal and leaves no folder in TEMP; `validate` passes; the lint stands at 944 lines
   in 26 files.
+
+## 13: v1's support dropped, and the README brought to 2.7.0 as it stands (registered 2026-12-09, before the code)
+
+**The user's word (2026-12-09):** "in the end we need to make a full cleanup of v2 code because i see lots of v1
+leftovers for example in readme file". Asked what the cleanup covers, the user chose "Also drop v1 support": the
+README's history (version tags, alpha notes, per-version deltas) goes, and so do the README's "Coming from v1" and the
+session-start line for v1's shims. Under rule 3 this fires D27's trigger ("the user, on return, declines the line") and
+reopens D26 on the user's word. D25 (the marketplace name) is not touched.
+
+**What changes:**
+1. **V-1:** `plugin/scripts/map.mjs` loses `V1_LEFT`; `plugin/scripts/hook.mjs` loses the `BRAIN_DIR` shim check and
+   the note it adds. D27's record says how it reverts: drop the field and the constant.
+2. **V-2:** the self-test loses D27's block, and gains an assert: no file of the plugin's scripts, skills, agents,
+   commands, hooks or templates names v1's shims (`buddy-statusline`, `sb-extract-drain`), `BRAIN_DIR` or
+   `coming-from-v1`.
+3. **V-3:** the README loses "Coming from v1" and its other v1 lines, and describes 2.7.0 as it is: no "(2.x.y)" or
+   "since 2.x.y" tags, no alpha notes, no per-version deltas. Every measured number that still describes what ships
+   stays, with the build it was measured on.
+4. **V-4:** 04-architecture loses the v1 line and D27 from the hooks table; the ledger records D26 and D27 as ended.
+- **Not changed:** the version (a release is its own step), D25, the research notes and this file's past sections.
+
+**The checks, registered before the code:**
+- **(a)** The self-test passes on the build. A mutation that puts `sb-extract-drain` back into `hook.mjs` fails V-2's
+  assert.
+- **(b)** `git grep -n -i -E "\bv1\b|buddy|sb-extract|BRAIN_DIR|coming-from-v1"` over `plugin/` (tests aside) and
+  `README.md` finds nothing.
+- **(c)** Session start's output in a fixture repo with no v1 shims is byte-identical on 2.7.0's `hook.mjs` and on the
+  build.
+- **(d)** The README: an adversarial review traces each statement about behaviour to the code, a test, or a measured
+  result in this file or the ledger. No contradiction survives its refuter. Every number the old README measured that
+  the new one drops is listed with its reason, and none of them still describes what ships.
+- **(e)** `claude plugin validate plugin` passes; the comment lint passes, with `--update` only for the self-test's
+  lines that leave with D27's block.
+- **From a copy:** built in a worktree of `v2` that no install reads, as section 12, and reaching `v2` only by PR.
