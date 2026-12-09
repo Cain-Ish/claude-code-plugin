@@ -11499,3 +11499,18 @@ reopens D26 on the user's word. D25 (the marketplace name) is not touched.
 - **(e)** `claude plugin validate plugin` passes; the comment lint passes, with `--update` only for the self-test's
   lines that leave with D27's block.
 - **From a copy:** built in a worktree of `v2` that no install reads, as section 12, and reaching `v2` only by PR.
+
+**13's result (2026-12-09):** every registered check passes.
+- **(a)** the self-test passes (product `05751ed75c02`); `const _m = 'sb-extract-drain';` added to `hook.mjs` fails it.
+- **(b)** the grep finds nothing in `plugin/` (tests aside) or `README.md`.
+- **(c)** session start in a fixture repo with no v1 shims, sources `startup`, `clear` and `resume`: byte-identical on
+  2.7.0's `hook.mjs` (at `2e1fd207`) and the build, 2,411 bytes each.
+- **(d)** the README review (6 tracers, a refuter per finding): 17 findings, 6 refuted, 11 kept and fixed. Two came
+  from the rewrite (a field count's build qualifier dropped; a bench cited as the last hook change), nine were older
+  gaps (`index.ignore` and fork unnamed, the session-start lines undercounted, the capture clause's "from outside the
+  repo", the field total 16 where D24 records 17, the CLI range, the CI gate's routes, the onboard command, the cut
+  index told twice). No dropped number still describes what ships.
+- **(e)** `validate` passes; the comment lint stands at 939 lines in 26 files, after `--update` for the self-test's
+  5 lines that left with D27's block.
+- **Into #115:** 2.7.0's quiet-machine reference bench is still due (its loaded run passed 100 ms on the map Read and
+  Grep); CI's `bench.mjs` gates no Grep or `bash-failure` kind.

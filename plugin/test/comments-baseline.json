@@ -22,7 +22,7 @@
  "plugin/test/fixture.mjs": 7,
  "plugin/test/pairbench.mjs": 6,
  "plugin/test/product.mjs": 2,
- "plugin/test/selftest.mjs": 346,
+ "plugin/test/selftest.mjs": 341,
  "plugin/test/trial-stub8e.mjs": 14,
  "plugin/test/trial8e.mjs": 72
 }

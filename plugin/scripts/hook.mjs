@@ -1,7 +1,6 @@
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { MAP, CAP, git, index, openEpoch, takeForce, labels, headTexts, rel, toplevel, startText, under, V1_LEFT, waiting, dreamDue, dreamLeft, safeName, stateDir } from './map.mjs';
+import { MAP, CAP, git, index, openEpoch, takeForce, labels, headTexts, rel, toplevel, startText, under, waiting, dreamDue, dreamLeft, safeName, stateDir } from './map.mjs';
 import { setup } from './setup.mjs';
 
 const emit = (ev, text, note) => { if (text || note) process.stdout.write(JSON.stringify({ ...(note && { systemMessage: note }), hookSpecificOutput: { hookEventName: ev, additionalContext: text } })); };
@@ -20,9 +19,7 @@ const labelled = (file, output, heads) => { try { return labels(root, file, outp
 if (old) {
   if (which === 'session-start') process.stdout.write(JSON.stringify({ systemMessage: 'The project map needs Node 20 or later; install it, or disable the plugin.' }));
 } else if (which === 'session-start') {
-  const brain = process.env.BRAIN_DIR || path.join(os.homedir(), '.second-brain');
-  const v1 = ['buddy-statusline.sh', 'sb-extract-drain.sh'].some((f) => fs.existsSync(path.join(brain, 'bin', f)));
-  const notes = v1 ? [V1_LEFT] : [];
+  const notes = [];
   const idx = index(root, notes);
   if (idx) try { openEpoch(input.session_id); } catch {}
   const person = !String(process.env.CLAUDE_CODE_ENTRYPOINT ?? '').startsWith('sdk-');
