@@ -97,3 +97,12 @@ description: Working rules for this repo that are not v2's ledger decisions (tho
 - source: the user, 2026-11-27
 - when: ["building or changing the plugin", "writing text a skill or agent of the plugin reads"]
 - verified: 2026-11-27 stated by the user
+
+### which branch a change to plugin/ starts from
+> each release copies plugin/ from v2 to main, so edits made only on main would be overwritten = New branch off v2 (Recommended)
+
+- id: plugin-edits-branch-off-v2
+- source: the user, chosen from Claude's options, 2026-12-02
+- when: ["changing plugin/ or its tests", "choosing the branch for a change"]
+- origin: dream 2026-12-08
+- verified: 2026-12-09 accepted in review
