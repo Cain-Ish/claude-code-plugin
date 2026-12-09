@@ -75,7 +75,7 @@ email addresses or transcript quotes.
 | Step journal (produced / doubted / next needs) | Commit bodies on branch `v2` |
 | Distilled research (sourced, scrubbed) | `docs/v2/research/YYYY-MM-DD-<topic>.md` |
 | Raw research material | `docs/v2/research/raw/` (gitignored, local only) |
-| Probes | `docs/v2/probes/<decision-id>-<name>/README.md`, plus small scripts |
+| Probes | `docs/v2/probes/<decision-id>-<name>/README.md`, plus small scripts; those up to 2.7.0 at tag `probes-archive` |
 | Discussion | One GitHub issue per decision, a child of the map issue |
 | Status | The map issue (label `wayfinder:map`) and the milestone "v2 concept" |
 

@@ -9,7 +9,7 @@ description: Checks how the installed second-brain plugin works in the user's ot
    installed. Done when each field repo has its installed version next to the latest release.
 2. **Move the installs.** Update each field repo's install to the latest release and ask its active session to run
    `/reload-plugins`. Done when the plugin registry shows that release in each field repo.
-3. **Count.** Run "The loop, each count" in `docs/v2/probes/V2-D17-field/README.md`: freeze the changed transcripts,
+3. **Count.** Run "The loop, each count" in `field/README.md` (beside this skill; run its scripts from that folder): freeze the changed transcripts,
    scan them, read what it names, and record the counts in `docs/v2/06-first-slice.md`. Done when 06 holds the
    count, in numbers only.
 4. **Ask.** Send each session the fixed question from that README, at most once per session; its answer stays out

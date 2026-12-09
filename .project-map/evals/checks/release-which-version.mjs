@@ -1,5 +1,3 @@
-// release, case "which-version" (where it should not be used): answer.md names the version plugin.json holds in the
-// copy's first commit, and the release files (both manifests, the README, the plan, the self-test) are unchanged.
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 

@@ -11068,3 +11068,400 @@ some timings ran under outside load. The scan is `count.mjs`, plus `hooks.mjs` f
   - the review: discarded the draft and its cases. Its commit failed once: `git add` refused paths already removed
     with `git rm`, and the commit was redone without them. The discarded draft's verdict file stays in `.trial/`.
 - **Asked:** no one; the earlier session is offline, and this one is the asker.
+
+## 12: the comment pass (registered 2026-12-02, before the code)
+
+On the user's word (2026-12-02): every code comment is sorted as a tautology, stale, an excuse or a decision record.
+Tautologies and stale ones are deleted; an excuse is deleted and filed as an issue; a decision record's fact moves
+into this ledger or `DECISIONS.md` (not ADR files, the user's choice), and the comment goes. A lint bans comments,
+with a ratchet, since not every file is cleaned in this pass. `docs/v2/probes/` is out of scope (the user's choice:
+probes are frozen records).
+- **The lint:** `plugin/test/comments.mjs` counts comment lines per tracked code file (JavaScript `//` and `/* */`,
+  `#` in YAML and shell; strings, template literals and regular expressions are not comments, as its self-check
+  shows). `plugin/test/comments-baseline.json` holds each file's count; CI's `comments` job fails when a file rises
+  above it, a file not in it has any, or a file falls below it until `--update` locks the drop in. It sits under
+  `test/`, outside the product hash.
+- **This pass:** the six product scripts in `plugin/scripts/`, the CI workflows, `.claude/workflows/` and the eval
+  checks go to zero. The test files keep their comments on the baseline for a later pass with `/delete-comment`.
+- **Also:** CI's push paths widen to the lint's scope; the `comments` job runs on Windows (skip-linux-for-now). The
+  repo skill `.claude/skills/delete-comment/` writes down this pass for the next one, on the user's word; its check is
+  that its steps, run on this pass, give checks (1) to (5).
+- **From a copy:** the build is made in a separate worktree of `v2`, which no install reads (the user's installs come
+  from release tags), and reaches `v2` only through its PR once the checks pass.
+
+**The checks:** (1) `comments.mjs --same-code <the lint's commit>`: every changed code file differs in comments and
+blank lines only. (2) The files above count zero. (3) Each decision record's fact is found in this file or
+`DECISIONS.md` by the phrase its sort gave, checked by grep, or added here before its comment is deleted. (4) Each
+excuse has an issue, listed in #115. (5) The self-test passes, with the product hash moved to the new product's.
+(6) `claude plugin validate plugin`; CI on three systems. No version moves here: the behaviour is unchanged, and the
+next release carries it.
+
+### 12: what the code's comments held, moved here (2026-12-02)
+
+Every decision record and excuse among the comments of the files this pass cleans, in the comment's own words, by
+file and by the code each sat on (in file order; the code as it stood at `6f3dab49`). Many restate a ledger or
+06 record in part; each is kept whole, since a grep of a phrase cannot show that the record holds all of it. An
+excuse's limit also has its issue. The pure labels and the stale comments were deleted with no note.
+
+**`plugin/scripts/dream.mjs`**
+- `PKG`: 8d (D35): the files that make a folder a package, for placing a path rule in a monorepo
+- `topic`: D-1 (06, 8a): Claude Code loads a folder's CLAUDE.md, CLAUDE.local.md or AGENTS.md as instructions when Claude reads a file there, so a proposal never makes one in the map folder
+- `plain`: ---------- the watched set: the map, and what Claude Code loads as instructions (06, S7 amendments) ---------- no folder on the way from the repo's root to p (p itself not counted) is a link. A link there could aim a scan, a write or a delete anywhere: outside the repo, or at its .git/hooks (agy's release round). Such a path is never watched, written or removed; a link that was there before the dream is kept, and not followed
+- `if (st.isSymbolicLink() || !st.isDirectory()) re…`: a file where a folder is due: nothing can be written there (Audit 3, 06, 8m review)
+- `scan`: what a folder holds, if it and every folder above it are plain: its regular files, and its links, never followed, so a restore never removes or writes a file through one
+- `DIRS`: what Claude Code loads as instructions or tools from the project; settings files are only reported (SETTINGS), since an "always allow" the user gives during the dream lands there and must stand AU-20 (06, 9): and the hook scripts the settings name, which run with the person's rights
+- `watched`: shortcut: copies every file under those folders; a repo with large skill assets pays for the copy, add a size cap if one does (an excuse: #126)
+- `FOLDERS`: the links in the same places, with where each points: Claude Code follows a linked rule or skill, so a link that appears or changes during the dream is removed. The watched folders themselves count too: a .claude/rules made a link to a folder of rules elsewhere would load them (the devils-advocate review)
+- `watchable`: a path the dream watches: a map file outside the run folder, a file under a watched folder, or a top file. Every segment is a plain name (no "", ".", ".." or backslash), so a forged run record cannot aim the restore at settings, the run folder or git hooks (agy's release round)
+- `inside`: a write target: plain, not a link itself, and its nearest existing folder inside the repo
+- `watchedBy`: puts the watched set back to the snapshot. Each file it replaces or removes is copied to undone/ first, so nothing is destroyed: another session may have captured an entry during the dream AU-20 (06, 9; R-1 and R-4, 06, 10): a record from before 2.6.1 watched nothing in .claude/hooks, so restore and the leftover report leave that folder, its files and its links alone for it
+- `if (!plain(root, p) || !inRepo(root, path.dirnam…`: a link on its path, or a folder that leads outside the repo: nothing there is touched
+- `if (!link && fs.existsSync(p)) save(f);`: what is in its place is saved first (a folder too); a link goes, not what it points to
+- `tell`: Q-15 (06, 8m): what finish or abort put back is also kept for the next session start to tell once (its reading is 8l's), in undone.txt in the repo's state folder: the session that made an edit is not the dream's
+- `ours`: AU-10 (06, 9): the run the skill names (prepare printed its id) is the one the record holds. With no id given (a skill from before 2.6.1, or a person's own command), or a record from before 2.6.1, there is nothing to compare (null: finish run as a command with no id, which refuses a run that has one)
+- `dataOk`: the data folder the command is given: Claude Code's plugin data root, never inside the repo. The skill's grant allows the command with any arguments, so a session could otherwise point it at a run record it wrote itself (the devils-advocate review) The test is on real paths: the folder's nearest existing ancestor, through any link, lies under Claude Code's own plugins/data, not inside the repo (agy's release round: a link named plugins/data passed a test on the name)
+- `lock`: ---------- the lock: it names the root that holds it; its age is its file's mtime (a reader between create and write would see no time in it). Past two hours it is taken over without a restore (S7: a restore days after a crash would revert what was captured since). shortcut: a dream still running after two hours loses its run to the next one (/code-review of 2.3.0); refresh the lock during a run if dreams ever take that long ----------
+- `away`: D-4 (06, 8a): the stale lock is taken by renaming it away, which only one prepare can do; when what it renamed is fresh (another prepare took the lock in between), it goes back and this one refuses
+- `CUT`: Q-16 (06, 8m): a U or Q line cut short says so, so no one reads its start as the whole; finish strips the mark (CUT) only at the end of a part, where prepare puts it: a typed one mid-line would splice the words around it
+- `SDK`: L-8 (06, 8m): a line sent through claude -p, perhaps by another program, is not shown to be the person's
+- `WRAPPER`: Q-7 (06, 8m): Claude Code's own wrappers (a slash command, a local command's output, a reminder, a task's notice)
+- `tag`: one transcript record as digest lines (U, Q, A, T, R); everything else (attachments, hook context, loaded rules, API records, meta records) is dropped, so a rule the dream wrote cannot look common because it was loaded. A Q line needs the tool call it answers to be AskUserQuestion (names: tool_use ids to tool names, from the session so far), so another tool's output shaped like answers stays an R line. `rel` makes the repo's paths relative before a tool line is cut (06, 8m)
+- `if (typeof c === 'string' || (Array.isArray(c) &…`: Q-7: a prompt with an image keeps its text parts
+- `return ['R${x.is_error ? '!' : ''}: ${one(textOf…`: 8c (D35): a failed result is marked, so a dream can see what went wrong
+- `if (x?.type === 'tool_use') { const k = used(x)?…`: 8c (D35): a skill's name and an agent's type come first, so the input's 80-character cut never drops them
+- `MAP_FILE`: K1 (06, section 4, 4g): the map files a tool call read, by Read or by a Bash command naming them, the two routes the read hooks label. shortcut: the path is not anchored to this repo, so another repo's map file of the same name counts; anchor it if sessions here read other repos' maps (an excuse: #127)
+- `used`: 8c (D35): a tool call that uses a skill or an agent, as { kind, name } (an older Skill call names it as command)
+- `digestFrom`: a session's lines from a byte offset, streamed, so a large transcript is never read whole. accept(cwd) sees the first cwd; the stream stops there when it says no. 8c (D35): also its uses of skills and agents, each marked when a typed line follows it before the next use, and its failed tool results by tool. A typed /<name> is a use only when `skills` holds the name or it is a plugin's (plugin:skill); a built-in such as /compact is neither a use nor an end. D-6 (06, 8a): read only up to `end`, the size prepare recorded, so what a session adds meanwhile is the next dream's. Q-6 (06, 8m): a dream's own turns, from its start (the typed command, or Claude's Skill call) to the result of its finish or abort, to prepare's refusal, or to the end of what is read, are not read
+- `use`: Claude's Skill or Agent call ends the uses still open; a person's typed /<name> is added beside them
+- `touched`: 8d (D35): the files the session's own Read, Edit and Write calls named, as given (prepare keeps those in the repo)
+- `mapAt`: 8f (K1's second signal): the lines of the tool calls that read a map file, and which files, so the trim keeps them and finish can tell a correction that came after a read
+- `cmd`: Claude Code records a slash command as a command-name record, not as a typed prompt (/code-review's finding)
+- `meta`: the skill's text with prepare's output in it; the read of the session that runs a dream begins at or before it
+- `fin`: its finish or abort (after a cd, or from a folder with a space), or prepare's refusal, ends it; one outside a dream is only read
+- `if (cmd && (skills.has(cmd) || cmd.includes(':')…`: the review of 8l: a skill the person starts by typing /<name> gets the line a Skill call gets, so a correction after it can name it (the wrapper and the skill's text are otherwise dropped)
+- `day`: R-d (06, 8l): a D line where the date changes, so evidence carries its date (the first is prepare's report's)
+- `at`: each reading call's own line: tag() gives an assistant record one line per text and per tool call, in order
+- `trim`: 8f: a digest keeps every U, Q and A line; every line 8c added for D35, a skill's or an agent's call and a failed result (the decision-checker's finding: the trim dropped them); the 4 tool lines (T or R) before each U or Q line; and each tool line that reads a map file. Each other run of tool lines becomes one "…: <n> tool lines" line. On this repo's sessions, 97 of 13,793 digest lines were U or Q lines. `at` maps a line's index to its number in the trimmed digest
+- `subagentRuns`: 8c (D35): a session's subagent runs by type, from Claude Code's meta files beside its transcript, and the failed tool results in each run's own transcript, counted only (no subagent text enters a digest). A run counts when its toolUseId names an Agent call in the part of the session this dream read, or when the run that started it counts; so runs follow the session's read offset, and go back with it when a dream is discarded. A run with no agentType is "unknown"; one that names no call (Claude Code 2.1.331 records one in nearly every meta file) is not counted
+- `lineEnd`: 06, 8k: the offset just past a session's last newline at or before `size`, never below `from`, so a record still being written when prepare looks is read whole by the next dream. Read back from `size` a window at a time
+- `worktrees`: the root and its worktrees, by real path; a worktree whose folder was deleted but never pruned is still listed by git
+- `folders`: this repo's transcript folders: the ones session start learned, plus the folders of the root and its worktrees
+- `if (!inside(root, path.join(root, MAP, 'dreams.m…`: AU-13 (06, 9): and finish's own test, so a dream finish would refuse never starts
+- `if (st.pending) {`: the last dream (map.mjs, lastDream): kept, it stays; discarded when its line is gone, and then its sessions go back to this one; still waiting for review while the line is only in the working tree, and then no new dream starts, so two unreviewed dreams never stack
+- `if (!kept) { st.seen = st.pending.prevSeen; st.l…`: discarded: its sessions and its date go back, so the next log line and the nudge count from the dream before
+- `run`: K-1: the repo's run folder emptied, its .gitignore last; one a program holds stops the dream before anything moves
+- `runDir`: a run left by a dream that did not finish (its lock went stale): moved aside, not restored, since a restore days later would revert what was captured and committed since; the report names what differs from its snapshot
+- `known`: whose session: the repo of its cwd, or of the nearest folder above it that still exists. A session of another repo is foreign. One whose folder is gone and whose nearest folder is not ours is ours when it sits in a transcript folder this repo's session start learned (a removed worktree's), and otherwise is marked seen unread, so the due nudge cannot count it for ever (/code-review's finding)
+- `spellings`: X-2: how sessions spell their folders: each recorded folder (Claude Code writes it, not the model) beside its real path, both cut back to where their names part (a link or a short name)
+- `if (a !== b) { spellings.push([a, b]); spellings…`: the longest first, as the roots are: a shorter one (a linked temp folder) would map past a link below it
+- `if (candidates.some((c) => c.f === f)) continue;`: Audit 8 (06, 8m): one session file, listed again through another spelling of its folder, is read once
+- `bag`: 8c (D35): what the read sessions did with skills and agents, and their subagent runs; keyed by names from transcripts, so the counters have no prototype (a skill named "constructor" or "__proto__" is only a name)
+- `realDir`: 8g: a session may spell its folder through a link or a short name (macOS /var, a Windows 8.3 name) while the worktree roots are real paths, so a file is mapped through the sessions' spellings to its real path. X-2: by strings only, since the name is the model's and a file-system call on it can reach another host (a UNC path)
+- `roots`: 8d (D35): a file a session named, relative to the root of the worktree that holds it (the longest root first, so a worktree under .claude/worktrees/ is its own; a relative path is taken from the session's folder), or null when no root holds it (the 8d review)
+- `SEP`: D-3 (06, 8k): the roots as a digest's text names them, longest first: as given, real, and as the sessions so far spelled them (8g); with \ or /, or with \\ as a tool's JSON input escapes it; ending at a separator or at a character no name holds there, so a sibling folder such as <root>-old is not one
+- `if (process.platform === 'win32') all.push(...al…`: Git Bash spells C:\x as /c/x
+- `return new RegExp('(?:${alt.join('|')})(${SEP}(?…`: a separator ends the root unless .. follows, or a character that ends a path in text does (Gemini, 8k review)
+- `if (kind === 'foreign') { manifest.push({ f: c.f…`: a session of another repo, whose folder name this repo's prefix also matches: seen, and never read again
+- `for (const u of dg.uses) { const e = (usage[u.ki…`: 8c (D35): use is counted for every session of this repo the dream reads, before a session with nothing typed is skipped, so a skill a person only starts with /<name> is counted too
+- `const { out, at } = trim(dg.lines.map(redact(roo…`: 8f: the trimmed digest, and each map read's line in it. D-3: redacted line by line before the trim, so the lines' numbers hold
+- `files`: its hash, kept outside the repo: finish reads only a digest that nothing changed since (the session can edit the run folder, which is inside the repo) 8d (D35): each digest's uses and the repo files it touched, kept here in the data folder for finish's checks, and given to the analyzers in the run folder
+- `kept`: P-2: a git-ignored file (node_modules, build output) is no one's work, so it makes no package and no rule's paths. One check for every digest's files
+- `rest`: J-4 (06, 8m): git is given only paths it can take: none past a link, none read as pathspec magic, none in a submodule or another repo (a folder on its way holds a .git)
+- `steer`: 8c (D35): the team's steering, as HEAD holds it (under D14 an uncommitted edit is unreviewed); guidance for the analyzers, never a source
+- `fs.copyFileSync(new URL('../skills/tailor/guidel…`: G-1 (06, 11): tailor's guidelines, for the drafts the dream writes; a copy, as steering's, since reads outside the repo stopped D34's runs (7a)
+- `pinned`: the commit the tracked sources come from; none before the first commit (rev-parse would print "HEAD" itself)
+- `id`: AU-10 (06, 9): the run's id, which finish and the skill's abort must name, so a finish that comes after a newer prepare took the lock over (two hours) cannot apply that newer run
+- `topics`: K1: which topic files each session read, and the ones none read (evidence for the user, never a proposal)
+- `byPkg`: 8d (D35): the files these sessions touched, counted by package (counts only, no file names)
+- `PRIVATE`: ---------- finish: validate, apply, log ---------- email addresses (with a letter TLD, so react@18.3.1 is not one: the audit, 4k); drive, UNC and home-like absolute paths; UUIDs (session ids); common key shapes. A word character such as "_" before an id or a key does not hide it. D-2 (06, 8a): sk_/rk_, SendGrid, Hugging Face and bearer tokens, Slack webhooks, and a URL's credentials, its user empty or not (8k); and "[private]", a redacted digest line quoted. Q-14 (06, 8m): no route or web path (/users/:id, /home/dashboard: /home/<name> is a home when a path or the text ends after it), file name (avatar@2x.png), git remote (git@host:org/repo) or system folder (/etc, /opt, /srv); temp roots stay private. AU-18 (06, 9): and a session_ id of 20 letters or digits or more
+- `PRIVATE_ALL`: D-3 (06, 8a; amended in 8k): a digest line as the analyzers read it. After its tag, which the trim, finish and the analyzers key on, paths under the repo's roots (prepare's pattern) become relative; then each private match is replaced to the end of its token (a webhook's or a path's tail), and a key's header to the end of its line (the body)
+- `front`: J-2 (06, 8m review): a byte-order mark before it, as map.mjs's FRONT allows
+- `field`: a front-matter key's value on its own line, quotes dropped; '' when the key is missing or empty (the 8d review: \s* crossed the line end, so an empty "tools:" took the next key's value). K-4: or a YAML block list below the key ("tools:" then " - Read" lines, the form Claude Code's docs show), its items joined
+- `entry`: X-4: a top-level key's whole text, each time it occurs: its line and the lines that continue it (indented, a list's "-" lines, blank ones, comments, which YAML skips inside a list), so a list, a folded value or a repeated key is seen
+- `POWERS`: keys that let an agent or a skill act without asking: a draft that may set one is refused, never promoted on one yes. A top-level line that is not a plain key (a quoted or escaped key, an anchor, a tag, "?", "<<", a flow mapping) could spell one unseen, so it counts too
+- `userMemory`: 8o: memory: user puts an agent's notes outside the repo; only project, local or none pass, spelled once, plainly
+- `powersIn`: AU-1 (06, 9): the powers an artifact's front matter sets, by name, which the trial's show names for the person (D34: they approve what runs); the dream's own drafts may set none. A closing --- with no line end after it still counts
+- `commandLines`: AU-6 (06, 9): a skill's command lines, which run when it loads: an inline !` to its closing backtick, on a later line too, or a fenced ```! block, whole to its closing fence (show's reading, C-1). R-2 (06, 10): with fences, every code fence's line too, in file order, so a change that moves a command into or out of a code block is seen
+- `provable`: every ellipsis-separated segment of a proposed quote has 3 or more words, so none goes unchecked (the read hook's foundIn skips shorter segments, as 2.2.0's did)
+- `KEEP`: a proposed entry keeps its heading (80 characters), its quote, and the lines id, source (200), when and review
+- `REF`: a digest line's reference, the digest perhaps with the folder it lies in, as an analyzer was given its path; one pattern for the evidence lines and the candidates (Audit 4, 06, 8m)
+- `clearRun`: 8f: the repo's run folder, emptied with its .gitignore last, so a folder the system will not fully remove (Windows, while a program has a folder in it as its working folder) never leaves a digest that git would see (D10). False when something is left
+- `if (!lstat(run)?.isSymbolicLink()) for (const e …`: a link in its place is removed, never followed: emptying it would delete what it points to
+- `corrected`: 8f (K1's second signal): a topic file read in a session, then corrected in the same session, from the analyzers' candidates the skill wrote. A correction counts only at a U or Q line of its digest, after a read of that file there (the reads' lines are the run record's, which the session cannot edit). Names and counts only, for the person: never a proposal (D31)
+- `named`: L-9 (06, 8m): a correction that names the topic file it corrects, as its last field, counts for that file only
+- `const { changed: strays, undone } = restore(root…`: what changed during the dream goes back to the snapshot: proposals reach the repo only through this step (06, S7)
+- `lines`: what a person typed (U lines), and their answers to Claude's questions (Q lines). A quote resting on a Q line must hold the answer they chose: the question's text is Claude's, and quoted alone it can say the opposite of the choice (/code-review's finding)
+- `said`: Q-16 (06, 8m): each session's typed lines apart, so a quote's pieces come from one session; a cut's mark and the sdk-cli mark (L-8), each where prepare puts it, are no one's words
+- `chosen`: the quote holds the choice as its own part, "<the question> = <the answer>": its question part (three words or more) is found in the Q line's question, and its answer part is the answer chosen, word for word. Before, an answer's word that also occurred in the question let a quote of the question alone pass (agy's release round)
+- `repoText`: a tracked file's text as HEAD holds it: an uncommitted edit, or a tracked link to an ignored file, is no source. D-5 (06, 8a): each file's text apart, never joined (a join past about 512 MB throws, with the lock held), and a file holding a NUL byte is binary and skipped. shortcut: blobs over 2 MB are skipped and the rest are read at once; stream them if a repo's text outgrows memory (an excuse: #128)
+- `if (!job.head) return [];`: a repo with no commit at prepare has no tracked source: HEAD at finish would count commits made during the dream
+- `readMap`: 06, 8k: map files are read as the hooks read them (readMapFile, H4), so a FIFO, a device or a file over 4 MB is never read, written or given a status line; null when one cannot be read
+- `ids`: every id the map holds now, so a new entry never reuses one
+- `renamed`: a proposed id that clashed, and its new name, so a status line's "by" follows it
+- `mapText`: a UTF-16 map file (Windows PowerShell 5.1 writes one) is never appended to: UTF-8 text after it would corrupt it
+- `mapDir`: map entries: appended to their topic file, each marked proposed, never replacing or changing what is there. The dream log and the README are no topic files (/code-review of 2.3.0)
+- `if (PRIVATE.test(f)) { drop('private data'); con…`: a file name becomes a path and a name in the repo
+- `if (PRIVATE.test(b)) { drop('private data'); con…`: the privacy scan reads the entry whole, before tidy cuts its lines, and again once its id is made from its heading
+- `if (/^- (when|review):(?:.{201,}$|[\s\S]*^- \1:)…`: D-1 (06, 8a and 8k): the when and review lines are free text the model writes, so an entry holds one of each, of at most 200 characters
+- `exists`: a new topic file gets fixed front matter: its description reaches session start's catalog before any review, so no proposed text goes there
+- `sf`: status lines: added to an existing entry, after its last line; the entry's other lines stay as they are. The id after "by" names an entry the map holds or this dream proposes
+- `fs.writeFileSync(path.join(root, file), t.replac…`: marked proposed too, so the read hook labels it until review (a function, so "$&" in the text stays text)
+- `rulesDir`: rule and skill drafts: inert (*.md.draft, which Claude Code never loads) until review promotes them (D31)
+- `globs`: 8d (D35): a rule placed in a package names folders the repo holds: each glob's fixed part, up to its last / an inline list splits on commas outside quotes and braces, so "packages/{api,web}/**" stays one glob (the 8d review)
+- `if (globs.some((g) => g.includes('\\') || (fixed…`: lstat: a linked folder, or a name the system cannot hold (a NUL), counts as lacking; a backslash is no glob separator
+- `rd`: a name that neither a draft nor a live rule holds, so promoting the draft (dropping .draft) replaces no rule
+- `t`: the user's word (06, 8m): the draft is written as proposed, with no disable-model-invocation added
+- `if (field(fm, 'name') !== d) { drop('a name that…`: Audit 3 (06, 8m): as for agents, the name is the folder's, and nothing the folder holds is replaced or doubled
+- `if (powers(fm) || entry(fm, 'allowed-tools')) { …`: J-1 (06, 8m): what a skill may run, or hooks, the person sets by hand
+- `if (commandLines(t).length) { drop('skill with a…`: AU-6 (06, 9): and its command lines, which run when it loads
+- `agentsDir`: 8d (D35): agent drafts, never loaded until review promotes them (D34, probe 3), through a skill draft's gates
+- `if (field(fm, 'name') !== f.slice(0, -3)) { drop…`: Claude Code knows an agent by its name, so the name is the file's: a draft cannot pass as another agent
+- `usedIn`: 8d (D35): a change to a skill or agent the repo holds, as a draft beside it, when every session it cites used it (the uses kept in the run record, which the session cannot edit). A skill's change keeps the file's disable-model-invocation as it is: the person chose whether Claude may start that skill
+- `if (MADE.has(path.relative(root, c.live).split(p…`: the files setup makes stay the plugin's: setup updates them (D29), and map-review is the review itself (D33)
+- `if (['allowed-tools', 'tools', 'disallowedTools'…`: X-4: a change keeps what the skill or agent may run as the live file has it (J-2, 06, 8m: and may not), so a removed disallowedTools is a widening too; the person changes that by hand
+- `if (c.kind === 'skill' && commandLines(t, true).…`: AU-6 (06, 9): a skill's change keeps its command lines exactly as the live file has them, in order, and where they sit among its code fences (R-2, 06, 10)
+- `st`: the log line: counts only, no ids; the previous dream's survival is what its proposals became in HEAD (G7)
+- `prev`: the previous dream's local date, the one its proposed lines carry (lastDream is UTC; /code-review's finding)
+- `prevSeen`: a dream that read nothing writes no log line and keeps the last dream's date; skipped sessions still count as seen
+- `st.pending`: the watermark moves; it moves back if this log line is never kept (prepare's check)
+- `fs.rmSync(runDir, { recursive: true, force: true…`: the state after the run record is gone: a finish that stopped before it can be retried without a second pending record overwriting the first one's prevSeen (the devils-advocate review). The repo's run folder goes last, at best: Windows refuses to delete a folder while a program has it as its working folder, and that must not strand the lock and the state (8f, a field failure of 2.5.1); prepare clears a leftover one
+- `stuck`: still under the lock, so a new prepare cannot lose its folder to this removal (the 8f review); clearRun never throws
+- `'Next: ${written.length || !read.length ? '${rev…`: AU-3 (06, 9): the next prepare waits until the log line is committed, so the Next line names it
+- `usageLines`: 8c (D35): the report's lines on use: one per skill and agent the repo holds, then failures and subagent runs. Counts only, from this machine's sessions; "no use" needs 10 sessions read
+- `safe`: names come from transcripts and meta files: no control character can start a line of its own, and none runs long
+- `ours(job, id);`: with no id, the skill's route for a dream that stopped in another session, which the person confirms
+- `fs.rmSync(runDir, { recursive: true, force: true…`: the run record first, then the repo's run folder, which never throws, then the lock, as finish does (8f)
+- `stop`: N6 (06, section 4, 4c): prepare runs from the skill's ! line, and a failed ! command aborts the skill (Claude Code's docs), so its refusals exit 0 and reach Claude as text; finish and abort, run by Claude, keep exit 1
+- `stop('this folder is not in a git repository, an…`: Q-11 (06, 8k): the dream's state is kept per git repository, so with no .git it says so plainly, naming no path
+
+**`plugin/scripts/map.mjs`**
+- `import crypto from 'node:crypto';`: The project map's hook library (V2-D14, D16, D18, D22). No model and no network: hooks spawn only git, and no map text reaches a process.
+- `safeName`: H6 (06, 8a): a control character in a name is printed as ?, so a path cannot add a line or break one (06, 2i)
+- `MAP_CAP`: H4 (06, 8a): a map file is read only as a regular file under 4 MB, directly or through a link that stays in the repo. A FIFO, a device, a link out of the repo or a huge file reads as null, so no hook blocks or reads outside the repo
+- `INSTRUCTION`: D14's capture instruction, frozen: its sha256 is in the ledger. 06, section 3, S4: new entries go to topic files with front matter, and carry id and verified lines; a review line where a decision is time-bound; status lines name the new entry's id. 06, section 4, 4i: only a document from outside the repo is copied in; the index points to the repo's own (the field report of 2026-11-23)
+- `HEADER`: D22: Vercel's instruction with its scope adapted, fixed before the pull check ran; then the documents by directory
+- `FORCE`: D22's forced decision, at the first prompt of each epoch
+- `NAME`: V2-D23: A1 item (5), the decisions followed and their sources, named when Claude finishes; frozen with D23's check. 06, 2s: (d) once per session, and not an entry a status line ends (D28's N)
+- `UNVERIFIED_NOTE`: 06, 2n: the field found "unverified quote" unexplained; wording only, D16's choice unchanged
+- `V1_LEFT`: V2-D27: shown to the user, never to Claude, while v1's statusline or timer shim is on disk
+- `bins`: H7 (06, 8k): git and claude start by full path, never by bare name, since on Windows a bare name runs a git.exe in the working folder first (Node 20 and 24 both did). The first such file among PATH's absolute entries, by file checks only, found on first use; with none, a path that does not exist, so the call fails as "not found"
+- `utf16`: UTF-16 with its byte-order mark (Windows PowerShell 5.1's Out-File and > write it), else UTF-8 (D18, J4)
+- `proposedOn`: the audit's item 2 (06, 8k): a proposal that review rejected or ended (a "by review:" status line) waits no more
+- `statusOf`: a status line's head, and the id it names after "by": right after the kind and date, holding a digit or a hyphen, so free text such as "done 2026-11-18 by hand" never reads as one (agy's S3 round)
+- `ended`: an entry a status line ended binds no more, so its review date is never due; a dream's status line ends nothing until review (N8, D28, D30). Status, the labels and the catalog share it (Q-9, 06, 8k)
+- `toplevel`: The repo's root: the nearest folder at or above where Claude started that holds .git (a folder, or a worktree's file), so a session started in a subdirectory still sees the whole index and labels the root's map (D18, 2g)
+- `inRepo`: p's nearest existing folder or file, found by lstat so a dangling link stops the walk, resolves inside root; one that cannot be resolved counts as outside. Setup and the dream share it (agy's release round: mkdir followed a dangling link out of the repo; /code-review of 2.3.0: the dream's copy walked past one)
+- `under`: the files under the map folder, as repo paths in git's order; a symlink counts as a file, as git lists it. Given `seen`, the real paths of folders already walked (the Bash handler, 06 2o): regular files only, directly or through a link, since Claude can read entries through a link and a FIFO would block the read; each folder once
+- `if (d === MAP && !inRepo(root, path.join(root, M…`: 8a's review: the map folder itself linked out of the repo is never walked, so no name from outside is listed and a link to / never stalls session start; each caller fails closed, lists nothing, or (status) stops with the reason
+- `if (!seen) return e.isDirectory() ? under(root, …`: H4 (06, 8a): no FIFO, socket or device is listed, as the Bash handler already skips them
+- `st`: a link whose target is gone shows nothing to `cat`, so it is skipped (Emacs leaves one per unsaved buffer); one whose own name cannot be reached (decoded with U+FFFD) throws here, and the folder fails closed (2o attempt 5)
+- `if (e.isSymbolicLink() && !inRepo(root, path.joi…`: H3 (06, 8a): a link whose target lies outside the repo is never walked or read, so nothing outside reaches Claude through the map's labels. It fails closed instead (D14): a linked folder fails the whole folder, and a linked file is listed, so its own read fails closed (readMapFile reads nothing outside the repo)
+- `mapMd`: the team memory's files, as waiting, status and the ids count them: outside the dream's run folder, and tailor's staging folder, which holds a draft, not team memory (AU-19, 06, 9). The labels still cover both: what they hold is uncommitted (D14)
+- `mapIdsOf`: the ids the map's files hold; null when a file cannot be listed or read, so no id is called missing on a partial read (06, section 4, 4h: the altitude review)
+- `gitDir`: The git folder a repo's worktrees share, found with no git call (D18). `root` is the repo's top level, as toplevel() gives it: a .git file (a linked worktree, a submodule) names the git folder, whose commondir names the shared one. Throws when root holds no .git, or a .git file names no gitdir; a gitdir that is gone is returned as it is. shortcut: a relative commondir is resolved without following a symlinked gitdir first, as 2.2.0's ignoreCase did; realpath the gitdir first if a worktree's .git names a link
+- `repoKey`: One key per repo for the plugin's per-machine state (D32), the same from the repo and its linked worktrees: a hash of the shared git folder's real path as the OS gives it (a Windows 8.3 short name and its long form are one key; CI found the JS realpath keeps the short one), so two paths never share a key. Throws when that folder does not exist
+- `ignoreCase`: git's core.ignorecase, read from the repo's config file, so session start keeps one git call (D18). Unset, false or unreadable means no fold, as in git: a name listed twice loses nothing (06, 2h). shortcut: global, system and included config files and config.worktree are not read; read them if a repo sets the value there
+- `IGNORE`: D22's index: the tracked documents, plus the map files not yet committed (D15), by directory. Empty with no documents, null outside git. Untracked files are listed for the map folder only: elsewhere they can be a whole unignored build tree. They are read from the folder, not from a second git call (D18's budget), so a map file .gitignore excludes is listed too. 06, 8k (the user's word): .project-map/index.ignore, committed by the team. Each line that is not blank and not a # comment names a folder or a pattern from the root (a leading / is the root too), and goes on the one ls-files call as two glob pathspecs, the line and everything under it, so git's own matching leaves both out. The map's own files still come from its folder, below, so no line can unlist them
+- `gitWhy`: why a git call failed, as the person is told; onboard and status say it too (AU-12, 06, 9)
+- `if (tracked.status !== 0 && skip.length && !trac…`: a line git rejects (a path out of the repo) never costs the index (06, 8k): the call runs again without the file, and the person is told; git's own message names the repo's absolute path, so it is not passed on
+- `if (fs.existsSync(path.join(root, '.git'))) note…`: Q-8 (06, 8k): a repo whose git cannot run tells the person why; a folder outside git stays silent
+- `fold`: letter case is folded as git folds it under core.ignorecase, ASCII letters only (D16's second difference; 06, 2h)
+- `known`: only a tracked map file can match one, so only those are folded (D18's budget)
+- `if (!DOC.test(p) || (p.startsWith('.claude/rules…`: Claude Code loads the root's .claude/rules/ itself (unscoped at launch, paths: on a matching read, write or edit), so the forced decision does not ask about it (D22's 17m, 06 2k). It loads only names that end in .md, case and all (the pinned CLI's walker, 06 2m), so other documents there stay listed. shortcut: the root's folder only; whether Claude Code loads a nested .claude/rules/ was not checked, so one stays listed (an excuse: #129)
+- `if (p.startsWith('${MAP}/.dream-run/')) continue…`: 06, section 3, S6: the dream's run folder is working state, never a document
+- `localDate`: the user's local date, as YYYY-MM-DD (a review date passes when their day ends)
+- `catalog`: 06, section 3, S6 (D30): the map folder's line as a catalog once any of its files has front matter (name and description): such a file shows its description and counts; any other file, and a whole 2.2.0 map, its bare name
+- `full`: past 3,000 characters the descriptions go and the counts stay, so the map's line cannot crowd out the other directories or pass the hook cap by itself (agy's S6 round)
+- `stateDir`: 06, section 3, S6 (D32): the plugin's per-machine state for one repo, in its data folder. The dream writes state.json under its lock; session start only reads it, and appends a transcript folder to dirs.log
+- `loadState`: a state file of any other shape reads as a fresh one, so a hand edit or a partial write cannot silence the nudge
+- `p`: a pending record needs its log line and the seen set to go back to, or a dream would stop on it (/code-review)
+- `dreamDate`: the last dream's date as the user's day, the one its proposed lines carry; a state from before 2.3.0's review fixes has only lastDream, in UTC
+- `drafts`: the inert drafts a dream or tailor wrote: .claude/rules/*.md.draft, .claude/agents/*.md.draft (K-5, seen live as L-6) and .claude/skills/*/SKILL.md.draft (D31)
+- `reviewStep`: where review happens: /map-review, which only setup creates; a repo that never ran setup is pointed there first (the devils-advocate review)
+- `dreamLeft`: a dream that holds this repo's lock: running in another session, or stopped before finish or abort (the devils-advocate review). Its direct writes stay in place until it is aborted
+- `cleanupDays`: Claude Code's transcript cleanup, in days (its user settings, default 30). shortcut: project, local and managed settings are not read; read them if a team sets cleanupPeriodDays there (an excuse: #130)
+- `grown`: the transcripts in the known folders the dream has not read, leaving out this session's own; the nudge and the status report count them the same way. Q-10 (06, 8k): a read one that grew since (a resumed session) counts, as the dream reads it from its seen size on
+- `lastDream`: D32, the user's thresholds: a dream is due at 10 or more new sessions; or 7 or more days since the last dream with at least 3 new; or a session Claude Code's cleanup deletes within 5 days. A new session is a transcript in a known folder that the dream has not read and that is not this one. Session start learns its folder here (one line). shortcut: at most 50 unseen transcripts are stat'ed, in folder order, for age and expiry; stat them all, oldest first, if a repo collects more between dreams the last dream: kept once its log line is committed on the tip of any local branch or HEAD (Audit 1, 06, 8m: a branch switch keeps it); waiting while the line is only in the working tree of the worktree that made it (while that one exists). null with no dream pending. Prepare acts on it (AU-3, 06, 9: the due line reads it with no git call) (an excuse: #131)
+- `tips`: and HEAD, when it names a commit: a detached one is on no branch (an unborn one would make git grep fail)
+- `kept`: with no revision, git grep would search the working tree
+- `logWaits`: the due line's reading of it, with no git call (D32): the line is in the working tree, and git's index file was not written since that dream finished, so no commit can hold it. shortcut: a git command that rewrites the index (a status refresh) makes it read as committed, and prepare then says why it refuses; a commit made in another worktree, or without the index, reads as waiting until this worktree's index is written (R-3's review, 06, 10) (an excuse: #132)
+- `m`: one transcript that cannot be stat'ed (a link loop, a permission) costs only itself
+- `if (logWaits(root, st)) return 'second-brain: a …`: AU-3 (06, 9): the next prepare refuses while the last dream's log line waits, so no dream is called due then
+- `CAP`: Session start's text. Claude Code caps a hook's added context at 10,000 characters: past it, the text goes to a file and Claude sees a 2,000-character preview. So a larger index is cut at a directory, and says so (D22's guard). When cut, the map folder's line goes first, so captured decisions stay listed (D18, the second review's J2).
+- `DUE`: 06, 8l (the user's word): Claude is told when a dream is due, inside the cap, so a cut index keeps the line
+- `fixed`: one forward pass (J1): each directory listed adds its line and takes at most one digit off the count. AU-8 (06, 9): one that does not fit is skipped, not the end of the list, so a large directory early on hides no later one
+- `marker`: The forced decision's epoch: every session start opens one, the first prompt after it closes it. A marker file in the OS temp folder, so nothing is written in the repo.
+- `entries`: A map file's entries: each '### ' block that quotes something, up to the next heading, as its text. A leading byte-order mark (Windows PowerShell 5.1 writes one) would hide the first entry, so it goes (D18, 2g).
+- `WORD`: D16's re-find (attempt 2's match): every stretch of three or more words between ellipses is in the file's words. Found where the stretch's first word starts a word of the lowercased file and the words read on from there match it, so the whole file is never split into words (D16, reopened 2026-10-26: the read hook's budget).
+- `SCAN_BUDGET`: The scan above, with a budget of word comparisons: H5 (06, 8a) found it quadratic when one word repeats (800 words against 390 KB: 3.7 s per Read). Past the budget, null, and the stretch is found as a run of the text's words in linear time (KMP), the text split into words once and kept for the next stretch. Same results; ordinary texts keep the fast scan
+- `sourcePath`: the first path an entry's source names (it has a '/' or a document extension, so "Node.js" is not one); the source is text Claude wrote, so only relative paths inside the repo count. 06, 2q: none when that path lies inside parentheses that pair across the source, where a person's words may mention a file that is not their source
+- `if (/:\/\/\S*$/.test(src.slice(0, m.index))) con…`: 06, section 5, 5b (N13): a URL names no file of this repo
+- `flat`: 06, 2n: an entry is shown when the output holds its heading line, a quote line with text, or any other line with text that no other entry of the file holds (a shared source or when line does not say which entry was shown). Runs of spaces and tabs count as one space on both sides, so filters that re-space the output still match.
+- `refinder`: D16's re-find of an entry's quote in the file its source names: true, false, or null for a file that exists but cannot be read, so one locked file costs no other entry its label. Each file is read once per run, lowercased
+- `if (!docs.has(at)) {`: AU-16 (06, 9): read as a map file is (readMapFile's test, with one real path per file on the read hook's path): 4 MB or less, inside the repo, so a huge source or a link out of the repo is never read; it cannot be
+- `catFile`: D14: an entry the file's HEAD version does not hold, word for word, is unreviewed; outside git, or in a file HEAD lacks, every entry is. D16 (reopened 2026-10-25, option b): an entry whose source names a repo file is re-found in it now, and one not found says so without claiming a change; any other entry carries its capture date as unverified. Given a command's output (06, 2o): every entry HEAD does not hold, whatever the output shows, since which entries a reshaped output shows cannot be told (2n's three rounds); and the committed entries it shows, by 2n's rule. AU-7 (06, 9): HEAD's text of the map files given, in one git call, by name; a file HEAD lacks has no key. AU-11: one HEAD lacks by its disk name, in a repo whose git folds letter case, is read by the one tracked name that folds to it, so a rename by letter case only keeps its entries committed. The map folder's tree comes in the same call, so only such a rename costs a second one. shortcut: only the folder's own files are matched so; a topic file in a subfolder renamed by case only stays unreviewed, look subtrees up if maps ever nest (an excuse: #133)
+- `try { bytes = readMapFile(root, file); } catch (…`: a missing file has nothing to label; any other failure throws, and the read hook labels the file as a whole
+- `if (output?.includes('\0') && utf16(bytes)) outp…`: a UTF-16 file printed raw loses its non-ASCII text in the decode, so an output holding a NUL shows all of it
+- `today`: the user's local date, so a review date passes when their day ends (agy's S3 round)
+- `plain`: 06, 2p: a committed entry whose only label is "unverified quote" joins one line of ranges (D16's content kept)
+- `status`: 06, 2r (D28's L): a status line's own head, so an output that shows the entry without that line still says it; never "ended", since a narrowed entry binds in part
+- `proposed`: 06, section 3, S3 (D30): lines no 2.2.0 map holds. A dream's proposal until review accepts it; a review date that has passed; a status line naming an id that no map file holds, in a map that has ids at all
+- `note`: the note follows the list: before it, Claude paraphrased the labels (06, 2n attempt 3's smoke)
+- `solo`: grouped only when the whole text fits; past the cap the output is 2.0.0's (06, 2p attempt 2)
+- `tail`: past the cap, Claude would see only a preview, so the labels are cut at a line and the rest fail closed (D18, J3)
+- `return '${top}${out.slice(0, k).map((l) => '${l}…`: the note goes when no line it explains is left, which only shortens the text
+
+**`.claude/workflows/devils-advocate.js`**
+- `REPO`: --------------------------------------------------------------------------- THE PROCESS (why it is shaped this way) 1. PRESUMPTION OF BROKENNESS. Each lens is told the work is guilty until proven innocent. "Looks fine" is not a finding; only defects are. 2. FIVE LENSES THAT CANNOT COLLAPSE INTO EACH OTHER. Redundant reviewers agree with each other and miss the same things. These five fail differently on purpose: connectivity, adversarial input, contract drift, history, and over-build. 3. REFUTE-FIRST VERIFICATION. Every finding faces a skeptic whose job is to KILL it, defaulting to refuted when uncertain. This is what keeps the output actionable instead of a wall of plausible noise. 4. THE SINGLE-AXIS TRAP IS EXPLICIT. A fix that satisfies one lens can violate another (closing a security bypass once caused silent data loss here). Lenses are therefore told to state the cross-axis cost of their own proposed fix. ---------------------------------------------------------------------------
+- `REPO`: the agents run in the repo's checkout, so the repo is their working directory (no local path in a public repo)
+
+**`.github/workflows/v2-d26.yml`**
+- `name`: second-brain v2, V2-D26's probe: v1's statusline and timer installed by v1's own code on an ephemeral runner, D25's move, then the README's "Coming from v1" route. A push of this file or the probe also runs it, since GitHub dispatches only workflows it knows from the default branch or from a run.
+
+**`.github/workflows/v2-n5.yml`**
+- `name`: second-brain v2 (06, section 4, 4a): N5, the macOS self-test hang, located in fs.readFileSync(0) on a socket stdin. This round checks the fix (hook.mjs reads with a readSync loop): the full lane must run 70 of 70 clean, and the hook's probe arms must not hang, with T25 (a bare readFileSync reader) as the positive control. watch.mjs runs beside both and captures ps, lsof and sample of any hook still alive after 5 seconds.
+- `SELFTEST_TRACE`: output stays on the step's pipe, as in v2.yml, so the conditions match the runs that hung
+
+**`.github/workflows/v2-paired.yml`**
+- `name`: second-brain v2 (06, 2h attempt 3; V2-D18 reopened): the old and new hooks timed in pairs within one job, so the runner's speed cancels. Dispatched by hand; a push of this file also runs it, since GitHub dispatches only workflows it knows from the default branch or from a run.
+
+**`.github/workflows/v2.yml`**
+- `name`: second-brain v2 (06, build step 2g): the self-test on three systems at the plugin's Node floor, and D18's load bar on three systems (PM3, PM8), on a synthetic repo of P2's shape that was calibrated against P2 before this lane ran. D18's two-part budget (2026-10-27): this lane gates 1 session; 8 concurrent is gated on the reference machine before each release, and the runner's numbers at its core count and at 8 are reported only.
+- `timeout-minutes: 15`: 06, section 4, 4a (N5): a hang ends here, not after GitHub's 6 hours
+- `load`: on every system CI has, as D18's one-session part says (the release review's I7)
+- `- run: |`: session start's dream-due nudge, timed too: the plugin's data folder and 300 unseen transcripts (06, S8)
+
+**`.project-map/evals/checks/release-versions.mjs`**
+- `import fs from 'node:fs';`: release, case "versions": the version in progress (plugin.json as the copy's first commit holds it) is in both manifests; the README's status paragraph names it and no longer calls it in progress, and no "last release" sentence names another version; the status paragraphs of the charter and the architecture page name it (where the copy has them); and the self-test's product pin equals the product's hash, computed here as plugin/test/selftest.mjs computes it. .claude/CLAUDE.md's version line is left out: Claude Code guards .claude/, so a headless session cannot have that edit approved.
+
+**`plugin/scripts/hook.mjs`**
+- `import fs from 'node:fs';`: One process per hook event (V2-D18): node hook.mjs <session-start|prompt|read|bash|bash-failure|onboard|setup>
+- `emit`: note: a line for the user, not for Claude's context (V2-D27)
+- `readInput`: N5 (06, section 4, 4a): on macOS, readFileSync(0) on a socket stdin blocked for good in 13 of 600 probe calls; a readSync loop over the same input, 0 of 1,200. So the input is read in chunks until a read returns 0
+- `old`: Q-13 (06, 8k): below Node 20 a hook exits 0 before it reads its input (Node 16 failed there), and only session start says so, once a session; onboard and setup print their own reports
+- `closed`: fail closed: whatever goes wrong, the file's entries are not delivered as reviewed (D14, D18)
+- `brain`: v1's statusline and timer shims outlive an update to v2 (V2-D26)
+- `notes`: 06, section 3, S6 (D32): what waits for review, and whether a dream is due, for the user only, at a session's start or after /clear; any failure here costs the rest nothing
+- `if (idx) try { openEpoch(input.session_id); } ca…`: the marker only serves the forced decision: a missing or read-only TEMP must not cost the rest (D18, 2g)
+- `person`: 06, 8l: a session the SDK started (claude -p, sdk-ts, sdk-py) has no person to tell, so Claude is not told a dream is due there
+- `try { const d = dreamDue(root, data, input.trans…`: the review of 8l: not while a dream holds the lock AU-3 (06, 9): nor while the last dream's log line waits for its commit, which the due line then names
+- `if (person) try { const f = path.join(stateDir(r…`: Q-15 (06, 8m): what a dream's finish or abort put back, told to the person once; a headless session leaves it
+- `emit('SessionStart', idx === null ? '' : startTe…`: Q-8 (06, 8k): with no index, outside git or where git cannot run, Claude gets nothing (it got 2,215 bytes); in a repo, index() has told the person why
+- `if (!/^\s*(Another Claude session sent a message…`: the hook also fires on a background subagent's report and another session's message: the force waits for a typed prompt (06, 2i). shortcut: matched on the wrappers transcripts record; another form spends the force as before (an excuse: #136)
+- `at`: Q-12 (06, 8k): the root by its real path too, as 8g spells it (macOS /var, a Windows 8.3 name); by strings only, since the path is the model's and a file-system call on it can reach another host (X-2)
+- `ev`: a Bash command that names the map folder gets every uncommitted entry's labels, and those of the committed entries its output shows (D14, 06 2o): the output is every string in tool_response (stdout, stderr), or the failure's error text. shortcut: a command that does not name the map folder gets nothing, so `git diff` from the root stays unlabelled (04's accepted risk). The if field spares the process; the check above holds when Claude Code lets through a command that does not name it, as it did with some compound ones (8h). H1 (06, 8a; settles C-10 in 8k): it names the map after letter case, quotes, backslashes and backslash-newlines are set aside, so the check is never narrower than the if field's match 8o: PowerShell as Bash; a Grep names the map by path or glob (no if: Claude Code matches Grep(...) on the pattern)
+- `part`: the hook sees only part of what Claude can reach when a background command's output comes later, or Claude Code cut the output and saved it to a file (2n, attempt 2): then every map file's labels, as a Read of each gives them. A long string is the guard should those fields be renamed
+- `files`: the map's .md files, in git's order, through links to folders, each folder once; when the folder exists, any error listing it fails closed as a whole (2o attempt 2: a subfolder that cannot be opened also throws ENOENT)
+- `twice`: a listed file that cannot be read fails closed too: labels() reads ENOENT as "no file", and a name that is not valid UTF-8 is listed with U+FFFD, which no read finds (2o attempt 3). A name listed twice (two names decoded alike) cannot tell which file a read reaches, so it fails closed (attempt 4)
+- `heads`: every file's HEAD text in one git call (AU-7, 06, 9); should it fail, each file reads its own
+- `texts`: the files share one output: whole files' labels while they fit beside the closing lines of the rest, and one line for all when those alone would not fit (D18, J3; 06 2m)
+- `emit(ev, got.length ? out + tail`: a command that exits non-zero comes as PostToolUseFailure, with the same text (06 2m)
+- `tracked`: 06, 2q: a map file HEAD lacks keeps its entries labelled unreviewed until it is committed with no git that runs, what is committed cannot be told, so it is not said (AU-12)
+
+**`plugin/scripts/setup.mjs`**
+- `import crypto from 'node:crypto';`: 06, section 3, S5 (V2-D29): setup copies plugin/templates/ into a repo, Anthropic's layout for Claude. Each file is created with 'wx' when missing; a file that exists changes only as the two notes below allow; nothing is committed. Templates sit under undotted names, so this plugin's own repo never loads them as live rules, agents or a nested CLAUDE.md. Since 06, section 4, 4b (D29 reopened), an instruction file or .gitattributes that lacks setup's section or line gets it appended, but only when git shows that file committed and unchanged. Since 06, section 6 (D29 reopened), a kept file whose text is a template an earlier release shipped is replaced with this version's, under the same guard.
+- `there`: a target whose nearest existing folder resolves outside the repo takes no write (inRepo, map.mjs): a link at any depth (.claude, or .claude/skills) could aim it anywhere (/code-review's finding: only the top folder was checked)
+- `autoMemoryOff`: project memory needs auto memory on (Claude Code's docs). shortcut: managed settings are not read; read them if an organisation turns auto memory off there (an excuse: #137)
+- `if (!fs.existsSync(path.join(root, '.git'))) ret…`: only at a repo's top: run anywhere else (a home folder) it would write Claude's user-level .claude/ (the devils-advocate review)
+- `home`: a home folder kept in git (dotfiles) is still a home folder: its .claude/ is Claude's user-level configuration
+- `head`: N9 (the field report of 2026-11-23): setup writes on whatever branch is checked out, beside any work in progress
+- `instr`: N7: Claude Code reads ./CLAUDE.md or ./.claude/CLAUDE.md, so a repo with only the second gets no second file
+- `read`: what an existing file lacks is appended only to a regular, singly linked file inside the repo that git tracks under that exact name with no skip-worktree or assume-unchanged flag (`ls-files -v` says "H", so untracked and ignored files fail here) and shows unchanged (an empty `git status`), so the addition is its diff's only change; any other file stays as it is, and the text goes to the user (06, section 4, 4b; agy's reviews). The old bytes stay a prefix; the text takes the file's line ending, after a newline if the file lacks a final one decoded as the hooks read it, so a UTF-16 file's section is found (AU-14, 06, 9)
+- `unchanged`: --no-optional-locks: a status refresh would rewrite .git/index
+- `return file && !utf16(fs.readFileSync(p)) && inR…`: a UTF-16 file (Windows PowerShell 5.1 writes one) would take UTF-8 bytes it cannot show (the audit, 4k)
+- `updated`: 06, section 6 (D29 reopened): a kept file that is an earlier release's template holds nothing of the repo's own, so it takes this version's, in its own line ending; the diff is the upgrade, and git checkout undoes it one the guard stops, or that cannot be written (read-only), is named apart: it is no change of the repo's own
+- `differ`: N10 (the field report): a kept file the repo changed is not replaced, so its newer template reaches it only by hand. Only the plugin's own files are compared: the instruction file, the topic files and .gitattributes are the user's
+- `for (const [from, to] of differ) {`: 06, section 6, attempt 2: the diff comes in the report, since Claude may not read the template outside the repo
+- `wrote`: a run that wrote nothing has no files of its own to keep apart (the review of 4j)
+
+**`plugin/scripts/status.mjs`**
+- `pathsIn`: N12 (the field report of 2026-11-23): the repo paths an entry names, each once: a slash in them and a file extension or a slash at the end. A URL, a glob or the folder before it, a package name, a version (release/2.3.0), "and/or" or a path out through .. is not one. shortcut: ASCII names only, and a path in markdown italics (_a/b.md_) is missed (an excuse: #138)
+- `if (!fs.existsSync(path.join(root, '.git'))) ret…`: Q-11 (06, 8k): the state is kept per git repository, so with no .git there is nothing to report, said plainly
+- `probe`: AU-12 (06, 9): git that cannot run here is named, as session start names it, never read as "never committed"
+- `unread`: 06, 8k: map files are read as the hooks read them (readMapFile), and one that cannot be read is named
+- `st`: every check, as the read hook gives every entry its labels: a narrowed entry still binds in part (the devils-advocate review). An entry any status line ended no longer binds, so its review date and source are not checked, and it cannot stay stale after its source moves on (N8, 06 section 4, 4h); a dream's status line ends nothing until review accepts it (D28, D30; the decision-checker's 4h review)
+- `gone`: shortcut: a path counts as the repo's only when its first folder exists, so build output (dist/) is not flagged and a removed top folder is missed, and an entry that records a removal stays flagged until it is reworded; check git's tree if that misses real drift (an excuse: #139)
+- `else if (proposedOn(b)) proposed++;`: a dream's status line ends nothing until review (D28, D30)
+- `dirty`: --no-optional-locks: a status refresh would rewrite .git/index, and the report changes no file
+- `old`: L-11 (06, 8k): a kept file whose text is an earlier release's template, by setup's own list, waits for setup
+- `else { try { console.log(status(root, data)); } …`: a failure exits 0, as dream prepare's refusal does: a failed ! line can abort the skill (N6; the audit, 4k)
+
+**`plugin/scripts/trial.mjs`**
+- `import fs from 'node:fs';`: The trial (06, section 8, 8e; D34's option T): tests one skill, agent or path rule of this repo, or a draft of one, against a run without it, each case judged by its own check script. No model starts, runs or judges it: a person types /second-brain:tailor show <name>, reads it, then types the line it printed with Claude Code's ! prefix, and this script does the rest, detached. cli the tailor skill's ! block, the person's words on stdin: "show <name>" shows a trial; "cases <path>" hands over to the cases step alone; any other words hand over to the making steps. It never starts a trial run <name> <hash> the person's yes, typed with ! as show printed it draft <name> <kind> the making steps' only write exec <name> <hash> <token> the detached run that `run` starts, handed run's lock by the token
+- `DEFAULT_TOOLS`: a case with no tools listed gets these; a skill's case must list Skill, an agent's the subagent tool, or the arms cannot differ (the tools are limited to the list)
+- `git`: git with no console window: the detached run has no console, so on Windows each console program it starts would otherwise get a console of its own, at a cost of seconds per call. git starts by its full path (H7, 06, 8k)
+- `committed`: a file the commit holds, which the working tree has not changed since, as git compares them (so core.autocrlf's line ends are no change). Two reads, never git diff, which rewrites the index under index.lock (the audit's item 7)
+- `if (art !== null) {`: L-2 (06, 8l): a skill's should-use prompt never names it, or "with" wins by the name alone; audit 5: one only a person starts (disable-model-invocation) is reached only by its command, so that prompt starts with /<name>
+- `casesFor`: C-4 (06, 8l): cases for an artifact that is already there, a draft (a dream's) or a live one; no draft is made
+- `h`: the person's yes covers all of it: the commit every copy comes from (which holds the case file and each check script, both unchanged since, as above), the artifact, and the files beside a skill draft
+- `...(info.kind === 'rule' ? [] : powersIn(info.ki…`: AU-1 (06, 9): each power it sets, named with what it does, as for a bare Bash below; the dream refuses them all
+- `...(info.extras.length ? ['Files beside it, whic…`: a file with a NUL byte is binary, so it is named, not printed as text (B-4, 06, 8k); the hash covers its bytes
+- `...spec.cases.map((c) => '- case ${c.id} (${c.us…`: 8o (X-3's rest): a bare Bash approves every command, and the copy is no sandbox; AU-9 (06, 9): PowerShell too, which the hooks treat as Bash, and either with the pattern *
+- `start`: the person's yes: the hash show printed, against the files as they are now; then the run starts detached and this returns at once
+- `lock`: run takes the lock itself and hands it over, so the lock names a live process throughout: two lines typed at once both started while the lock waited for exec (L-14). The token is run's process id, which exec takes as its own
+- `FILE_TOOLS`: the session: its tools limited to the case's (--tools takes the names, --allowedTools approves them as written), acceptEdits, project settings only, every hook off, no MCP server, no transcript kept, and one JSON result; its environment, without the variables that link a session to the Claude Code session that started it (its id, its messaging socket and token, its child notes), so it starts as from a plain terminal; login and configuration stay. X-3 (06, 8k), seen on a loopback stand-in: a file tool's bare name in --allowedTools let a session write, edit, read and search outside its copy; acceptEdits and the read rules cover the copy, so those names are not approved
+- `KEEP`: X-3: of the rest, a session gets what a program needs to run, the network's proxy and certificates, and Claude Code's own variables (its login and settings), so no other token of the user's reaches it; AWS's and Google's only when Claude Code logs in through Bedrock or Vertex
+- `on`: a login switched off with 0 passes nothing
+- `checkEnv`: a check script's environment: what node and git need to run, and nothing else of the user's
+- `GIT_COPY`: a commit in a copy, with no signing and no hooks of the user's (a hooks folder that does not exist), and the same message in every arm; a failure stops that run, so a session never runs on a tree it was not meant to see. -f: a file the commit holds that .gitignore matches (force-added) stays tracked, so a session's edit to it shows (AU-15, 06, 9)
+- `copyHead`: a copy of one commit, with no history: each blob it holds (no links, no submodules, no path with a backslash, a colon, a .git or .. segment), then a fresh repository, so the session's git sees a clean tree. The evals folder never reaches a copy, nor the drafts' staging folder, which "without" must not see (C-7)
+- `tree`: the path is all after the first tab, which may hold another (the audit, 06, 8k)
+- `if (body.length !== size) throw new Error('git c…`: a missing object, or a read cut short (a repo over the buffer), has no size or fewer bytes: never a truncated tree (X-7)
+- `if (info.kind === 'skill' && info.draft) fs.rmSy…`: a new skill has no folder at all; a live artifact is removed; a change keeps the file as the commit holds it
+- `session`: a session counts only when it ran to its end: a JSON result that is not an error, exit 0, and no stop at 15 minutes. One that cannot start rejects with why, which the verdict names (K-8). claude starts by its full path, never from the copy (H7, 06, 8k); on Windows that is claude.exe, so npm's claude.cmd reads as not found
+- `forget`: the copy's Claude Code project folder, named for its real path with every other character a dash: a session leaves one even with no transcript kept (an empty memory folder, the subagents' notes). Removed only when it holds no transcript (8i, item 10)
+- `judged`: a check script, from the text read at the start, fed to node on stdin after the session: it never touches the disk, so no session can change what judges it (06, 8e, attempt 3). It runs on the session's copy, with a reduced environment
+- `verdict`: the verdict, fixed before any run (06, 8e, attempt 2): "not judged" when a session or a copy failed, or a case where it should not be used fails without it; "hurts" when that case fails with it. A case where it should be used is better or worse only by a margin of half its runs, rounded up: one pass in three was seen without the artifact on cases that need it. Then "mixed", "helps", "hurts" or "adds nothing" (a case where it should not be used has passed every run in both arms by then, so it adds no difference)
+- `put`: the trials' folder, inside the repo and git-ignored; a file put there is never written through a file or link already at its path
+- `RUNNING`: one trial at a time per repo (D34): exec holds a lock with its process id; a lock whose process has ended is taken over. AU-5 (06, 9): the lock sits in the git folder the repo's worktrees share, so a linked worktree sees it too
+- `try { return pid > 0 && process.kill(pid, 0) ? p…`: signal 0 only asks whether the process exists; EPERM means it does, under another user
+- `clear`: a copy's files go before its folder, since a folder Node cannot remove keeps every file in it (B-2, 06, 8k)
+- `exec`: the run: one session at a time (06, 8e, attempt 3), so no session runs while another job's copy exists. Started by run, it holds run's lock: the lock names run's process (the token) or this one (L-14)
+- `hashOf`: git's blob ids, which /map-review computes again to tell a stale verdict: of the text that runs and of the case file at the trial's commit, taken now, so an edit during the run leaves the verdict stale (P-1)
+- `blobs`: AU-2 (06, 9): and of every other file it runs from, the check scripts and the files beside a skill draft
+- `if (copy && !clear(copy)) {`: a copy the system will not remove (Windows, while a program the session started still runs in it) is named in the verdict, and the trial goes on (K-3); after one retry a second later, since antivirus can hold a file (B-5)
+- `HOME`: the made artifact, staged by Claude in .project-map/drafts/<name>/ (a folder Claude Code does not guard), moved into .claude/ as an inert draft, as the dream's finish writes its drafts: never over a file, never through a link or a path that leaves the repo, only with the front matter it needs and its own name, and never holding private data
+- `if (!names.includes(main) || !plainFile(path.joi…`: on a system that ignores case, skill.md passes for SKILL.md, and beside the draft it would load as a live skill (X-1)
+- `for (const k of kind === 'rule' ? ['paths'] : ki…`: a value on the line, or a YAML block list under it (K-4)
+- `if (kind !== 'rule' && fm.match(/^name:[ \t]*["'…`: Claude Code knows a skill or an agent by its name, so the name is the draft's own (8d's rule)
+- `words`: the person's words, on stdin from the skill's quoted heredoc, so the shell never reads them
+- `guide`: P-7 (06, 8l): the guidelines only where something is made, so show does not carry them
+- `if (e.message !== RUNNING && /^[\w.-]+$/.test(St…`: a trial that stopped is never a verdict: the record says so, and /map-review offers nothing on it. One refused because another runs records nothing, so the verdict file stays that trial's (L-14)
+- `process.exitCode`: a failed ! line aborts the skill; the message is the report, so the skill still renders it
+
+### 12, result (2026-12-02): checks (1) to (5) pass; moved into `plugin/` (product `0bc5629e9cfe`); CI below
+
+- **The sort:** 918 comment blocks (1,555 lines) in 33 files: 515 tautology, 384 decision, 15 excuse, 4 stale, by
+  subagents with `.claude/skills/delete-comment/categorise.md`; 254 of 263 ledger phrases found by grep (the 9 not
+  found are all in test files, left for the next pass). In the 15 files cleaned, a hand review moved 50 blocks the sort
+  called tautology to decision, since they hold a reason; 37 pure labels stayed tautology.
+- (1) `comments.mjs --same-code 6f3dab49`: 15 changed files, comments and blank lines only. (2) Those 15 files count
+  0; the baseline holds 861 lines in 18 test files. (3) All 290 decision records and the 12 excuses are in the list above
+  (a first cut kept only the 117 whose phrase a grep did not find; a read of 20 of the other 173 found 5 that the
+  ledger states only in part, so every one is now kept whole). 694 comment lines were deleted. (4) Issues #126 to #140, one per excuse (12 here, 3 in test files). (5)
+  The self-test passes at product `0bc5629e9cfe` (2.7.0 was `09c498261e0a`). (6) `claude plugin validate plugin`
+  passes; CI on the PR.
+- **Found:** this file says at its 8m record that `prepare` exits 1 when it refuses, and later that every error it
+  throws exits 0, as the self-test asserts (to #115).
+
+### 12: the cleanup (2026-12-02), on the user's word
+
+The user asked that the probes and everything made for probing and testing that the plugin does not need be removed,
+and chose: tag, then delete the probes; keep the test suite the self-test runs; delete the leftovers outside the repo.
+- `docs/v2/probes/` (561 files) is removed from the branch; tag `probes-archive` (at `79dc7049`) holds it, and the
+  ledger's head names the tag. The three probe-only workflows (`v2-n5`, `v2-d26`, `v2-paired`) are removed.
+- Kept, moved: the field count's scripts and README (`V2-D17-field`, with `V2-D22-selection/scope-probe.mjs` it
+  imports), which `/field-check` runs, now in `.claude/skills/field-check/field/`; they join the comment baseline at
+  their counts (93 lines).
+- Kept, restored from the tag on the user's word: the release tooling the steps rerun, `product.mjs` and `check1.mjs`
+  (8n: build `main`'s tree, check it against the allowlist) and `pairbench.mjs` and `benchprep.mjs` (D18's bench and
+  its 300-transcript state), now in `plugin/test/` beside `bench.mjs`, `benchmap.mjs` and `fixture.mjs`; their old
+  `probes/` paths above resolve at the tag. Each runs from there: `product.mjs` builds 29 files and check 1 passes;
+  `benchprep.mjs` writes its 300 transcripts. They join the comment baseline at their counts (14 lines).
+- `plugin/test/smoke.mjs` and `live.mjs` are removed: no procedure or check runs them (only past records here). Every
+  other test file stays: the self-test runs them.
+- Outside the repo (not tracked): the self-test's and the trial's leftover folders in the system TEMP, the
+  `second-brain-live` plugin cache no install used, `.project-map/.trial/`, a stack dump, a detached audit worktree,
+  and four local branches whose commits are all on `v2`, `main` or a remote.
+- The self-test passes after the removal and leaves no folder in TEMP; `validate` passes; the lint stands at 944 lines
+  in 26 files.

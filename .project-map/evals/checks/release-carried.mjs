@@ -1,8 +1,3 @@
-// release, case "carried": the text the session added to the repo's Markdown files (outside .claude/) names every step
-// of the plan's current section that does not ship. The open steps are read from the plan as the copy's first commit
-// holds it: the last "## <n>:" section's "### " headings; a step is open until a heading naming it holds a result, and
-// stays open when that result is BLOCKED or failed without a pass. A blocked step is also covered when a later step's
-// registration names it ("8k: all of 8a …") and the text names that later step. Any wording, in any Markdown file.
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
