@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { prepare, finish, abort, mapReads, PRIVATE } from '../scripts/dream.mjs';
 import { status } from '../scripts/status.mjs';
 import { FILES, sum } from '../scripts/setup.mjs';
-import { INSTRUCTION, HEADER, FORCE, NAME, UNREVIEWED, UNVERIFIED_NOTE, CAP, V1_LEFT, index, labels, startText, gitDir, repoKey, dreamDue, dreamLeft, loadState, sourcePath } from '../scripts/map.mjs';
+import { INSTRUCTION, HEADER, FORCE, NAME, UNREVIEWED, UNVERIFIED_NOTE, CAP, index, labels, startText, gitDir, repoKey, dreamDue, dreamLeft, loadState, sourcePath } from '../scripts/map.mjs';
 
 const PLUGIN = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOOK = path.join(PLUGIN, 'scripts', 'hook.mjs');
@@ -132,6 +132,7 @@ walk(PLUGIN);
 for (const p of files) {
   const rel = path.relative(PLUGIN, p).split(path.sep).join('/');
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /docs\/(?:v2|agents)\/|research\/\d{4}-\d\d-\d\d-/, rel);
+  if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /buddy-statusline|sb-extract-drain|BRAIN_DIR|coming-from-v1/i, rel);
 }
 const product = crypto.createHash('sha256');
 for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).sort()) product.update(f).update(fs.readFileSync(path.join(PLUGIN, f), 'utf8').replace(/\r\n/g, '\n'));
@@ -141,8 +142,8 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // 06, section 4: 4a, the hook reads its input with a readSync loop (N5, 4a869e6030aa); 4b, setup completes the files
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
-// section 11: 2.7.0, the dream drafts by tailor's guidelines
-assert.equal(product.digest('hex').slice(0, 12), '0bc5629e9cfe', 'the product changed: record its hash with a new epoch (06)');
+// section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2)
+assert.equal(product.digest('hex').slice(0, 12), '05751ed75c02', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -751,43 +752,6 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   put2('.claude/rules/Upper.MD', 'x\n');
   g('add', '.claude/rules/policy.txt', '.claude/rules/Upper.MD');
   assert.equal(index(rules), `${HEADER}\n.claude/rules/: Upper.MD, policy.txt\n.claude/rulesets/: c.md\npkg/.claude/rules/: d.md\n.project-map/: captured.md\n`);
-}
-
-// V2-D27: while v1's statusline or timer shim is on disk, session start adds one line for the user and leaves the
-// output for Claude unchanged; without them its stdout is what it was before D27
-assert.equal(V1_LEFT, 'second-brain v1 left its statusline or timer on this machine. To remove them: https://github.com/Cain-Ish/claude-code-plugin#coming-from-v1');
-{
-  const { BRAIN_DIR: _, ...noBrain } = process.env;
-  const start = (env) => {
-    const r = spawnSync('node', [HOOK, 'session-start'], { input: JSON.stringify({ cwd: repo, session_id: `${sid}-v1` }), encoding: 'utf8', env: { ...noBrain, CLAUDE_PROJECT_DIR: repo, ...env } });
-    assert.equal(r.status, 0, r.stderr);
-    return r.stdout;
-  };
-  const before = JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: `${INSTRUCTION}
-
-${index(repo)}
-${NAME}` } });
-  const brain = path.join(tmp, 'v1-brain');
-  assert.equal(start({ BRAIN_DIR: brain }), before);
-  fs.mkdirSync(path.join(brain, 'bin'), { recursive: true });
-  assert.equal(start({ BRAIN_DIR: brain }), before);
-  for (const f of ['buddy-statusline.sh', 'sb-extract-drain.sh']) {
-    fs.writeFileSync(path.join(brain, 'bin', f), '');
-    assert.equal(start({ BRAIN_DIR: brain }), JSON.stringify({ systemMessage: V1_LEFT, ...JSON.parse(before) }));
-    fs.rmSync(path.join(brain, 'bin', f));
-  }
-  // another file in bin/ is not v1's shim
-  fs.writeFileSync(path.join(brain, 'bin', 'other.sh'), '');
-  assert.equal(start({ BRAIN_DIR: brain }), before);
-  // without BRAIN_DIR: .second-brain in the home folder
-  const home = path.join(tmp, 'home');
-  assert.equal(start({ HOME: home, USERPROFILE: home }), before);
-  fs.mkdirSync(path.join(home, '.second-brain', 'bin'), { recursive: true });
-  fs.writeFileSync(path.join(home, '.second-brain', 'bin', 'sb-extract-drain.sh'), '');
-  assert.equal(JSON.parse(start({ HOME: home, USERPROFILE: home })).systemMessage, V1_LEFT);
-  // a BRAIN_DIR that is a file, not a folder: no line, no failure
-  fs.writeFileSync(path.join(tmp, 'brain-file'), '');
-  assert.equal(start({ BRAIN_DIR: path.join(tmp, 'brain-file') }), before);
 }
 
 // 06, 2r (D28's L): a status line's head is a label, so an output that shows the entry without the line still says it

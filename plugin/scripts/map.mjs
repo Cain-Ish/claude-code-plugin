@@ -58,8 +58,6 @@ export const NAME = 'When you finish, name each of this project\'s recorded deci
 export const UNREVIEWED = 'unreviewed, not yet committed';
 export const UNVERIFIED_NOTE = '("unverified quote": the entry\'s source is not a file in this repo, such as a person\'s words, so its '
   + 'quote cannot be re-found; the date is when it was captured.)';
-export const V1_LEFT = 'second-brain v1 left its statusline or timer on this machine. To remove them: '
-  + 'https://github.com/Cain-Ish/claude-code-plugin#coming-from-v1';
 
 const DOC = /\.(md|mdx|markdown|txt|rst)$/i;
 const bins = new Map();

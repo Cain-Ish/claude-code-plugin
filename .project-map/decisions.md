@@ -10,6 +10,7 @@ description: Working rules for this repo that are not v2's ledger decisions (tho
 - id: v2-branch-deleted-on-merge
 - source: found while merging PR #117, 2026-11-23
 - when: ["merging v2 into main", "releasing"]
+- status: narrowed 2026-12-09 by release-copies-product-to-main: holds whenever `v2` is merged into `main` by a pull request, which a release no longer does
 - verified: 2026-11-23 seen: the branch was deleted and PR #118 was retargeted to main
 
 ### how work is built and verified
@@ -97,3 +98,20 @@ description: Working rules for this repo that are not v2's ledger decisions (tho
 - source: the user, 2026-11-27
 - when: ["building or changing the plugin", "writing text a skill or agent of the plugin reads"]
 - verified: 2026-11-27 stated by the user
+
+### which branch a change to plugin/ starts from
+> each release copies plugin/ from v2 to main, so edits made only on main would be overwritten = New branch off v2 (Recommended)
+
+- id: plugin-edits-branch-off-v2
+- source: the user, chosen from Claude's options, 2026-12-02
+- when: ["changing plugin/ or its tests", "choosing the branch for a change"]
+- origin: dream 2026-12-08
+- verified: 2026-12-09 accepted in review
+
+### releases
+> From now on a release copies the product onto `main` (`probes/V2-8n-main/product.mjs`) and never merges `main` into `v2`.
+
+- id: release-copies-product-to-main
+- source: docs/v2/DECISIONS.md (V2-D03, re-locked on 8n), 2026-11-26
+- when: ["releasing", "merging into main"]
+- verified: 2026-12-09 read in the ledger; the tool now runs from plugin/test/product.mjs with plugin/test/check1.mjs (06, section 12)

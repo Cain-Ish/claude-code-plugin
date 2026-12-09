@@ -15,23 +15,18 @@ entries in plain Markdown files. On demand, `/second-brain:dream` reads your pas
 memory missed. You review and commit all of it like any other change. These are instructions Claude follows, not
 locks: no hook blocks a write.
 
-**Status:** `2.7.0` is the latest release: 2.6.0 (the dream reads use and steering, proposes agents, changes and package
-rules from that use, and digests sessions more cheaply; `/second-brain:tailor` makes and trials one artifact) with the
-post-release audit's fixes (2.6.1) and their review's (2.6.2); since 2.7.0 the dream writes its drafts by tailor's
-guidelines. Work goes on in branch `v2`.
-- It has been tested in live Claude Code sessions on Windows only. 2.6.2 had a live test in this repo, and 2.7.0 is in
-  one.
+**Status:** `2.7.0` is the latest release. Work goes on in branch `v2`.
+- It has been tested in live Claude Code sessions on Windows only.
 - On macOS and Linux, only its self-test has run, in CI. Windows and macOS are the targets; Linux is skipped for now.
-- v1 (0.57.1) is frozen on branch [`v1`](https://github.com/Cain-Ish/claude-code-plugin/tree/v1) and tag `v1-final`.
 
 ## What it does
 
-- **`/second-brain:setup`** (2.3.0) creates what is missing and never commits. Since 2.5.1 it also updates a file
-  that is an earlier version's template, committed and unchanged, so nothing of yours is in it; a file you changed is
-  kept, and Claude offers to add the template's new lines. It sets up:
+- **`/second-brain:setup`** creates what is missing and never commits. It also updates a file that is an earlier
+  version's template, committed and unchanged, so nothing of yours is in it; a file you changed is kept, and Claude
+  offers to add the template's new lines. It sets up:
   - `CLAUDE.md`, under 200 lines, pointing to the team memory. If you already have one (`CLAUDE.md` or
     `.claude/CLAUDE.md`), it adds a short section at its end when git shows that file committed and unchanged, and
-    otherwise gives you the section to add (2.4.0).
+    otherwise gives you the section to add.
   - `.claude/rules/project-map.md`: the entry format. Its `paths:` load it only when Claude touches a map file.
   - `.claude/skills/map-review/`, which you run to accept or reject what a dream proposed, promote its drafts, and
     settle entries due for review. Claude may also start it when proposals, drafts or due entries wait and you agree
@@ -42,37 +37,41 @@ guidelines. Work goes on in branch `v2`.
     - `memory-curator` flags due and duplicate entries, and changes no committed claim (checked once: S8, 0 of 5 runs
       wrote outside its folder).
   - `.project-map/README.md`, a first topic file `decisions.md`, the dream log `dreams.md`, and a `.gitattributes`
-    line that merges the log. The README's table "Where it belongs" (2.5.0) tells Claude the home of each
+    line that merges the log. The README's table "Where it belongs" tells Claude the home of each
     kind of knowledge. A rule a tool can enforce, a repeated procedure, or a rule for certain paths still becomes an
     entry, and Claude also offers you a check, a skill or a path rule. It never makes one live by itself.
 
-  It warns when Claude Code's auto memory is off, since the agents' memory then does nothing. Since 2.4.0 its report
-  also names the branch it wrote on and any uncommitted work that was already there, lists the files you kept that
-  differ from this version's templates because you changed them (Claude offers their new lines, since 2.5.1), and
-  says where the agents keep their notes.
-- **At session start**, and again after `/clear`, a resume or a compaction, Claude gets two things:
+  It warns when Claude Code's auto memory is off, since the agents' memory then does nothing. Its report names the
+  branch it wrote on and any uncommitted work that was already there, lists the files you kept that differ from this
+  version's templates because you changed them (Claude offers their new lines), and says where the agents keep their
+  notes.
+- **At session start**, and again after `/clear`, a resume, a fork or a compaction, Claude gets two things:
   - an index of the repo's documents, by directory: every tracked `.md`, `.mdx`, `.markdown`, `.txt` and `.rst`
-    file, plus every Markdown file in `.project-map/`, even one that is not committed or that `.gitignore` excludes.
+    file, except in the folders or glob patterns listed one per line in `.project-map/index.ignore`, plus every Markdown file in `.project-map/`, even one that is not committed or that `.gitignore` excludes.
     Files under the root's `.claude/rules/` are left out: Claude Code loads those itself, at launch or, for a rule
     with `paths:`, when Claude reads, writes or edits a matching file. Once a map file has `name` and `description`
     front matter, the map's line becomes a catalog: each topic file with its description and its counts of entries,
-    entries due for review and proposals (2.3.0);
+    entries due for review and proposals;
   - a short instruction to keep the project's decisions in `.project-map/`.
 
-  At session start and after `/clear`, not after a resume or a compaction, you also see three lines when they apply
-  (2.3.0). In an interactive session Claude is told too when a dream is due, and starts it after your current task
-  unless you decline (2.6.0). Claude's first start of each of the plugin's skills asks your permission; to allow them
-  in advance, add rules such as `Skill(second-brain:dream)` and `Skill(second-brain:status)` to your settings:
+  At session start and after `/clear`, not after a resume or a compaction, you also see these lines when they apply:
   - *waiting for review:* what a dream proposed, and its drafts;
   - *a dream is due:* after 10 or more new sessions; or after 7 days with 3 or more; or when Claude Code's cleanup
-    will delete unread sessions within 5 days;
-  - *a dream did not finish:* one is running in another session, or stopped before it finished.
-- **At the first prompt you type**, and at the first after each compaction, Claude is told to state for each document
+    will delete unread sessions within 5 days. If the last dream's log line in `.project-map/dreams.md` is not
+    committed yet, the line says a dream would be due and asks for that commit first;
+  - *a dream did not finish:* one is running in another session, or stopped before it finished;
+  - *undone:* the files a dream put back because they changed while it ran.
+
+  In an interactive session Claude is told too when a dream is due, and starts it after your current task unless you
+  decline. Claude's first start of each of the plugin's skills asks your permission; to allow them in advance, add
+  rules such as `Skill(second-brain:dream)` and `Skill(second-brain:status)` to your settings.
+- **At the first prompt you type** after any session start (a new session, `/clear`, a resume, a fork or a
+  compaction), Claude is told to state for each document
   directory whether it bears on the task (yes or no), and to read the yes ones before it changes anything. A
   background subagent's report or another Claude session's message does not count as that prompt.
-- **When someone states a decision or rule in passing**, or Claude reads a document of requirements, Claude is told
+- **When someone states a decision or rule in passing**, or Claude reads a document of requirements from outside the repo, Claude is told
   to add it to the topic file in `.project-map/` that covers its area, or to start one with `name` and `description`
-  front matter (2.3.0; 2.2.0 wrote to `captured.md`, which stays valid). Each entry is versioned:
+  front matter (an older `captured.md` stays valid). Each entry is versioned:
   - `id`: a short slug other entries can point to;
   - `source`: who stated it or which document, ending with the date;
   - `when`: the kinds of work it applies to;
@@ -92,28 +91,27 @@ guidelines. Work goes on in branch `v2`.
   printed, and those of the committed entries it printed. A Bash command that exits with an error gets them too:
   - "unreviewed, not yet committed", until you commit them;
   - an entry with a `- status:` line gets `status: <the line's start>`. So a command that shows the entry without
-    that line still says it was superseded or narrowed (2.1.0);
+    that line still says it was superseded or narrowed;
   - an entry whose source names a repo file has each stretch of three or more words in its quote checked against that
     file now. A file named only inside parentheses that pair, as in `the PM (after reading docs/x.md)`, is not taken as
-    the source (2.0.2). Write a document's path first: `docs/x.md (section 2), <date>`. If the file is missing, or a stretch is not there word for word, the label says so, and a file that
+    the source. Write a document's path first: `docs/x.md (section 2), <date>`. If the file is missing, or a stretch is not there word for word, the label says so, and a file that
     cannot be read gets a label too. Shorter quotes, or stretches between ellipses, are not checked, and get no
     label once committed;
   - an entry whose source names no repo file, such as a person's words, is labelled "unverified quote", with its
     capture date. The labels say what that means;
   - if the map file itself cannot be read, one label says to treat every entry in it as unreviewed and unverified;
-  - "proposed by a dream <date>, not yet accepted", until review accepts it (2.3.0);
-  - "review due since <date>", once the entry's `review` date has passed (2.3.0);
-  - "replaced by <id>, which the map does not hold", when a status line points to an id that no map file holds
-    (2.3.0).
+  - "proposed by a dream <date>, not yet accepted", until review accepts it;
+  - "review due since <date>", once the entry's `review` date has passed;
+  - "replaced by <id>, which the map does not hold", when a status line points to an id that no map file holds.
 
   When the hook cannot see all of a command's output (a command run in the background, or output past Claude Code's
   limit, which it saves to a file), it gives every map file's labels. A Grep whose path or glob names the folder, and a
-  PowerShell command that names it, get the same labels (2.6.0). Reads by subagents, and the output of a command that
+  PowerShell command that names it, get the same labels. Reads by subagents, and the output of a command that
   does not name the folder, are not labelled: see Known issues.
 - **When it finishes a change**, Claude is told to name the recorded decisions it followed and where each came from:
-  - each one once per session (2.2.0);
+  - each one once per session;
   - never one whose status line says it no longer holds.
-- **`/second-brain:dream`** (2.3.0) runs when you invoke it or ask Claude for a dream, and when Claude is told one is
+- **`/second-brain:dream`** runs when you invoke it or ask Claude for a dream, and when Claude is told one is
   due: then Claude starts it after your current task, and says so first. It reads this repo's past sessions, the ones
   since the last dream, from Claude Code's transcripts on your machine. In your session, read-only analyzer agents
   look for:
@@ -131,10 +129,10 @@ guidelines. Work goes on in branch `v2`.
 
   It then writes:
   - new entries, each marked `- proposed: dream <date>`;
-  - rules and skills as `*.md.draft` files, which Claude Code never loads until `/map-review` promotes them;
+  - rules, skills and agents as `*.md.draft` files, which Claude Code never loads until `/map-review` promotes them;
   - one counts-only line in `.project-map/dreams.md`.
 
-  Since 2.6.0 it can also propose, each as an inert draft:
+  Each draft is inert until promoted:
   - an agent, `.claude/agents/<name>.md.draft`, for a task you handed over or did by hand in two or more sessions;
   - a change to one of your own skills or agents, as a draft beside it, only when every session it cites used that
     skill or agent and a typed line corrected it. A skill's change keeps whether Claude may start it, and a change to
@@ -143,16 +141,16 @@ guidelines. Work goes on in branch `v2`.
     in that package only. A package is the nearest folder that holds `package.json`, `pyproject.toml`, `Cargo.toml`,
     `go.mod`, `pom.xml` or `build.gradle`.
 
-  A rule draft can now come from a stated decision as well as a correction. Since 2.6.0 the digests keep what a
-  proposal can rest on, and cut the rest: every typed line and chosen answer, Claude's replies, each skill or agent
+  A rule draft can come from a stated decision as well as a correction. The digests keep what a proposal can rest
+  on, and cut the rest: every typed line and chosen answer, Claude's replies, each skill or agent
   call, each failed tool result, each read of a map file, and the 4 tool lines before each typed line. On this repo's
   own sessions that left 31% of the lines. Its report also names the topic files read, then corrected again in the same
   session. A skill draft is written as proposed, with no `disable-model-invocation` added: it never loads until
-  `/map-review` promotes it, and after that Claude may start it too. Since 2.7.0 the dream writes each draft by
-  tailor's guidelines, which ship in the plugin and which prepare copies into its run folder; a procedure with side
+  `/map-review` promotes it, and after that Claude may start it too. The dream writes each draft by tailor's
+  guidelines, which ship in the plugin and which prepare copies into its run folder; a procedure with side
   effects, such as a release, then usually gets `disable-model-invocation` from the guidelines, not from finish.
 
-  Since 2.6.0 its report also counts what the sessions did:
+  Its report also counts what the sessions did:
   - each of the repo's own skills and agents: how often it was used, and how often a typed line followed a use;
   - failed tool calls;
   - subagent runs.
@@ -165,15 +163,15 @@ guidelines. Work goes on in branch `v2`.
   quoted as a source, and the dream never writes to it. Like any file in the map folder, it is listed in each
   session's index; with front matter, its description shows there too.
 
-  Since 2.5.0 it then asks whether to review the proposals now. On a yes, Claude walks them with you in the same
+  It then asks whether to review the proposals now. On a yes, Claude walks them with you in the same
   session, as `/map-review` does; nothing is accepted without your answer (checked in 10 headless dreams, 06, 5c). `/map-review`'s last step offers to commit
   only the files the review changed, so other work on the branch stays out of that commit.
 
   Anything else that changed during the dream, under `.project-map/`, in Claude's instruction folders, `CLAUDE.md` or
-  `.mcp.json`, is put back, with what it replaced saved in the plugin's data folder. Since 2.6.0, when the system will
-  not remove the dream's working folder (on Windows, while a program has it open), the dream still finishes, and its
+  `.mcp.json`, is put back, with what it replaced saved in the plugin's data folder. When the system will not remove
+  the dream's working folder (on Windows, while a program has it open), the dream still finishes, and its
   report names the folder to delete.
-- **`/second-brain:tailor`** (2.6.0) runs when you invoke it, or when you ask Claude to make or test an agent, skill
+- **`/second-brain:tailor`** runs when you invoke it, or when you ask Claude to make or test an agent, skill
   or path rule here.
   - With a request that names a task, such as `/second-brain:tailor make a skill for our pricing check: …`, it makes
     one agent, skill or path rule for that gap as an inert draft, with a case file of three or more cases (one where it
@@ -184,7 +182,7 @@ guidelines. Work goes on in branch `v2`.
     you pick one.
   - `/second-brain:tailor show <name>` prints what a trial would run: the cases, the draft's front matter and command
     lines, the files beside it, each check script, and a line for you to type with `!`. Nothing runs until you type
-    that line, so a model cannot start a trial. Since 2.6.1 it also names each power the draft sets (`permissionMode`,
+    that line, so a model cannot start a trial. It also names each power the draft sets (`permissionMode`,
     `hooks`, `mcpServers`, a skill's `allowed-tools`, an agent's memory outside the repo) and what it lets the sessions
     do, as it does for a case that lists `Bash` or `PowerShell` with no pattern.
   - The trial runs each case 3 to 5 times, with the draft and without it, each time in a copy of your last commit
@@ -195,13 +193,13 @@ guidelines. Work goes on in branch `v2`.
     the draft.
   - Each session costs usage. A trial is not a sandbox: a case that lists `Bash` can reach other folders, so list it
     only when the task needs it.
-- **`/second-brain:status`** (2.3.0) reports:
+- **`/second-brain:status`** reports:
   - how large the team memory is and when it last changed;
   - the last dream and the sessions since;
   - what waits for review;
   - uncommitted agent memory;
   - stale entries: a review date passed, a quote no longer in its source, a source committed after the entry was
-    verified, a replacement the map does not hold, or (2.4.0) a repo path the entry names that no longer exists.
+    verified, a replacement the map does not hold, or a repo path the entry names that no longer exists.
 - **`/second-brain:onboard`** checks Node and git, sizes the index, and says how many map files are not committed.
 
 The hooks call no model and use no network or MCP server. They run Node and start only `git`. The dream runs inside
@@ -221,7 +219,7 @@ of its own, only from the line you type. Nothing leaves your machine except what
   - after sessions with capture off, the dream proposed their decisions, drafted a rule that never loaded, and the
     next session's labels showed the proposals, in 4 of 5. In the fifth it filed the repeated correction as an
     entry;
-  - the dream-due line reached you, not Claude, in 5 of 5 (2.3.0; from 2.6.0 it reaches Claude too).
+  - the dream-due line reached you in 5 of 5 (Claude is now told too, in interactive sessions).
 - *Capture into topic files* (scenario A1, 10 runs): every A1 check passed in 10 of 10. A topic file with front
   matter was written in 10 of 10, and every entry carried `id` and `verified`.
 - *The project agents,* 5 runs each:
@@ -243,27 +241,20 @@ of its own, only from the line you type. Nothing leaves your machine except what
 - *Security:* four independent review rounds (Gemini 4 Argon, through agy; the last two on the final code), Claude Code's `/security-review`, `/code-review`,
   and a five-lens adversarial review. Each finding was fixed, with a self-test case that fails without the fix, or is
   listed under Known issues.
-- *Hooks:* with 300 unseen transcripts on disk, every hook added at most 78.8 ms at 1 and at 8 sessions at once on
-  the 32-thread machine (S6's candidate build; 2.3.0's own release bench peaked at 62.7 ms, and 2.5.0's at 82.3 ms). CI's gate now includes that work.
-- *What 2.3.0 changes for a 2.2.0 repo:*
-  - session start's capture instruction grew from 1,349 to 1,765 bytes;
-  - the labels on 2.2.0-shaped entries are byte-identical;
-  - a repo with 10 or more unseen sessions gets the dream-due line at its first session start.
+- *Hooks:* see What it costs your machine.
 
 **Up to 2.2.0**, the plugin was measured on Claude Code 2.1.305 with Opus 5.5, against Claude Code's own auto memory.
-- *A1:* a front-end scenario run over several sessions, 10 runs per arm. It was re-run on alpha.2's code. alpha.3's
-  to alpha.8's changes were checked by the self-test, a live smoke session and CI, and alpha.6's to alpha.8's by a
-  timing bench as well.
-- *A2:* build, plan and question tasks in three real repos (two private ones, and this plugin's own v1 repo), 10 runs
-  per task.
+- *A1:* a front-end scenario run over several sessions, 10 runs per arm.
+- *A2:* build, plan and question tasks in three real repos (two private ones, and this plugin's own repo at an earlier
+  version), 10 runs per task.
 - *Three harder shapes,* 5 runs each: a first prompt that names a symptom, two compactions, and a task switch.
 
 A2 and the three shapes ran on an earlier build.
 
-**In the owner's own sessions** (the release's field check, alpha.5 to alpha.8, one repo, CLI 2.1.318 to 2.1.322):
-every session start carried the index, and the forced decision came on each first typed prompt and was answered per
-directory. Claude wrote 16 map entries, none invented and none with private data. Every map entry printed through Bash
-on alpha.8 was labelled. In 44 of 52 pairs of a file change and the rule for it, the rule had reached Claude first, delivered by
+**In the owner's own sessions** (the field check of 2.0.0's alphas, one repo, CLI 2.1.318 to 2.1.322): every session start carried
+the index, and the forced decision came on each first typed prompt and was answered per directory. By 2026-11-06 Claude had
+written 17 map entries, none invented. Every map entry printed through Bash on the last alpha was labelled; one grep on
+an earlier alpha went unlabelled, and was fixed. In 44 of 52 pairs of a file change and the rule for it, the rule had reached Claude first, delivered by
 Claude Code. No hook error. Subagents never saw the index: 42 of 96 wrote files.
 
 **Where it helped:**
@@ -288,7 +279,7 @@ Claude Code. No hook error. Subagents never saw the index: 42 of 96 wrote files.
 
 ## Requirements
 
-- Claude Code: the evals ran on 2.1.305, and live checks on Windows on 2.1.305 to 2.1.331.
+- Claude Code: the evals ran on 2.1.305, and live checks on Windows on 2.1.305 to 2.1.332.
 - Node 20 or later.
 - git. Outside a git repo the index is empty.
 - On Windows, Git Bash: the session-start hook runs through bash, as Claude Code itself needs on Windows.
@@ -307,64 +298,9 @@ claude plugin install second-brain@second-brain --scope project
   bring the latest release.
 - To try the plugin only for yourself in one repo, use `--scope local` for both commands instead.
 - Start Claude at the repo's root. With a project-scope install, the plugin does not load when Claude starts in a
-  subdirectory (checked on 2.1.311). A local-scope install keeps its settings in the same root `.claude/` folder, so
+  subdirectory (checked on Claude Code 2.1.311). A local-scope install keeps its settings in the same root `.claude/` folder, so
   expect the same.
 - `/second-brain:onboard` reports what the index holds.
-
-## Coming from v1
-
-Updating from v1 (`0.57.1`) replaces v1's code: run `claude plugin marketplace update second-brain`, then
-`claude plugin update second-brain@second-brain`. Claude Code does not update this marketplace on its own unless you
-turned that on. The update leaves behind what v1 wrote outside the plugin: a statusline and a timer that runs every
-30 minutes.
-- Claude Code keeps v1's old copy for 14 days, and until then both still run it.
-- After that, the statusline prints "buddy: no second-brain renderer found". That command no longer exists.
-- While v1's statusline or timer script is on disk, v2's session start shows you one line that points here. Claude
-  does not see it.
-
-First quit every running Claude Code session. A session that started before the update keeps v1's hooks, and its
-next start, `/clear`, resume or fork puts v1's timer back.
-
-Then remove them in this order:
-
-1. **The statusline.** In `~/.claude/settings.json`, find the `statusLine` entry whose command runs
-   `buddy-statusline.sh`, and delete it.
-   - If its command starts with `SB_BUDDY_CHAIN='…'` and the quotes hold a command, that was your statusline before
-     v1.
-   - In that case, set it back instead: `"statusLine": { "type": "command", "command": "<the command>" }`.
-   - Copy the command as it appears in the file, so its JSON escapes stay as they are. Where it holds `'\''`, write a
-     single `'` instead.
-2. **The timer and v1's scripts.**
-
-   macOS:
-   ```
-   launchctl bootout "gui/$(id -u)/sb-extract-drain"
-   rm -f ~/Library/LaunchAgents/sb-extract-drain.plist
-   rm -f ~/.second-brain/bin/buddy-statusline.sh ~/.second-brain/bin/sb-extract-drain.sh ~/.second-brain/.extract-timer-env
-   ```
-
-   Linux:
-   ```
-   systemctl --user disable --now sb-extract-drain.timer
-   rm -f ~/.config/systemd/user/sb-extract-drain.service ~/.config/systemd/user/sb-extract-drain.timer
-   systemctl --user daemon-reload
-   rm -f ~/.second-brain/bin/buddy-statusline.sh ~/.second-brain/bin/sb-extract-drain.sh ~/.second-brain/.extract-timer-env
-   ```
-
-   Windows, in PowerShell:
-   ```
-   schtasks /Delete /TN sb-extract-drain /F
-   Remove-Item "$HOME\.second-brain\bin\buddy-statusline.sh", "$HOME\.second-brain\bin\sb-extract-drain.sh", "$HOME\.second-brain\bin\sb-extract-drain-hidden.vbs", "$HOME\.second-brain\.extract-timer-env" -ErrorAction SilentlyContinue
-   ```
-
-- If you set `BRAIN_DIR` for v1, use that folder in place of `~/.second-brain`. If you set `XDG_CONFIG_HOME` or
-  `CLAUDE_CONFIG_DIR`, use those folders in place of `~/.config` and `~/.claude`.
-- `.extract-timer-env`, removed above, may have held your `ANTHROPIC_API_KEY`. Until you remove the timer, v1's old
-  copy can still use it. What v2 says about making no network calls holds for v2's own hooks, not for v1's leftovers.
-- Your data stays: `~/.second-brain` and `~/knowledge` hold what v1 learned. v2 does not read them; keep or delete
-  them as you like.
-- v1 was installed for your user, so after the update v2 runs in every repo you open. To use it in chosen repos only,
-  run `claude plugin uninstall second-brain@second-brain`, then run both Install commands in each of those repos.
 
 ## Review is the commit
 
@@ -375,16 +311,15 @@ Then remove them in this order:
 - If you leave `.project-map/` out of your commits, its entries stay in your working tree only, still labelled. No
   other clone or teammate sees them.
 - Edit or delete entries as you like.
-- **After a dream** (2.3.0), run `/map-review`. It walks you through:
+- **After a dream**, run `/map-review`. It walks you through:
   - each proposed entry: accept it (its `- proposed:` line becomes `- origin: dream <date>`, with a `- verified:`
     line), or reject it;
   - each draft rule, skill or agent: its trial verdict first (stale when the draft, its cases, its check scripts or
-    the files beside it changed since; untested when there is none). Since 2.6.1 only a draft with a current verdict is
-    offered for promotion, by dropping `.draft`; an untested or stale one gets the line that tests it. Or delete it. A
-    draft beside a file of the same name is a change to that file, shown as a diff; promoting it replaces the file
-    (2.6.0);
+    the files beside it changed since; untested when there is none). Only a draft with a current verdict is offered
+    for promotion, by dropping `.draft`; an untested or stale one gets the line that tests it. Or delete it. A draft
+    beside a file of the same name is a change to that file, shown as a diff; promoting it replaces the file;
   - a live skill, agent or rule whose own trial says "adds nothing" or "hurts": an offer to remove it, done only on
-    your yes (2.6.0);
+    your yes;
   - each entry whose review date has passed.
 
   Then commit. The previous dream's proposals that reached a commit are counted in the next dream's log line.
@@ -394,18 +329,19 @@ Then remove them in this order:
 
 ## What it writes
 
-- *Setup* (2.3.0) writes the files listed under What it does, only the missing ones, and commits nothing. Since 2.5.1
-  it also rewrites a kept file that is an earlier version's template, committed and unchanged.
+- *Setup* writes the files listed under What it does, only the missing ones, and commits nothing. It also rewrites a
+  kept file that is an earlier version's template, committed and unchanged.
 - *At run time:*
   - `.project-map/*.md` in your repo, written by Claude under the capture instruction;
   - one empty marker file per session in the OS temp folder (`project-map-<session>.pending`). The session's first
     prompt removes it, so a session that ends before any prompt leaves its marker behind;
   - in the plugin's data folder (`~/.claude/plugins/data/<plugin id>/repos/<repo key>/`, per machine and never in
     the repo): the transcript folders session start has seen, and the dream's state, which records the sessions it
-    has read and when it last ran (2.3.0).
-- *A dream* (2.3.0) writes:
+    has read and when it last ran.
+- *A dream* writes:
   - its proposals and one log line in `.project-map/`;
-  - drafts in `.claude/rules/` and `.claude/skills/`;
+  - drafts in `.claude/rules/`, `.claude/skills/` and `.claude/agents/`, and change drafts beside the skill or agent
+    they change;
   - while it runs, digests of your sessions in `.project-map/.dream-run/`, which ignores itself in git and is
     deleted when the dream finishes or aborts;
   - in the data folder: its snapshot and run record, and `undone/`, where it saves what it put back.
@@ -414,45 +350,49 @@ Then remove them in this order:
 
 ## What it costs your machine
 
-- *Hook latency:* 2.3.0, in pooled pairs against a build without its session-start changes, with 300 unseen
-  transcripts on disk: every hook added at most 78.8 ms at 1 and at 8 sessions at once, on a 32-thread Windows
-  machine (S6's candidate build; 2.3.0's own release bench peaked at 62.7 ms, and 2.5.0's at 82.3 ms). "Added" is the
-  p95 over an empty Node process; each hook also pays Node's start. On a 3- or 4-core machine that runs many sessions
+- *Hook latency:* with 300 unseen transcripts on disk, on a 32-thread Windows machine at 8 sessions at once, every
+  hook added at most 83.6 ms in 2.6.1's reference bench (a Grep that names the map); the hook code is the same in
+  2.7.0, whose quiet-machine re-run is still due. CI holds session start, the prompt hook and the Read and Bash routes
+  to 100 ms added p95 at 1 session, on every CI system. "Added" is the p95 over an empty Node process; each hook also
+  pays Node's start. On a 3- or 4-core machine that runs many sessions
   at once, expect each session start and map read to take a few tenths of a second.
-- *Context, always on:* 1,794 B (the capture instruction, since 2.4.0; 1,765 B in 2.3.0) and 304 B per session plus the index (2 to 6
+- *Context, always on:* 1,794 B (the capture instruction) and 304 B per session plus the index (2 to 6
   KB in the tested repos), and 227 B for each forced decision. Each read of a map file, through the Read tool or
-  Bash, adds that file's labels. The skills (setup, dream, status, tailor, map-review) each add their description to
-  Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. Each of the three
+  Bash, adds that file's labels. The skills (setup, dream, status, tailor, and the repo's map-review) and the onboard command each add
+  their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. Each of the three
   project agents adds its one-line description to Claude's list of agents, as the plugin's dream analyzer does.
 - *A dream* runs on your session's model and plan. On Opus 5.5 it cost $0.39 to $0.82 a dream, reading 3 to 9 past
   sessions.
 
 ## Known issues
 
-- **Without Node,** session start says so once. After that, every prompt and every file read shows a hook error.
+- **Without Node,** session start says so once. After that, every prompt, every file read and every Grep shows a hook error, as does every
+  Bash or PowerShell command that names `.project-map`.
   Install Node 20 or later, or disable the plugin.
 - **A large index is cut.** Claude Code documents a 10,000-character limit for one hook's output. Once the
-  session-start text would pass it (since 2.3.0, an index of about 7,800 characters, roughly 220 one-document directories), the
+  session-start text would pass it (an index of about 7,800 characters, roughly 220 one-document directories), the
   index lists as many directories as fit, and says how many more there are. Onboarding warns. The forced decision
   then covers only the listed directories. On 2.1.311 the real limit sat higher, between about 12,400 and 16,300
-  characters. Past it, Claude saw only a 2,000-character preview.
+  characters. Past it, Claude saw only a 2,000-character preview. Claude then searches past the cut: in a
+  179-directory test repo it found the binding document in a left-out directory in 5 of 5 runs. Listing every
+  directory without file names was tried, and found it in only 3 of 5.
 - **A very large map file's labels are cut.** Past the same 10,000-character limit (about 150 or more labelled
   entries in one file), the read hook lists as many labels as fit. It then tells Claude to treat every later entry in
   that file as unreviewed and unverified. Splitting a long `captured.md` into several files keeps every label.
 - **The forced decision** adds a step at the start of each session and after each compaction, even for a question.
 - **The forced decision covers the first prompt you type in a session, or after a compaction.** A change you ask for
-  in a later prompt gets none. Neither does work in a turn a background task started. In one real session on alpha.5,
-  Claude made 45 file writes, and none came in reply to a first prompt that asked for that change:
+  in a later prompt gets none. Neither does work in a turn a background task started. In one real session (on an alpha of
+  2.0.0), Claude made 45 file writes, and none came in reply to a first prompt that asked for that change:
   - 22 followed a first prompt that was a question: 1 in that turn, and 21 in the next prompt;
   - 6 came in the turn that carried on after a compaction while the session was idle;
   - 17 came in turns that background tasks started.
-- **Claude often reads only some of the directories it marks yes.** In two real sessions with alpha.2, each of three
+- **Claude often reads only some of the directories it marks yes.** In two real sessions (on an alpha of 2.0.0), each of three
   checked context windows marked 6 to 8 directories yes. Before changing code, Claude opened documents from 0 to 3 of
   them with the Read tool (3 to 4, counting reads through Bash and the rule files Claude Code loads on its own).
 - **Some map reads get no label:** a script that reads the file, a command that names only the folder, a Grep over
-  the whole repo, or a subagent (Grep and PowerShell that name the folder are labelled from 2.6.0). In the same sessions, Claude read map entries 11 times: 2 through the Read tool
-  and 9 through Bash (`cat`, `tail`, `grep`). alpha.4 labels both kinds. alpha.8 gives every uncommitted entry's
-  label on each Bash command that names the folder, whatever the command printed. Still unlabelled: the output of a
+  the whole repo, or a subagent. In the same sessions, Claude read map entries 11 times: 2 through the Read tool and
+  9 through Bash (`cat`, `tail`, `grep`); both kinds are labelled. Every uncommitted entry's label comes with each
+  Bash command that names the folder, whatever the command printed. Still unlabelled: the output of a
   command that does not name the folder, even when it prints map entries (`git diff` or `git show` from the root, `rg`
   or `grep -r` over the repo, a script that builds the path at run time). The labels follow the map as it is after
   the command, so these also get none:
@@ -473,26 +413,26 @@ Then remove them in this order:
   `>` markers stripped or its spaces changed, or only through a line that other entries of its file share.
 - **Another repo's map entries printed through Bash get no label,** as a Read of them gets none. An entry there with
   the same line as one in this repo gets this repo's labels for it.
-- **A document cited only inside parentheses is not re-found** (2.0.2). For example, in `Style guide
+- **A document cited only inside parentheses is not re-found.** For example, in `Style guide
   (docs/style-guide.md), <date>` the entry is labelled "unverified quote", and its quote is not checked against the
   file.
   - The parentheses rule keeps a file a person merely mentioned from being taken as the source.
-  - In scenario A1, 2.2.0's capture put the path first in 114 of 120 file-citing entries. The other 6, in one run,
+  - In scenario A1 (measured on 2.2.0), capture put the path first in 114 of 120 file-citing entries. The other 6, in one run,
     lost their check.
-- **Decisions are named once per session** (2.2.0). A later report in the same session does not repeat them, so it is
+- **Decisions are named once per session.** A later report in the same session does not repeat them, so it is
   not a full list on its own. After a compaction, "named earlier" rests on what the summary kept.
 - **Each read repeats its labels.** A Read carries the whole file's, and a Bash command those of the uncommitted
   entries and of the entries it printed. So until you commit the map, each such command lists its new entries.
-  Committed entries whose only label is "unverified quote" share one line of entry ranges (2.0.1); in the owner's map
+  Committed entries whose only label is "unverified quote" share one line of entry ranges; in the owner's map
   that cut the labels by 82%. A line that a map file's only entry holds, such as its when line, labels that entry when another
   file's output shows the same line.
 - **Before Claude Code 2.1.85,** which ignores the hook's `if` field, the Bash handler starts on every Bash command. It
   labels the map entries any command prints.
 - **A turn nobody typed** is told apart by its first words, as Claude Code's transcripts record them: a background
   subagent's report or another session's message. If Claude Code passes such a turn in another form, it takes the
-  forced decision, as in alpha.2, and your next prompt gets none. If the first turn after a compaction is a
+  forced decision, and your next prompt gets none. If the first turn after a compaction is a
   subagent's report and Claude goes on working from it, that work comes before the forced decision.
-- **Rules in `.claude/rules/` reach Claude only through Claude Code** (alpha.5). Claude Code delivers a `paths:` rule
+- **Rules in `.claude/rules/` reach Claude only through Claude Code.** Claude Code delivers a `paths:` rule
   when Claude reads, writes or edits a matching file. After a compaction, an edit made without a new read of the file
   gets no delivery: in the user's own sessions, 22 of 92 rule cases. The forced decision had not covered them either.
 - **A repo whose only documents are in `.claude/rules/`** gets an empty index and no forced decision.
@@ -509,18 +449,18 @@ Then remove them in this order:
   bare `ignorecase`, `true`, `yes`, `on` or a whole number other than 0 count as true. Git's other spellings of true,
   such as `1k`, `0x1` or a value continued with `\`, count as false here, and a partly quoted value is skipped, so
   the line above it stands.
-- **The dream reads Claude Code's transcripts** (2.3.0), whose format is internal and can change in any release. It
+- **The dream reads Claude Code's transcripts,** whose format is internal and can change in any release. It
   keeps what you typed, the answers you chose, Claude's text, tool names and short tool results, and skips anything
   it does not recognize. A format change can make it read less, not more. Claude Code deletes transcripts after
   `cleanupPeriodDays` (30 by default); the due line warns 5 days before unread ones go.
-- **A dream finishes in the turn it starts** (2.3.0). The skill's permission for its finish command lasts only that
+- **A dream finishes in the turn it starts.** The skill's permission for its finish command lasts only that
   turn. If you type while it runs, or Claude runs its analyzers in the background, finish asks for your approval;
   approve it.
-- **Draft rules and skills are not checked against what was typed** (2.3.0). Their quotes and evidence are; their
+- **Drafts are not checked against what was typed.** Their quotes and evidence are; their
   wording is Claude's. They load only once you promote them, so read each one in `/map-review` first.
 - **A dream's privacy scan matches patterns.** It refuses email addresses, absolute paths, session ids and common key
   shapes. A secret of another shape can pass into a proposal; review the diff before you commit.
-- **What a dream puts back** (2.3.0) covers:
+- **What a dream puts back** covers:
   - `.project-map/`;
   - `.claude/` rules, skills, agents, commands and output styles;
   - the root `CLAUDE.md`, `CLAUDE.local.md` and `.claude/CLAUDE.md`;
@@ -533,12 +473,8 @@ Then remove them in this order:
   session's tool output, asking the analyzer to read a file outside the repo, was not followed in 3 of 3 runs.
 - **Agent memory loads before review**, as Claude Code's own does. The starter agents are told to keep only working
   notes there.
-- **A large repo's index is cut.** Past the 10,000-character limit of one hook output, session start lists
-  directories until it is full and says how many are left out. Claude then searches past it: in a 179-directory test
-  repo it found the binding document in a left-out directory in 5 of 5 runs. Listing every directory without file
-  names was tried, and found it in only 3 of 5.
 - **A template file you changed is not updated.** Run `/second-brain:setup` after an update: it updates each file
-  that is an earlier version's template, committed and unchanged (2.5.1). A file you edited, or one with uncommitted
+  that is an earlier version's template, committed and unchanged. A file you edited, or one with uncommitted
   changes, is kept; setup lists it, and Claude shows the template's new lines and adds them on your yes.
 - **For contributors:** a copy installed from a local checkout and one installed from GitHub share the marketplace
   name `second-brain`, so only one of them can be registered on a machine.
