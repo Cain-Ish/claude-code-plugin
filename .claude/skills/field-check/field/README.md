@@ -124,11 +124,11 @@ does not depend on the choice.
 ## Later checks in the same repo
 
 - **2026-11-03, 2i check 3 (the field re-check):** `field.mjs` on the sessions after the move to alpha.4. Result in
-  [06](../../06-first-slice.md), "2i, check 3".
+  [06](../../../../docs/v2/06-first-slice.md), "2i, check 3".
 - **2026-11-03, step 17m (D22):** `field-scope.mjs`, (S-b) again beside Claude Code's own path delivery. Check and
-  result in [DECISIONS.md](../../DECISIONS.md), D22.
+  result in [DECISIONS.md](../../../../docs/v2/DECISIONS.md), D22.
 - **2026-11-06, 2k's check 5:** both scanners on the sessions after the move to alpha.5. Result in
-  [06](../../06-first-slice.md), "2k, check 5".
+  [06](../../../../docs/v2/06-first-slice.md), "2k, check 5".
 
 ## 18b: the scanner on CLI 2.1.318 (registered 2026-11-06, before the change)
 

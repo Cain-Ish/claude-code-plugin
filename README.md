@@ -405,7 +405,8 @@ Then remove them in this order:
     has read and when it last ran (2.3.0).
 - *A dream* (2.3.0) writes:
   - its proposals and one log line in `.project-map/`;
-  - drafts in `.claude/rules/` and `.claude/skills/`;
+  - drafts in `.claude/rules/`, `.claude/skills/` and `.claude/agents/`, and change drafts beside the skill or agent
+    they change;
   - while it runs, digests of your sessions in `.project-map/.dream-run/`, which ignores itself in git and is
     deleted when the dream finishes or aborts;
   - in the data folder: its snapshot and run record, and `undone/`, where it saves what it put back.
@@ -429,7 +430,8 @@ Then remove them in this order:
 
 ## Known issues
 
-- **Without Node,** session start says so once. After that, every prompt and every file read shows a hook error.
+- **Without Node,** session start says so once. After that, every prompt, every file read and every Grep shows a hook error, as does every
+  Bash or PowerShell command that names `.project-map`.
   Install Node 20 or later, or disable the plugin.
 - **A large index is cut.** Claude Code documents a 10,000-character limit for one hook's output. Once the
   session-start text would pass it (since 2.3.0, an index of about 7,800 characters, roughly 220 one-document directories), the

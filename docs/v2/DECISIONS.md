@@ -45,16 +45,12 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D36 | Scopes for a monorepo: how does setup give each source its scope, so that the map, the index and what the dream and tailor make follow the source they belong to? | OPEN 2026-11-25 (the user's word: after 2.6.0; 06, section 8, the rethink of 2026-11-25) | user + evidence | D10, D13, D22, D29, D35 |
 
 Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/2026-10-22-phase-gate.md](research/2026-10-22-phase-gate.md)); v2 is in its release phase.
-- **Built:** `plugin/` is 2.6.0, in progress (product `8896d4cb1c40`). Steps 8c to 8m of 06, section 8 have passed on
-  it: the dream reads use and proposes from it (D35), tailor and its trial (D34), `index.ignore` (D22), the register's
-  fixes and the dream's older gaps, and every skill model-invocable with a due line for Claude (D31 to D33). The last
-  release is 2.5.1.
-- **Next:** the release stop (06, section 8, 8l result): Group M, D18's reference bench (D18 re-locks on it), the final
-  audit, 8n (D03 re-locks on it), the live test, and a stop before `main`. After 2.6.0: D36 (scopes for a monorepo,
-  OPEN) and the refactors.
+- **Built:** `plugin/` is 2.7.0, released 2026-11-27 (06, section 11: the dream drafts by tailor's guidelines). 06,
+  section 12 (the comment pass) is built on `v2`.
+- **Next:** the open items in the map issue (#115), among them D36 (scopes for a monorepo, OPEN) and the refactors.
 - **Locked:** D28 (an entry's end; LIN, 2026-11-18, re-locked 2026-11-20). **Deferred:** a hook as D20's write-time
   net (the net is the `decision-checker` agent, locked 2026-11-20); the register's "later" list.
-- **Open:** D03 and D18 (REOPENED, each with its re-lock named above), D36.
+- **Open:** D36.
 
 ---
 

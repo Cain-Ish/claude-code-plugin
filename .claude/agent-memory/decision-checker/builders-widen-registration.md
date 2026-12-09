@@ -9,4 +9,4 @@ A builder replaces a registered mechanism with a "better" one that the registrat
 
 **Why:** the user's rule is that every check is pre-registered. A widened mechanism runs on paths that no registered check covers, and it can break the registered guarantee in edge cases.
 
-**How to apply:** for every registered mechanism, compare the code's actual path, including its failure path, against the registration's wording. Report each difference as unregistered, or as a break when it voids a registered guarantee. Related: [[decision-checker-scope]]
+**How to apply:** for every registered mechanism, compare the code's actual path, including its failure path, against the registration's wording. Report each difference as unregistered, or as a break when it voids a registered guarantee. Related: [[recurring-breaks]]

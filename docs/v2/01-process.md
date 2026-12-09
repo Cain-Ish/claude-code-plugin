@@ -34,7 +34,7 @@ rejected, and reopen triggers. What each field means:
    as a failed attempt.
 3. **Locked means settled.** Later work cites the id and builds on it. Reviews, new sessions and agents do not
    re-verify a LOCKED decision. They may only point at a reopen trigger that fired, with the observation.
-   Disagreement without a fired trigger goes in the decision's issue as a comment and changes nothing.
+   Disagreement without a fired trigger goes in the map issue (or the decision's issue, if it has one) as a comment and changes nothing.
 4. **Three strikes, then go up a level.** When a check fails, change the option or the approach and try again. After
    the third failed attempt (a fourth only if the third was a near miss with a known cause), stop. Mark the decision
    BLOCKED and reopen its parent decision, or the assumption that made every option fail. The same rule applies to
@@ -76,7 +76,7 @@ email addresses or transcript quotes.
 | Distilled research (sourced, scrubbed) | `docs/v2/research/YYYY-MM-DD-<topic>.md` |
 | Raw research material | `docs/v2/research/raw/` (gitignored, local only) |
 | Probes | `docs/v2/probes/<decision-id>-<name>/README.md`, plus small scripts; those up to 2.7.0 at tag `probes-archive` |
-| Discussion | One GitHub issue per decision, a child of the map issue |
+| Discussion | The map issue; a child issue `[V2-Dnn] <question>` only when the ledger cannot hold it (see GitHub mapping) |
 | Status | The map issue (label `wayfinder:map`) and the milestone "v2 concept" |
 
 ## Session protocol
