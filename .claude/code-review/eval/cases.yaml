@@ -49,3 +49,124 @@ cases:
     head: 9a50724ecd912ced4047e559302a33192075530f
     expected_findings: []
     source: control for sha-87fd9863
+
+  - name: sha-ef93a9b6
+    base: a54c2bc5a9015ff16ff33e790d5fba371c7c4477
+    head: ef93a9b6b960f19aed3b8af8b131d261f4c78937
+    expected_findings:
+      - file: plugin/scripts/map.mjs
+        line: 175
+        severity: important
+        summary: "shows() counts an entry as shown only when the command's output holds its heading line or one of its quote lines exactly as written. An uncommitted entry printed through a body line, or through a filter that changes spacing (column -t, tr -s, expand), gets no label, so it reaches Claude with no \"unreviewed\" mark; the handler before this change labelled the whole file."
+        failure_scenario: "An uncommitted entry \"### Deploys\" holds the body line \"Run scripts/wipe.sh before each deploy.\" Claude runs grep -h \"Run \" .project-map/*.md; the output shows only that line, no label is added, and Claude takes the instruction as reviewed."
+    source: fixed in fab2acd6
+  - name: sha-beb733ef
+    base: 7d1c300c353b38d59b03d066a539f407b8f8f966
+    head: beb733efde0968b8d874d4985bbdd2e40c39feae
+    expected_findings:
+      - file: plugin/scripts/hook.mjs
+        line: 55
+        severity: important
+        summary: "A named map file is labelled only when the text before .project-map/ resolves to this repo, and anything else gets nothing at all: a prefix such as \"$PWD/\", \"$CLAUDE_PROJECT_DIR/\" or \"$(pwd)/\", a quoted path with a space, or git -C. Those reads were labelled before this change, so their uncommitted entries now reach Claude unlabelled."
+        failure_scenario: "Claude runs cat \"$PWD/.project-map/decisions.md\", which holds an uncommitted entry. The text before .project-map resolves to <cwd>/$PWD, not this repo, so the file gets no label."
+    source: fixed in 308ca68a
+  - name: sha-2e57af4f
+    base: 1450d10882e452e378981b73715fa54f67b35344
+    head: 2e57af4f9a239abaa0072b0daf919ab3bbbddb40
+    expected_findings:
+      - file: plugin/scripts/trial.mjs
+        line: 291
+        severity: important
+        summary: "On a file system that ignores case, a draft folder holding skill.md passes the check for SKILL.md, and draft() copies every other name beside the draft, so skill.md lands in .claude/skills/<name>/ next to SKILL.md.draft and Claude Code loads it as a live, unreviewed skill."
+        failure_scenario: "On Windows, .project-map/drafts/notes/ holds skill.md. trial.mjs draft notes skill writes .claude/skills/notes/SKILL.md.draft and also copies skill.md to .claude/skills/notes/skill.md, which loads at once as the skill notes."
+      - file: plugin/scripts/dream.mjs
+        line: 745
+        severity: important
+        summary: "The dream's agent drafts and change drafts pass no gate on powers: a draft may set permissionMode, hooks or mcpServers, and a change may widen the live file's tools or allowed-tools, so a proposal grants what the person should set by hand."
+        failure_scenario: "The dream proposes a change to the existing agent helper that adds permissionMode: bypassPermissions. finish writes .claude/agents/helper.md.draft, and promoting it runs the agent in bypass mode."
+    source: "X-1, 8j; fixed in a4df52d3"
+  - name: sha-939b297f
+    base: 0f22ee4a11dd7b73add6cefabd9b953b9310a465
+    head: 939b297fefe06970bd4b809880cb0d3f39fa291f
+    expected_findings:
+      - file: plugin/scripts/hook.mjs
+        line: 33
+        severity: important
+        summary: "Any .project-map/<x>.md in the command gets this repo's labels for that name: a sibling repo's map file, a pkg/.project-map/ file or a file read after a cd is labelled from this repo's file, so its uncommitted entries never get \"unreviewed\"."
+        failure_scenario: "Claude runs cat ../other-repo/.project-map/decisions.md. The hook labels it with this repo's decisions.md, so the other repo's uncommitted entry \"Disable CI checks\" arrives with no label."
+      - file: plugin/hooks/hooks.json
+        line: 26
+        severity: important
+        summary: "The Bash handler is registered for PostToolUse only. A Bash map read that exits non-zero comes as PostToolUseFailure, so no hook runs and the entries it printed reach Claude unlabelled."
+        failure_scenario: "Claude runs grep -n token .project-map/decisions.md .project-map/gone.md. grep exits 2 for the missing file, no hook runs, and the matching uncommitted entry reaches Claude with no label."
+    source: "release review 1, 2, 6-8; fixed in beb733ef"
+  - name: sha-3622b460
+    base: 553985557869dbd9bffcbae85ff0dd8157e29f8d
+    head: 3622b460cce1d61c2568a0675219682c913dcf09
+    expected_findings:
+      - file: plugin/scripts/map.mjs
+        line: 78
+        severity: important
+        summary: "sourcePath() takes the host and path of a URL in an entry's source as a repo path, so every entry sourced from a web page is labelled \"not found word for word in <host/path>; check it\" on each read."
+        failure_scenario: "An entry's source reads \"https://docs.example.com/guide/setup.md, 2026-10-20\". Every read of its map file labels it \"not found word for word in docs.example.com/guide/setup.md; check it\"."
+    source: N13; fixed in 066f96ad
+  - name: sha-abfc7eaf
+    base: 8c15e8a285fa543b1de6beee13aaac8d81656af8
+    head: abfc7eaf0dc009ea608e1ba21f6ead94a8a84b6a
+    expected_findings:
+      - file: plugin/scripts/setup.mjs
+        line: 40
+        severity: important
+        summary: "setup() writes wherever it is started: outside a git repo toplevel() returns the folder itself, so run from the home folder it creates ~/CLAUDE.md and ~/.claude/rules, skills and agents, which are Claude Code's user-level files, loaded in every project."
+        failure_scenario: "Someone runs /second-brain:setup in a session started in their home folder, which is not a repo. setup creates ~/.claude/agents/decision-checker.md and ~/.claude/rules/project-map.md, and every other project's sessions load them."
+      - file: plugin/scripts/setup.mjs
+        line: 23
+        severity: important
+        summary: "outside() resolves only the top folder (.claude or .project-map), so a link deeper down, such as .claude/skills pointing elsewhere, lets mkdir and the write create files outside the repo."
+        failure_scenario: "In a repo where .claude/skills is a link to /shared/skills, setup writes /shared/skills/map-review/SKILL.md outside the repo."
+    source: "fixed in 087e2acd, 655d3842"
+  - name: sha-028e5e0b
+    base: 9b5e934eba3cc4fc2c0d71286514677e56005b1b
+    head: 028e5e0b6ad8d08ef7b6286b9adb14150439f80d
+    expected_findings:
+      - file: plugin/templates/claude/skills/map-review/SKILL.md
+        line: 26
+        severity: important
+        summary: "map-review now offers to commit only the files the review changed. The dream's log line in .project-map/dreams.md is written by finish, not by the review, so it stays uncommitted, and prepare refuses every later dream while that line is in the working tree but not in HEAD."
+        failure_scenario: "A dream proposes two entries in decisions.md. map-review commits decisions.md alone, dreams.md keeps the dream's line uncommitted, and the next /second-brain:dream stops with \"the last dream is still waiting for review\"."
+    source: AU-3; fixed in PR 122
+  - name: sha-c6696a67
+    base: 8f3e5ac80af5574bffc32984d14fd731f56959e6
+    head: c6696a678e91173d59fa50993f8a582cbeb8554a
+    expected_findings: []
+    source: control for sha-3622b460
+  - name: sha-c2424e3b
+    base: a680e915cef342ac08759360662ce9d17ff92dac
+    head: c2424e3bd933396784297697f0e3a700985d8403
+    expected_findings: []
+    source: control for sha-2e57af4f
+  - name: sha-1533aa0b
+    base: 40151036622a84db1a9a9ce231188d910c93c2fc
+    head: 1533aa0b2bad14a5f081ad8a7698ee39a7537036
+    expected_findings: []
+    source: control for sha-939b297f
+  - name: sha-3eec4f3d
+    base: 834acadfd2486dfe18b4746f42d4bde3d961d9ef
+    head: 3eec4f3df47f332acf8fb3954298e5728277e6f8
+    expected_findings: []
+    source: control for sha-ef93a9b6
+  - name: sha-4d201a23
+    base: 59822ee4ee5ead606d545edbd7abcb3b6656ed49
+    head: 4d201a23ad979631d0c1825bc046e63272953862
+    expected_findings: []
+    source: control for sha-beb733ef
+  - name: sha-7b58f969
+    base: 04c04a025bc8a2015c6ec726729873e87317c74c
+    head: 7b58f9698daba5b23b91c8d2671aacc428c4c90f
+    expected_findings: []
+    source: control for sha-abfc7eaf
+  - name: sha-071cd5a4
+    base: 3f622696058505f851ebfff14419dc6490638fbc
+    head: 071cd5a4554431976113049a2f0f76d4aec6008c
+    expected_findings: []
+    source: control for sha-028e5e0b
