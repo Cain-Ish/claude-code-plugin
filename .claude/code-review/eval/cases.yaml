@@ -51,6 +51,7 @@ cases:
     source: control for sha-87fd9863
 
   - name: sha-ef93a9b6
+    split: test
     base: a54c2bc5a9015ff16ff33e790d5fba371c7c4477
     head: ef93a9b6b960f19aed3b8af8b131d261f4c78937
     expected_findings:
@@ -111,6 +112,7 @@ cases:
         failure_scenario: "An entry's source reads \"https://docs.example.com/guide/setup.md, 2026-10-20\". Every read of its map file labels it \"not found word for word in docs.example.com/guide/setup.md; check it\"."
     source: N13; fixed in 066f96ad
   - name: sha-abfc7eaf
+    split: test
     base: 8c15e8a285fa543b1de6beee13aaac8d81656af8
     head: abfc7eaf0dc009ea608e1ba21f6ead94a8a84b6a
     expected_findings:
@@ -151,6 +153,7 @@ cases:
     expected_findings: []
     source: control for sha-939b297f
   - name: sha-3eec4f3d
+    split: test
     base: 834acadfd2486dfe18b4746f42d4bde3d961d9ef
     head: 3eec4f3df47f332acf8fb3954298e5728277e6f8
     expected_findings: []
@@ -161,6 +164,7 @@ cases:
     expected_findings: []
     source: control for sha-beb733ef
   - name: sha-7b58f969
+    split: test
     base: 04c04a025bc8a2015c6ec726729873e87317c74c
     head: 7b58f9698daba5b23b91c8d2671aacc428c4c90f
     expected_findings: []
@@ -172,6 +176,7 @@ cases:
     source: control for sha-028e5e0b
 
   - name: sha-c9c3fdcf
+    split: test
     base: 4bf0a3978d57858082d33b2adcea2ef26cd05305
     head: c9c3fdcf0233f2b016a1976fd4c437c84d915ca4
     expected_findings:
@@ -202,6 +207,7 @@ cases:
         failure_scenario: "Three failed dispatches disable auto-dispatch with the count at 3. The user deletes .maintainer-auto-disabled; the next dispatch fails once, the count becomes 4, and it is disabled again."
     source: fixed in 04d4101d
   - name: sha-69c1fe05
+    split: test
     base: 1a527f77c9dff7168d958f24249d4165eaf65eb2
     head: 69c1fe05dea13657ec057ad8f619062dc0906c9b
     expected_findings:
@@ -227,6 +233,7 @@ cases:
         failure_scenario: "A dream starts; step 0's TMPFILE=$(mktemp) is refused, and status.json stays \"pending\" for the whole run."
     source: fixed in 62b168b6
   - name: sha-eeadac66
+    split: test
     base: 2c074defd302cd8297ef8ed5003f020608d85c66
     head: eeadac66bd79cf25e0946a76b4d454cc7e4caf69
     expected_findings:
@@ -237,6 +244,7 @@ cases:
         failure_scenario: "A pre-0.33 projects.jsonl record \"webapp\" has no git_remote. After origin is added, /second-brain:setup in the same repo stops with a collision and asks for a new slug."
     source: fixed in 565fb454
   - name: sha-71df7491
+    split: test
     base: d2123f9002517c6b7986eff2322e41d13ebb1f47
     head: 71df749167c0e16bb2c618e12a7d0b2f08e24eb1
     expected_findings: []
@@ -262,12 +270,14 @@ cases:
     expected_findings: []
     source: control for sha-48378730
   - name: sha-eaf254b9
+    split: test
     base: 677ba94c168e8aead1058d8e294af205d25c9f1a
     head: eaf254b9807b6a3e3ec448461eb97c7d3db97741
     expected_findings: []
     source: control for sha-eeadac66
 
   - name: sha-c5ab1c73
+    split: test
     base: 4ff628d2d02557ac4cf33fd1e9b40337ee9654c8
     head: c5ab1c732c43e4ce9036c07c0036cd6650809c3e
     expected_findings:
@@ -298,6 +308,7 @@ cases:
         failure_scenario: "Session s-41 works on a payment refactor and spawns a search subagent. Draining sub-a7_*.txt replaces s-41's digest line with \"searched for config files\"."
     source: fixed in 0b04c5a7
   - name: sha-e2b4d8fe
+    split: test
     base: 50b07033a308750383ab70cc09a9bceac5fe4c75
     head: e2b4d8fecc782f2b89b6203ab8d2bd9b8f26b53b
     expected_findings:
@@ -308,11 +319,13 @@ cases:
         failure_scenario: "The CLI is logged out, so all 5 extractions in a run fail and each writes \"fail\". The drainer then writes \"ok\", and the next session shows no warning."
     source: fixed in 2c11fa34
   - name: pr-102
+    split: test
     base: 1d9d70accca235230b9ac20ae812eeb156026562
     head: a1f3d80642af03a5573b99f92bd78abe4c7481a8
     expected_findings: []
     source: control for sha-e2b4d8fe
   - name: sha-d75a6f17
+    split: test
     base: e47238c73c1d983d9ea4d1b2ae20baf30fc4fad2
     head: d75a6f17528e0a7d28ce464953cf717a928d6127
     expected_findings: []
