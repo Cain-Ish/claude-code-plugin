@@ -170,3 +170,99 @@ cases:
     head: 071cd5a4554431976113049a2f0f76d4aec6008c
     expected_findings: []
     source: control for sha-028e5e0b
+
+  - name: sha-c9c3fdcf
+    base: 4bf0a3978d57858082d33b2adcea2ef26cd05305
+    head: c9c3fdcf0233f2b016a1976fd4c437c84d915ca4
+    expected_findings:
+      - file: scripts/dream-accept.sh
+        line: 401
+        severity: important
+        summary: "dream-accept reads the dream's relations from staging/proposed-edges.json, but nothing writes that file: Stage B puts the resolved relations in report.edges, which the consolidate writer CLI prints to stdout only. The [ -s ] guard then skips with no log line, so every relation a dream resolves is dropped and the feature is dead."
+        failure_scenario: "A dream resolves \"auth-service depends-on token-cache\". The writer prints it in report.edges, accept finds no proposed-edges.json, skips silently, and graph/edges.jsonl never gets the edge."
+    source: fixed in b1cedaac
+  - name: sha-536554c3
+    base: 04d4101dc6ff408eff5926951d3372392a646b47
+    head: 536554c306f8b19e395c1edddcfa181aa0a02b26
+    expected_findings:
+      - file: skills/upgrade/SKILL.md
+        line: 62
+        severity: important
+        summary: "The 2.8.0 migration row runs migrate-to-2.8.0.sh from an absolute path into one machine's plugin cache, pinned to version 2.8.0, where every other row uses ${CLAUDE_PLUGIN_ROOT}. On any other machine or install the script is not found, so /second-brain:upgrade never converts the .maintainer-needed flags into .wiki-writes counters."
+        failure_scenario: "On a laptop whose plugin cache lives elsewhere, /second-brain:upgrade from 2.7.2 to 2.8.0 runs a script path that does not exist, and the project's .maintainer-needed flag is left as it was."
+    source: fixed in a01d2b76
+  - name: sha-048d055c
+    base: 41de37cb1cbec3d6fc8b4e49369ee9b9c4e8d178
+    head: 048d055cb96ad8e1f405fe00d0588cfa8629f08a
+    expected_findings:
+      - file: scripts/session-load.sh
+        line: 105
+        severity: important
+        summary: "When the fail count reaches SB_MAINTAINER_MAX_FAILS the auto-disable marker is created but the fail count is left at the maximum, so after someone deletes .maintainer-auto-disabled to re-arm auto-dispatch, the first new failure disables it again instead of the third."
+        failure_scenario: "Three failed dispatches disable auto-dispatch with the count at 3. The user deletes .maintainer-auto-disabled; the next dispatch fails once, the count becomes 4, and it is disabled again."
+    source: fixed in 04d4101d
+  - name: sha-69c1fe05
+    base: 1a527f77c9dff7168d958f24249d4165eaf65eb2
+    head: 69c1fe05dea13657ec057ad8f619062dc0906c9b
+    expected_findings:
+      - file: scripts/merge-project-update.sh
+        line: 56
+        severity: important
+        summary: "The new PROJECT_SLUG gate blanks any slug with a dot, and the slug is the project folder's basename, so projects in folders such as my.app silently lose the wiki-writes counter, the session-count reset and the project facet, which worked before this change."
+        failure_scenario: "In a project folder named socket.io, wiki writes no longer bump .wiki-writes, so the maintainer is never auto-dispatched for that project."
+      - file: mcp/src/tools/knowledge-neighbors.ts
+        line: 49
+        severity: important
+        summary: "The project-anchor fallback fires whenever the filtered result is empty, not only when the slug is no graph node at all, so a real node whose edges are filtered out (by direction or edge_types) gets the anchor entity's edges returned under its own name."
+        failure_scenario: "project-registry.jsonl maps acme-api to the anchor acme-platform, and acme-api has only outbound edges. A query with direction \"in\" returns acme-platform's inbound edges for acme-api."
+    source: fixed in 2e0f6d74
+  - name: sha-48378730
+    base: d27b12e6aca2d19e40450253b3401e5d2d2f75b5
+    head: 4837873025ec1699a397e80f68689f8658dde58d
+    expected_findings:
+      - file: agents/dream-runner.md
+        line: 16
+        severity: important
+        summary: "The agent's tools narrow from Bash to an allowlist that has no mktemp, while its own steps run TMPFILE=$(mktemp) before every status.json update, so those calls are refused and the dream's status is never updated."
+        failure_scenario: "A dream starts; step 0's TMPFILE=$(mktemp) is refused, and status.json stays \"pending\" for the whole run."
+    source: fixed in 62b168b6
+  - name: sha-eeadac66
+    base: 2c074defd302cd8297ef8ed5003f020608d85c66
+    head: eeadac66bd79cf25e0946a76b4d454cc7e4caf69
+    expected_findings:
+      - file: scripts/lib.sh
+        line: 453
+        severity: important
+        summary: "sb_project_identity compares remotes whenever either side has one, so a record written before git_remote was stored, set up again in the same repo once a remote is detectable, is classed as a collision, and setup stops saying a different repo owns the slug."
+        failure_scenario: "A pre-0.33 projects.jsonl record \"webapp\" has no git_remote. After origin is added, /second-brain:setup in the same repo stops with a collision and asks for a new slug."
+    source: fixed in 565fb454
+  - name: sha-71df7491
+    base: d2123f9002517c6b7986eff2322e41d13ebb1f47
+    head: 71df749167c0e16bb2c618e12a7d0b2f08e24eb1
+    expected_findings: []
+    source: control for sha-c9c3fdcf
+  - name: sha-ce258776
+    base: 46f48d789795f352102b017567675a7c14e0addc
+    head: ce2587766454a3fe535d4704f54e450d73abdf71
+    expected_findings: []
+    source: control for sha-536554c3
+  - name: sha-03438455
+    base: 3a216155617f284128ea09b923cb749989945dfe
+    head: 03438455ae36b9f60fd6bdd23b0bc40f26846c26
+    expected_findings: []
+    source: control for sha-048d055c
+  - name: sha-a3556ccf
+    base: 0fb9469c6a416a4c4cf9918b9b6cb6c874988739
+    head: a3556ccfe6086198e47877bb4cb3f16c1b9380b8
+    expected_findings: []
+    source: control for sha-69c1fe05
+  - name: sha-7315c05e
+    base: 965e9a21f811eade8b8f05e6c94bfc77d0a94ce9
+    head: 7315c05e698f3ae0cfe4973858cb74bbce4e3727
+    expected_findings: []
+    source: control for sha-48378730
+  - name: sha-eaf254b9
+    base: 677ba94c168e8aead1058d8e294af205d25c9f1a
+    head: eaf254b9807b6a3e3ec448461eb97c7d3db97741
+    expected_findings: []
+    source: control for sha-eeadac66
