@@ -266,3 +266,54 @@ cases:
     head: eaf254b9807b6a3e3ec448461eb97c7d3db97741
     expected_findings: []
     source: control for sha-eeadac66
+
+  - name: sha-c5ab1c73
+    base: 4ff628d2d02557ac4cf33fd1e9b40337ee9654c8
+    head: c5ab1c732c43e4ce9036c07c0036cd6650809c3e
+    expected_findings:
+      - file: scripts/brain-os-run.sh
+        line: 44
+        severity: important
+        summary: "Retention pruning moves from the drainer into the new engine, and the comment beside it says it is deliberately ungated, but the engine exits at the brain_os / SB_BRAIN_OS check before reaching it. With brain_os false, sb-prune-archives.sh never runs, so expired backups and orphaned cache entries pile up; the drainer ran it ungated before this change."
+        failure_scenario: "A user sets brain_os to false in config.json. *.bak files past retention.bak_ttl_days are never pruned again, and the backups grow without bound."
+    source: fixed in 4bf0a397
+  - name: sha-105e943e
+    base: ca425d6089ea1e4961cc32110a58cc804f4b3712
+    head: 105e943ee16037958bca8cba504feae3be3caa50
+    expected_findings:
+      - file: mcp/src/model-resolve.ts
+        line: 25
+        severity: important
+        summary: "The TS resolver clamps SB_MODEL_CACHE_TTL=0 up to the 7-day default, while the bash resolver in scripts/lib.sh takes 0 to mean every cached blocked verdict is expired, so with the cache disabled the MCP side keeps skipping a model blocked days ago and the two resolvers disagree about availability."
+        failure_scenario: "A model was blocked 3 days ago and the user sets SB_MODEL_CACHE_TTL=0 to retry it. Bash re-admits it, but persona_think keeps resolving past it."
+    source: fixed in f146efda
+  - name: sha-846e71d0
+    base: de87c29223ed35ba4c16640ea2c3819e2499ddd9
+    head: 846e71d0ed6b30283840118340a3d4af8f0d31fc
+    expected_findings:
+      - file: scripts/lib.sh
+        line: 2092
+        severity: important
+        summary: "The digest entry is keyed by the archive's session_id, and sb_append_session_digest drops earlier records with that id. Subagent archives (sub-*.txt) carry the parent session's session_id, so draining one replaces the session's real goal and outcome with the subagent's; archives with no session_id all collapse onto one \"unknown\" entry."
+        failure_scenario: "Session s-41 works on a payment refactor and spawns a search subagent. Draining sub-a7_*.txt replaces s-41's digest line with \"searched for config files\"."
+    source: fixed in 0b04c5a7
+  - name: sha-e2b4d8fe
+    base: 50b07033a308750383ab70cc09a9bceac5fe4c75
+    head: e2b4d8fecc782f2b89b6203ab8d2bd9b8f26b53b
+    expected_findings:
+      - file: scripts/extract-drain.sh
+        line: 65
+        severity: important
+        summary: "The drainer always ends by writing extractor health \"ok\", so when every extraction in a run failed it overwrites the fail marker the extractor wrote, and the SessionStart health banner never warns that extraction is broken."
+        failure_scenario: "The CLI is logged out, so all 5 extractions in a run fail and each writes \"fail\". The drainer then writes \"ok\", and the next session shows no warning."
+    source: fixed in 2c11fa34
+  - name: pr-102
+    base: 1d9d70accca235230b9ac20ae812eeb156026562
+    head: a1f3d80642af03a5573b99f92bd78abe4c7481a8
+    expected_findings: []
+    source: control for sha-e2b4d8fe
+  - name: sha-d75a6f17
+    base: e47238c73c1d983d9ea4d1b2ae20baf30fc4fad2
+    head: d75a6f17528e0a7d28ce464953cf717a928d6127
+    expected_findings: []
+    source: control for sha-105e943e
