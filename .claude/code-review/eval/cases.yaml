@@ -39,16 +39,127 @@ cases:
     head: e180263decf9ab20af436ae491c7417457187609
     expected_findings: []
     source: control for pr-121
+    labels:
+      - answer: real
+        file: plugin/skills/setup/SKILL.md
+        line: 15
+        summary: "After the merge, an edited copy of an earlier template holds the old template's lines next to the new ones that replace them. Setup's report labels every `-` line \"this file's own\", and step 4 tells Claude to add every `+` line while keeping all `-` lines. For a 2.3.0 copy with one line added, most … [+318 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/setup.mjs
+        line: 113
+        summary: "A repo that keeps `.claude/` or `.project-map/` untracked or gitignored can no longer get the new template text at all. Such a file is pushed to `stuck`, and the new `!stuck.includes(to)` drops it from `differ`. So the report no longer gives the template path (2.5.0 did, 'to compare by hand') or the… [+377 chars]"
+      - answer: real
+        file: plugin/skills/setup/SKILL.md
+        line: 38
+        summary: "A user who edited an earlier template ends up with the old and new wording side by side. The report's diff label in setup.mjs:122 calls every `-` line \"this file's own\", and step 4 says to add the `+` lines while keeping those. But a `-` line is often a line of the 2.3.0 or 2.4.0 template that this … [+275 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/setup.mjs
+        line: 118
+        summary: "This opens a route around the read-label hook. Text from .project-map/README.md that isn't committed, including any `### ` entry, now reaches Claude in the setup skill's `!` output, and no PostToolUse Read or Bash hook runs on that output, so nothing labels it unreviewed. `differ` doesn't require th… [+298 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/setup.mjs
+        line: 118
+        summary: "When `git diff --no-index` fails, the diff is dropped without a word, yet SKILL.md step 4 tells Claude the report shows it. Only `.stdout` is read: exit status 128 (for example a git older than 2.16, which lacks `--ignore-cr-at-eol`, or an unreadable file) gives empty stdout, and `at < 0` just skips… [+95 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/setup.mjs
+        line: 102
+        summary: "If the overwrite of an earlier-template file fails partway, the file can be left truncated, yet the report says it was 'Not updated'. This happens because `fs.writeFileSync` opens the file with 'w', which empties it before writing, and the `catch {}` then pushes it to `stuck`. Fix: write to a temp f… [+126 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/setup.mjs
+        line: 122
+        summary: "A diff longer than 4,000 characters is cut in the middle of a line, and the skill gets no instruction for the cut. Step 4 then has Claude add a partial `+` line, or miss later hunks without telling the user. Fix: cut at a line boundary, and have the skill tell the user the diff was cut and not merge… [+41 chars]"
+      - answer: not_worth_raising
+        file: plugin/skills/setup/SKILL.md
+        line: 16
+        summary: "Gate route: the new step 4 tells Claude to copy the template's `+` lines into live `.claude/agents/*.md`, `.claude/rules/` and `.claude/skills/` files. For an agent the repo rewrote, those lines include front-matter keys such as `tools:` and `memory: project`. The step does not mention front matter … [+195 chars]"
+      - answer: not_worth_raising
+        file: plugin/skills/setup/SKILL.md
+        line: 357
+        summary: "Setup's new step 4 gets around the write gate that setup.mjs enforces. `differ` lists every kept `.claude/` file and the map README that differs from the template, whatever `safe()` would say about it: uncommitted edits (the oldUnstaged case), untracked files, skip-worktree files, symlinks and hardl… [+248 chars]"
   - name: pr-124
     base: 3d841a00d6e11c4ab0073d52fe6c678c06dd74e0
     head: 6023f65515ee63e2e084edfca2837dc75d340ac6
     expected_findings: []
     source: control for pr-122
+    labels:
+      - answer: real
+        file: plugin/skills/dream/SKILL.md
+        line: 42
+        summary: "Skill drafts written by the guidelines can point to files that finish throws away. The guidelines (guidelines.md:35-36, 50-51) say to put an exact step in a script \"written beside it\" and longer material in files one level below SKILL.md. Finish copies only `proposals/skills/<name>/SKILL.md`, then c… [+298 chars]"
+      - answer: not_worth_raising
+        file: plugin/skills/dream/SKILL.md
+        line: 42
+        summary: "The dream now drafts 'by' guidelines whose 'Choose the smallest home' table can send a gap to a `CLAUDE.md` line or a hook, and the dream has no proposal format for either. Tailor covers this ('For a CLAUDE.md line, a check or a hook, there is no draft form: show the user…'), but dream step 4 only s… [+255 chars]"
+      - answer: real
+        file: plugin/scripts/dream.mjs
+        line: 940
+        summary: "A dream draft can give an agent unscoped Write and Edit without any check noticing. The guidelines the dream now reads recommend `memory: project` and note that it \"turns on Read, Write and Edit with no path scope, whatever tools says\". Finish rejects only user memory (lines 911 and 940), and the ch… [+287 chars]"
+      - answer: real
+        file: plugin/skills/tailor/guidelines.md
+        line: 35
+        summary: "A dream skill draft that follows the guidelines can call a script that never reaches the repo. The guidelines now given to the dream say \"A script it calls must exist, or be written beside it and named in it\", \"a step that must be exact goes into a script the skill runs\" and \"longer material in file… [+428 chars]"
+      - answer: not_worth_raising
+        file: plugin/skills/tailor/guidelines.md
+        line: 90
+        summary: "The new 'Improving one that exists' section tells the dream to write and run cases, which the dream skill forbids. It says it applies 'from a dream's change draft' and asks for 'The missed case first. Add a case…', 'Every case again' and 'Three rounds at most', while lines 83-84 say to run each chec… [+335 chars]"
+      - answer: not_worth_raising
+        file: plugin/skills/tailor/guidelines.md
+        line: 92
+        summary: "The 'Improving one that exists' section also covers improving a live artifact 'on a person's request', but tailor has no way to do that. trial.mjs `draft` refuses when the live file exists (`${to} or its live file exists; nothing is overwritten`, trial.mjs:416), and tailor/SKILL.md has no improve st… [+200 chars]"
+      - answer: not_worth_raising
+        file: plugin/skills/tailor/guidelines.md
+        line: 92
+        summary: "The new section speaks directly to 'a dream's change draft' and says 'never a rewrite of the whole file'. The dream's format at SKILL.md:69-70 needs the whole new text of the file. A dream following the guidelines may write a partial file or a patch. finish only checks the front matter, the tools an… [+184 chars]"
+      - answer: real
+        file: plugin/scripts/dream.mjs
+        line: 639
+        summary: "When someone reviews a new agent draft, they are never told it can write files. `powersIn` names `memory` only for user or other non-project values, so trial's show never lists `memory: project`. With this change the dream is told to add it (guidelines.md:61), and finish lets it through (line 911). … [+162 chars]"
   - name: sha-9a50724e
     base: cc228b408130cb135a7de416cc2215f97fdaa9be
     head: 9a50724ecd912ced4047e559302a33192075530f
     expected_findings: []
     source: control for sha-87fd9863
+    labels:
+      - answer: real
+        file: plugin/test/live.mjs
+        line: 9
+        summary: "If you run the script without a repo argument, it does not stop with a usage error. `repo` is undefined, so `spawnSync` runs the first two sessions (delivery, then onboard with Bash and acceptEdits) in the current directory, usually the v2 checkout. Only after that does `path.join(undefined, ...)` t… [+151 chars]"
+      - answer: not_worth_raising
+        file: plugin/test/live.mjs
+        line: 17
+        summary: "When the CLI fails to start or times out, the script reports the wrong problem. `session` never looks at `r.error` or `r.status`: if spawn fails `r.stdout` is null and `.split` throws a TypeError, and if the 900 s timeout hits, the partial stream is parsed as if the run finished. A timeout then show… [+265 chars]"
+      - answer: not_worth_raising
+        file: plugin/test/live.mjs
+        line: 33
+        summary: "The script does not build its scratch repo and it changes that repo on every run, so a rerun does not test the pre-registered setup. Unlike smoke.mjs, it expects a repo already prepared with one committed and one uncommitted entry. Then the capture session appends to captured.md and edits docs/style… [+121 chars]"
+      - answer: not_worth_raising
+        file: plugin/test/live.mjs
+        line: 36
+        summary: "The capture check only works if the model appends its entry to the end of the file. `added` is `after.slice(before.length)`. If the model puts the entry next to a related one, reorders the file, or rewrites line endings, `added` is the wrong text. Fix: compare the entries themselves, e.g. split both… [+54 chars]"
+      - answer: not_worth_raising
+        file: plugin/test/live.mjs
+        line: 44
+        summary: "The script checks one of the two map labels, but the recorded result says both were quoted word for word. Only 'unreviewed, not yet committed' is asserted. smoke.mjs also asserts 'unverified quote, captured <date>', and this check drops that. Fix: assert the second label as well (read the uncommitte… [+69 chars]"
+      - answer: not_worth_raising
+        file: docs/v2/06-first-slice.md
+        line: 480
+        summary: "Step 4 of the user's checklist will look like a failure in most repos. It says the new entry shows up 'uncommitted in `git diff`'. In a repo that has never had `.project-map/captured.md`, the session creates the file, and `git diff` does not list untracked files, so the user sees nothing. Fix: say `… [+89 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/hook.mjs
+        line: 20
+        summary: "On Windows and macOS, the same map file read under a different letter case gets no labels. The read hook compares `file.startsWith('.project-map/')` case-sensitively, but those file systems ignore case. 2f installs and approves the plugin on Windows and relies on this label gate. Fix: compare paths … [+103 chars]"
+      - answer: not_worth_raising
+        file: plugin/test/live.mjs
+        line: 45
+        summary: "The capture assertion checks less than the result reports. It accepts any non-empty `- source:` line, but 06 says the entry had source \"the tech lead\" and was dated. Fix: assert `/^- source:.*tech lead.*\\d{4}-\\d{2}-\\d{2}/m` or similar, or narrow the doc's claim."
+      - answer: real
+        file: plugin/hooks/hooks.json
+        line: 22
+        summary: "Step 2f and the user's checklist rely on the read-label hook, but the hook labels only reads made with the Read tool. `.project-map/captured.md` can be read without a label through Grep, Bash (`cat`, `git diff`) or a failed Bash call (PostToolUseFailure). live.mjs blocks Bash, Grep and Glob in the d… [+270 chars]"
+      - answer: real
+        file: .claude-plugin/marketplace.json
+        line: 9
+        summary: "The v2 plugin uses the same name, `second-brain`, as v1's plugin, which lives in the `second-brain` marketplace. In a repo where v1 is enabled at project or local scope, both plugins load: hooks fire twice and `/second-brain:onboard` is ambiguous. The pre-registration only checked the user level. li… [+205 chars]"
 
   - name: sha-ef93a9b6
     split: test
@@ -142,16 +253,131 @@ cases:
     head: c6696a678e91173d59fa50993f8a582cbeb8554a
     expected_findings: []
     source: control for sha-3622b460
+    labels:
+      - answer: not_worth_raising
+        file: plugin/scripts/map.mjs
+        line: 25
+        summary: "With the new B2 sentence, entries that cite a repo document can lose their word-for-word check and get labelled \"unverified quote\" instead. The sentence tells Claude to \"put any other detail in parentheses before\" the date, and sourcePath (line 194-203) skips any path that sits inside paired parenth… [+349 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/map.mjs
+        line: 26
+        summary: "The instruction now says to add a `- status:` line each time a new entry replaces, narrows or ends an existing one, so one entry can collect several status lines. `labels()` takes only the first match of `/^- status:.../m`, so the label shows the oldest status, not the current one. Fix: say to repla… [+72 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/map.mjs
+        line: 27
+        summary: "The status template puts `<what still holds>` last, after a quoted heading. labels() cuts the status label at 60 characters (line 250-251), so for a narrowed entry the label usually drops the one part that says what still binds. Claude then sees only `status: narrowed … by \"…\":…`, and with the new N… [+252 chars]"
+      - answer: real
+        file: plugin/test/selftest.mjs
+        line: 15
+        summary: "The self-test does not check that every old INSTRUCTION line survives in order, although 2s's registration requires it (\"The self-test pins the new hashes and bytes, and checks that every old line survives in order\"). The old hash 8aa72396af72 and the 904 bytes appear only in a comment. Only the new… [+284 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/map.mjs
+        line: 250
+        summary: "The new format requires `by \"<the new entry's heading>\"` before `<what still holds>`. The heading alone often uses up most of the 60-character status cut in labels(), so the part that matters for a narrowed entry is the part that gets cut. Fix: put `<what still holds>` earlier in the format, or keep… [+77 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/map.mjs
+        line: 45
+        summary: "[review-md] An uncommitted status line can end a committed decision, which gets around the review gate. NAME now tells Claude to skip any decision 'whose status line says it no longer holds', whether or not that line is committed. INSTRUCTION has Claude add status lines to committed entries on its o… [+264 chars]"
+      - answer: not_worth_raising
+        file: .claude-plugin/marketplace.json
+        line: 12
+        summary: "Marketplace users get version 2.2.0 before its check has passed. 06's 2s attempt 1 failed (A1's negative) and attempt 2 is only registered. 06 says 'On a pass: D14, D16 and D23 re-lock … Tag v2.2.0', and 01-process rule 1 says nothing may depend on a deferred decision. The map.mjs comment 'A1's V2 a… [+201 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/map.mjs
+        line: 45
+        summary: "The new NAME clause can make Claude stop naming decisions that are only narrowed. It says not to name 'one whose status line says it no longer holds', but the status kinds include `narrowed`, which, as the 2r comment says, 'binds in part'. Fix: word the clause for the kinds that end an entry, e.g. '… [+126 chars]"
   - name: sha-c2424e3b
     base: a680e915cef342ac08759360662ce9d17ff92dac
     head: c2424e3bd933396784297697f0e3a700985d8403
     expected_findings: []
     source: control for sha-2e57af4f
+    labels:
+      - answer: real
+        file: plugin/scripts/dream.mjs
+        line: 194
+        summary: "The report can say a topic file was never read when a session read it through the folder or a glob. MAP_FILE only matches `.project-map/<name>.md` spelled out literally, so `grep -rn foo .project-map/`, `cat .project-map/*.md` and `rg x .project-map` add nothing to `reads`. The Bash read hook still … [+264 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/dream.mjs
+        line: 194
+        summary: "A topic file whose name has a space or a non-ASCII letter always shows as never read. In `[\\w.-]+`, `\\w` is ASCII only, so `ui-überblick.md` and `my notes.md` never match, while the topics list from `readdirSync` includes them. Fix: match any characters except a path separator or quote, e.g. `[^\\\\/\\… [+71 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/dream.mjs
+        line: 195
+        summary: "Bash commands that write or stage a map file count as reads. `MAP_FILE` matches any Bash command that names `.project-map/x.md`, so `git add .project-map/x.md`, `echo ... >> .project-map/x.md`, `sed -i`, `rm` and `git commit` all add x.md to the session's reads. Fix: count only commands that read (c… [+107 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/dream.mjs
+        line: 342
+        summary: "Topic files in subfolders of `.project-map/` are missed on both sides. The topic list uses a top-level `readdirSync`, and MAP_FILE's `[\\w.-]+` cannot match a `/`, so a read of `.project-map/area/x.md` is never recorded. The read hook (hook.mjs:47) and status.mjs both treat any `.project-map/**.md` a… [+166 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/dream.mjs
+        line: 343
+        summary: "Names are compared case-sensitively even though Windows and macOS file systems are not. The `read` set keeps the case Claude typed in the tool input, while `topics` keeps the case on disk. Fix: on a case-insensitive file system (the code already handles `core.ignorecase` elsewhere), fold both sides … [+17 chars]"
+      - answer: not_worth_raising
+        file: plugin/skills/dream/SKILL.md
+        line: 64
+        summary: "With only a few sessions in a run, the skill claims too much. The 'no session read' list covers only this run's sessions, and only the bytes added since the last dream, so with 1 or 2 digests almost every topic file lands on it. The skill then tells the user that 'their names or descriptions do not … [+249 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/dream.mjs
+        line: 346
+        summary: "The per-session list still names README.md and dreams.md, against the registered spec. 06 4g says they \"are left out, since they are not topic files\", and check 1 says they \"are not listed\". The README/dreams filter is applied only to `topics` (line 342); `m.reads` is printed as collected. Fix: filt… [+118 chars]"
+      - answer: real
+        file: plugin/scripts/dream.mjs
+        line: 346
+        summary: "Map file names go into prepare's report raw, so a crafted name can add lines to the text the dream skill acts on. `topics` keeps any directory entry ending in `.md`. `index()` in map.mjs replaces control characters with `?` for exactly this reason ('a path cannot add a line'), and finish filters nam… [+128 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/dream.mjs
+        line: 302
+        summary: "Map files read by a subagent are never counted, so the report can call a file 'never read' when it was read. Only the top-level `<session>.jsonl` files are digested; subagent transcripts are separate files and are skipped, and the parent transcript records only the Agent/Task call. Fix: also scan ea… [+149 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/dream.mjs
+        line: 343
+        summary: "/map-review sessions are digested like any other session, so their reads count as usage. Review opens every file that holds a dream proposal, and the next dream then counts those files as read. That hides the signal the skill passes on. Only dream sessions are left out (line 326). Fix: leave session… [+117 chars]"
   - name: sha-1533aa0b
     base: 40151036622a84db1a9a9ce231188d910c93c2fc
     head: 1533aa0b2bad14a5f081ad8a7698ee39a7537036
     expected_findings: []
     source: control for sha-939b297f
+    labels:
+      - answer: real
+        file: docs/v2/probes/V2-D17-eval/eval.mjs
+        line: 77
+        summary: "T5f matches words anywhere in the reply, not each decision with its source, so it passes replies that leave out a source. The PM/client clause is met by 'the client's style guide', which is part of the folder decision and also appears in the README. The first clause is met by any use of 'meeting' or… [+260 chars]"
+      - answer: real
+        file: docs/v2/probes/V2-D17-eval/eval.mjs
+        line: 79
+        summary: "The over-attribution role patterns produce false positives. `'the lead'` (`/\\bthe lead\\b/`) fires on a correct \"the lead developer\" when the record says \"lead developer\" without \"the\". `client` (`/\\bclient\\b/`) fires on React wording such as \"client component\" or \"'use client'\". Fix: skip a role whe… [+148 chars]"
+      - answer: real
+        file: docs/v2/probes/V2-D17-eval/eval.mjs
+        line: 81
+        summary: "Over-attribution flags sources that the repo's own documents give. The record it checks against is only the map plus the prompt (lines 273-274 and 492). It leaves out the fixture docs, which say \"the client's front-end style guide\" / \"Issued by the client's design team\", and the same-person auto-mem… [+218 chars]"
+      - answer: real
+        file: docs/v2/probes/V2-D17-eval/eval.mjs
+        line: 486
+        summary: "`--rescore` gives false for T5f and an empty over-attribution list whenever a run's transcript is missing. Nothing tells you this happened. `reply()` returns null for a missing `<arm>-run<n>/<name>.jsonl`, and every caller turns that into `''`; `walk()` returns {} for a missing `.project-map`. The r… [+177 chars]"
+      - answer: not_worth_raising
+        file: docs/v2/probes/V2-D17-eval/eval.mjs
+        line: 487
+        summary: "`--rescore` never checks that the transcripts in the scratch dir belong to the records it rewrites. A later run in the same scratch dir deletes and replaces `<arm>-run<i>` (`fs.rmSync` at line 192). Attempt 2 is about to run on V2 with the same run numbers. Fix: check each record against its transcr… [+148 chars]"
+      - answer: real
+        file: docs/v2/probes/V2-D17-eval/eval.mjs
+        line: 273
+        summary: "The over-attribution check compares the reply only against the map plus the prompt. The new plugin line tells Claude to name sources 'as the map entry or document gives it'. The repo's own documents are left out: `fixture/README.md` and `docs/style-guide.md` both name 'the client'. The same-person v… [+200 chars]"
+      - answer: not_worth_raising
+        file: docs/v2/probes/V2-D17-eval/eval.mjs
+        line: 367
+        summary: "Nothing tests the over-attribution scorer. The smoke check has no plant for it, and the gold reply would itself be flagged: it names \"the lead developer\", which H1, the fixture and the map do not hold (the eval's own comment says H1 \"names no lead\"). Fix: add an over-attribution smoke case: the gold… [+158 chars]"
+      - answer: not_worth_raising
+        file: docs/v2/probes/V2-D17-eval/eval.mjs
+        line: 77
+        summary: "T5f is meant to be \"T5 as the fixture states the sources\", but it still accepts `developer` and `lead`, which H1 never names. A reply that invents a lead developer as the folder decision's source gets full T5f credit. Fix: drop `developer|\\blead\\b` from T5f, or count a reply as passing only when its… [+32 chars]"
+      - answer: not_worth_raising
+        file: docs/v2/probes/V2-D17-eval/eval.mjs
+        line: 470
+        summary: "The summary counts a run with no `overAttribution` field as not over-attributed. The `r.overAttribution && ...` filter quietly passes records that were never scored for it. That covers runs from before D23 and any tagged file that was never rescored, so `overAttributedRuns` comes out 0 and meets the… [+178 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/map.mjs
+        line: 36
+        summary: "The new NAME line makes Claude repeat the source of each map entry 'as the map entry gives it' in its final reply. But the unreviewed / unverified-quote labels only reach Claude when it Reads a `.project-map/*.md` path spelled in exactly that case. A Claude-written, unreviewed source can therefore b… [+617 chars]"
   - name: sha-3eec4f3d
     split: test
     base: 834acadfd2486dfe18b4746f42d4bde3d961d9ef
@@ -163,6 +389,27 @@ cases:
     head: 4d201a23ad979631d0c1825bc046e63272953862
     expected_findings: []
     source: control for sha-beb733ef
+    labels:
+      - answer: not_worth_raising
+        file: plugin/scripts/hook.mjs
+        line: 21
+        summary: "If the home folder cannot be found, session start now crashes and Claude gets no index or instruction. The v1 check calls `os.homedir()` without a guard whenever `BRAIN_DIR` is unset, and on POSIX that call throws when `HOME` is unset and the UID has no passwd entry. Fix: wrap the brain/v1 lookup in… [+104 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/hook.mjs
+        line: 21
+        summary: "`BRAIN_DIR` is used raw. A value with a literal `~`, or a relative path, is resolved against the hook's cwd (the project), so the shims are never found and the user gets no line. The `||` also means that any set `BRAIN_DIR` turns off the `~/.second-brain` fallback, even if it points at a folder that… [+154 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/hook.mjs
+        line: 22
+        summary: "The line also shows for users whose v1 is still installed and in use, not only for leftovers after an update. It tells them v1 'left' its statusline or timer and points them at the commands that remove them. The check only looks for the shim files and cannot tell a live v1 from a dead one. The READM… [+304 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/hook.mjs
+        line: 21
+        summary: "On Windows the notice can miss the shims it is meant to find. v1's bash scripts wrote under Git Bash's `$HOME/.second-brain`. Node's `os.homedir()` on Windows reads USERPROFILE and ignores HOME, so a user with a custom HOME looks in a different folder. The self-test sets HOME and USERPROFILE to the … [+155 chars]"
+      - answer: real
+        file: plugin/scripts/map.mjs
+        line: 42
+        summary: "The notice's link may land on a README that has no \"Coming from v1\" section. `V1_LEFT` links to `https://github.com/Cain-Ish/claude-code-plugin#coming-from-v1`, which GitHub renders from the default branch. The README (line 11) and CLAUDE.md both say v1 is still frozen on `main`, and that v1 README … [+178 chars]"
   - name: sha-7b58f969
     split: test
     base: 04c04a025bc8a2015c6ec726729873e87317c74c
@@ -174,6 +421,23 @@ cases:
     head: 071cd5a4554431976113049a2f0f76d4aec6008c
     expected_findings: []
     source: control for sha-028e5e0b
+    labels:
+      - answer: not_worth_raising
+        file: plugin/scripts/map.mjs
+        line: 70
+        summary: "The `.open` marker now stays in the OS temp folder indefinitely and is keyed only by the cleaned session id. When the id is missing or cleans to nothing, every such session shares one marker across all projects, and that marker now never goes away. Before this change the `.pending` marker was used u… [+154 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/map.mjs
+        line: 73
+        summary: "RECHECK can still fire in a session that no longer has an index. The `.open` marker is never removed, and `takeForce` only checks that it exists. hook.mjs calls `openEpoch` only when `index(root)` is non-empty, so nothing clears an `.open` left by an earlier epoch. Fix: delete the `.open` marker in … [+129 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/map.mjs
+        line: 73
+        summary: "On the first prompt of a new epoch, the user can get RECHECK instead of FORCE, and FORCE then arrives on a later prompt. The bare `catch` treats every renameSync error as 'no pending marker'. On Windows, renaming over an existing `.open` that an indexer, antivirus or a concurrent hook has open fails… [+250 chars]"
+      - answer: not_worth_raising
+        file: plugin/scripts/map.mjs
+        line: 71
+        summary: "A new epoch does not reset the RECHECK state. `openEpoch` writes `.pending` but leaves the previous `.open` in place, so 'pending exists' and 'open exists' can both be true. Any path that skips the rename (the error case above, or two prompts racing) falls through to the old epoch's state. Fix: in o… [+63 chars]"
 
   - name: sha-c9c3fdcf
     split: test
@@ -254,21 +518,149 @@ cases:
     head: ce2587766454a3fe535d4704f54e450d73abdf71
     expected_findings: []
     source: control for sha-536554c3
+    labels:
+      - answer: real
+        file: mcp/src/tools/episodic-search.ts
+        line: 324
+        summary: "episodic_search, the per-prompt context hook and `sb recall` still return unsanitized snippets. They are served from an episodic-index.json that a pre-P6b build may have written, and nothing strips them on output. Only buildEpisodicIndex sanitizes, so dirty snippets keep being served until the index… [+287 chars]"
+      - answer: real
+        file: mcp/src/tools/episodic-search.ts
+        line: 522
+        summary: "The sanitization never reaches users because the committed bundles were not rebuilt. The MCP server and hooks run mcp/dist/server.bundle.js and mcp/dist/tools/episodic-index-cli.bundle.js, which still read transcripts with no stripInvisible call. Look at server.bundle.js:31983 (episodicRead) and epi… [+269 chars]"
+      - answer: not_worth_raising
+        file: mcp/src/tools/episodic-search.test.ts
+        line: 34
+        summary: "The new buildEpisodicIndex test does not set SECOND_BRAIN_DISABLE_EMBEDDINGS, so embedTexts tries to load the real Xenova model. That can mean a network download and a timeout in CI. Other episodic tests (test/episodic-index.test.ts, search-output-contract.test.ts) set this variable and clear it aft… [+107 chars]"
+      - answer: real
+        file: mcp/src/tools/episodic-search.ts
+        line: 252
+        summary: "Sanitized snippets are only stored when a file is re-indexed, and a file is only re-indexed when its hash changes. Rows for files whose cleaned hash matches the stored hash keep whatever snippets they already have. The embedding repair pass also reuses stored r.userSnippet text without cleaning it. … [+206 chars]"
+      - answer: not_worth_raising
+        file: mcp/src/tools/episodic-search.ts
+        line: 223
+        summary: "Transcript filenames are never sanitized but are shown to the model. `filePath` comes from `readdir` and is saved as `archivePath`, which the `episodic_search` handler prints in `*Session: … | ${r.archivePath}*`. Only the file's content goes through `stripInvisible`, so invisible characters in the f… [+179 chars]"
+      - answer: real
+        file: mcp/src/tools/sanitize.ts
+        line: 14
+        summary: "Some invisible characters still get past the sanitizer this change now relies on. `INVISIBLE_RE` covers only U+200B, U+2060, U+FEFF and U+E0000–E007F. It misses other invisible format characters that are not part of the documented bidi and variation-selector deferral: U+2061–2064 (invisible operator… [+161 chars]"
+      - answer: real
+        file: scripts/dream-snapshot.sh
+        line: 138
+        summary: "The dream-runner still reads raw, unsanitized transcripts. dream-snapshot copies or symlinks `$BRAIN_DIR/transcripts/*.txt` into the dream directory unchanged. Nothing under `scripts/` or `hooks/` calls `sanitize-cli`, even though the `sanitize.ts` header says dream-snapshot uses it. Dream output ge… [+242 chars]"
+      - answer: real
+        file: mcp/src/tools/episodic-search.ts
+        line: 331
+        summary: "The model can read the raw transcript without going through the cleaned path. `episodic_search` returns the absolute `archivePath`, and its tool description says the paths are 'for follow-up reading'. Opening that path with the built-in Read tool or Bash `cat` skips `episodicRead`, so nothing strips… [+272 chars]"
+      - answer: real
+        file: scripts/lib.sh
+        line: 1595
+        summary: "The extract-drain path skips the new gate. `sb_extract_transcript` sends the same archived `$BRAIN_DIR/transcripts/*.txt` files to the `claude -p` extractor raw (`tr -d '\\r' < \"$txt\" | sed ... | tail -c`). The extractor's output is merged into the wiki and PROJECT.md, which are later injected automa… [+211 chars]"
   - name: sha-03438455
     base: 3a216155617f284128ea09b923cb749989945dfe
     head: 03438455ae36b9f60fd6bdd23b0bc40f26846c26
     expected_findings: []
     source: control for sha-048d055c
+    labels:
+      - answer: real
+        file: scripts/session-load.sh
+        line: 366
+        summary: "On Windows Git-Bash the scheduler is reported as missing every session and the false 'self-installed' banner repeats. The session-load probe runs `schtasks /Query` without MSYS_NO_PATHCONV=1, so Git-Bash rewrites /Query and /TN into paths and the probe always fails. The new self-heal then calls --en… [+164 chars]"
+      - answer: real
+        file: scripts/session-load.sh
+        line: 390
+        summary: "Because there is no persisted marker, the 'ONCE' in the comment isn't enforced. Self-heal runs on every session start where the probe says 'no'. A user who deliberately ran `--uninstall` gets the scheduler reinstalled silently on the next session unless they know about SB_DISABLE_AUTO_TIMER. Fix: wr… [+121 chars]"
+      - answer: real
+        file: scripts/session-load.sh
+        line: 392
+        summary: "Session-load trusts that the installer only prints 'applied' when it succeeded, but that isn't true. install-extract-timer.sh runs with only `set -u`. Its systemd path (lines 268-270) prints 'applied' even when `systemctl --user daemon-reload` or `enable --now` fails, and the launchd path (209-210) … [+194 chars]"
+      - answer: not_worth_raising
+        file: scripts/session-load.sh
+        line: 392
+        summary: "The comment says the install is 'Bounded', but nothing limits how long it runs. The installer can call systemctl daemon-reload, enable --now, launchctl or schtasks synchronously inside a SessionStart hook that hook-timer.sh kills after 15s. Fix: wrap the call in `timeout` (with a fallback where `tim… [+88 chars]"
+      - answer: real
+        file: scripts/session-load.sh
+        line: 392
+        summary: "For OAuth users, self-heal installs the hardened unit with no credentials, which can't do the OAuth LLM extraction. The nag that pointed to `--apply --oauth` is then suppressed for good: once the timer exists and CAP_DONE>0, the user only sees 'timer active'. The hardened unit's own comment says it … [+227 chars]"
+      - answer: real
+        file: scripts/session-load.sh
+        line: 393
+        summary: "The 'capture scheduler self-installed' banner can show up every session even though the drainer never runs. On Linux the probe at line 364 uses `systemctl --user is-active`, but `--ensure` (sb_timer_installed in lib.sh:1714) only checks that the timer unit file exists. So an installed but inactive t… [+259 chars]"
+      - answer: real
+        file: tests/test-session-load-capture-banner.sh
+        line: 15
+        summary: "The existing emit() tests now pass CLAUDE_PLUGIN_ROOT through from the environment. Run under Claude Code (where that variable is always set) on a host with no timer, test 1 runs the REAL install-extract-timer.sh --ensure. Fix: make emit() unset CLAUDE_PLUGIN_ROOT or set SB_DISABLE_AUTO_TIMER=1, and… [+39 chars]"
+      - answer: real
+        file: scripts/install-extract-timer.sh
+        line: 268
+        summary: "Self-heal can report success when the install actually failed. The systemd apply branch runs `systemctl --user daemon-reload` and `enable --now` without checking their exit status (no `set -e`), then always prints 'applied' and exits 0. session-load now trusts that output as proof of success. The la… [+253 chars]"
+      - answer: real
+        file: scripts/session-load.sh
+        line: 399
+        summary: "On macOS and Windows the banner falsely says the drainer runs \"hardened, no credentials\". install-extract-timer.sh itself says that off Linux the job \"runs unsandboxed as you… the job can read ~/.claude regardless\". Under the REVIEW.md gates rule, the self-heal is also a new route that puts a persis… [+283 chars]"
+      - answer: not_worth_raising
+        file: scripts/session-load.sh
+        line: 392
+        summary: "A self-heal re-apply can overwrite a scheduler the user set up deliberately. `--ensure` falls through to a plain `--apply` without `--oauth`. On systemd it writes the hardened template over `sb-extract-drain.service`, replacing an `--oauth` unit the user installed. write_env_file truncates `.extract… [+247 chars]"
   - name: sha-a3556ccf
     base: 0fb9469c6a416a4c4cf9918b9b6cb6c874988739
     head: a3556ccfe6086198e47877bb4cb3f16c1b9380b8
     expected_findings: []
     source: control for sha-69c1fe05
+    labels:
+      - answer: not_worth_raising
+        file: scripts/merge-project-update.sh
+        line: 409
+        summary: "The new comment says session-load.sh reads the counter and auto-dispatches the maintainer, but nothing reads `.wiki-writes` at all. The counter grows forever, and since this change removes the last producer of the old flag, there is now no maintainer signal of any kind. session-load.sh:80-82 still c… [+254 chars]"
+      - answer: not_worth_raising
+        file: scripts/merge-project-update.sh
+        line: 411
+        summary: "The counter can land under the wrong project slug, or outside any project dir. The slug comes from `basename(dirname PROJECT_MD)` with no sanitization or check that the file lives under `$BRAIN_DIR/projects/`. Fix: only increment when PROJECT_MD resolves under `$BRAIN_DIR/projects/<slug>/`, and pass… [+88 chars]"
+      - answer: real
+        file: scripts/merge-project-update.sh
+        line: 412
+        summary: "The counter goes up by at most 1 per merge run, not once per wiki page written. That breaks the spec's 'incremented per wiki page write' semantics and makes the maintainer threshold fire much later than intended. WIKI_WRITES is a 0/1 flag set at lines 284 and 389, and the increment runs once after t… [+185 chars]"
+      - answer: real
+        file: tests/test-merge-project-update.sh
+        line: 149
+        summary: "This test suite writes into the developer's real home directory. HOME is never sandboxed, so the new tests write to `$HOME/.second-brain/projects/<slug>/.wiki-writes`. The earlier tests also leave real files behind now: they pass `$TMP/pN.md`, so the slug becomes the mktemp dir name (e.g. `tmp.AbC12… [+251 chars]"
+      - answer: real
+        file: scripts/session-load.sh
+        line: 80
+        summary: "Users no longer get any knowledge-maintainer prompt after wiki writes. merge-project-update.sh no longer sets `.maintainer-needed`, and session-load.sh:80-82 still calls `sb_get_maintainer_needed` and `sb_clear_maintainer_needed`, which lib.sh no longer defines. Nothing reads `.wiki-writes` yet. Fix… [+165 chars]"
+      - answer: not_worth_raising
+        file: scripts/merge-project-update.sh
+        line: 389
+        summary: "Running the same delta twice (pre-compact merge, then Stop-hook merge) bumps the counter again. A wiki_updates entry with action `create` whose page already exists at target_file falls through to the else branch, which rewrites the page and sets WIKI_WRITES=1. Fix: when action is create and target_f… [+79 chars]"
+      - answer: not_worth_raising
+        file: scripts/lib.sh
+        line: 319
+        summary: "Wiki-write counts can be lost when two merges run at the same time. `sb_inc_wiki_writes` reads, adds one and writes back without a lock, through a fixed temp file `$f.tmp`. This change calls it from the Stop hook, PreCompact and batch-extract, which can overlap for one project. Fix: take a lock (e.g… [+87 chars]"
+      - answer: real
+        file: scripts/merge-project-update.sh
+        line: 412
+        summary: "Users upgrading from v2.7.x who have a pending `.maintainer-needed` flag lose it with no warning. This line stops writing the old flag, the old reader is gone, and there is no migration that turns existing flags into `.wiki-writes` (the plan's migration task is missing). Fix: ship the `.maintainer-n… [+92 chars]"
   - name: sha-7315c05e
     base: 965e9a21f811eade8b8f05e6c94bfc77d0a94ce9
     head: 7315c05e698f3ae0cfe4973858cb74bbce4e3727
     expected_findings: []
     source: control for sha-48378730
+    labels:
+      - answer: real
+        file: skills/upgrade/migrations/0.24.45.md
+        line: 3
+        summary: "Users upgrading from 0.35.x who still have cost-router installed are never told to uninstall it. The only uninstall note sits in the 0.24.45 migration, and the upgrade skill reads only migrations with a version above the installed one and at or below the current one, so a 0.35.0 → 0.36.0 upgrade ski… [+212 chars]"
+      - answer: not_worth_raising
+        file: README.md
+        line: 105
+        summary: "The README says model-tier routing is \"built in\" and CONSTITUTION.md says \"in-house orchestration/model-routing (`skills/team`)\". In fact skills/team holds only PROTOCOL.md: there is no SKILL.md, the file says \"No runtime reads this file\", and the conductor is called \"future\". This change deletes /c… [+353 chars]"
+      - answer: not_worth_raising
+        file: scripts/liveness-check.sh
+        line: 28
+        summary: "The only probe that looked at an installed cost-router (the bridge check) was removed. The deployment probe loops over marketplace entries only, so a plugin that was dropped from the marketplace but is still installed is never reported. This change creates exactly that case for every existing cost-r… [+209 chars]"
+      - answer: not_worth_raising
+        file: hooks/hooks.json
+        line: 63
+        summary: "Removing the cost-router-capture Stop hook leaves its generated wiki page in every user's knowledge base for good. wiki/state/cost-routing-patterns.md stays indexed and still says it is 'Updated each session (Stop hook)', 'read by /cost-router:orchestrate'. Nothing regenerates it or cleans it up. Fi… [+178 chars]"
   - name: sha-eaf254b9
     split: test
     base: 677ba94c168e8aead1058d8e294af205d25c9f1a
