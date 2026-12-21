@@ -89,3 +89,10 @@ Helpers that only deleted cases used are removed with them.
 | selftest PM8 | the product-line count walks `agents/` | edited: `agents` dropped from its folder list |
 | selftest epoch (line 138) | the product hash | edited: the new hash recorded with its epoch, by the test's own message (found by attempt 2) |
 | S8 fresh setup (line 1201) | the map file count after a fresh setup, 3 | edited: 2, since dreams.md is no longer created (found by attempt 3) |
+
+## Corrected by check (i)
+- `dream8d` was not wholly dream only. Its "(4) and (5) texts" case also pinned map-review's template text and setup's
+  earlier hash `7ff1c09c889ebe9c`. Both stay covered: by the self-test's template hash pin, and by setup's earlier-list
+  case. Nothing is lost; the ground above was wrong as written.
+- fix261's AU-3 also asserted that session start runs no git command but `ls-files`. That property is kept, and no
+  test covers it now. Its case is a follow-up (#115).
