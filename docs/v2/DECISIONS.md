@@ -5813,6 +5813,12 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     - The dreams proposed nothing: capture had kept K1 and K2 already, and no analyzer found K3's procedure.
     - **With the user**, since D31 was locked on the user's word. Nothing is removed without that word.
     - Capture's K3 gain over native came from D22's forced question, not capture: evidence for item 5.
+    - **The user's word (2026-12-21): "Remove the dream unit".** Built as 06 section 16 (2.8.0), which passes on
+      branch `build-16`. It moves into `plugin/` after V2-D38 closes; the release waits for the user's word.
+  - **Item 2, R-1:** registered 2026-12-21 (06, section 17; [probes/V2-D37-r1](probes/V2-D37-r1/README.md)): the
+    hooks against setup's files alone (F), those files with the capture instruction (F+), and native, on A1's
+    designer-spec cell. A loss moves only the capture instruction into `CLAUDE.md`; the other hook parts keep items 5
+    and 6. Its own terms go to the user before the pilot.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

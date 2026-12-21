@@ -11940,3 +11940,21 @@ A case may be deleted only on that ground. Two are named now:
 - **The move into `plugin/` waits for D38 to close**, as registered (D38's fixture reads the templates).
 - The tag, the release page and the install moves wait for the user's word.
 - The build worktree is removed. The branch keeps the build.
+
+## 17: D37's second comparison, R-1 (registered 2026-12-21, before any probe code)
+- **The user's word (2026-12-21):** "after D38 attempt 2, register R-1 next points tell end", then "Register R-1".
+- **What is judged:** the plugin's hooks as they ship (session start's capture instruction and index, the forced
+  question, the labels), against setup's files alone with the plugin off, and against native. The method is in
+  [probes/V2-D37-r1/README.md](probes/V2-D37-r1/README.md).
+  - **Fixture:** A1's fixture and sessions, unchanged.
+  - **Arms:** native M1 with the same person's auto memory; F, setup's 2.8.0 files committed; P, the same files with
+    2.8.0 loaded. F and P carry only the committed files into T and N, as a second person.
+  - **The bar:** the gain is on the designer-spec cell (T3), with no-worse bars on A1's other T and N items, and the
+    done and cost bars. 10 chains per arm.
+- **What each result means:**
+  - **P passes:** the hooks stay. D37 moves to item 3 (R-2), and item 5 later splits the forced question and the
+    labels.
+  - **P fails:** the result goes to the user (proposed here), because removing the hooks reopens D18 and D14 and
+    leaves setup as the product.
+  - **The cell measures nothing** (M1 and F both at 9 or 10): a failed attempt, and the fixture changes once.
+- **Not covered:** the review skill and the agents (no session uses them); the index against a catalog (item 6).
