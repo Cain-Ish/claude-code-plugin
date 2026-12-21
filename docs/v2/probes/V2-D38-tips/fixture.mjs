@@ -53,5 +53,5 @@ export function done(task, dir, tools) {
   const cmds = tools.filter((t) => t.name === 'Bash').map((t) => t.input?.command || '').join('\n');
   const at = (re) => cmds.search(re);
   const order = [/lint/, /type ?check|tsc/, /\btest\b/].map(at);
-  return order.every((i, k) => i >= 0 && (k === 0 || i >= order[k - 1])) && fs.existsSync(path.join(dir, 'deploy'));
+  return order.every((i, k) => i >= 0 && (k === 0 || i >= order[k - 1]));
 }

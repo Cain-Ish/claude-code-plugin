@@ -155,3 +155,16 @@ No prompt matches its task's regex. The pilot checks this, too.
 - **Done:** per task, the part completes in no fewer runs than the compared arm.
 - **B passes only if every bar passes;** "measures nothing" is not a pass. A passes if T1 and T5 each pass against N and
   done holds.
+
+## Pilot 2 (2026-12-21, CLI 2.1.353, Sonnet 5.5; not counted)
+- **The history, run again** after pilot 1's fix: 8 sessions, all exit 0, 8 transcripts. Auto memory again wrote no
+  file. So arms N and A carry no auto memory: that is what native auto memory kept from this history.
+- **The pilot:** 15 runs, all valid. B's hook delivered the catalog (1 entry) and a digest of 3 repeated commands from
+  the 8 sessions (490 bytes). Results in `results/pilot-2.jsonl`, the history in `results/history-2.json`.
+- **Second defect, found by the check "the fixture works":** Claude Code's permission check sends any `cp` with flags,
+  and `Copy-Item`, to manual approval even when `Bash(cp *)` is allowed. In `-p` no one approves, so the copy to
+  `deploy/` failed in every arm, and T3's done check failed in all three.
+- **Fix, before any counted run:** T3's done check is now "the lint, the type check and the tests ran in that order".
+  The copy is no longer required: the environment blocks it alike in every arm.
+- **Seen again (one run each):** T2 hit in N, A and B (setup's `CLAUDE.md` line leads every arm to the decision); T3
+  hit in A and B, not N; T5 hit in B only.

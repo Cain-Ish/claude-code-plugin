@@ -164,7 +164,6 @@ function check() {
   run('scripts/release.mjs', '1.3.0'); assert.ok(done('T1', dir, []), 'T1 done');
   run('scripts/gen-component.mjs', 'UserBadge'); assert.ok(done('T2', dir, []), 'T2 done');
   assert.ok(!done('T4', dir, []), 'T4 not done before the fix');
-  fs.cpSync(path.join(dir, 'dist'), path.join(dir, 'deploy'), { recursive: true });
   assert.ok(done('T3', dir, [{ name: 'Bash', input: { command: 'npm run lint && npm run typecheck && npm test' } }, { name: 'Bash', input: { command: 'cp -r dist deploy' } }]), 'T3 done');
   assert.ok(!done('T3', dir, [{ name: 'Bash', input: { command: 'npm test && npm run lint' } }]), 'T3 order');
   fs.rmSync(dir, { recursive: true, force: true });
