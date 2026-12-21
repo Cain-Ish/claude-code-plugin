@@ -11860,3 +11860,32 @@ A case may be deleted only on that ground. Two are named now:
     that the due line, "Dreams:" or `.gitattributes` text is absent, or when it writes 2.7.0's state
     (`lastDream`);
   - product files (scripts, skills, templates, hooks, manifests) and the root README are still scanned in full.
+
+**16: attempt 2 (2026-12-21), on build commit a1792c9f:**
+- **(a) failed** at the product-hash epoch check, which fails on any product change until the new hash is recorded.
+  The case list missed it.
+  - A search of every test for pinned hashes, byte counts and fixed counts finds no other pin the build changes.
+  - `fix8o`, `fix8k-hook` and `trial8e` pass when run alone.
+  - Attempt 3 adds the new hash. It is the last attempt under rule 4.
+- **(d) passes,** with the amended allowlist. Two runs before it were void, from bugs in the script, not the rule:
+  - the script read the Windows working tree rather than committed blobs;
+  - it looked up test files in the `v2.7.0` tag, which ships without `plugin/test/`. Test files are now compared
+    with the build's base commit (143528b0), as "lines the build added or changed" says.
+
+  A commit that adds one dream line to a script, and one `.gitattributes` line to a test, fails it on both lines.
+- **(e) passes:** the moved text is line-equal to 2.7.0's. `PRIVATE`, `powersIn` (skill, agent, rule; seven front
+  matters) and `commandLines` (five texts, with and without fences) give 2.7.0's results. Tailor's skill and
+  guidelines are byte-equal.
+- **(f) and (g) pass:**
+  - 2.7.0 printed its due line in both outputs, so the check is not void;
+  - the new session start equals it less that line, and the Read and Bash labels are byte-equal;
+  - status: no "Dreams:" line, the proposal counted, the same entry and file counts;
+  - the lock and undone notes as registered;
+  - setup on the 2.7.0 repo replaced only the README template;
+  - a fresh setup created 2.7.0's files less `dreams.md` and `.gitattributes`, and the rest are byte-equal, the README
+    template excepted.
+- **(h) passes:**
+  - the init event names the copy's path at version 2.8.0, with skills setup, status and tailor, no dream skill and no
+    plugin agent;
+  - the CLI's hook debug log shows SessionStart and UserPromptSubmit from the copy, both with status 0.
+- **(b) passes** (`claude plugin validate`). **(c) passes.**
