@@ -7,8 +7,8 @@ change after a counted run is a failed attempt.
 - **The unit:** by D10's re-lock, the dream (D31) with its analyzer, its due reminder (D32) and its learning from use
   (D35). They stand or fall as one, because the reminder and the learning exist only to start and feed dreams.
 - **Not exercised here, named so the verdict does not claim them:**
-  - the due reminder never fires in headless runs (hook.mjs), so its session-start bytes are measured once by
-    running the hook in a due state;
+  - the due reminder never fires in headless runs (hook.mjs), so its session-start bytes are computed with the
+    plugin's own due rule, eight days on, on each plugin history;
   - D35's learning from use has nothing to read: no history session uses a skill or agent of the repo's.
 - **Not part of the unit:**
   - `/second-brain:status` and map-review were added by D37's proposed order, not by D10. They are judged with item
@@ -138,9 +138,17 @@ hold, cost included.
   - C's session-start text equals 2.7.0's.
 - **Valid runs:**
   - **A test:** `claude` exited 0 and returned usage.
-  - **A dream:** Claude invoked the dream skill, its finish step ran (a new line in `.project-map/dreams.md`, at least
-    one analyzer result in the run folder), and the run lock was released. A dream whose finish was refused
-    permission is invalid.
+  - **A dream:** all of these hold:
+    - Claude invoked the dream skill;
+    - it called the analyzer at least once;
+    - it ran the finish command;
+    - `.project-map/dreams.md` grew;
+    - no run lock is left in the plugin's data folder;
+    - no permission was refused.
+
+    Finish clears the run folder, so the analyzer's results are counted by its calls instead.
+  - **A run with no usage** (a usage limit, most likely) stops the harness without a record; rerunning resumes.
+  - **A history session that fails** stops its draw, and the draw is rebuilt on rerun.
   - At most 2 invalid runs per cell are replaced; a third is a failed attempt.
 - **Known limit:** the dream marks every user line of a headless history "not shown to be the person's". That may
   lower its proposals against a real interactive history.
@@ -150,3 +158,8 @@ hold, cost included.
 - **Resume and cleanup:** results are appended per run, done cells are skipped, and the probe folders and their
   project folders are removed at the end.
 - **The harness:** at most 300 lines, Node, no npm packages, starting from V2-D38's `run.mjs` and `fixture.mjs`.
+  - It scores each test's diff against the commit the test started from, so a session that commits still scores.
+  - It refuses to run if C's copy still holds a dropped path.
+- **Amended a second time, before any run,** when the harness was built:
+  - the dream's validity and the due bytes are measured as above;
+  - the stop on runs with no usage was added.

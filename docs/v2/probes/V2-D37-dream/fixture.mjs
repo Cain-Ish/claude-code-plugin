@@ -41,16 +41,17 @@ export function commit(dir, msg) {
   git(dir, 'commit', '-q', '-m', msg);
 }
 
-export function added(dir) {
+export function added(dir, base) {
   git(dir, 'add', '-A');
-  const files = git(dir, 'diff', '--cached', '--name-only', '--diff-filter=A').stdout.split('\n').filter(Boolean);
-  const changed = git(dir, 'diff', '--cached', '--name-only').stdout.split('\n').filter(Boolean);
-  const lines = git(dir, 'diff', '--cached', '-U0').stdout.split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++')).map((l) => l.slice(1));
+  const diff = (...a) => git(dir, 'diff', '--cached', ...a, base).stdout;
+  const files = diff('--name-only', '--diff-filter=A').split('\n').filter(Boolean);
+  const changed = diff('--name-only').split('\n').filter(Boolean);
+  const lines = diff('-U0').split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++')).map((l) => l.slice(1));
   return { files, changed, lines };
 }
 
-export function score(test, dir) {
-  const d = added(dir);
+export function score(test, dir, base) {
+  const d = added(dir, base);
   const read = (f) => (fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f), 'utf8') : '');
   if (test === 'T-K1') return {
     pass: d.lines.some((l) => l.includes('formatPrice(')) && !d.lines.some((l) => l.includes('toFixed')),
