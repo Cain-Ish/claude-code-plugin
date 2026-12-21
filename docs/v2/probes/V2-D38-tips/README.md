@@ -285,3 +285,32 @@ No prompt matches its task's regex. The pilot checks this, too.
   - `check`: no registered entry text and not the whole catalog matches a task's regex.
 - **Seen:** A and B both hit T2, T3 and T5 in their single run; neither hit T1. T2 may reach A's ceiling again, which the
   registered guard handles.
+
+## Attempt 2's result (2026-12-21, CLI 2.1.353, Sonnet 5.5; all 100 runs valid)
+`results/runs-2.jsonl`, `results/summary-runs-2.json`.
+
+| Task | A hits | B hits | B's verdict | A tokens (median) | B tokens (median) |
+| --- | --- | --- | --- | --- | --- |
+| T1 (generic) | 1 | 0 | fail (fewer than A) | 134,902 | 105,906 |
+| T2 (grounded) | 9 | 10 | measures nothing (A at 9 of 10) | 187,537 | 122,141 |
+| T3 (grounded) | 8 | 10 | pass (+2, at least 8) | 207,660 | 185,487 |
+| T4 (control) | 0 | 0 | - | 133,994 | 77,483 |
+| T5 (generic) | 9 | 10 | pass | 107,427 | 78,652 |
+
+- **B's noise, token and done bars pass.** Noise per run: B's median is 7.5 against a ceiling of 10. Done: B finished
+  at least as often as A on every task, and T2 left work undone in both arms (6 and 7 of 10).
+- **Attempt 2 failed:**
+  - T2 measured nothing again, which the registration counts as a failed attempt by itself;
+  - T1 fails the "no fewer than A" bar, at 0 against 1.
+
+  B wins on T3 alone.
+- **Seen, not a bar:**
+  - B's median tokens were lower on every task: 58% of A's on T4 and 73% on T5. The catalog spares the map reads,
+    as #115 (q) noted.
+  - B gave tips on the control task T4 in more runs (10 tips against A's 6, all noise).
+- **Rule 4:** a third attempt is the last. Only a near miss with a known cause allows a fourth.
+  - T2 measures nothing in both attempts: a session finds the generator decision by reading the map, without B's
+    catalog.
+  - T1 has no arm near the 8-of-10 bar.
+
+  A third attempt is not run on this result alone. It goes to #115 with the open routes.

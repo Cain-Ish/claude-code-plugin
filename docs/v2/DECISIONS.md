@@ -44,7 +44,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D35 | The dream learns from use: how does it read what the repo's sessions did with its skills and agents, and what the team wants weighed, so that it proposes from evidence? | LOCKED 2026-11-24 on (T) (06, section 8, 8d's result); REOPENED 2026-12-21 (the user's word "Remove the dream unit", after D37 item 1's loss): removed by D37's migration route (06, section 16) | evidence | D10, D14, D18, D31, D33, D34 |
 | V2-D36 | Scopes for a monorepo: how does setup give each source its scope, so that the map, the index and what the dream and tailor make follow the source they belong to? | OPEN 2026-11-25 (the user's word: after 2.6.0; 06, section 8, the rethink of 2026-11-25) | user + evidence | D10, D13, D22, D29, D35 |
 | V2-D37 | Keep or kill: by what measured rule does each part of the plugin, old or new, stay or go? | LOCKED 2026-12-21 (the user's word: a part stays only on a measured gain over native at an accepted token cost, by D17's measures; the other terms proposed, open until the first pilot; amended before any run) | user + evidence | D17, D19 |
-| V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | OPEN 2026-12-21 (attempt 1: A fails; B a failed attempt, T2 measured nothing; probes/V2-D38-tips) | evidence | D10, D17, D37 |
+| V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | OPEN 2026-12-21 (attempt 1: A fails; B a failed attempt, T2 measured nothing; probes/V2-D38-tips); attempt 2 failed for B (T2 measured nothing again; T1 0 against 1) | evidence | D10, D17, D37 |
 
 Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/2026-10-22-phase-gate.md](research/2026-10-22-phase-gate.md)); v2 is in its release phase.
 - **Built:** `plugin/` is 2.7.0, released 2026-11-27 (06, section 11: the dream drafts by tailor's guidelines). 06,
@@ -304,6 +304,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     - D38 fails and no other route for the direction passes D37: the main idea's second half is then dropped;
       - **2026-12-21, not fired:** D38's attempt 1 failed for B and A failed, but B gets attempt 2. The other routes, the
         dream (D37 item 1) and tailor (D37 item 4), are still unjudged.
+      - **2026-12-21, still not fired:** attempt 2 failed for B too, and the dream lost D37 item 1. But D38 has a
+        third attempt left, and tailor (D37 item 4) is unjudged.
     - the user changes the purpose.
   - **Amended 2026-12-21,** on the decision-checker's review: the locked sentence and the author's reading split, the
     direction's shipped form named, rule 9 reconciled with D37, D20 and the 2026-10-20 choice placed, triggers
@@ -5895,4 +5897,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - **Amended before any code,** on the decision-checker's review: the proposed one-run allowance was withdrawn, so
     B's T1 and T5 bars stay "no fewer than A". The map's text is registered in the probe folder.
   - It runs after D37 item 1's result, on the user's word.
-- **Status:** OPEN 2026-12-21 (attempt 1 failed for B; A failed).
+- **Attempt 2's result (2026-12-21; [the probe](probes/V2-D38-tips/README.md#attempt-2s-result-2026-12-21-cli-21353-sonnet-55-all-100-runs-valid)):**
+  B fails. T2 measured nothing again (A 9 of 10), and T1 fails "no fewer than A" (0 against 1). T3 passes (10
+  against 8), as does T5. Noise, tokens and done pass, and B's median tokens are lower on every task. A third attempt
+  is the last under rule 4. It is not run on this result alone: the open routes go to #115. Nothing ships from D38.
+- **Status:** OPEN 2026-12-21 (attempt 1 failed for B; A failed; attempt 2 failed for B).
