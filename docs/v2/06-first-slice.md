@@ -11817,3 +11817,28 @@ A case may be deleted only on that ground. Two are named now:
 - **Rule 4:** three attempts; a fourth only after a near miss with a known cause.
 - **The release:** tag, release page and install moves wait for the user's word.
 - **Clean-up:** the copy's worktree is removed once its result is recorded.
+
+**Second amendment, 2026-12-21, before any code,** on the advisor's review:
+- **(d)'s allowlist is mechanical.** A line with "dream" passes if:
+  - its file is byte-equal to the file at `v2.7.0`; or
+  - it matches one of: `proposed: dream`, `origin: dream`, `[Pp]roposed by a dream`, `dreamLeft`, `dream.lock`,
+    `.dream-run`, `undone`, the new lock note, `test/earlier/`, the README's "From 2.7" section, or a moved helper
+    test's name.
+
+  The same scan runs for `gitattributes|merge=union`, which no allowlist pattern covers except `test/earlier/` and
+  "From 2.7". **In scope too:**
+  - the setup skill's description: it no longer names `.gitattributes`;
+  - the root README's setup line.
+- **`16-cases.md` comes from one uncounted discovery run.** The self-test runs on the code change before any test
+  edit, and each failure is listed with its ground: deleted (dream only), edited (the edit), or a defect in the
+  build. That list is committed before the first counted run. Greps for `FILES`, `Created`, `unchanged (`,
+  `loadState`, `lastDream`, `startText(` and `DUE` add the cases a run would not reach.
+- **(e):** the moved tests call `powersIn` for every kind, and `commandLines` with and without fences.
+- **(f):**
+  - each version gets its own fresh repo and data folder;
+  - status's entry and file counts equal 2.7.0's, so a kept `dreams.md` does not start to count as a topic file.
+- **(h):** with `--setting-sources project,local`, so that no installed copy supplies the dream skill.
+- **The move into `plugin/` waits for V2-D38 to close,** not only for attempt 2 to end, since D38's fixture reads the
+  templates' `dreams.md` and README.
+- **Done:** D37's probe cleanup ran before the build, since its `run.mjs` imports `dreamDue` from `plugin/`. Its
+  plugin-data backup was merged back and its scratch folders removed.
