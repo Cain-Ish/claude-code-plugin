@@ -166,3 +166,25 @@ hold, cost included.
 - **Amended a second time, before any run,** when the harness was built:
   - the dream's validity and the due bytes are measured as above;
   - the stop on runs with no usage was added.
+
+## Pilot (2026-12-21, CLI 2.1.353, Sonnet 5.5; not counted)
+`results/pilot.jsonl`, `results/history.jsonl` (the pilot's draws p1 and n1).
+- **The four checks pass:**
+  - **The fixture works:** 12 history sessions and 9 tests, all valid.
+  - **The dream finished:** it called the analyzer 6 times, ran finish, left no lock and had no permission refused. It
+    used 332k tokens and wrote 1 proposal, the K1 correction ("prices should go through formatPrice"). There were no
+    drafts.
+  - **The scoring:** each pass and done script passes a gold diff and fails a wrong one (`check`).
+  - **The prompts:** no cue word in the history, no answer token in the tests, and C's session-start text equals
+    2.7.0's.
+- **The due reminder:** 240 bytes.
+- **Seen: a likely ceiling.**
+  - **One run each:** M1 passed K1 and K2; C passed all three; D passed K1 and K2.
+  - **Capture kept K2** as a new entry. It added no status line to the old widgets entry.
+  - **The history's code carries every seed:** `src/cart.ts` calls `formatPrice`, `Badge` sits in `src/components/`,
+    and the changelog has lines under "Unreleased".
+  - **What this means:** a session can re-find each seed from the code alone. If it does in 9 or 10 of 10 counted
+    runs, the registered stop ends the comparison before any dream runs. That is a failed attempt, and the fixture
+    changes once.
+- **No change before the counted runs.** One run per cell cannot show the ceiling, and the registered order already
+  stops on it.
