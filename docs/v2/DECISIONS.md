@@ -5769,7 +5769,9 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - **New thresholds per part:** guessed numbers. D17's rule and the no-worse ceiling already exist.
   - **`claude plugin eval` as the harness:** above.
 - **Applications:** item 1, the dream unit: registered 2026-12-21 (06, section 15;
-  [probes/V2-D37-dream](probes/V2-D37-dream/README.md)). It runs after V2-D38's counted runs.
+  [probes/V2-D37-dream](probes/V2-D37-dream/README.md)). It runs after V2-D38's counted runs. Its three own terms
+  (one seed's win with a one-run allowance elsewhere; the dream's cost over the six sessions read; every bar, cost
+  included) were accepted by the user on 2026-12-21. D37's other proposed terms stay open until this pilot.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

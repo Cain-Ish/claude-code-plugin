@@ -90,8 +90,10 @@ does it do that at a token cost under D37's bar?
 - **Runs:** 10 valid runs per arm and test, 5 on each draw.
 
 ## The bars
-D37's locked sentence and D17's measures, plus D37's proposed terms (8 of 10, +2). The terms this README adds are marked
-**(proposed here)**. The user sees them before the pilot and may change them until it starts.
+D37's locked sentence and D17's measures, plus D37's proposed terms (8 of 10, +2). The three terms this README adds,
+marked **(proposed here)**, were accepted by the user on 2026-12-21 ("Accept the terms"), before any code: the unit
+stays on one seed's win with a one-run allowance elsewhere, its cost counts a sixth of the dream, and every bar must
+hold, cost included.
 - **Gain, per seed:** D passes in at least 8 of 10 runs and in at least 2 more than C, and also in at least 2 more than
   M1.
 - **Measures nothing:** a seed where C or M1 passes in 9 or 10 of 10, since the +2 margin cannot then be met.
