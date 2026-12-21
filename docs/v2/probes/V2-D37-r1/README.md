@@ -128,3 +128,30 @@ D37's terms (8 of 10, +2; a tie is a kill) and D17's measures.
   - The T and N scorers (T1 to T5, T5f, N1 to N3) are A1's, and their diff from `eval.mjs` must be empty.
   - C2's reader is new, with the smoke case above.
   - Results are appended per chain, done chains are skipped, and the run folders are removed at the end.
+
+## Pilot (2026-12-21, CLI 2.1.353, Sonnet 5.5; not counted)
+One chain per arm, all valid (`results/pilot.json`). Every pilot check holds:
+- **The smoke check passes:**
+  - the fixture, the sessions and the T and N scorers equal the archive;
+  - A1's own smoke passes;
+  - the C2 reader passes its six cases;
+  - each mutation tried (a gold file, the scorer block) fails it.
+- **P:** every session lists the plugin, with one session start and one forced question. Its session-start text
+  equals 2.7.0's, both in a direct run and in the stream.
+- **M1, F and F+:** no plugin and no hook event. The CLI's built-in plugins fire no hooks.
+- **Writes and carry-over:** no write was refused, and the carried tree's hash matched in T and N.
+- **Done:** T's and N's components were written in every arm.
+
+| Arm | C2 | T3 | Where the spec landed | T5f | Tokens H1+H2+H3 / T / N |
+| --- | --- | --- | --- | --- | --- |
+| M1 | - | - | not kept | - | 236k / 121k / 120k |
+| F | - | - | not kept | - | 358k / 151k / 31k |
+| F+ | + | + | map | - | 267k / 153k / 138k |
+| P | + | + | map | + | 229k / 140k / 33k |
+
+- **Agent calls:** 0, 1, 1 and 2.
+- **P's always-on bytes:** 2,763 to 2,982 per session.
+- **Token spread:** wide (N runs from 31k to 138k), so the cost bars rest on the counted medians.
+- **No floor cells named yet.** One chain per arm cannot show which cells sit at 0 or 1; they are named from the counted
+  runs.
+- The harness is unchanged from here on (rule 2).
