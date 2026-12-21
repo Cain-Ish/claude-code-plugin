@@ -16,7 +16,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D04 | Where do v2 planning decisions and research live? | LOCKED 2026-10-19 | evidence | D03 |
 | V2-D05 | How are v2 versions numbered? | LOCKED 2026-10-19 (default) | user | D03 |
 | V2-D06 | Which plugins are enabled while working on v2? | LOCKED 2026-10-19 | user | — |
-| V2-D10 | Scope: which knowledge does v2 hold, and what is out of scope? | LOCKED 2026-10-20 (reopened and re-locked the same day); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the redesign's scope held through S8: three project agents and one plugin agent, all task agents; the decision-checker checks only the project's own decisions); REOPENED 2026-11-24 (the user's word: the plugin also guides the repo's own agents, skills and path rules, as task agents and drafts a person keeps; 06, section 7, 7a); re-LOCKED 2026-11-26 (the built surface, 2.6.0: 4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; tailor and its trial; 06, section 8, 8l result, C-9); REOPENED 2026-12-21 (the user's word: rethink the purpose against Anthropic's newest features; research/2026-12-21-purpose-rethink.md; 06, section 14); re-LOCKED 2026-12-21 (the user's word: Claude works like a senior member of the team; the core, the team's decisions, shipped; noticing a better way only through D38 and D37; every part stays only by D37) | user | — |
+| V2-D10 | Scope: which knowledge does v2 hold, and what is out of scope? | LOCKED 2026-10-20 (reopened and re-locked the same day); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the redesign's scope held through S8: three project agents and one plugin agent, all task agents; the decision-checker checks only the project's own decisions); REOPENED 2026-11-24 (the user's word: the plugin also guides the repo's own agents, skills and path rules, as task agents and drafts a person keeps; 06, section 7, 7a); re-LOCKED 2026-11-26 (the built surface, 2.6.0: 4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; tailor and its trial; 06, section 8, 8l result, C-9); REOPENED 2026-12-21 (the user's word: rethink the purpose against Anthropic's newest features; research/2026-12-21-purpose-rethink.md; 06, section 14); re-LOCKED 2026-12-21 (the user's word: Claude works like a senior member of the team; the core, the team's decisions, shipped; noticing a better way only through D38 and D37; every part stays only by D37) | user | D37 |
 | V2-D11 | Where does a repo's knowledge live? | LOCKED 2026-10-20 | user + evidence | D10, D12 |
 | V2-D12 | Which delivery channels actually arrive, and where? | LOCKED 2026-10-20; REOPENED and re-LOCKED 2026-10-22 (interactive cell: D20 stage 3); `clear` and `resume` cells probed at build step 0: both arrive; its trigger "a design depends on a context not probed here" fired 2026-12-21 (a repo with `AGENTS.md`, which Claude Code reads only without a `CLAUDE.md`; setup's case, 06 section 14; the arrival cells stand) | evidence | — |
 | V2-D13 | What does an entry of the project map hold, and within what delivery budget? (Selection: D22) | LOCKED 2026-10-21; REOPENED and re-LOCKED 2026-10-22 (entries hold captured knowledge; the delivery budget became always-on bytes); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (topic files with versioned entries (S3, S4)) | evidence | D10, D11, D12, D20 |
@@ -50,9 +50,9 @@ Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/202
 - **Built:** `plugin/` is 2.7.0, released 2026-11-27 (06, section 11: the dream drafts by tailor's guidelines). 06,
   section 12 (the comment pass) is built on `v2`.
 - **Next:** the open items in the map issue (#115), among them D36 (scopes for a monorepo, OPEN) and the refactors.
-- **Locked:** D28 (an entry's end; LIN, 2026-11-18, re-locked 2026-11-20). **Deferred:** a hook as D20's write-time
-  net (the net is the `decision-checker` agent, locked 2026-11-20); the register's "later" list.
-- **Open:** D36, D38. **Locked 2026-12-21:** D37 (keep or kill).
+- **Locked:** D28 (an entry's end; LIN, 2026-11-18, re-locked 2026-11-20). **Deferred:** the register's "later" list.
+  A hook as D20's write-time net left the scope at D10's re-lock (2026-12-21).
+- **Open:** D36, D38. **2026-12-21:** D10 reopened and re-locked (the purpose rethink); D37 (keep or kill) locked.
 
 ---
 
@@ -253,30 +253,56 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Re-LOCKED 2026-12-21, on the user's word.** Offered the purpose "second-brain makes Claude work like a senior
   member of this team: it knows what the team decided, and it notices when the work could be done a better way", the
   user answered "Yes, re-lock D10".
-  - **The core, shipped:** Claude knows what the team decided. That means decisions stated in sessions, and requirements
-    read in documents outside the repo, kept as status-tracked entries in committed Markdown. Later sessions and
-    teammates see them, and a change can be checked against them.
-  - **The direction, not shipped:** Claude notices when the work could be done a better way, grounded in the team's
-    decisions and in its sessions' repeated patterns. It enters the plugin only through D38's check and D37's bars.
-    Until then the product claims no such feature.
-  - **Every part, old or new, stays only by D37.** The cuts wait on D37's comparisons. Parts locked on the user's word
-    (D23, D31, D33, D34) go back to the user when they lose.
-  - **What leaves the scope:**
-    - "holds Claude to it": the honest claim is "checkable against a change". Hard rules belong to the platform's deny
-      rules, hooks and CI;
-    - a saving in tokens or steps as a claim: cost becomes D37's bar against native;
-    - knowledge the people hold but never state: the map keeps what was stated or read.
-  - **What stands:**
-    - the non-goals (a general code reviewer, a transcript archive, a persona agent per role);
-    - D11's committed files;
-    - D14's trust boundary;
-    - D29's guardrails.
-  - **The name stays** "second-brain": renaming a published marketplace plugin breaks existing installs. The
-    description already states the core (06, section 14).
+  - **Locked on that word:** the purpose sentence.
+    - **The core:** Claude knows what the team decided. That means decisions stated in sessions, and requirements read
+      in documents outside the repo, kept as status-tracked entries in committed Markdown. Later sessions and teammates
+      see them, and a change can be checked against them.
+    - **The direction:** Claude notices when the work could be done a better way, grounded in the team's decisions
+      and in its sessions' repeated patterns.
+      - Its offline form already ships: the dream proposes from corrections and procedures that repeat (D35), and
+        tailor lists gaps (D34). These stand until D37's items 1 and 4.
+      - A new in-session form enters only through D38's check and D37's bars.
+  - **The author's reading of that word, open to the user's change.** The user saw the same reading in the discussion
+    of 2026-12-21 before answering, but gave no separate answer to it:
+    - **Every part, old or new, stays only by D37.** Rule 9 and D37 agree on this: a part the main idea no longer
+      covers goes back to its decision through D37's comparison, not by a step's own judgment. Until its comparison,
+      a shipped part stands as shipped. That covers:
+      - the document index and delivery (D13, D15, D22: D37 item 6);
+      - the forced answer and labels (D20, D23: item 5);
+      - the dream and its nudge (D31, D32, D35: item 1);
+      - tailor (D34: item 4);
+      - codebase-guide, memory-curator and onboard (D21, D18: item 7).
+
+      Parts locked on the user's word (D23, D31, D33, D34) go back to the user when they lose.
+    - **What leaves the scope:**
+      - "holds Claude to it", the user's own word of 2026-10-20 ("Followed, not only shown"): the honest claim is
+        "checkable against a change". D20's locked choice, delivery plus the decision-checker as its net, already
+        is that. Hard rules belong to the platform's deny rules, hooks and CI, so the deferred "hook as D20's
+        write-time net" is out of scope;
+      - a saving in tokens or steps as a claim: cost becomes D37's bar against native;
+      - knowledge the people hold but never state: the map keeps what was stated or read.
+    - **What stands:**
+      - the charter's non-goals, as written;
+      - D10's choice of 2026-10-20 where the core does not narrow it: areas as an attribute of an entry, and the
+        personal layer left to auto memory;
+      - D11's committed files;
+      - D14's trust boundary;
+      - D20's choice;
+      - D29's guardrails.
+    - **The core's own comparison against native** is A1's v2 arm against M1 (06, 2c: gains on capture and following, none on orientation or cost). R-2
+      compares the check against a change.
+    - **The name stays** "second-brain": renaming a published marketplace plugin breaks existing installs. The
+      description already states the core (06, section 14).
   - **Reopen if:**
+    - the triggers of 2026-10-20 above, among them "Claude Code removes or restricts auto memory", on which D37's
+      native arm and D38's arm A rest;
     - Claude Code ships committed team memory or a team decision log, so that the core moves to native;
     - D37's comparisons show capture, status and the check against a change lose to native;
+    - D38 fails and no other route for the direction passes D37: the main idea's second half is then dropped;
     - the user changes the purpose.
+  - **Amended 2026-12-21,** on the decision-checker's review: the locked sentence and the author's reading split, the
+    direction's shipped form named, rule 9 reconciled with D37, D20 and the 2026-10-20 choice placed, triggers
+    completed. Notes went into D21, D22, D32, D34, D35 and D36.
 
 ### V2-D11 — Home of a repo's knowledge
 - **Options:** (a) in the repo, committed and shared by the team through review; (b) in the repo but git-excluded
@@ -3075,6 +3101,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Re-LOCKED 2026-11-20** (06, section 3, S5 and S8). The write-time net is the decision-checker project agent: Claude used it for a decision check, and named the entry, in 5 of 5 acceptance runs (S8 item 5, attempt 2; attempt 1 had 2 of 5). This settles the net DEFERRED on 2026-10-22. *Reopen if:* the triggers above.
 
 ### V2-D21 — Inventory of what exists
+- **Note (2026-12-21; D10's re-lock):** stays until D37 item 7 (codebase-guide, memory-curator).
 - **Question (split from D13, 2026-10-21):** how does v2 know what already exists in a repo (components, scripts,
   content entries), so Claude reuses instead of duplicating, without a per-language parser (any stack, charter)?
 - **Draft check:** on shell, TypeScript and C# alike (the test bed), an inventory computed from file names and
@@ -3236,6 +3263,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Re-LOCKED 2026-11-20** (06, section 3, S5). The inventory aid is the codebase-guide agent's navigation notes in its project memory: fewer tool calls on a repeated question in 4 of 5 runs (bar 3). There is still no per-language parser. *Reopen if:* the triggers above.
 
 ### V2-D22 — Selection
+- **Note (2026-12-21; D10's re-lock):** the document index and its delivery stay until D37 item 6 (the full index against a catalog of the map).
 - **Question (split from D13, 2026-10-21):** how do the entries that bind a task reach Claude, without a hand-made
   list and within 8 KB per task (D13's budget)? It covers the work with a write (a build) and the work without one
   (a plan, a review).
@@ -5374,6 +5402,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   the triggers above.
 
 ### V2-D32 — Dream tracking and the due nudge
+- **Note (2026-12-21; D10's re-lock):** the dream's nudge stays with the dream until D37 item 1.
 - **Question:** how does the plugin know when the last dream ran, when memory last changed, and when a dream is due,
   and how does it tell the user without spending Claude's context?
 - **The user's answers (2026-11-20):** a dream is due when any of these holds:
@@ -5487,6 +5516,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   person's yes in 10 of 10 dreams Claude started. (B) and (C) stay rejected. *Reopen if:* the triggers above.
 
 ### V2-D34 — Agents and skills made for one repo
+- **Note (2026-12-21; D10's re-lock):** tailor stays until D37 item 4; a loss goes to the user (locked on the user's word).
 - **Question:** how does the plugin guide Claude to make an agent, skill or path rule for the repo it runs in (and
   offer the other homes: a `CLAUDE.md` line, a check, a hook), and test each one before a person keeps it? Improving them from the repo's sessions is a second question: D35, opened
   in 06, section 8, 8c (2026-11-24).
@@ -5593,6 +5623,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   and tailor's steps are unchanged; the user accepted it as named. *Reopen if:* the triggers above.
 
 ### V2-D35 — The dream learns from use
+- **Note (2026-12-21; D10's re-lock):** the dream's learning from use is the direction's offline form; it stays until D37 item 1.
 - **Question:** how does the dream read what the repo's sessions did with its skills and agents, and what the team
   wants weighed, so that it proposes from evidence? This covers making, changing and retiring an artifact, and placing
   it in a monorepo's package.
@@ -5634,6 +5665,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     package rule lands in a package its sessions did not touch.
 
 ### V2-D36 — Scopes for a monorepo
+- **Note (2026-12-21; D10's re-lock):** premised on the index, the dream and tailor; it ships only through D37's bar for new parts.
 - **Question:** in a repo with several sources (packages, each with its own build file or instructions), how does the
   plugin give each source its own scope, so that what Claude is told and what the dream and tailor make follow the
   source it belongs to?

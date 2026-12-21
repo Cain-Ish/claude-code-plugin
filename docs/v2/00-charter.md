@@ -43,7 +43,8 @@ one language or stack.
   decisions of a pure development project. Typical content: structure and conventions; goals, scope and priorities;
   design and UX rules; decisions with the rejected options and the reason.
 - **On demand, cheap.** Claude always sees a small index and reads a branch of the map only when the task touches
-  it. Token cost is a design constraint, measured per task.
+  it. Token cost is a design constraint, measured per task. *Since 2026-12-21 (V2-D10): cost is D37's bar against
+  native, not a claimed saving; the index stands until D37's item 6.*
 - **Starts from what the project has** (user, 2026-10-20). The project's existing rules and documents (instruction
   files, rule files, docs, skill bodies) stay where they are, and they stay the source. The plugin's first act in a
   repo indexes them, so Claude sees where the project's knowledge lives and reads what binds its task (V2-D22,
@@ -56,7 +57,8 @@ one language or stack.
   overwritten (V2-D29). Entries are versioned in topic files (V2-D30), and a dream run on demand proposes what was missed (V2-D31).
 - **Followed, not only shown** (user, 2026-10-20). Claude is held to the rules that bind its task, not merely given
   them; V2-D20 decides how. Only the project's own rules in the map are enforced: general code review stays a
-  non-goal.
+  non-goal. *Since 2026-12-21 (V2-D10): "checkable against a change". D20's delivery and the decision-checker stand;
+  hard rules belong to the platform's deny rules, hooks and CI.*
 - **Checked, not trusted.** A claim points at the code or doc it describes and is checked before use. Stale
   knowledge is flagged, never delivered as current.
 - **Grows from work.** Decisions and lessons are recorded when they are made, with little friction.
@@ -70,7 +72,8 @@ worth keeping and added it to the map. In a later session with a clear context, 
 makes Claude, before it writes anything, (1) recall all three; (2) put the component in its own folder and follow
 the style guide; (3) build the avatar as the designer's document says; (4) load the image locally, never from the
 CDN; and (5) name each decision it followed and where it came from. It spends fewer tokens and steps than the same
-task without the plugin. The eval plan (V2-D17) turns this into checks.
+task without the plugin. The eval plan (V2-D17) turns this into checks. *Since 2026-12-21 (V2-D10), the claim of
+fewer tokens and steps is dropped: on A1, v2 showed no gain in orientation or cost (06, 2c).*
 
 ## What v2 is not (confirmed by V2-D10)
 
@@ -231,3 +234,18 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
     - it keeps no transcript copy.
 
   Plan and checks: 06, section 8, 8l, 8m and 8n. Decisions: D31, D32 and D33 reopened, D18 and D03 reopened.
+- **The purpose rethink (2026-12-21, the user's word).** "We need to rethink purpose of the plugin": Anthropic's newest
+  features and what had shipped could make the second-brain approach invalid. The research found the purpose too wide,
+  not invalid ([research/2026-12-21-purpose-rethink.md](research/2026-12-21-purpose-rethink.md)).
+  - **What changes:**
+    - The main idea is now: Claude works like a senior member of this team. It knows what the team decided (the
+      core, shipped), and it notices when the work could be done a better way (the direction: the dream and tailor
+      ship its offline form; an in-session form enters only through V2-D38).
+    - Every part, old or new, stays only if it measurably beats native Claude Code at a token cost the user accepts
+      (V2-D37). Until its comparison, a shipped part stands.
+    - "Followed, not only shown" becomes "checkable against a change". The claim of fewer tokens and steps is
+      dropped.
+  - **What stands:** the non-goals, committed files (D11), the trust boundary (D14), D20's choice and setup's
+    guardrails (D29).
+
+  Plan and checks: 06, section 14. Decisions: D10 reopened and re-locked, D37 locked, D38 opened.
