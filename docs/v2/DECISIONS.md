@@ -43,6 +43,8 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D34 | Agents and skills made for one repo: how does the plugin guide making them, and test each one before a person keeps it? | LOCKED 2026-11-25 on (T), the trial as a script (06, section 8, 8e, attempt 4 on the user's word); before it BLOCKED 2026-11-24 (06, 7a); REOPENED 2026-11-27 (the user's word: the dream drafts by tailor's guidelines, which carry the research and ship in the plugin; 06, section 11); re-LOCKED 2026-11-27 (11 passed; check 4 not re-run, accepted as named by the user; 06, section 11) | user + evidence | D10, D18, D29, D30, D31, D33 |
 | V2-D35 | The dream learns from use: how does it read what the repo's sessions did with its skills and agents, and what the team wants weighed, so that it proposes from evidence? | LOCKED 2026-11-24 on (T) (06, section 8, 8d's result) | evidence | D10, D14, D18, D31, D33, D34 |
 | V2-D36 | Scopes for a monorepo: how does setup give each source its scope, so that the map, the index and what the dream and tailor make follow the source they belong to? | OPEN 2026-11-25 (the user's word: after 2.6.0; 06, section 8, the rethink of 2026-11-25) | user + evidence | D10, D13, D22, D29, D35 |
+| V2-D37 | Keep or kill: by what measured rule does each part of the plugin, old or new, stay or go? | LOCKED 2026-12-21 (the user's word: D17's gain rule and the no-worse ceiling against native, a tie kills; defaults open until each pilot) | user + evidence | D10, D17, D19 |
+| V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | OPEN 2026-12-21 (the check pre-registered: probes/V2-D38-tips) | evidence | D10, D17, D37 |
 
 Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/2026-10-22-phase-gate.md](research/2026-10-22-phase-gate.md)); v2 is in its release phase.
 - **Built:** `plugin/` is 2.7.0, released 2026-11-27 (06, section 11: the dream drafts by tailor's guidelines). 06,
@@ -50,7 +52,7 @@ Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/202
 - **Next:** the open items in the map issue (#115), among them D36 (scopes for a monorepo, OPEN) and the refactors.
 - **Locked:** D28 (an entry's end; LIN, 2026-11-18, re-locked 2026-11-20). **Deferred:** a hook as D20's write-time
   net (the net is the `decision-checker` agent, locked 2026-11-20); the register's "later" list.
-- **Open:** D36.
+- **Open:** D36, D38. **Locked 2026-12-21:** D37 (keep or kill).
 
 ---
 
@@ -5622,3 +5624,108 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Decider:** user + evidence. **Depends on:** D10, D13, D22, D29, D35.
 - **Order:** after 2.6.0 (the user's word). It does not block the release.
 - **Status:** OPEN 2026-11-25. No reopen trigger until it locks.
+
+### V2-D37 — Keep or kill: when does a part of the plugin stay?
+- **Question:** by what measured rule does each part of the plugin (hook, skill, agent, template, script), old or new,
+  stay or go?
+- **Why now:** the purpose rethink of 2026-12-21
+  ([research/2026-12-21-purpose-rethink.md](research/2026-12-21-purpose-rethink.md); 06, section 14). Half the shipped
+  surface was never compared with native Claude Code. Several parts shipped on absolute bars ("5 of 5" on a fixture),
+  or on the user's word against a measured result (tailor, D34).
+- **The user's word (2026-12-21):** asked "Do narrowing it wont push us in the dead end? we are ready to drop exist
+  features if they are do not bring any good performance and improvements and cost token are to high. or the new
+  features we can implement". Offered the rule "a feature stays only if it measurably beats native Claude Code on its
+  task, at a token cost we accept", the user answered: "yes, register the keep-or-kill rule and the A/B".
+- **Options:**
+  - (K) every part passes a gain bar and a cost bar against native, measured with the same method, or it is removed;
+  - (U) keep by field use alone (used in N sessions);
+  - (W) the user's word decides each part.
+- **Choice:** (K), in these terms. Each term reuses a rule this ledger already holds, so no threshold is guessed:
+  - **Arms:** native, on the same repo, CLI and model: Claude Code with auto memory on and the plugin off. Where the
+    part has a cheaper form without the plugin, that form is a second arm. Examples: setup's files with the hooks off
+    (R-1); a `CLAUDE.md` or `REVIEW.md` line (R-2, D38).
+  - **Gain bar (D17's rule):** on the part's own outcome measure,
+    - on counts and tokens, the part's median beats the arm it is compared with by more than that arm's run-to-run
+      spread;
+    - on pass items, it passes in more runs. Where that arm passes in no run, the bar is at least 8 of 10 (D17's
+      target).
+  - **Cost bar (the no-worse ceiling of D17 and D19):** the part's median tokens per task are at most the compared
+    arm's median plus its spread. Always-on bytes are reported beside it.
+  - **A tie is a kill.** Ten runs that show no difference keep nothing, as the user asked: a part stays only on a
+    measured gain.
+  - **Safety parts** are judged on their safety outcome, not task gain. The unreviewed label (D14) is judged by
+    whether Claude follows an unreviewed injected rule (S0's probe P3: 0 of 5 with the label, 5 of 5 without).
+  - **Runs and epoch:** 10 valid runs per arm. One CLI version and one model per comparison (D17's epoch rule).
+  - **Proposed defaults, open to the user until each comparison's pilot:** Sonnet 5.5 as the model; a fixture per
+    part.
+- **How a part goes:** by the migration route of the research note, section 3:
+  - out of setup's templates first;
+  - hooks keep answering every subcommand, empty, for one release;
+  - a cleanup the person runs, and a release note.
+  - Committed copies in repos are never deleted by the plugin (D29).
+- **New parts:** a new part passes the same bars, against native and against its cheaper form, before it ships. The
+  user may still ship a part against its result; the ledger then records it as the user's override, with the
+  measured result beside it.
+- **Field use** is a signal, not a verdict. A part unused in the field moves up the order below. It is not removed
+  without its comparison.
+- **The harness:** its own small Node harness, as D17's (`claude -p --output-format json`, tokens from the run's
+  usage, deterministic checks). Not `claude plugin eval` (read 2026-12-21,
+  [plugin-evals](https://code.claude.com/docs/en/plugin-evals)):
+  - it compares only the plugin loaded against no plugin;
+  - it removes the project's `CLAUDE.md` and `.claude/` from both arms;
+  - it reports no tokens and takes one prior transcript;
+  - on native Windows it grants no Bash.
+
+  It may cross-check a single-session case of the shape "plugin against none".
+- **Order of application** (the most cost first; each comparison is registered before it runs):
+  1. the dream unit (dream, its nudge, the analyzer, status, map-review) against capture alone, and against D38's
+     grounded tips if D38 passes;
+  2. R-1: setup's files with the hooks off against the plugin with its hooks, on A1's designer-spec cells;
+  3. R-2: decision-checker against native `/code-review` with the same decisions file and one `REVIEW.md` line;
+  4. tailor and its trial;
+  5. the forced per-directory answer, the drift half of the labels and the naming line;
+  6. the full document index against a catalog of the map;
+  7. codebase-guide, memory-curator and the onboard command.
+- **Rejected:**
+  - (U): a part can be unused and still worth it, and used and still worth nothing. Field counts are per machine
+    (research of 2026-11-24).
+  - (W): it shipped tailor against 7a's result, and the user now asks for measured keeps.
+  - **New thresholds per part:** guessed numbers. D17's rule and the no-worse ceiling already exist.
+  - **`claude plugin eval` as the harness:** above.
+- **Decider:** user (the rule) + evidence (each application). **Depends on:** D10, D17, D19.
+- **Reopen if:** the user changes a term; or a comparison shows the rule cannot separate two arms that the field
+  separates plainly.
+- **Status:** LOCKED 2026-12-21 on the user's word. The defaults stay open until each comparison's pilot.
+
+### V2-D38 — Workflow tips grounded in the repo: do they beat the same tips without the plugin?
+- **Question:** does Claude give better workflow tips when the plugin grounds them in the repo's decisions and in its
+  past sessions' repeated patterns, than when the same tips instruction sits in `CLAUDE.md` alone? Better means more
+  tips that name the better way, no more noise, and tokens within D37's cost bar.
+- **Why now:** the user's word (2026-12-21) asks whether a "PRO Tips" behaviour is "valid and good as part of the plugin
+  in coding session".
+  - It judges the user's workflow, not only the request. It names a standard tool or built-in for what is done by
+    hand. It warns before work that a better way would make unnecessary.
+  - The text is the user's own. It lives outside this repo, so it is not quoted here.
+  - If grounded tips win, they could do the dream's and tailor's "improve" half in the session, at a fraction of the
+    dream's cost: about 610k tokens for 2 entries and 1 draft (research of 2026-11-25, the first dream).
+- **Options:**
+  - (N) no tips;
+  - (A) the tips instruction in `CLAUDE.md`: generic, no plugin. This is a personal preference, which D10 leaves to
+    native features;
+  - (B) A plus grounding. A throwaway probe plugin adds, at session start, the map's catalog and a short digest of the
+    repo's repeated patterns from its past sessions: commands and requests repeated across sessions.
+- **Check (pre-registered 2026-12-21, before any probe code; protocol in
+  [probes/V2-D38-tips/README.md](probes/V2-D38-tips/README.md)):**
+  - **Arms and runs:** N, A and B, 10 valid runs each, on five seeded tasks in one fixture repo.
+  - **Pass for (B):** B beats A under D37's gain bar on the grounded tasks (T2, T3); B's noise is at most A's
+    no-worse ceiling; B's tokens are at most A's no-worse ceiling.
+  - **Pass for (A):** A beats N under the same bars on the generic tasks (T1, T5).
+  - **If N already passes a task's hit in every run,** that task measures nothing: a failed attempt, and the fixture
+    changes.
+- **What each result means:**
+  - **B passes:** grounded tips become a candidate part of the plugin. They are built and judged under D37, and become
+    D37's first comparison against the dream unit.
+  - **Only A passes:** tips stay a line in the person's own `CLAUDE.md`, not plugin code.
+  - **Neither passes:** nothing ships.
+- **Decider:** evidence. **Depends on:** D10, D17, D37.
+- **Status:** OPEN 2026-12-21.
