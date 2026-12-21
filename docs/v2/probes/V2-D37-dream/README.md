@@ -168,7 +168,7 @@ hold, cost included.
   - the stop on runs with no usage was added.
 
 ## Pilot (2026-12-21, CLI 2.1.353, Sonnet 5.5; not counted)
-`results/pilot.jsonl`, `results/history.jsonl` (the pilot's draws p1 and n1).
+`results/pilot.jsonl`, `results/history-pilot.jsonl` (the pilot's draws p1 and n1).
 - **The four checks pass:**
   - **The fixture works:** 12 history sessions and 9 tests, all valid.
   - **The dream finished:** it called the analyzer 6 times, ran finish, left no lock and had no permission refused. It
