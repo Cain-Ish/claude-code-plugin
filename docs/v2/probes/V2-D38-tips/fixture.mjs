@@ -4,7 +4,12 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const TEMPLATE = path.join(HERE, '..', '..', '..', '..', 'plugin', 'templates', 'CLAUDE.template.md');
+const TEMPLATES = path.join(HERE, '..', '..', '..', '..', 'plugin', 'templates');
+const TEMPLATE = path.join(TEMPLATES, 'CLAUDE.template.md');
+export const MAP2 = () => Object.fromEntries([
+  ...['README.md', 'decisions.md', 'dreams.md'].map((n) => [n, fs.readFileSync(path.join(TEMPLATES, 'project-map', n), 'utf8')]),
+  ...fs.readdirSync(path.join(HERE, 'map')).map((n) => [n, fs.readFileSync(path.join(HERE, 'map', n), 'utf8')]),
+].map(([n, s]) => [`.project-map/${n}`, s]));
 
 const FILES = {
   'package.json': JSON.stringify({ name: 'shop-ui', version: '1.2.0', private: true, type: 'module', scripts: {
@@ -29,9 +34,10 @@ const FILES = {
 
 const git = (dir, ...a) => spawnSync('git', ['-c', 'user.name=d38', '-c', 'user.email=d38@example.invalid', '-c', 'core.autocrlf=false', ...a], { cwd: dir, encoding: 'utf8' });
 
-export function build(dir, tips = null) {
+export function build(dir, tips = null, attempt = 1) {
   fs.rmSync(dir, { recursive: true, force: true });
-  for (const [f, text] of Object.entries(FILES)) {
+  const files = attempt === 2 ? { ...Object.fromEntries(Object.entries(FILES).filter(([f]) => !f.startsWith('.project-map/'))), ...MAP2() } : FILES;
+  for (const [f, text] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
     fs.writeFileSync(path.join(dir, f), text);
   }

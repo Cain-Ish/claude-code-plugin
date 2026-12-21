@@ -5865,7 +5865,9 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   [probes/V2-D38-tips](probes/V2-D38-tips/README.md#attempt-2-registered-2026-12-21-before-any-code-or-run)):**
   - **The one fixture change:** the generator decision moves into `ui.md`, one of four topic files that hold 12
     entries, with `decisions.md` left as setup creates it.
-  - **The runs:** arms A and B only, 100 runs, with the history run again.
-  - **One proposed term:** B's T1 and T5 bars allow one run below A, as D37 item 1's accepted term does.
+  - **The runs:** arms A and B only, 100 runs. The history runs again, a second variable that is named.
+  - **One logic fix:** a task measures nothing when A hits it in 9 or 10 of 10.
+  - **Amended before any code,** on the decision-checker's review: the proposed one-run allowance was withdrawn, so
+    B's T1 and T5 bars stay "no fewer than A". The map's text is registered in the probe folder.
   - It runs after D37 item 1's result, on the user's word.
 - **Status:** OPEN 2026-12-21 (attempt 1 failed for B; A failed).

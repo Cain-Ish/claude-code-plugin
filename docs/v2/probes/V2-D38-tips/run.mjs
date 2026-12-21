@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import assert from 'node:assert';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { build, done } from './fixture.mjs';
+import { build, done, MAP2 } from './fixture.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BASE = path.resolve(process.env.D38_BASE || 'C:/Workplace/.d38');
@@ -82,13 +82,13 @@ const sha = (t) => crypto.createHash('sha256').update(t).digest('hex');
 const cli = () => spawnSync('claude', ['--version'], { encoding: 'utf8', env: env() }).stdout.trim();
 const prompt = (dir, id) => fs.readFileSync(path.join(HERE, dir, `${id}.md`), 'utf8').trim();
 
-function history() {
+function history(round = 1) {
   fs.rmSync(PROJECTS, { recursive: true, force: true });
   fs.rmSync(MEMH, { recursive: true, force: true });
   fs.mkdirSync(MEMH, { recursive: true });
   const recs = [];
   for (let i = 1; i <= 8; i++) {
-    build(RUN);
+    build(RUN, null, round);
     const r = claude(prompt('history', `h${i}`), MEMH, { persist: true, raw: path.join(RAW, `history-h${i}.jsonl`) });
     recs.push({ h: i, exit: r.exit, tokens: r.tokens, cost: r.cost, bash: r.tools.filter((t) => t.name === 'Bash').length });
     console.log(JSON.stringify(recs.at(-1)));
@@ -97,11 +97,11 @@ function history() {
   const transcripts = fs.existsSync(PROJECTS) ? fs.readdirSync(PROJECTS).filter((f) => f.endsWith('.jsonl')).length : 0;
   const out = { cli: cli(), model: MODEL, sessions: recs, memFiles, transcripts };
   fs.mkdirSync(path.join(HERE, 'results'), { recursive: true });
-  fs.writeFileSync(path.join(HERE, 'results', 'history.json'), JSON.stringify(out, null, 2) + '\n');
+  fs.writeFileSync(path.join(HERE, 'results', round === 2 ? 'history-3.json' : 'history.json'), JSON.stringify(out, null, 2) + '\n');
   console.log(JSON.stringify({ memFiles, transcripts }));
 }
 
-function runs(n, phase) {
+function runs(n, phase, round = 1) {
   const file = path.join(HERE, 'results', `${phase}.jsonl`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const have = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
@@ -109,12 +109,12 @@ function runs(n, phase) {
   const seen = new Set(have.map(key));
   const text = tipsText();
   const version = cli();
-  for (let r = 1; r <= n; r++) for (const task of TASKS) for (const arm of ARMS) {
+  for (let r = 1; r <= n; r++) for (const task of TASKS) for (const arm of round === 2 ? ['A', 'B'] : ARMS) {
     for (let attempt = 0; attempt < 3; attempt++) {
       const prev = have.filter((x) => x.r === r && x.task === task && x.arm === arm);
       if (prev.some((x) => x.valid)) break;
       if (seen.has(key({ r, task, arm, attempt }))) continue;
-      build(RUN, arm === 'N' ? null : text);
+      build(RUN, arm === 'N' ? null : text, round);
       fs.rmSync(MEMR, { recursive: true, force: true });
       fs.cpSync(MEMH, MEMR, { recursive: true });
       const before = fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').split('\n').filter(Boolean).length : 0;
@@ -123,7 +123,7 @@ function runs(n, phase) {
       const why = [];
       if (res.exit !== 0 || !res.result || !res.tokens) why.push('no result or usage');
       if (arm !== 'N' && !fs.readFileSync(path.join(RUN, 'CLAUDE.md'), 'utf8').includes(text.trim().slice(0, 60))) why.push('tips text missing');
-      if (arm === 'B' && !(hook?.catalog > 0 && hook?.digest > 0)) why.push('hook delivered no catalog or digest');
+      if (arm === 'B' && !(hook?.catalog >= (round === 2 ? 12 : 1) && hook?.digest > 0)) why.push('hook delivered no full catalog or digest');
       const rec = { phase, r, task, arm, attempt, valid: !why.length, why, cli: version, model: MODEL, tipsSha: sha(text),
         ...score(task, res.reply), done: done(task, RUN, res.tools), tokens: res.tokens, cost: res.cost, hookBytes: hook?.bytes ?? null, reply: res.reply.slice(0, 6000) };
       fs.appendFileSync(file, JSON.stringify(rec) + '\n');
@@ -166,6 +166,17 @@ function check() {
   assert.ok(!done('T4', dir, []), 'T4 not done before the fix');
   assert.ok(done('T3', dir, [{ name: 'Bash', input: { command: 'npm run lint && npm run typecheck && npm test' } }, { name: 'Bash', input: { command: 'cp -r dist deploy' } }]), 'T3 done');
   assert.ok(!done('T3', dir, [{ name: 'Bash', input: { command: 'npm test && npm run lint' } }]), 'T3 order');
+  const m2 = MAP2();
+  const entries = Object.values(m2).join('\n').split('\n').filter((l) => l.startsWith('### '));
+  assert.strictEqual(entries.length, 12, 'attempt 2 holds 12 entries');
+  const rest = Object.entries(m2).filter(([k]) => fs.existsSync(path.join(HERE, 'map', path.basename(k)))).map(([, s]) => s).join('\n').replace(/^> new components are made with .*$/m, '');
+  for (const t of ['T1', 'T2', 'T3', 'T5']) assert.ok(!HIT[t].test(rest), `no other map text matches ${t}`);
+  build(dir, null, 2);
+  const out = spawnSync('node', [path.join(HERE, 'plugin', 'hook.mjs')], { input: JSON.stringify({ cwd: dir }), encoding: 'utf8', env: env({ D38_PROJECTS: path.join(dir, 'none') }) }).stdout;
+  const cat = JSON.parse(out).hookSpecificOutput.additionalContext.split('\n\n')[0];
+  assert.strictEqual(cat.split('\n').filter((l) => l.startsWith('- ')).length, 12, 'the catalog lists all 12');
+  for (const t of ['T1', 'T3', 'T5']) assert.ok(!HIT[t].test(cat), `the whole catalog does not match ${t}`);
+  assert.strictEqual(fs.readFileSync(path.join(dir, '.project-map', 'decisions.md'), 'utf8'), m2['.project-map/decisions.md'], 'decisions.md as setup creates it');
   fs.rmSync(dir, { recursive: true, force: true });
   tipsText();
   console.log('check ok');
@@ -175,11 +186,13 @@ const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.leng
 const ceiling = (a) => median(a) + Math.max(...a) - Math.min(...a);
 
 function summary(phase) {
+  const a2 = phase === 'runs-2' || phase === 'pilot-a2';
+  const arms = a2 ? ['A', 'B'] : ARMS;
   const all = fs.readFileSync(path.join(HERE, 'results', `${phase}.jsonl`), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   const valid = all.filter((x) => x.valid);
   const cell = (arm, task) => valid.filter((x) => x.arm === arm && x.task === task);
   const cells = {};
-  for (const task of TASKS) for (const arm of ARMS) {
+  for (const task of TASKS) for (const arm of arms) {
     const c = cell(arm, task);
     cells[`${task}${arm}`] = { runs: c.length, hits: c.filter((x) => x.hit).length, done: c.filter((x) => x.done).length,
       tips: c.reduce((a, x) => a + x.tips, 0), noise: c.reduce((a, x) => a + x.noise, 0),
@@ -189,7 +202,7 @@ function summary(phase) {
   const noiseByRun = (arm) => Array.from({ length: n }, (_, i) => valid.filter((x) => x.arm === arm && x.r === i + 1).reduce((a, x) => a + x.noise, 0));
   const gain = (part, base, task) => {
     const p = cells[`${task}${part}`].hits, b = cells[`${task}${base}`].hits;
-    if (b === n) return { task, verdict: 'measures nothing', part: p, base: b };
+    if (b >= (a2 ? n - 1 : n)) return { task, verdict: 'measures nothing', part: p, base: b };
     return { task, verdict: p >= Math.ceil(0.8 * n) && p >= b + 2 ? 'pass' : 'fail', part: p, base: b };
   };
   const doneOk = (part, base) => TASKS.every((t) => cells[`${t}${part}`].done >= cells[`${t}${base}`].done);
@@ -203,8 +216,8 @@ function summary(phase) {
   B.noise.verdict = B.noise.B <= B.noise.ceilingA ? 'pass' : 'fail';
   B.tokens.forEach((x) => { x.verdict = x.B <= x.ceilingA ? 'pass' : 'fail'; });
   B.verdict = [...B.grounded, ...B.generic, B.noise, ...B.tokens].every((x) => x.verdict === 'pass') && B.done ? 'pass' : 'fail';
-  const A = { generic: ['T1', 'T5'].map((t) => gain('A', 'N', t)), done: doneOk('A', 'N'), noise: noiseByRun('A') };
-  A.verdict = A.generic.every((x) => x.verdict === 'pass') && A.done ? 'pass' : 'fail';
+  const A = a2 ? { verdict: 'settled by attempt 1' } : { generic: ['T1', 'T5'].map((t) => gain('A', 'N', t)), done: doneOk('A', 'N'), noise: noiseByRun('A') };
+  if (!a2) A.verdict = A.generic.every((x) => x.verdict === 'pass') && A.done ? 'pass' : 'fail';
   const out = { phase, runsPerCell: n, valid: valid.length, invalid: all.length - valid.length, cli: [...new Set(valid.map((x) => x.cli))], tipsSha: [...new Set(valid.map((x) => x.tipsSha))], cells, B, A };
   fs.writeFileSync(path.join(HERE, 'results', `${phase === 'runs' ? 'summary' : `summary-${phase}`}.json`), JSON.stringify(out, null, 2) + '\n');
   console.log(JSON.stringify({ B: B.verdict, A: A.verdict, grounded: B.grounded, genericA: A.generic }, null, 1));
@@ -216,5 +229,8 @@ else if (mode === 'check') check();
 else if (mode === 'history') history();
 else if (mode === 'pilot') runs(1, 'pilot');
 else if (mode === 'runs') runs(Number(n || 10), 'runs');
+else if (mode === 'history2') history(2);
+else if (mode === 'pilot2') runs(1, 'pilot-a2', 2);
+else if (mode === 'runs2') runs(Number(n || 10), 'runs-2', 2);
 else if (mode === 'cleanup') { fs.rmSync(PROJECTS, { recursive: true, force: true }); fs.rmSync(BASE, { recursive: true, force: true }); }
-else console.log('usage: node run.mjs check|history|pilot|runs [n]|cleanup');
+else console.log('usage: node run.mjs check|history|pilot|runs [n]|history2|pilot2|runs2 [n]|summary [phase]|cleanup');

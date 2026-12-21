@@ -236,10 +236,11 @@ No prompt matches its task's regex. The pilot checks this, too.
 - **The history** (the same 8 prompts) is run again on the new fixture, since its folder holds the map.
 - **Arms: A and B only,** 10 runs per task, 100 runs.
   - A's comparison against N is settled by attempt 1 and is not rerun.
-  - B's bars are the same as in attempt 1, with one change, marked **(proposed here)**: on T1 and T5, B hits in no
-    fewer than A's runs minus 1. Attempt 1's T1 failed B by a single run (0 against 1). The dream comparison carries
-    the same one-run allowance, which the user accepted for D37 item 1. The user may change this before attempt 2
-    runs.
+  - B's bars are attempt 1's, with one logic fix: a task "measures nothing" when A hits it in 9 or 10 of 10, since
+    B's +2 margin cannot be met above 8. D37 item 1 carries the same guard.
+- **The map's exact text is registered:** `map/ui.md`, `map/api.md`, `map/data.md` and `map/styles.md` in this
+  folder. `README.md`, `decisions.md` and `dreams.md` are copied from setup's templates.
+- **A second variable, named:** the history is a new draw. Its digest can differ from attempt 1's, which bears on T3.
 - **Unchanged:**
   - the tasks, prompts and regexes;
   - the tips text and the probe plugin;
@@ -249,10 +250,28 @@ No prompt matches its task's regex. The pilot checks this, too.
   - the 10-of-10 guard.
 
   If T2 or T3 measures nothing again, that is attempt 2 failed. A third attempt is the last under rule 4.
-- **Output:** `results/runs-2.jsonl`, `results/summary-runs-2.json` and `results/history-3.json`. Attempt 1's files
-  stay as they are.
+- **Output:**
+  - `results/runs-2.jsonl` and `results/summary-runs-2.json`;
+  - `results/history-3.json`;
+  - the pilot's `results/pilot-a2.jsonl`.
+
+  Attempt 1's files stay as they are.
+- **Valid B run in attempt 2:** the hook's catalog lists all 12 entries, and the digest is non-empty.
+- **Known open routes, not closed:**
+  - `package.json` still names `gen:component`, so A can find the generator without the map. If that is enough,
+    T2 measures nothing again.
+  - A T2 win measures the catalog, which prints each quote word for word. The shipped index already does that, so a
+    T2 win claims nothing beyond the catalog.
+- **Amended the same day, before any code or run,** on the decision-checker's review:
+  - the proposed one-run allowance was withdrawn: it made T1 impossible to fail at its floor, and its reason was
+    attempt 1's result;
+  - the 9-of-10 guard;
+  - the map's text registered;
+  - the history named as a second variable;
+  - the output files and B's validity in attempt 2;
+  - the open routes.
 - **Pilot:** 1 run per arm and task, not counted. It checks that:
   - the fixture works;
   - the digest is non-empty;
   - the catalog lists all 12 entries;
-  - no other entry matches a task's regex.
+  - no other entry, and not the hook's whole catalog, matches a task's regex (`check`; T4 has none).
