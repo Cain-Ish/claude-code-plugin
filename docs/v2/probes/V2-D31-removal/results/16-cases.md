@@ -88,3 +88,4 @@ Helpers that only deleted cases used are removed with them.
 | --- | --- | --- |
 | selftest PM8 | the product-line count walks `agents/` | edited: `agents` dropped from its folder list |
 | selftest epoch (line 138) | the product hash | edited: the new hash recorded with its epoch, by the test's own message (found by attempt 2) |
+| S8 fresh setup (line 1201) | the map file count after a fresh setup, 3 | edited: 2, since dreams.md is no longer created (found by attempt 3) |

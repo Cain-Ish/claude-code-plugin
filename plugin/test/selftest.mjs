@@ -134,7 +134,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // 06, section 4: 4a, the hook reads its input with a readSync loop (N5, 4a869e6030aa); 4b, setup completes the files
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
-// section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md; section 16: the dream removed, 2.8.0 (dc10a8bda097 before)
+// section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
 assert.equal(product.digest('hex').slice(0, 12), 'c86e0f65cbbf', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
@@ -1198,7 +1198,7 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   fs.mkdirSync(fresh, { recursive: true });
   spawnSync('git', ['init', '-q'], { cwd: fresh });
   assert.equal(spawnSync('node', [HOOK, 'setup'], { cwd: fresh, encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: fresh } }).status, 0);
-  assert.match(status(fresh, data), /Team memory: 0 entries in 3 files under \.project-map\//);
+  assert.match(status(fresh, data), /Team memory: 0 entries in 2 files under \.project-map\//);
   // /code-review: a linked subfolder (.claude/skills to a folder outside the repo) takes no write from setup
   const linkedSetup = path.join(tmp, 's8-linked');
   const awaySkills = path.join(tmp, 's8-away-skills');
