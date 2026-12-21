@@ -5861,4 +5861,11 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     - B's lower tokens come from the catalog sparing a map read, not from the tips.
   - **Corrected the same day,** on a second opinion (agy, Gemini): the first entry locked D38 and read rule 2 as
     barring a rewrite of T1. Rule 2 only counts such a change as a failed attempt, and this record calls T2's ceiling one.
+- **Attempt 2 (registered 2026-12-21, before any code;
+  [probes/V2-D38-tips](probes/V2-D38-tips/README.md#attempt-2-registered-2026-12-21-before-any-code-or-run)):**
+  - **The one fixture change:** the generator decision moves into `ui.md`, one of four topic files that hold 12
+    entries, with `decisions.md` left as setup creates it.
+  - **The runs:** arms A and B only, 100 runs, with the history run again.
+  - **One proposed term:** B's T1 and T5 bars allow one run below A, as D37 item 1's accepted term does.
+  - It runs after D37 item 1's result, on the user's word.
 - **Status:** OPEN 2026-12-21 (attempt 1 failed for B; A failed).

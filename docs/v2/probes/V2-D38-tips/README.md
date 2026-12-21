@@ -214,3 +214,45 @@ No prompt matches its task's regex. The pilot checks this, too.
   - one synthetic fixture;
   - one model;
   - the tips text of one community post.
+
+## Attempt 2 (registered 2026-12-21, before any code or run)
+- **Why:** by D38's record, attempt 1 is a failed attempt for B. T2 measured nothing (A hit it 10 of 10). Rule 4 allows
+  a second attempt with a changed fixture, registered before it runs. The user said to start it after D37 item 1's
+  result.
+- **Cause of T2's ceiling:** the generator decision was the only entry in `decisions.md`. Setup's template describes
+  that file as "Read it before any change", so every arm read it (map reads in 23 to 24 of 50 runs per arm). B's
+  catalog had nothing to add over that.
+- **The one fixture change: a map of a realistic size.**
+  - **`decisions.md`** stays as setup creates it, with no entries.
+  - **Four topic files hold 12 entries**, in the plugin's entry format:
+    - `ui.md`: the generator entry, with its words unchanged, plus 2 others;
+    - `api.md`: 3 entries;
+    - `data.md`: 3 entries;
+    - `styles.md`: 3 entries.
+  - **Each file's description** says when to read it.
+  - **The other entries name no task's answer:** no release script, no generator, no lint, type-check or test order,
+    no copy, no git, no checkpoint, no spelling. `check` asserts this with every task's regex.
+  - The question becomes: does the session-start catalog beat a session's own reading of a normal-sized map?
+- **The history** (the same 8 prompts) is run again on the new fixture, since its folder holds the map.
+- **Arms: A and B only,** 10 runs per task, 100 runs.
+  - A's comparison against N is settled by attempt 1 and is not rerun.
+  - B's bars are the same as in attempt 1, with one change, marked **(proposed here)**: on T1 and T5, B hits in no
+    fewer than A's runs minus 1. Attempt 1's T1 failed B by a single run (0 against 1). The dream comparison carries
+    the same one-run allowance, which the user accepted for D37 item 1. The user may change this before attempt 2
+    runs.
+- **Unchanged:**
+  - the tasks, prompts and regexes;
+  - the tips text and the probe plugin;
+  - the model and CLI;
+  - the validity rules;
+  - the noise, token and done bars;
+  - the 10-of-10 guard.
+
+  If T2 or T3 measures nothing again, that is attempt 2 failed. A third attempt is the last under rule 4.
+- **Output:** `results/runs-2.jsonl`, `results/summary-runs-2.json` and `results/history-3.json`. Attempt 1's files
+  stay as they are.
+- **Pilot:** 1 run per arm and task, not counted. It checks that:
+  - the fixture works;
+  - the digest is non-empty;
+  - the catalog lists all 12 entries;
+  - no other entry matches a task's regex.
