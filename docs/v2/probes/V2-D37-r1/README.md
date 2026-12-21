@@ -4,7 +4,7 @@
 **Amended once** the same day, before any code, on the decision-checker's review and a second opinion from Gemini
 (via agy). Rule 2 holds from the pilot on: a change after a counted run is a failed attempt. The terms marked
 **(proposed here)** go to the user before the pilot, as item 1's did; D37's own terms have been fixed since item 1's
-pilot.
+pilot. **The user accepted all six on 2026-12-21 ("Accept the terms"), before any code.**
 
 ## What is judged
 - **The part:** the plugin's hooks as they ship. That covers session start's capture instruction, its document index

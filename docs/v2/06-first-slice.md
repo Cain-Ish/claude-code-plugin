@@ -11972,6 +11972,7 @@ A case may be deleted only on that ground. Two are named now:
   4. the one-run allowance;
   5. the history's cost bar;
   6. a loss going to the user.
+- **Accepted by the user, 2026-12-21:** "Accept the terms", before any code.
 - **What each result means:**
   - **P passes:** the hooks stay, provisionally; item 5 splits them later. D37 moves to item 3 (R-2).
   - **P fails, or ties F or F+:** the result goes to the user. The capture instruction would move into setup's

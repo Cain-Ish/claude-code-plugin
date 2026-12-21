@@ -5818,7 +5818,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - **Item 2, R-1:** registered 2026-12-21 (06, section 17; [probes/V2-D37-r1](probes/V2-D37-r1/README.md)): the
     hooks against setup's files alone (F), those files with the capture instruction (F+), and native, on A1's
     designer-spec cell. A loss moves only the capture instruction into `CLAUDE.md`; the other hook parts keep items 5
-    and 6. Its own terms go to the user before the pilot.
+    and 6. Its six own terms were accepted by the user on 2026-12-21 ("Accept the terms"), before any code.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.
