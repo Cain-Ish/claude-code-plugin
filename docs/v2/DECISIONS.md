@@ -44,7 +44,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D35 | The dream learns from use: how does it read what the repo's sessions did with its skills and agents, and what the team wants weighed, so that it proposes from evidence? | LOCKED 2026-11-24 on (T) (06, section 8, 8d's result) | evidence | D10, D14, D18, D31, D33, D34 |
 | V2-D36 | Scopes for a monorepo: how does setup give each source its scope, so that the map, the index and what the dream and tailor make follow the source they belong to? | OPEN 2026-11-25 (the user's word: after 2.6.0; 06, section 8, the rethink of 2026-11-25) | user + evidence | D10, D13, D22, D29, D35 |
 | V2-D37 | Keep or kill: by what measured rule does each part of the plugin, old or new, stay or go? | LOCKED 2026-12-21 (the user's word: a part stays only on a measured gain over native at an accepted token cost, by D17's measures; the other terms proposed, open until the first pilot; amended before any run) | user + evidence | D17, D19 |
-| V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | OPEN 2026-12-21; LOCKED 2026-12-21 on evidence: neither arm passes, nothing ships (probes/V2-D38-tips) | evidence | D10, D17, D37 |
+| V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | OPEN 2026-12-21 (attempt 1: A fails; B a failed attempt, T2 measured nothing; probes/V2-D38-tips) | evidence | D10, D17, D37 |
 
 Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/2026-10-22-phase-gate.md](research/2026-10-22-phase-gate.md)); v2 is in its release phase.
 - **Built:** `plugin/` is 2.7.0, released 2026-11-27 (06, section 11: the dream drafts by tailor's guidelines). 06,
@@ -52,9 +52,8 @@ Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/202
 - **Next:** the open items in the map issue (#115), among them D36 (scopes for a monorepo, OPEN) and the refactors.
 - **Locked:** D28 (an entry's end; LIN, 2026-11-18, re-locked 2026-11-20). **Deferred:** the register's "later" list.
   A hook as D20's write-time net left the scope at D10's re-lock (2026-12-21).
-- **Open:** D36. **2026-12-21:** D10 reopened and re-locked (the purpose rethink); D37 (keep or kill) locked; D38
-  locked on evidence (the tips A/B: neither arm passes, nothing ships). D37 item 1 (the dream unit) is registered and
-  its harness built; its pilot is next.
+- **Open:** D36, D38. **2026-12-21:** D10 reopened and re-locked (the purpose rethink); D37 (keep or kill) locked;
+  D38's attempt 1 ran (A fails; B a failed attempt). D37 item 1 (the dream unit) is registered and its harness built.
 
 ---
 
@@ -301,8 +300,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     - Claude Code ships committed team memory or a team decision log, so that the core moves to native;
     - D37's comparisons show capture, status and the check against a change lose to native;
     - D38 fails and no other route for the direction passes D37: the main idea's second half is then dropped;
-      - **2026-12-21, half met:** D38 failed (nothing ships). The other routes are the dream (D37 item 1) and tailor
-        (D37 item 4), still unjudged. The trigger fires if both lose.
+      - **2026-12-21, not fired:** D38's attempt 1 failed for B and A failed, but B gets attempt 2. The other routes, the
+        dream (D37 item 1) and tailor (D37 item 4), are still unjudged.
     - the user changes the purpose.
   - **Amended 2026-12-21,** on the decision-checker's review: the locked sentence and the author's reading split, the
     direction's shipped form named, rule 9 reconciled with D37, D20 and the 2026-10-20 choice placed, triggers
@@ -5845,24 +5844,21 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - "done" as a bar.
 
   The method's details are in the probe README.
-- **Result (2026-12-21; 150 counted runs, all valid;
+- **Attempt 1 (2026-12-21; 150 counted runs, all valid;
   [probes/V2-D38-tips](probes/V2-D38-tips/README.md#result-2026-12-21-cli-21353-sonnet-55-150-counted-runs-all-valid)):
-  neither passes, so nothing ships.
+  A fails; B's comparison is a failed attempt. Nothing ships for now.
   - **A against N:** fails.
     - It passes T5 (8 of 10 against 0).
-    - It fails T1 (1 against 0).
-  - **B against A:** fails on T1 (0).
+    - It fails T1 (1 against N's 0, where the bar needs at least 8).
+  - **B against A:** a failed attempt, by this record's own clause. T2 measured nothing (A hit it in 10 of 10).
+    - B also missed T1's no-worse bar by one run (0 against 1).
     - It passed T3 (10 against 8), T5, noise, tokens and done.
-    - T2 measured nothing (A 10 of 10). By this record that is a failed attempt calling for a new fixture, but it cannot
-      change the verdict: B needs every bar, and T1 failed on a comparison that measured something. Rewriting T1 after
-      its result is barred by rule 2.
+  - **Next, by rule 4:** attempt 2, with a new fixture registered before any run (T2 at least; T1 may change too, since
+    a new attempt is a new registration). A's comparison is settled and is not rerun.
   - **Seen, no bar:**
     - the generic tips text changes behaviour where it speaks to the task (T5; T3 8 against 1);
-    - B's digest gave 21 tips on the control task, all noise;
+    - B's session-start text gave 21 tips on the control task, all noise;
     - B's lower tokens come from the catalog sparing a map read, not from the tips.
-  - **For D10's in-session direction:** grounded tips do not enter the plugin. A person who wants the tips keeps them
-    in their own `CLAUDE.md`. On T5 that measurably helped, though not by D38's full bar.
-  - **Reopens if:**
-    - the user asks for a second attempt with a new fixture (T1 and T2 both rewritten, registered before any run); or
-    - a native feature changes what a session start can carry.
-- **Status:** OPEN 2026-12-21; LOCKED 2026-12-21 on evidence: nothing ships.
+  - **Corrected the same day,** on a second opinion (agy, Gemini): the first entry locked D38 and read rule 2 as
+    barring a rewrite of T1. Rule 2 only counts such a change as a failed attempt, and this record calls T2's ceiling one.
+- **Status:** OPEN 2026-12-21 (attempt 1 failed for B; A failed).

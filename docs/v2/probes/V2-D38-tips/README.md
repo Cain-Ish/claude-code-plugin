@@ -192,20 +192,21 @@ No prompt matches its task's regex. The pilot checks this, too.
     - done.
   - Failed: T1 (0).
   - Measured nothing: T2 (A hit 10 of 10).
-- **Verdict by the registered rule:** neither passes, so nothing ships.
-- **T2's ceiling:** D38's record calls a task the compared arm hits 10 of 10 times a failed attempt with a new fixture.
-  - That cannot change B's verdict, because B needs every bar, and T1 failed on a comparison that measured something.
-  - Rewriting T1 after seeing it fail is what rule 2 forbids.
-  - So no second attempt is run unless the user asks for one.
+- **Verdict by the registered rules:**
+  - **A fails.** Its bar on T1 needs at least 8 of 10; it got 1.
+  - **B's comparison is a failed attempt:** T2 measured nothing (A hit it in 10 of 10), which D38's record names a
+    failed attempt with a new fixture. B also missed T1's no-worse bar by a single run (0 against 1).
+  - **Attempt 2 (rule 4):** B runs again on a fixture registered before any run. Nothing ships until then.
+- **Corrected the same day:** the first version of this section said rule 2 forbids rewriting T1 and closed D38. A
+  second opinion (agy, Gemini) pointed out that rule 2 only counts such a change as a failed attempt.
 - **Seen, no bar:**
-  - **T1 sat at the floor in every arm.** No arm looked for the release script that the fixture's README names. The
-    verdict rests on that task.
+  - **T1 sat at the floor in every arm.** No arm looked for the release script that the fixture's README names.
   - **The generic tips text alone changes behaviour where it speaks to the task.** On T5 (a checkpoint before an edit):
     N 0, A 8. On T3, A noticed the repeated checks in 8 runs against N's 1, before any grounding.
-  - **Tips on a task that needs none.** On T4, B gave 21 tips in 10 runs, every one noise; A gave 2. The digest pushes
-    advice into trivial work.
+  - **Tips on a task that needs none.** On T4, B gave 21 tips in 10 runs, every one noise; A gave 2. B's session-start
+    text (the catalog and the digest) pushes advice into trivial work.
   - **B's lower tokens on T1, T4 and T5 do not come from the tips.** B's session-start catalog already shows the map
-    entry, so B skipped one read of `.project-map/decisions.md` (18 map reads across B's 50 runs; A 23, N 24). That
+    entry, so B skipped one read of `.project-map/decisions.md` (18 map reads across B's 50 runs; A 23, N 24; counted from the raw streams, which stay outside the repo). That
     saves one turn of about 23k cached tokens. The shipped plugin's index does the same; nothing new is measured here.
   - **Native auto memory wrote nothing** from the 8-session history (pilot 2 and the counted history).
 - **Known limits:**
