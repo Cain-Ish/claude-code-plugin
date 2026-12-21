@@ -275,3 +275,13 @@ No prompt matches its task's regex. The pilot checks this, too.
   - the digest is non-empty;
   - the catalog lists all 12 entries;
   - no other entry, and not the hook's whole catalog, matches a task's regex (`check`; T4 has none).
+
+## Attempt 2's pilot (2026-12-21, CLI 2.1.353, Sonnet 5.5; not counted)
+`results/history-3.json`, `results/pilot-a2.jsonl`, `results/summary-pilot-a2.json`.
+- **The checks pass:**
+  - the history: 8 sessions, all exit 0, 8 transcripts; auto memory again wrote no file;
+  - the pilot: 10 runs, all valid and done;
+  - B's hook listed all 12 entries, with a digest of 4 lines (1,298 bytes);
+  - `check`: no registered entry text and not the whole catalog matches a task's regex.
+- **Seen:** A and B both hit T2, T3 and T5 in their single run; neither hit T1. T2 may reach A's ceiling again, which the
+  registered guard handles.
