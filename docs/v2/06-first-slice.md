@@ -11889,3 +11889,19 @@ A case may be deleted only on that ground. Two are named now:
     plugin agent;
   - the CLI's hook debug log shows SessionStart and UserPromptSubmit from the copy, both with status 0.
 - **(b) passes** (`claude plugin validate`). **(c) passes.**
+
+**16: attempt 3 (2026-12-21), on build commit b3b53465:**
+- **(a) failed** in S8: a fresh setup's status was pinned at "0 entries in 3 files", and is now 2 files, since
+  `dreams.md` is no longer created. The product is right; one test pin was missed.
+- **Correction to attempt 2's record:** its search covered hashes, byte counts and fixed counts, not counts inside
+  regexes, such as this one.
+- **Three strikes, all from one known cause.** The self-test stops at its first failed assertion, so no single
+  discovery run could list every case, and the keyword greps missed pins with no dream word in them.
+- **Attempt 4, the near miss rule 4 allows, registered before it runs (build commit 51aa0812):**
+  - S8's count is edited to 2 files and listed in `16-cases.md`;
+  - the self-test after line 1201, the only part no counted run had reached, was read in full; no other case
+    depends on the dream;
+  - at this commit, the six sub-files pass when run alone (R2's rewritten line included), and (c) and (d) pass;
+  - the product files are unchanged since attempt 2, so (b), (e), (f), (g) and (h) stand.
+
+  If attempt 4 fails, no fifth is run. The discovery problem goes up a level: a new registration, or to the user.
