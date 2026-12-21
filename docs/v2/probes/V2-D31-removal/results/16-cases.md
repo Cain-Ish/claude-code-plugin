@@ -87,3 +87,4 @@ Helpers that only deleted cases used are removed with them.
 | Place | Case | Action |
 | --- | --- | --- |
 | selftest PM8 | the product-line count walks `agents/` | edited: `agents` dropped from its folder list |
+| selftest epoch (line 138) | the product hash | edited: the new hash recorded with its epoch, by the test's own message (found by attempt 2) |
