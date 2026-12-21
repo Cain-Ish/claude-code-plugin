@@ -11677,3 +11677,78 @@ what the purpose of the plugin was, and modify its code and description."
   - a person's time in review;
   - the history's own run-to-run spread.
 - **Runs after:** V2-D38's counted runs.
+
+## 16: the dream unit removed, 2.8.0 (registered 2026-12-21, before the code)
+**The user's word (2026-12-21):** "Remove the dream unit". It came after D37 item 1's result: the unit lost to capture
+alone (section 15; [probes/V2-D37-dream](probes/V2-D37-dream/README.md)).
+- **What reopens:** D31, D32 and D35. D33 loses its dream half. D10's offline form is tailor alone.
+- **The route is D37's:**
+  - out of setup's templates first;
+  - hooks keep answering every subcommand, empty, for one release;
+  - a cleanup the person runs, and a release note;
+  - committed copies in repos are never deleted by the plugin (D29).
+- **The build runs from a copy** (the copy rule). It moves into `plugin/` only after V2-D38's attempt 2 ends, since
+  that probe reads `plugin/templates/` on every run.
+
+**What goes:**
+1. **The dream itself:** `skills/dream/`, `agents/dream-analyzer.md` and `scripts/dream.mjs`.
+   - `trial.mjs` imports `PRIVATE`, `powersIn` and `commandLines` from `dream.mjs`. They move into `trial.mjs`
+     unchanged, byte for byte. Their tests move with them.
+2. **The due reminder (D32):** the hook's `dreamDue` and `dreamLeft` calls and their notes.
+   - `map.mjs` exports used only by the dream go: `dreamDue`, `dreamLeft`, `dreamDate`, `logWaits`, `cleanupDays`,
+     the due text in `startText`, and the rest of what only `dream.mjs` used.
+   - Exports `status.mjs` or `trial.mjs` still use stay.
+   - Every hook subcommand still exits 0 with its usual output.
+3. **Learning from use (D35)** lives in `dream.mjs` and goes with it.
+4. **In `status`,** the "Dreams:" line and the due line go. Entries that carry `- proposed: dream <date>` are still
+   counted as waiting for review, since repos hold such proposals already.
+5. **Setup's templates:**
+   - **No longer created:** setup no longer creates `.project-map/dreams.md` or the `.gitattributes` merge line, and
+     no longer proposes the line for an existing `.gitattributes`.
+   - **Text that offers a dream goes:** the map README template, the memory-curator agent's description ("between
+     dreams"), tailor's skill text (the dream log as a source) and its guidelines (a dream's change draft).
+   - **Kept for one release:** map-review's and the path rule's handling of an existing `- proposed: dream` line, so
+     committed proposals can still be settled.
+   - Each changed template's 2.7.0 hash joins setup's earlier-hash list, and its 2.7.0 text goes under
+     `test/earlier/2.7.0/`. So setup replaces a kept, unchanged 2.7.0 copy and reports an edited one (D29).
+6. **The cleanup and the release note:**
+   - The README gets a "From 2.7" section: what went, and the commands a person may run, all optional. They delete
+     `.project-map/dreams.md` and the merge line, and the plugin data folder's dream state under `repos/`.
+   - The plugin itself deletes nothing in a repo.
+   - The description and the README drop the dream.
+   - The version becomes 2.8.0.
+
+**The checks (each runs on the copy):**
+- **(a)** The self-test passes. Tests of the dream alone are deleted:
+  - their files: `dream8c`, `dream8d`, `dream8f`, `fix8k-dream`, `fix8m-dream`;
+  - in `selftest.mjs`, `fix261.mjs`, `fix8l.mjs` and the others, their dream cases.
+
+  Every other case passes unchanged. The list of deleted cases is recorded with the result.
+- **(b)** `claude plugin validate` passes on the copy.
+- **(c)** The comment baseline does not rise (`comments.mjs`).
+- **(d)** No dream is left. A script lists every case-insensitive "dream" in the copy and passes only on this
+  allowlist:
+  - map-review's and the path rule's `proposed: dream` handling;
+  - setup's earlier hashes and `test/earlier/`;
+  - the README's "From 2.7" section;
+  - status's count of `proposed: dream` lines.
+- **(e)** Tailor is unchanged in behaviour.
+  - Its trial tests (`trial8e`, `fix8k-trial` and the trial cases in `selftest.mjs`) pass.
+  - The three moved helpers give identical results to 2.7.0's on a table of inputs, run against both copies.
+- **(f)** A repo set up with 2.7.0, holding `dreams.md` (committed), the merge line, a committed `- proposed: dream`
+  entry and dream state in the data folder:
+  - session start, a prompt and a Read through the hook all exit 0;
+  - the session-start text equals 2.7.0's, less the due line;
+  - status runs, exits 0, has no "Dreams:" line and counts the proposal;
+  - setup leaves `dreams.md`, the merge line and the proposal byte-unchanged, replaces the unchanged 2.7.0
+    templates, and reports the rest.
+- **(g)** A fresh repo: setup creates no `dreams.md` and no merge line; the rest of its output equals 2.7.0's.
+- **(h)** A headless smoke on the installed CLI with `--plugin-dir` on the copy:
+  - one session start and one prompt, both hooks exit 0;
+  - the init event lists no `second-brain:dream` skill and no `dream-analyzer` agent.
+- **(i)** The decision-checker reviews the build's diff against the ledger before it moves into `plugin/`.
+- **Not run, with the reason:**
+  - **D18's reference bench:** the change only removes work from the session-start hook.
+  - **CI:** the user dropped CI as a check (2026-11-24).
+- **Rule 4:** three attempts. A fourth only after a near miss with a known cause.
+- **The release:** tag, release page and install moves wait for the user's word, as before.
