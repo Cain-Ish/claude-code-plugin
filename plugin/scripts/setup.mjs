@@ -38,11 +38,13 @@ export function setup(root, pluginRoot) {
   const branch = head.status ? 'a branch git did not name' : head.stdout.trim() ? `branch ${head.stdout.trim()}` : 'a detached HEAD';
   const before = (git(root, '--no-optional-locks', 'status', '--porcelain').stdout ?? '').split('\n').filter(Boolean).length;
   const instr = !there(path.join(root, 'CLAUDE.md')) && there(path.join(root, '.claude', 'CLAUDE.md')) ? '.claude/CLAUDE.md' : 'CLAUDE.md';
+  const eolOf = (text) => (/^[^\n]*\r\n/.test(text) ? '\r\n' : '\n');
   for (const [from, to] of FILES) {
     if (to === 'CLAUDE.md' && instr !== to) { kept.push(instr); continue; }
     const target = path.join(root, to);
     if (!inRepo(root, path.dirname(target))) { refused.push(to); continue; }
-    const text = fs.readFileSync(path.join(pluginRoot, 'templates', from), 'utf8');
+    let text = fs.readFileSync(path.join(pluginRoot, 'templates', from), 'utf8');
+    if (to === 'CLAUDE.md' && there(path.join(root, 'AGENTS.md'))) text = `@AGENTS.md${eolOf(text)}${eolOf(text)}${text}`;
     fs.mkdirSync(path.dirname(target), { recursive: true });
     try { fs.writeFileSync(target, text, { flag: 'wx' }); created.push(to); } catch (e) { if (e.code !== 'EEXIST') throw e; kept.push(to); }
   }
@@ -54,8 +56,7 @@ export function setup(root, pluginRoot) {
     try { const s = fs.lstatSync(p); file = s.isFile() && s.nlink === 1; } catch {}
     return file && !utf16(fs.readFileSync(p)) && inRepo(root, path.dirname(p)) && git(root, 'ls-files', '-v', '--', f).stdout === `H ${f}\n` && unchanged(f);
   };
-  const eolOf = (text) => (/^[^\n]*\r\n/.test(text) ? '\r\n' : '\n');
-  const complete = (f, text, what, ask, blankLine) => {
+  const complete =(f, text, what, ask, blankLine) => {
     if (!safe(f)) return forYou.push(`${ask}\n${text}`);
     const p = path.join(root, f);
     const old = fs.readFileSync(p, 'utf8'), eol = eolOf(old);

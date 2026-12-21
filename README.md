@@ -1,19 +1,21 @@
 # second-brain v2
 
-A Claude Code plugin that keeps Claude aware of what your project has already decided, in the layout Anthropic
-recommends for Claude's knowledge. `/second-brain:setup` adds that layout to a repo:
-- a short `CLAUDE.md`;
-- a rule scoped by `paths:`;
-- a review skill;
-- three project agents with project memory;
-- the team memory in `.project-map/`.
+A Claude Code plugin that keeps the decisions your team makes with Claude where every later session, and every
+teammate's, finds them. When someone states a rule in a session, or Claude reads a requirement in a document kept
+outside the repo, Claude records it as a short entry in `.project-map/`: plain Markdown with its source, its date and
+its status, which you review and commit like code. An entry that a later decision replaces is marked, not deleted.
+The `decision-checker` agent checks a change or a plan against the entries. Claude Code's own auto memory stays on
+one machine and is advisory; these entries are the team's, in git.
 
-At every session start, its hooks give Claude an index of the repo's own documents and a catalog of the team memory.
-At the first prompt they give it an instruction to say which of those documents bear on the task, and to read them
-before changing anything. It also tells Claude to record the decisions stated during your sessions as versioned
-entries in plain Markdown files. On demand, `/second-brain:dream` reads your past sessions and proposes what the
-memory missed. You review and commit all of it like any other change. These are instructions Claude follows, not
-locks: no hook blocks a write.
+These are instructions Claude follows, not locks: no hook blocks a write. The plugin claims no saving in tokens or
+steps; on the measured task, it cost the same as Claude Code's own memory.
+
+Around that core it ships:
+- `/second-brain:setup`, which adds what the core needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`, a
+  review skill, three project agents with project memory, and `.project-map/`;
+- at every session start, an index of the repo's own documents and a catalog of `.project-map/`, and at the first
+  prompt, an instruction to say which of those documents bear on the task and to read them before changing anything;
+- on demand, `/second-brain:dream`, which reads your past sessions and proposes what the entries missed.
 
 **Status:** `2.7.0` is the latest release. Work goes on in branch `v2`.
 - It has been tested in live Claude Code sessions on Windows only.
@@ -26,7 +28,8 @@ locks: no hook blocks a write.
   offers to add the template's new lines. It sets up:
   - `CLAUDE.md`, under 200 lines, pointing to the team memory. If you already have one (`CLAUDE.md` or
     `.claude/CLAUDE.md`), it adds a short section at its end when git shows that file committed and unchanged, and
-    otherwise gives you the section to add.
+    otherwise gives you the section to add. If the repo has only an `AGENTS.md`, the `CLAUDE.md` it creates starts
+    with `@AGENTS.md`: Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`, so the import keeps it read.
   - `.claude/rules/project-map.md`: the entry format. Its `paths:` load it only when Claude touches a map file.
   - `.claude/skills/map-review/`, which you run to accept or reject what a dream proposed, promote its drafts, and
     settle entries due for review. Claude may also start it when proposals, drafts or due entries wait and you agree

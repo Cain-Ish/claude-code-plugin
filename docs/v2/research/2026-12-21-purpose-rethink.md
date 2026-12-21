@@ -212,13 +212,16 @@ and a change can be checked against them.
 
 **Tier 1, built now** (06, section 14):
 - setup's `AGENTS.md` shadowing, fixed;
-- the plugin's description, the README's opening and the charter's main idea, brought to the purpose above;
-- the onboard command removed;
-- codebase-guide and memory-curator taken out of setup's templates. Copies already in repos stay; D29 forbids
-  deleting them.
-- `when:` taken out of the entry format's template. Readers stay tolerant of it.
+- the plugin's and the marketplace's descriptions and the README's opening, brought to the purpose above.
 
-**Tier 2, after a registered check and the user's word:**
+The decision-checker's review moved three of this list's first draft out of tier 1, since each touches a lock:
+- the onboard command (D18 and D10's "1 command"; it is also the only report of a missing Node or git);
+- codebase-guide and memory-curator out of setup's templates (D21);
+- `when:` out of the format (D14's frozen instruction text).
+
+The charter's main idea changes only when D10 re-locks on the user's answer.
+
+**Tier 2, after a registered check and the user's word** (with the three above):
 - **R-1, does the plugin beat setup's files alone?** On the current CLI, A1's designer-spec cells:
   - arm 1: setup's files with the plugin's hooks off;
   - arm 2: with them on;

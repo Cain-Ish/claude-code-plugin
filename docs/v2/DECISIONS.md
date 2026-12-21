@@ -16,9 +16,9 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D04 | Where do v2 planning decisions and research live? | LOCKED 2026-10-19 | evidence | D03 |
 | V2-D05 | How are v2 versions numbered? | LOCKED 2026-10-19 (default) | user | D03 |
 | V2-D06 | Which plugins are enabled while working on v2? | LOCKED 2026-10-19 | user | — |
-| V2-D10 | Scope: which knowledge does v2 hold, and what is out of scope? | LOCKED 2026-10-20 (reopened and re-locked the same day); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the redesign's scope held through S8: three project agents and one plugin agent, all task agents; the decision-checker checks only the project's own decisions); REOPENED 2026-11-24 (the user's word: the plugin also guides the repo's own agents, skills and path rules, as task agents and drafts a person keeps; 06, section 7, 7a); re-LOCKED 2026-11-26 (the built surface, 2.6.0: 4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; tailor and its trial; 06, section 8, 8l result, C-9) | user | — |
+| V2-D10 | Scope: which knowledge does v2 hold, and what is out of scope? | LOCKED 2026-10-20 (reopened and re-locked the same day); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the redesign's scope held through S8: three project agents and one plugin agent, all task agents; the decision-checker checks only the project's own decisions); REOPENED 2026-11-24 (the user's word: the plugin also guides the repo's own agents, skills and path rules, as task agents and drafts a person keeps; 06, section 7, 7a); re-LOCKED 2026-11-26 (the built surface, 2.6.0: 4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; tailor and its trial; 06, section 8, 8l result, C-9); REOPENED 2026-12-21 (the user's word: rethink the purpose against Anthropic's newest features; research/2026-12-21-purpose-rethink.md; 06, section 14) | user | — |
 | V2-D11 | Where does a repo's knowledge live? | LOCKED 2026-10-20 | user + evidence | D10, D12 |
-| V2-D12 | Which delivery channels actually arrive, and where? | LOCKED 2026-10-20; REOPENED and re-LOCKED 2026-10-22 (interactive cell: D20 stage 3); `clear` and `resume` cells probed at build step 0: both arrive | evidence | — |
+| V2-D12 | Which delivery channels actually arrive, and where? | LOCKED 2026-10-20; REOPENED and re-LOCKED 2026-10-22 (interactive cell: D20 stage 3); `clear` and `resume` cells probed at build step 0: both arrive; its trigger "a design depends on a context not probed here" fired 2026-12-21 (a repo with `AGENTS.md`, which Claude Code reads only without a `CLAUDE.md`; setup's case, 06 section 14; the arrival cells stand) | evidence | — |
 | V2-D13 | What does an entry of the project map hold, and within what delivery budget? (Selection: D22) | LOCKED 2026-10-21; REOPENED and re-LOCKED 2026-10-22 (entries hold captured knowledge; the delivery budget became always-on bytes); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (topic files with versioned entries (S3, S4)) | evidence | D10, D11, D12, D20 |
 | V2-D14 | How does knowledge enter the map, and who may write it? | LOCKED 2026-10-21; REOPENED 2026-10-27 (the release review: an uncommitted entry delivered unlabelled three ways; the policy stands, and the delivery is fixed under D18); re-LOCKED unchanged 2026-10-27 (D18's fixes pass); REOPENED 2026-10-27 (the second review: a UTF-16 map file is delivered unlabelled); re-LOCKED unchanged 2026-10-27 (D18's attempt 5 passes); REOPENED 2026-10-29 (the field check: map entries read through Bash arrive unlabelled; the delivery is fixed in 06, 2j); re-LOCKED unchanged 2026-10-29 (2j passes); REOPENED 2026-11-07 (2.0.0's release review: a Bash map read that exits non-zero, and a sibling repo's map file, arrive without their labels; the delivery is fixed in 06, 2m); re-LOCKED 2026-11-07 (2m attempt 3 passes; the command parse's gaps are accepted risks until labelling by output); REOPENED 2026-11-08 (the field: one of those gaps, a `\|` inside quotes, seen); the output step BLOCKED 2026-11-08 after three attempts (06, 2n); the user chose (S), the label by repo state (06, 2o); re-LOCKED 2026-11-08 on (S) (2o attempt 5 passes); REOPENED and re-LOCKED 2026-11-18 (the capture instruction gains three sentences and the status line, by the user's delegation; 06 2s); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (capture writes versioned topic-file entries (S4); a dream's entries arrive proposed and rest on typed lines, chosen answers or HEAD's files (S7, S8)); REOPENED 2026-11-23 (the user's word: learning every run; 06, section 4, 4i); re-LOCKED 2026-11-23 (A-4: a correction already reaches the next session through the map or the code, so K2 is not shipped; the document clause narrowed to documents from outside the repo, 4i check 2 passes; INSTRUCTION 105cdd6d3d4a) | user + evidence | D11, D13 |
 | V2-D15 | Onboarding: how does the plugin turn a repo's existing rules into the map, or map a repo that has none? | LOCKED 2026-10-21 (run 4, after a block); REOPENED and re-LOCKED 2026-10-22 (onboarding builds the index only; the conversion was ruled out by count); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (onboarding is setup: Anthropic's layout, created and never overwritten (S5; S8 item 1, 5 of 5)) | evidence | D13 |
@@ -236,6 +236,18 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     started (8l, (c)); C-4's 3 of 3 trials on an existing draft ended with a verdict, none promoted or committed.
 
   *Reopen if:* the triggers above.
+- **REOPENED 2026-12-21, on the user's word** ("we need to rethink the purpose of the plugin. Based on the newest
+  Anthropic changes and already delivered features our second brain and ICM approach can be invalid"). The research
+  ([research/2026-12-21-purpose-rethink.md](research/2026-12-21-purpose-rethink.md)) finds the purpose too wide, not
+  invalid. No native feature keeps a team's decisions as committed, status-tracked entries, or checks a change against
+  them. The layout work, the skill and agent factory and the dream overlap native features or have not earned their
+  place. Proposed scope: the team's decisions, captured in sessions and from documents read outside the repo, kept as
+  status-tracked entries in committed Markdown, seen by later sessions and teammates, and checkable against a change.
+  - **Built now:** 06, section 14 (setup's `AGENTS.md` case, the description).
+  - **Waits:** each cut of a part shipped on the user's own word (D23, D31, D33, D34) waits for that word, and the
+    other cuts for the research note's checks R-1 and R-2.
+  - **Re-locks:** on the user's answer to the proposed scope.
+  - **Governs meanwhile:** the re-lock of 2026-11-26, the surface 2.7.0 ships.
 
 ### V2-D11 — Home of a repo's knowledge
 - **Options:** (a) in the repo, committed and shared by the team through review; (b) in the repo but git-excluded
@@ -363,6 +375,12 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - The context was identical to the epoch before it, and a background task's notification was queued at the resume.
   - The `RE` cell sent a new nonce per run, so it tested neither condition.
   - Whether the PM8 trigger fired depends on the cause, which is not probed yet.
+- **Trigger fired (2026-12-21, from the purpose rethink): "a design depends on a context not probed here".** Since
+  2.1.277 (2026-09-18, before this lock), Claude Code reads
+  `AGENTS.md` only when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or
+  above ([memory](https://code.claude.com/docs/en/memory)). The arrival cells above stand: they are about the plugin's
+  own channels. What it changes is setup (D29): in a repo with only `AGENTS.md`, the `CLAUDE.md` that setup creates
+  would hide `AGENTS.md`. The fix and its probe are 06, section 14.
 
 ### V2-D13 — Shape of the project map
 - **Question:** node kinds (decision, convention, inventory, goal, design rule, …), file format, the always-on
@@ -5227,6 +5245,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   file or `.gitattributes`, or it replaces a file whose text is a template an earlier release shipped. *Reopen if:*
   setup changes a file that git does not show tracked and unchanged, overwrites a file whose text is not an earlier
   release's template, deletes a file, or commits anything.
+- **Note (2026-12-21; 06, section 14, P-1; D12's trigger):** what setup creates changes in one shape. When it creates
+  `CLAUDE.md` in a repo whose root holds `AGENTS.md`, the file starts with `@AGENTS.md`, so that Claude Code still
+  reads `AGENTS.md`. The guardrail is unchanged: only a missing file is created, `AGENTS.md` is never written, and
+  nothing is added to an existing instruction file but the section. No reopen trigger fired.
 
 ### V2-D30 — Versioned entries and staleness
 - **Question:** how does the map record an entry's versions, so that the plugin can say which memory is stale and

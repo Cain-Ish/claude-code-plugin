@@ -11514,3 +11514,132 @@ reopens D26 on the user's word. D25 (the marketplace name) is not touched.
   5 lines that left with D27's block.
 - **Into #115:** 2.7.0's quiet-machine reference bench is still due (its loaded run passed 100 ms on the map Read and
   Grep); CI's `bench.mjs` gates no Grep or `bash-failure` kind.
+
+## 14: the purpose rethink's first tier (registered 2026-12-21, before the code; amended the same day on the decision-checker's review, before any registered check ran on the build)
+
+**The user's word (2026-12-21):** "We need to rethink the purpose of the plugin. Based on the newest Anthropic changes
+and already delivered features, our second brain and ICM approach can be invalid. Ergo we need to check what we have,
+what the purpose of the plugin was, and modify its code and description."
+- **The research and the brainstorm:** [research/2026-12-21-purpose-rethink.md](research/2026-12-21-purpose-rethink.md).
+- **What reopens.** Under rule 3, the user's word reopens D10 (scope), as on 2026-11-20 and 2026-11-24. It does not
+  reopen each lock that shipped on the user's own word (D23, D31, D33, D34): their cuts wait for the user's word, part
+  by part.
+- **What governs meanwhile:** D10's re-lock of 2026-11-26, the surface 2.7.0 ships.
+- **D12's clause that fits** is "a design depends on a context not probed here": a repo with an `AGENTS.md` was never
+  probed. This is not a release after the lock: 2.1.277 came before it.
+
+**What changes (the first tier: the parts every lens of the brainstorm accepted and no lock forbids):**
+1. **P-1, setup no longer hides `AGENTS.md`.**
+   - When setup creates `CLAUDE.md` in a repo whose root holds `AGENTS.md`, the file starts with `@AGENTS.md` and a
+     blank line, in the template's own line ending, then the template. This is the memory page's form: "putting an
+     `@AGENTS.md` import in a `CLAUDE.md` next to it".
+   - `CLAUDE.md` is still written with `wx`, so an existing file is never replaced. `AGENTS.md` is never written.
+   - **Unchanged:**
+     - a repo with a `CLAUDE.md` or `.claude/CLAUDE.md` (setup appends only its section, as D29 allows; no import is
+       added to an existing file);
+     - a repo with no root `AGENTS.md`.
+   - **Registered as expected:**
+     - with `AGENTS.md` and `CLAUDE.local.md`, the import is added. `CLAUDE.local.md` already hid `AGENTS.md`, and the
+       import shows it again;
+     - an untracked `AGENTS.md` is imported too, as it is read locally today.
+   - **Not probed, an accepted risk:** with the "Project instructions" setting set to read both files, `AGENTS.md`
+     may arrive twice.
+2. **P-2, the description says what is measured.**
+   - **Where:** `plugin.json`'s description, `marketplace.json`'s plugin description and its own, the README's opening,
+     and the README's lines on what setup does with `CLAUDE.md`.
+   - **The lead:** the team's decisions, captured in sessions and from documents read outside the repo, kept as
+     status-tracked entries in committed Markdown, seen by later sessions and teammates, and checkable against a change.
+   - **What goes:** "the layout Anthropic recommends" as the lead.
+   - **What is said:** no lower cost (A1's equal cost) and no enforcement.
+   - **The README's later sections:** each describes a part as it ships, and they stay.
+   - **The charter's main idea is not changed here.** It changes when D10 re-locks on the user's answer to the
+     proposed scope, with the bullets that answer narrows ("Followed, not only shown", "On demand, cheap", A1's "fewer
+     tokens") and a "What changed and why" entry.
+- **Not changed:** the hooks, the capture instruction (D14's frozen text), the templates and their hashes, the skills,
+  the agents, the onboard command (the only report of a missing Node or git and of the index's cut), and the version.
+  A release raises the version, so that installs pick up the description (D03, D05).
+- **The second tier, into #115:**
+  - each item needs a registered check or the user's word (the research note, section 5);
+  - R-1, setup's files alone against the plugin's hooks;
+  - R-2, decision-checker against native `/code-review` with the same file;
+  - the cuts that follow R-1 and R-2;
+  - `when:` (in D14's frozen text);
+  - codebase-guide and memory-curator out of setup (D21);
+  - the onboard command (D18's surface);
+  - dream, tailor and the naming line (the user's word).
+  - Rule 9's consequence, once the main idea narrows: each part outside it goes back to the decision it rests on
+    (D21, D22, D23, D31, D32, D33, D34).
+
+**The checks:**
+- **(a)** The self-test passes on the build. New cases, each with a second run that writes nothing:
+  - `AGENTS.md` alone gives `CLAUDE.md` equal to `@AGENTS.md`, a blank line and the template;
+  - with `CLAUDE.local.md` too, the same;
+  - with a CRLF template, the import lines in CRLF;
+  - with a committed `CLAUDE.md`, only the section is appended;
+  - with `.claude/CLAUDE.md`, no root `CLAUDE.md` is created;
+  - an `AGENTS.md` only in a subfolder gives the template alone.
+
+  In each case `AGENTS.md` and `CLAUDE.local.md` are byte-unchanged, and setup's output has no "For you" proposal.
+  Removing the import from `setup.mjs` fails a case. So does widening its condition to every created `CLAUDE.md`.
+- **(b)** Every existing setup case passes unchanged.
+- **(c)** A probe on the installed CLI. Each run is a scratch repo outside the home folder (whose `.claude/CLAUDE.md`
+  counts as an instruction file above it), with a committed `AGENTS.md` holding a random nonce and a positive control:
+  an unscoped `.claude/rules/control.md` with its own nonce.
+  - One `claude -p` run per repo: Haiku, `--setting-sources project,local`, `--tools ""` (Read denied with the rest).
+    It asks for every `NONCE-` token in context.
+  - **Arms, 3 runs each:** no setup; 2.7.0's setup; the build's setup.
+  - A run counts only if the control's nonce arrives.
+  - **Pass:**
+    - the no-setup arm quotes `AGENTS.md`'s nonce 3 of 3;
+    - 2.7.0's arm 0 of 3 (the bug is real);
+    - the build's arm 3 of 3.
+  - **If 2.7.0's arm quotes it:** the bug is not real on this CLI, and P-1 is dropped.
+- **(d)** The new texts:
+  - each statement about behaviour traces to the code, a test, or a measured result in this file, the ledger or the
+    research note;
+  - `plugin.json`'s description is at most 200 characters;
+  - `git grep -n -i -E "layout Anthropic recommends|fewer tokens|cheaper|enforce"` over the two manifests and the
+    README's opening finds nothing.
+- **(e)** `claude plugin validate plugin` passes; the comment lint passes without `--update`.
+- **(f)** `git diff --stat v2 -- plugin/` names only `setup.mjs`, `plugin.json` and `selftest.mjs`. Session start's
+  output in a fixture repo is byte-identical on `v2`'s `hook.mjs` and the build's.
+- **From a copy:** built in a worktree of `v2` that no install reads. It reaches `v2` only by PR.
+
+**(c), attempt 1 (2026-12-21): invalid.**
+- The scratch repos sat under the home folder, and every arm missed `AGENTS.md`'s nonce, the no-setup arm included.
+- The cause: the home folder's `.claude/CLAUDE.md`, which hides `AGENTS.md` below it.
+- The amendment above (outside the home folder, a positive control, a no-setup arm, 3 runs) was registered before
+  attempt 2. It counts as a failed attempt under rule 2.
+
+**14's result (2026-12-21): every registered check passes.**
+- **(a)** The self-test passes. The product is `dc10a8bda097`; it was `05751ed75c02`.
+  - **Mutation runs**, each run whole in this worktree with the product-hash assert removed (it stops any mutation
+    first):
+    - removing the import fails `agentsOnly`;
+    - widening its condition to every created `CLAUDE.md` fails `agentsBelow`.
+  - The files were restored byte-identical.
+  - Run from untracked scratch copies, both mutations failed earlier, at `trial8e.mjs`, which needs a tracked copy. So
+    those two runs were not counted.
+- **(b)** Every existing setup case passes in the same run.
+- **(c), attempt 2** (CLI 2.1.353, outside the home folder, the control's nonce arriving in 9 of 9 runs):
+  - no setup: `AGENTS.md`'s nonce in 3 of 3;
+  - 2.7.0's setup: 0 of 3, so the bug is real;
+  - the build's setup: 3 of 3, with `CLAUDE.md` starting `@AGENTS.md`.
+  - **Order:** the no-setup and 2.7.0 arms ran before the amendment's text was written into this section, and the
+    build's arm after. The pass condition for the 2.7.0 and build arms is the one registered before attempt 1.
+- **(d)** Every behaviour statement in the new texts was traced. A self-review stands in for 13's adversarial pass:
+  the change is two paragraphs and two manifest lines.
+  - "the team's, in git": D11;
+  - an entry with source, date and status, marked not deleted when replaced: D28, D30;
+  - documents read outside the repo: 4i's document clause;
+  - "`decision-checker` checks a change or a plan": D20, S5;
+  - auto memory per machine and advisory: the research note, section 1, [P];
+  - no saving in tokens or steps, the same cost as native on A1: the charter, 2026-10-25; group M;
+  - the `AGENTS.md` line: P-1 and (c).
+  - The description is 187 characters. The grep finds nothing.
+- **(e)** `validate` passes. The comment lint stands at 939 lines, at the baseline, without `--update`: the epoch note
+  went on an existing comment line.
+- **(f)** `git diff --stat v2 -- plugin/` names `plugin.json`, `setup.mjs` and `selftest.mjs`. Session start in a
+  fixture repo is byte-identical on 2.7.0's `hook.mjs` and the build's, for `startup`, `clear` and `resume` (2,521 bytes
+  each).
+- **Into #115:** item 43 (the second tier, the migration points, rule 9's consequence, the watch items).
