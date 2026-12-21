@@ -155,6 +155,9 @@ hold, cost included.
 - **After V2-D38:**
   - this runs after V2-D38's counted runs (one machine, one usage limit);
   - if V2-D38 passes, an arm G (grounded tips, no dream) is added here as an amendment before the pilot.
+  - **2026-12-21:** V2-D38's attempt 1 ended with A failing and B a failed attempt, so there is no arm G. The user chose
+    this pilot before V2-D38's attempt 2 ("Dream pilot first"). If attempt 2 later passes, arm G goes to the user, as
+    an addition after this comparison's result.
 - **Resume and cleanup:** results are appended per run, done cells are skipped, and the probe folders and their
   project folders are removed at the end.
 - **The harness:** at most 300 lines, Node, no npm packages, starting from V2-D38's `run.mjs` and `fixture.mjs`.
