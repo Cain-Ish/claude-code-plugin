@@ -11842,3 +11842,21 @@ A case may be deleted only on that ground. Two are named now:
   templates' `dreams.md` and README.
 - **Done:** D37's probe cleanup ran before the build, since its `run.mjs` imports `dreamDue` from `plugin/`. Its
   plugin-data backup was merged back and its scratch folders removed.
+
+**16: attempt 1 (2026-12-21), on build commit 28b6abff:**
+- **(a) failed.** The self-test stopped at PM8, whose product-line count still walks `agents/`. The discovery run
+  stopped at the import before it reached PM8, and no grep pattern named it. One edit is missing: PM8's folder list
+  drops `agents`. A search of every test file for the plugin's `agents` folder, `skills/dream`, `gitattributes.txt`
+  and `dreams.md` finds no other.
+- **(c) passed:** `comments.mjs` is at the baseline after `--update`, and no file rose.
+- **(d) failed, 31 lines,** because the allowlist did not cover what the build had to leave:
+  - in `map.mjs`, the kept `proposedOn` regex (`proposed:[ \t]*dream`) and the new lock note (its quote escaped in
+    the source). Both stay by "What stays";
+  - in test files: lines that assert no due line is shown; fixtures that write 2.7.0's state (`lastDream`); lines
+    that assert setup leaves `.gitattributes` alone; and lines unchanged since 2.7.0 that test kept parts.
+- **Attempt 2's amendment, written before it runs.** (b), (e), (f), (g), (h) and (i) are unchanged. In (d):
+  - the patterns match after backslashes are dropped and `[ \t]*` is read as a space;
+  - in `plugin/test/`, only lines the build added or changed are scanned. An added line also passes when it asserts
+    that the due line, "Dreams:" or `.gitattributes` text is absent, or when it writes 2.7.0's state
+    (`lastDream`);
+  - product files (scripts, skills, templates, hooks, manifests) and the root README are still scanned in full.
