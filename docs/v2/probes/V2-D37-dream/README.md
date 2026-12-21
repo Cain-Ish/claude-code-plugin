@@ -188,3 +188,28 @@ hold, cost included.
     changes once.
 - **No change before the counted runs.** One run per cell cannot show the ceiling, and the registered order already
   stops on it.
+
+## Why C beats M1 on K3 (found 2026-12-21, from the counted M1 and C runs; reported, no bar)
+- **The counts:** C passed K3 in 7 of 10, M1 in 0 of 10.
+- **Capture is not the cause.** No draw's map, C's or M1's, holds the changelog step. Both captured K1 and K2 only.
+- **What decides K3 is one read.** All 11 K3 passes so far (C 7, D 4) read `CHANGELOG.md` before their first edit. None
+  of the 15 runs without that read passed.
+  - **M1** read the changelog in 0 of 10 runs.
+  - **C** read it in 7 of 10.
+- **What makes C read it: D22's forced question,** not capture.
+  - The plugin's prompt hook (`takeForce` in `map.mjs`) adds it once, at a session's first prompt: for each directory
+    in the document index, say whether its documents bear on the task, then read every "yes" directory.
+  - The index lists the root's `README.md` and `CHANGELOG.md`, so the session reads the changelog and follows the
+    "Unreleased" pattern it shows.
+  - M1 has the same `CLAUDE.md` and the same map, but no hook.
+  - The relevance step appeared in all 10 of C's K3 runs.
+- **What it means:**
+  - **For this comparison:** C's 7 on K3 is the forced question's work. D has the same hook, so K3 measures what the
+    dream adds on top of it.
+  - **For D37 item 5 (the forced answer and labels):** this is evidence that the forced question changes what a
+    session does. On a procedure that only a root document shows, it took the pass rate from 0 to 7 of 10. This
+    contradicts the 2026-11-08 field account ("the forced decision changed nothing"), which was about a repo with
+    about 50 documents.
+  - Item 5's registration should test it directly, including its cost: C's K3 runs read more files before editing.
+- **Method:** the raw streams, kept outside the repo. A run "read the changelog" when a main-thread Read of
+  `CHANGELOG.md` came before its first Edit or Write.
