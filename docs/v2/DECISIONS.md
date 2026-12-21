@@ -16,7 +16,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D04 | Where do v2 planning decisions and research live? | LOCKED 2026-10-19 | evidence | D03 |
 | V2-D05 | How are v2 versions numbered? | LOCKED 2026-10-19 (default) | user | D03 |
 | V2-D06 | Which plugins are enabled while working on v2? | LOCKED 2026-10-19 | user | — |
-| V2-D10 | Scope: which knowledge does v2 hold, and what is out of scope? | LOCKED 2026-10-20 (reopened and re-locked the same day); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the redesign's scope held through S8: three project agents and one plugin agent, all task agents; the decision-checker checks only the project's own decisions); REOPENED 2026-11-24 (the user's word: the plugin also guides the repo's own agents, skills and path rules, as task agents and drafts a person keeps; 06, section 7, 7a); re-LOCKED 2026-11-26 (the built surface, 2.6.0: 4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; tailor and its trial; 06, section 8, 8l result, C-9); REOPENED 2026-12-21 (the user's word: rethink the purpose against Anthropic's newest features; research/2026-12-21-purpose-rethink.md; 06, section 14) | user | — |
+| V2-D10 | Scope: which knowledge does v2 hold, and what is out of scope? | LOCKED 2026-10-20 (reopened and re-locked the same day); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the redesign's scope held through S8: three project agents and one plugin agent, all task agents; the decision-checker checks only the project's own decisions); REOPENED 2026-11-24 (the user's word: the plugin also guides the repo's own agents, skills and path rules, as task agents and drafts a person keeps; 06, section 7, 7a); re-LOCKED 2026-11-26 (the built surface, 2.6.0: 4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; tailor and its trial; 06, section 8, 8l result, C-9); REOPENED 2026-12-21 (the user's word: rethink the purpose against Anthropic's newest features; research/2026-12-21-purpose-rethink.md; 06, section 14); re-LOCKED 2026-12-21 (the user's word: Claude works like a senior member of the team; the core, the team's decisions, shipped; noticing a better way only through D38 and D37; every part stays only by D37) | user | — |
 | V2-D11 | Where does a repo's knowledge live? | LOCKED 2026-10-20 | user + evidence | D10, D12 |
 | V2-D12 | Which delivery channels actually arrive, and where? | LOCKED 2026-10-20; REOPENED and re-LOCKED 2026-10-22 (interactive cell: D20 stage 3); `clear` and `resume` cells probed at build step 0: both arrive; its trigger "a design depends on a context not probed here" fired 2026-12-21 (a repo with `AGENTS.md`, which Claude Code reads only without a `CLAUDE.md`; setup's case, 06 section 14; the arrival cells stand) | evidence | — |
 | V2-D13 | What does an entry of the project map hold, and within what delivery budget? (Selection: D22) | LOCKED 2026-10-21; REOPENED and re-LOCKED 2026-10-22 (entries hold captured knowledge; the delivery budget became always-on bytes); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (topic files with versioned entries (S3, S4)) | evidence | D10, D11, D12, D20 |
@@ -250,6 +250,33 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     other cuts for the research note's checks R-1 and R-2.
   - **Re-locks:** on the user's answer to the proposed scope.
   - **Governs meanwhile:** the re-lock of 2026-11-26, the surface 2.7.0 ships.
+- **Re-LOCKED 2026-12-21, on the user's word.** Offered the purpose "second-brain makes Claude work like a senior
+  member of this team: it knows what the team decided, and it notices when the work could be done a better way", the
+  user answered "Yes, re-lock D10".
+  - **The core, shipped:** Claude knows what the team decided. That means decisions stated in sessions, and requirements
+    read in documents outside the repo, kept as status-tracked entries in committed Markdown. Later sessions and
+    teammates see them, and a change can be checked against them.
+  - **The direction, not shipped:** Claude notices when the work could be done a better way, grounded in the team's
+    decisions and in its sessions' repeated patterns. It enters the plugin only through D38's check and D37's bars.
+    Until then the product claims no such feature.
+  - **Every part, old or new, stays only by D37.** The cuts wait on D37's comparisons. Parts locked on the user's word
+    (D23, D31, D33, D34) go back to the user when they lose.
+  - **What leaves the scope:**
+    - "holds Claude to it": the honest claim is "checkable against a change". Hard rules belong to the platform's deny
+      rules, hooks and CI;
+    - a saving in tokens or steps as a claim: cost becomes D37's bar against native;
+    - knowledge the people hold but never state: the map keeps what was stated or read.
+  - **What stands:**
+    - the non-goals (a general code reviewer, a transcript archive, a persona agent per role);
+    - D11's committed files;
+    - D14's trust boundary;
+    - D29's guardrails.
+  - **The name stays** "second-brain": renaming a published marketplace plugin breaks existing installs. The
+    description already states the core (06, section 14).
+  - **Reopen if:**
+    - Claude Code ships committed team memory or a team decision log, so that the core moves to native;
+    - D37's comparisons show capture, status and the check against a change lose to native;
+    - the user changes the purpose.
 
 ### V2-D11 — Home of a repo's knowledge
 - **Options:** (a) in the repo, committed and shared by the team through review; (b) in the repo but git-excluded
@@ -5648,8 +5675,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     application and the harness. The user may change any of them before that pilot. A change after it counts as a
     failed attempt for the comparisons already run (rule 2).
 - **Not a parent: D10.** The rule measures a part against native, whatever scope D10 settles on, as D34 locked while D10
-  was reopened (2026-11-25). If D10's re-lock drops a part from the scope, the part goes by that answer, with no
-  comparison. **Governs meanwhile:** D10's re-lock of 2026-11-26.
+  was reopened (2026-11-25). D10 re-locked the same day (2026-12-21): its scope sends every part, old or new,
+  through this rule.
 - **Choice:** (K), in these terms:
   - **Arms:** native, on the same repo, CLI and model: Claude Code with auto memory on and the plugin off. Where the
     part has a cheaper form without the plugin, that form is a second arm. Examples: setup's files with the hooks off

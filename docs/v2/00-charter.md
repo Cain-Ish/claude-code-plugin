@@ -15,9 +15,20 @@ re-argues settled decisions.
 
 ## What v2 is
 
-**The main idea**, which every step is checked against ([01-process.md](01-process.md), rule 9): a Claude Code plugin
-that keeps a **project map** (the "mindmap") per repo, puts the right part of it in front of Claude when a task needs
-it, and holds Claude to it.
+**The main idea**, which every step is checked against ([01-process.md](01-process.md), rule 9; V2-D10, re-locked
+2026-12-21 on the user's word): second-brain makes Claude work like a senior member of this team.
+- **It knows what the team decided** (the core, shipped). Decisions stated in sessions, and requirements read in
+  documents outside the repo, are kept as status-tracked entries in committed Markdown. Later sessions and teammates
+  see them, and a change can be checked against them.
+- **It notices when the work could be done a better way** (the direction, not shipped). Its grounding is the team's
+  decisions and the sessions' repeated patterns. It enters only through V2-D38's check.
+- **Every part, old or new, stays only if it measurably beats native Claude Code at a token cost the user accepts**
+  (V2-D37).
+
+*Until 2026-12-21 the main idea read: a plugin that keeps a project map per repo, puts the right part of it in front
+of Claude when a task needs it, and holds Claude to it. The bullets below are that brief. Where they claim more than
+the main idea above (holding Claude to a rule, a saving in tokens, what people know but never state), the main idea
+governs (V2-D10).*
 
 **Any project, any stack** (user, 2026-10-20). v2 is a public plugin on the Claude Code marketplace, for projects in
 Java, PHP, C#, TypeScript or any other language, each with its own rules. Claude does the architecture, planning,
