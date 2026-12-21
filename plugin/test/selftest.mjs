@@ -50,7 +50,7 @@ assert.equal(Buffer.byteLength(NAME), 304);
 // PM8: product lines, counted and reported (06, section 3's budget has no cap since the redesign); every product
 // folder, the skills, the agent and the templates included (the devils-advocate review)
 const lines = (d) => fs.readdirSync(path.join(PLUGIN, d), { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? lines(path.join(d, e.name)) : fs.readFileSync(path.join(PLUGIN, d, e.name), 'utf8').split('\n').length), 0);
-console.log(`product lines: ${['scripts', 'hooks', 'commands', 'skills', 'agents', 'templates', '.claude-plugin'].reduce((n, d) => n + lines(d), 0)}`);
+console.log(`product lines: ${['scripts', 'hooks', 'commands', 'skills', 'templates', '.claude-plugin'].reduce((n, d) => n + lines(d), 0)}`);
 
 // the surfaces (06, section 3's budget): 4 hook events, 1 command, 3 skills, 1 plugin agent, and the templates setup
 // writes; PM6: each names the outcome it serves

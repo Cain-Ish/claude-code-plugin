@@ -82,3 +82,8 @@ dream's skill or analyzer text.
 - fix261 AU-18 stays where it is, edited as above.
 
 Helpers that only deleted cases used are removed with them.
+
+## Found by attempt 1 (not in the list above)
+| Place | Case | Action |
+| --- | --- | --- |
+| selftest PM8 | the product-line count walks `agents/` | edited: `agents` dropped from its folder list |
