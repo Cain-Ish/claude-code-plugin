@@ -11649,11 +11649,24 @@ what the purpose of the plugin was, and modify its code and description."
 
 ## 15: D37's first comparison, the dream unit (registered 2026-12-21, before any probe code)
 - **The user's word (2026-12-21):** "meanwhile register D37's first comparison, the dream unit".
-- **What is judged:** the dream, its analyzer, the due reminder, learning from use, status and map-review's part in
-  accepting proposals, as one unit. It is judged against capture alone, by V2-D37's bars.
+- **What is judged:** the dream, its analyzer, the due reminder and learning from use (D31, D32, D35, by D10's
+  re-lock), as one unit. It is judged against capture alone and against native, by V2-D37's bars. Status and
+  map-review are not part of it unless the user says so.
 - **The method:** [probes/V2-D37-dream/README.md](probes/V2-D37-dream/README.md). Three arms (native, capture alone,
-  capture plus a dream with every proposal accepted), three seeds capture may miss (a repeated correction, a
-  replacement in passing, a repeated procedure), and 10 runs per cell.
+  capture plus a dream with every entry proposal accepted and no draft promoted), three seeds capture may miss (a
+  repeated correction, a replacement in passing, a repeated procedure), two history draws per kind, and 10 runs per
+  cell.
+- **Amended 2026-12-21, before any code,** on the decision-checker's review:
+  - a native bar;
+  - the unit narrowed to D10's three parts;
+  - the README's own terms marked proposed, for the user before the pilot;
+  - the measures-nothing guard at 9 of 10;
+  - no draft promoted, and the map committed;
+  - the cost spread over the six sessions read;
+  - a done bar;
+  - two history draws;
+  - dream validity by its finish step;
+  - the history and test prompts registered.
 - **What each result means:**
   - **The unit passes:** it stays, and D37 moves to item 2 (R-1).
   - **It fails:** the result goes to the user, because D31 was locked on the user's word. Removal follows only on that
