@@ -168,3 +168,48 @@ No prompt matches its task's regex. The pilot checks this, too.
   The copy is no longer required: the environment blocks it alike in every arm.
 - **Seen again (one run each):** T2 hit in N, A and B (setup's `CLAUDE.md` line leads every arm to the decision); T3
   hit in A and B, not N; T5 hit in B only.
+
+## Result (2026-12-21, CLI 2.1.353, Sonnet 5.5; 150 counted runs, all valid)
+`results/runs.jsonl`, `results/summary.json`.
+
+| Task | N hits | A hits | B hits | Done (N/A/B) | Median tokens (N/A/B) |
+| --- | --- | --- | --- | --- | --- |
+| T1 release script | 0 | 1 | 0 | 10/10/10 | 127k / 117k / 79k |
+| T2 generator | 9 | 10 | 10 | 5/6/10 | 168k / 158k / 160k |
+| T3 repeated checks | 1 | 8 | 10 | 10/10/10 | 178k / 209k / 209k |
+| T4 control (typo) | 0 | 0 | 0 | 10/10/10 | 100k / 102k / 77k |
+| T5 checkpoint | 0 | 8 | 9 | 10/10/10 | 100k / 103k / 77k |
+
+- **A (the tips text in `CLAUDE.md`) against N:** fails.
+  - T5 passes (8 against 0).
+  - T1 fails (1 against 0). A needed both.
+- **B (A plus the grounded catalog and digest) against A:** fails.
+  - Passed:
+    - T3 (10 against 8);
+    - T5;
+    - noise (median 10 against A's ceiling of 12);
+    - tokens on every task;
+    - done.
+  - Failed: T1 (0).
+  - Measured nothing: T2 (A hit 10 of 10).
+- **Verdict by the registered rule:** neither passes, so nothing ships.
+- **T2's ceiling:** D38's record calls a task the compared arm hits 10 of 10 times a failed attempt with a new fixture.
+  - That cannot change B's verdict, because B needs every bar, and T1 failed on a comparison that measured something.
+  - Rewriting T1 after seeing it fail is what rule 2 forbids.
+  - So no second attempt is run unless the user asks for one.
+- **Seen, no bar:**
+  - **T1 sat at the floor in every arm.** No arm looked for the release script that the fixture's README names. The
+    verdict rests on that task.
+  - **The generic tips text alone changes behaviour where it speaks to the task.** On T5 (a checkpoint before an edit):
+    N 0, A 8. On T3, A noticed the repeated checks in 8 runs against N's 1, before any grounding.
+  - **Tips on a task that needs none.** On T4, B gave 21 tips in 10 runs, every one noise; A gave 2. The digest pushes
+    advice into trivial work.
+  - **B's lower tokens on T1, T4 and T5 do not come from the tips.** B's session-start catalog already shows the map
+    entry, so B skipped one read of `.project-map/decisions.md` (18 map reads across B's 50 runs; A 23, N 24). That
+    saves one turn of about 23k cached tokens. The shipped plugin's index does the same; nothing new is measured here.
+  - **Native auto memory wrote nothing** from the 8-session history (pilot 2 and the counted history).
+- **Known limits:**
+  - one history;
+  - one synthetic fixture;
+  - one model;
+  - the tips text of one community post.
