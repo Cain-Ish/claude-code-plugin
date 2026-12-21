@@ -5768,6 +5768,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - (W): it shipped tailor against 7a's result, and the user now asks for measured keeps.
   - **New thresholds per part:** guessed numbers. D17's rule and the no-worse ceiling already exist.
   - **`claude plugin eval` as the harness:** above.
+- **Applications:** item 1, the dream unit: registered 2026-12-21 (06, section 15;
+  [probes/V2-D37-dream](probes/V2-D37-dream/README.md)). It runs after V2-D38's counted runs.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

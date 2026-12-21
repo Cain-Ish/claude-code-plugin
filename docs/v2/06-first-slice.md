@@ -11646,3 +11646,21 @@ what the purpose of the plugin was, and modify its code and description."
 - **Not covered, into #115 item 43 (j):** a repo that ran an earlier setup beside an `AGENTS.md` already holds a
   `CLAUDE.md` without the import. P-1 creates only a missing file, so nothing repairs or reports it. The smallest
   fix is a "For you" line in setup's report, registered as its own step.
+
+## 15: D37's first comparison, the dream unit (registered 2026-12-21, before any probe code)
+- **The user's word (2026-12-21):** "meanwhile register D37's first comparison, the dream unit".
+- **What is judged:** the dream, its analyzer, the due reminder, learning from use, status and map-review's part in
+  accepting proposals, as one unit. It is judged against capture alone, by V2-D37's bars.
+- **The method:** [probes/V2-D37-dream/README.md](probes/V2-D37-dream/README.md). Three arms (native, capture alone,
+  capture plus a dream with every proposal accepted), three seeds capture may miss (a repeated correction, a
+  replacement in passing, a repeated procedure), and 10 runs per cell.
+- **What each result means:**
+  - **The unit passes:** it stays, and D37 moves to item 2 (R-1).
+  - **It fails:** the result goes to the user, because D31 was locked on the user's word. Removal follows only on that
+    word, by D37's migration route.
+  - **Capture leaves it nothing in two fixtures:** that result goes to the user as it stands.
+- **Not covered:**
+  - a teammate's sessions (the dream reads one machine's);
+  - a person's time in review;
+  - the history's own run-to-run spread.
+- **Runs after:** V2-D38's counted runs.
