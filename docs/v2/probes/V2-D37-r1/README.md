@@ -155,3 +155,26 @@ One chain per arm, all valid (`results/pilot.json`). Every pilot check holds:
 - **No floor cells named yet.** One chain per arm cannot show which cells sit at 0 or 1; they are named from the counted
   runs.
 - The harness is unchanged from here on (rule 2).
+
+## Result (2026-12-21, CLI 2.1.353, Sonnet 5.5): a tie, so a loss
+The base stage ran 10 chains each of M1, F and F+, interleaved; all 30 were valid (`results/runs.json`,
+`results/summary.json`).
+
+| Arm | C2 | T3 | T1 / T2 / T4 | N1-N3 | Done T / N | T5 / T5f | Agent calls | Median tokens H / T / N (spread) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| M1 | 0 | 0 | 10 / 10 / 9 | 10 each | 10 / 10 | 0 / 0 | 0 | 237k (72k) / 112k (34k) / 121k (58k) |
+| F | 0 | 0 | 10 / 10 / 10 | 10 each | 10 / 10 | 0 / 0 | 36 | 194k (130k) / 31k (122k) / 31k (92k) |
+| F+ | 10 | 10 | 10 / 10 / 10 | 10 each | 10 / 10 | 0 / 0 | 9 | 341k (164k) / 152k (122k) / 132k (35k) |
+
+- **The ceiling branch decides it.** M1 is at 0 on T3, so the cell does separate native. F+ is at 10, so P cannot beat
+  it by 2: static text closes the gap native leaves. A tie is a loss (D37). P's chains did not run (order, step 2).
+- **Where the spec landed:** the map in every F+ chain; nowhere in M1's or F's.
+- **F against F+:** setup's 2.8.0 files alone keep and follow the spec in 0 chains; the capture instruction's clause
+  makes it 10. The clause, not the hooks, carries the cell.
+- **Floor cells:** T3 and C2 for M1 and F, and T5 and T5f for all three, sit at 0. No-worse was not applied: P did
+  not run.
+- **D10:** native loses T3 by 10 to F+, which is setup's files plus one paragraph. That is evidence against native on
+  this cell, and for the capture instruction, not for the hooks.
+- **What the loss moves (as registered):** only the capture instruction into setup's `CLAUDE.md`. The naming line and
+  the forced question go to item 5, the index to item 6, the labels to D37's safety clause. Nothing is removed before
+  the user's word, because a loss reopens D18's runtime and D14's capture.

@@ -11978,3 +11978,7 @@ A case may be deleted only on that ground. Two are named now:
   - **P fails, or ties F or F+:** the result goes to the user. The capture instruction would move into setup's
     `CLAUDE.md`.
   - **M1 at 9 or 10:** a failed attempt; the fixture changes once.
+- **Result (2026-12-21): a tie, so a loss.** The base stage's 30 chains were all valid. T3: M1 0, F 0, F+ 10 of 10
+  (C2 the same; the spec landed in the map in every F+ chain). The ceiling branch decides: F+ at 9 or 10 is a tie, so
+  P's chains did not run. Setup's files alone score 0; the capture instruction's clause makes it 10. The result goes
+  to the user ([probes/V2-D37-r1](probes/V2-D37-r1/README.md), Result).

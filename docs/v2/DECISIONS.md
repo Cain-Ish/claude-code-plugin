@@ -5819,6 +5819,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     hooks against setup's files alone (F), those files with the capture instruction (F+), and native, on A1's
     designer-spec cell. A loss moves only the capture instruction into `CLAUDE.md`; the other hook parts keep items 5
     and 6. Its six own terms were accepted by the user on 2026-12-21 ("Accept the terms"), before any code.
+    - **Result (2026-12-21): a tie, so a loss.** T3: native 0, F 0, F+ 10 of 10, all 30 chains valid. F+ at 9 or 10
+      decides it by the ceiling branch, so P did not run. The clause in the capture instruction, not the hooks,
+      carries the cell.
+    - **With the user,** since a loss reopens D18's runtime and D14's capture. Nothing is removed without that word.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.
