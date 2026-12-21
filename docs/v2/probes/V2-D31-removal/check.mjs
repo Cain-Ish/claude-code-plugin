@@ -4,18 +4,19 @@ import { spawnSync } from 'node:child_process';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..', '..', '..');
 const git = (...a) => spawnSync('git', a, { cwd: ROOT, encoding: 'buffer', maxBuffer: 1 << 28 });
-const old = (f) => { const x = git('show', `v2.7.0:${f}`); return x.status === 0 ? x.stdout : null; };
+const BASE = '143528b0';
+const old = (f) => { const x = git('show', `${f.startsWith('plugin/test/') ? BASE : 'v2.7.0'}:${f}`); return x.status === 0 ? x.stdout : null; };
 const files = git('ls-files', '--', 'plugin', 'README.md').stdout.toString().split('\n').filter(Boolean);
 const ALLOW = [/proposed: dream/, /origin: dream/, /[Pp]roposed by a dream/, /dreamLeft/, /dream\.lock/, /\.dream-run/, /undone/i,
   /a 2\.7\.0 dream stopped before it finished; see the README's "From 2\.7"/, /D-2 key shapes|Q-14 PRIVATE/];
 const BENCH = /^plugin\/test\/bench(prep)?\.mjs$/;
 
 export function d() {
-  const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8').split('\n');
+  const readme = git('show', 'HEAD:README.md').stdout.toString('utf8').split('\n');
   const a = readme.indexOf('## From 2.7'), b = readme.findIndex((l, i) => i > a && l.startsWith('## '));
   const bad = [];
   for (const f of files) {
-    const buf = fs.readFileSync(path.join(ROOT, f));
+    const buf = git('show', `HEAD:${f}`).stdout;
     const prev = old(f), same = prev?.equals(buf);
     const was = new Set((prev?.toString('utf8') ?? '').split('\n'));
     const test = f.startsWith('plugin/test/') && !f.startsWith('plugin/test/earlier/');

@@ -211,8 +211,8 @@ await tryCheck('R1 a made artifact stays a draft', () => check('R1 a made artifa
 // R2 (decision-checker 2): every SDK entry point is headless
 await tryCheck('R2 no due line for any sdk- entry point', () => {
   const w = dueWorld();
-  const got = ['sdk-ts', 'sdk-py', 'sdk-cli', 'cli'].map((e) => { const s = w.start(e); return /dream (is|would be) due/.test(s.ctx + s.msg); });
-  check('R2 no due line for any sdk- entry point', got.every((x) => !x), JSON.stringify(got));
+  const got = ['sdk-ts', 'sdk-py', 'sdk-cli', 'cli'].map((e) => { const s = w.start(e); return !/dream (is|would be) due/.test(s.ctx + s.msg); });
+  check('R2 no due line for any sdk- entry point', got.every(Boolean), JSON.stringify(got));
 });
 // R3 (decision-checker 3) is case 17's Q-5 pin, reworded to name the limit
 // R5 (Gemini 5): the naming rules hold for should-use cases, in one place; a should-not case never invokes it
