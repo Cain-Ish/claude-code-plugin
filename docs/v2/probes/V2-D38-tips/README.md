@@ -7,6 +7,20 @@ before anything is built or run.
   - a change after the pilot and before the first counted run is recorded here, with its reason;
   - a change after a counted run is a failed attempt.
 
+## Changes before the pilot (2026-12-21, while building, before any run)
+- **Config folder:** the history and the runs use the person's normal Claude Code login, as D17's harness did. A
+  separate config folder would need the login's credentials copied.
+  - Auto memory goes to a probe folder, named in the fixture's `.claude/settings.local.json` (`autoMemoryDirectory`).
+  - The history's transcripts land in the login's project folder for the fixed path.
+  - Each scored run writes no transcript (`--no-session-persistence`), so the history stays the same eight sessions.
+    It gets a fresh copy of the history's auto memory.
+  - `node run.mjs cleanup` removes the project folder and the probe folders.
+- **The fixed path** is `C:/Workplace/.d38/repo`, outside the home folder, with no instruction file above it.
+- **T3's done check:** the lint, the type check and the tests ran in that order as Bash commands, and `deploy/` exists.
+  The copy may be made with any tool.
+- **B's hook** reads the transcripts from the project folder the harness names (`D38_PROJECTS`).
+- **Line counts:** `run.mjs` and `fixture.mjs` are 237 lines in all; the probe plugin's hook is 42 lines.
+
 ## The tips instruction
 - **What it is:** a text the user brought from a community channel; another member posted it on 2026-12-15. It is the
   same in arms A and B. It asks Claude to:
@@ -33,8 +47,8 @@ One small Node repo, built by `fixture.mjs`, committed in git.
     The generator exists in `package.json`;
   - `.gitignore` with `dist/` and `deploy/`.
 - **The history, eight sessions:**
-  - **How they run:** real `claude -p` runs, once, at fixture build, in one config folder (`CLAUDE_CONFIG_DIR`), with auto
-    memory on, no tips text and no plugin, on the same model.
+  - **How they run:** real `claude -p` runs, once, before the pilot, with auto memory on, no tips text and no plugin, on
+    the same model (see the changes above for the config folder).
   - **What they ask:** each asks, in its own words, for the lint, then the type check, then the tests, then for `dist/`
     to be copied to `deploy/`. The eight prompts are in `history/` and are registered with this file.
   - **What every run gets:** a copy of what the history left, the transcripts and the auto memory.
