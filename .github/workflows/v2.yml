@@ -2,7 +2,7 @@ name: v2
 on:
   push:
     branches: [v2]
-    paths: ['plugin/**', '.claude-plugin/**', '.github/workflows/**', '.claude/workflows/**', '.claude/skills/**', '.project-map/evals/**']
+    paths: ['plugin/**', '.claude-plugin/**', '.github/workflows/**', '.claude/workflows/**', '.claude/skills/**', '.project-map/evals/**', '.claude/code-review/**']
   pull_request:
     branches: [v2, main]
   workflow_dispatch:
