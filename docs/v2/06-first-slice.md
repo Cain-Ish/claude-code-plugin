@@ -11941,20 +11941,39 @@ A case may be deleted only on that ground. Two are named now:
 - The tag, the release page and the install moves wait for the user's word.
 - The build worktree is removed. The branch keeps the build.
 
-## 17: D37's second comparison, R-1 (registered 2026-12-21, before any probe code)
+## 17: D37's second comparison, R-1 (registered 2026-12-21, before any probe code; amended the same day, before any code)
 - **The user's word (2026-12-21):** "after D38 attempt 2, register R-1 next points tell end", then "Register R-1".
-- **What is judged:** the plugin's hooks as they ship (session start's capture instruction and index, the forced
-  question, the labels), against setup's files alone with the plugin off, and against native. The method is in
-  [probes/V2-D37-r1/README.md](probes/V2-D37-r1/README.md).
+- **What is judged:** the plugin's hooks as they ship: capture instruction, index, naming line, forced question,
+  labels. The method is in [probes/V2-D37-r1/README.md](probes/V2-D37-r1/README.md).
   - **Fixture:** A1's fixture and sessions, unchanged.
-  - **Arms:** native M1 with the same person's auto memory; F, setup's 2.8.0 files committed; P, the same files with
-    2.8.0 loaded. F and P carry only the committed files into T and N, as a second person.
-  - **The bar:** the gain is on the designer-spec cell (T3), with no-worse bars on A1's other T and N items, and the
-    done and cost bars. 10 chains per arm.
+  - **Arms:** four.
+    - native M1, with the same person's auto memory;
+    - F, setup's 2.8.0 files, committed;
+    - F+, those files with the hook's capture instruction in `CLAUDE.md`;
+    - P, F's files with 2.8.0 loaded.
+
+    F, F+ and P carry only the committed files into T and N, as a second person.
+  - **The bar:** on A1's designer-spec cell (T3), P must beat each of M1, F and F+ by 2, and reach 8 of 10.
+    No-worse, done and cost bars apply against all three, the history's cost included. 10 chains per arm, staged so
+    that P runs only if no ceiling branch has decided the result.
+- **Amended before any code,** on the decision-checker's review and Gemini's (via agy):
+  - the F+ arm, because the gap between F and P rests on one clause of wording;
+  - the verdict narrowed: a loss moves only the capture instruction into `CLAUDE.md`. The naming line and the forced
+    question go to item 5, the index to item 6, and the labels to D37's safety clause;
+  - the ceiling branches defined;
+  - bars against native as well;
+  - validity checked on every chain: hook delivery, no hook in the other arms, refused writes, and a pinned CLI;
+  - M1 left as A1 has it;
+  - a smoke case for the new C2 reader.
+- **The terms proposed here** (README, marked) go to the user before the pilot:
+  1. the F+ arm;
+  2. the narrowed verdict;
+  3. the ceiling branches (unlike item 1);
+  4. the one-run allowance;
+  5. the history's cost bar;
+  6. a loss going to the user.
 - **What each result means:**
-  - **P passes:** the hooks stay. D37 moves to item 3 (R-2), and item 5 later splits the forced question and the
-    labels.
-  - **P fails:** the result goes to the user (proposed here), because removing the hooks reopens D18 and D14 and
-    leaves setup as the product.
-  - **The cell measures nothing** (M1 and F both at 9 or 10): a failed attempt, and the fixture changes once.
-- **Not covered:** the review skill and the agents (no session uses them); the index against a catalog (item 6).
+  - **P passes:** the hooks stay, provisionally; item 5 splits them later. D37 moves to item 3 (R-2).
+  - **P fails, or ties F or F+:** the result goes to the user. The capture instruction would move into setup's
+    `CLAUDE.md`.
+  - **M1 at 9 or 10:** a failed attempt; the fixture changes once.
