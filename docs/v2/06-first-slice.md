@@ -11690,65 +11690,130 @@ alone (section 15; [probes/V2-D37-dream](probes/V2-D37-dream/README.md)).
 - **The build runs from a copy** (the copy rule). It moves into `plugin/` only after V2-D38's attempt 2 ends, since
   that probe reads `plugin/templates/` on every run.
 
+**Amended 2026-12-21, before any code,** on the decision-checker's review. The text below replaces the first
+version (commit f371ab49):
+- proposal handling stays with no end date (D14, D16, D28, D33's review half);
+- tailor's and memory-curator's texts stay unchanged (D34; no new earlier-hash list);
+- 2.7.0's leftover dream state stays handled;
+- the test cases are listed before the self-test runs;
+- checks (a), (c), (e), (f), (g) and (h) made able to fail;
+- ledger notes added.
+
 **What goes:**
 1. **The dream itself:** `skills/dream/`, `agents/dream-analyzer.md` and `scripts/dream.mjs`.
-   - `trial.mjs` imports `PRIVATE`, `powersIn` and `commandLines` from `dream.mjs`. They move into `trial.mjs`
-     unchanged, byte for byte. Their tests move with them.
-2. **The due reminder (D32):** the hook's `dreamDue` and `dreamLeft` calls and their notes.
-   - `map.mjs` exports used only by the dream go: `dreamDue`, `dreamLeft`, `dreamDate`, `logWaits`, `cleanupDays`,
-     the due text in `startText`, and the rest of what only `dream.mjs` used.
-   - Exports `status.mjs` or `trial.mjs` still use stay.
-   - Every hook subcommand still exits 0 with its usual output.
+   - `trial.mjs` imports `PRIVATE`, `powersIn` and `commandLines` from `dream.mjs`. They move into `trial.mjs`,
+     with what they need from `dream.mjs` (`front`, `entry`, `POWERS`, `odd`, `userMemory`), as identical text.
+   - Their tests move with them, into a trial test file:
+     - `fix8k-dream.mjs` 83-85;
+     - `fix8m-dream.mjs` Q-14;
+     - `fix261.mjs` AU-18;
+     - the `PRIVATE` case in `selftest.mjs`.
+2. **The due reminder (D32):** the hook's `dreamDue` call and the due text in `startText` go.
+   - Every hook subcommand (session-start, prompt, read, bash, bash-failure, setup, onboard) still exits 0 with its
+     usual output.
 3. **Learning from use (D35)** lives in `dream.mjs` and goes with it.
-4. **In `status`,** the "Dreams:" line and the due line go. Entries that carry `- proposed: dream <date>` are still
-   counted as waiting for review, since repos hold such proposals already.
-5. **Setup's templates:**
-   - **No longer created:** setup no longer creates `.project-map/dreams.md` or the `.gitattributes` merge line, and
-     no longer proposes the line for an existing `.gitattributes`.
-   - **Text that offers a dream goes:** the map README template, the memory-curator agent's description ("between
-     dreams"), tailor's skill text (the dream log as a source) and its guidelines (a dream's change draft).
-   - **Kept for one release:** map-review's and the path rule's handling of an existing `- proposed: dream` line, so
-     committed proposals can still be settled.
-   - Each changed template's 2.7.0 hash joins setup's earlier-hash list, and its 2.7.0 text goes under
-     `test/earlier/2.7.0/`. So setup replaces a kept, unchanged 2.7.0 copy and reports an edited one (D29).
-6. **The cleanup and the release note:**
-   - The README gets a "From 2.7" section: what went, and the commands a person may run, all optional. They delete
-     `.project-map/dreams.md` and the merge line, and the plugin data folder's dream state under `repos/`.
-   - The plugin itself deletes nothing in a repo.
-   - The description and the README drop the dream.
-   - The version becomes 2.8.0.
+4. **In `status`,** the "Dreams:" line and the due line go, and so does the skill text that offers `/second-brain:dream`.
+   - Entries with `- proposed: dream <date>` are still counted as waiting.
+   - The data argument stays in the signature, unused, so callers need no change.
+5. **Setup:**
+   - It no longer creates `.project-map/dreams.md` or the `.gitattributes` merge line, and no longer proposes that
+     line. Both leave `FILES`.
+   - **The one template that changes** is the project-map README: the lines that offer or describe running a dream
+     go. Its 2.7.0 hash joins its earlier-hash list, and its 2.7.0 text goes under `test/earlier/2.7.0/`.
+   - Every other template is byte-unchanged.
 
-**The checks (each runs on the copy):**
-- **(a)** The self-test passes. Tests of the dream alone are deleted:
-  - their files: `dream8c`, `dream8d`, `dream8f`, `fix8k-dream`, `fix8m-dream`;
-  - in `selftest.mjs`, `fix261.mjs`, `fix8l.mjs` and the others, their dream cases.
+**What stays, with no end date** (committed proposals stay in repos, and locked decisions need them):
+- **Proposal handling:**
+  - `map.mjs`'s `proposedOn`, `ended()` (an unaccepted dream status line ends nothing, D28), the catalog's
+    "proposed" count, `waiting()`, and the read label "proposed by a dream <date>, not yet accepted" (D14, D16);
+  - map-review's proposal step, and the decision-checker and path-rule templates' proposal lines (D33's review half);
+  - the project-map README's lines on reading `- proposed:` and `- origin: dream`.
+- **Tailor:** `skills/tailor/SKILL.md` and `guidelines.md` stay unchanged. A repo's `dreams.md` stays a source it
+  may read.
+- **Leftover 2.7.0 state:**
+  - the `.dream-run` exclusions in `map.mjs`, so a stopped dream's folder stays out of the index, the forced answer
+    (D22) and the counts;
+  - the hook's delivery of `undone.txt`, which names files a dream undid;
+  - **The lock note's text changes:** "a 2.7.0 dream stopped before it finished; see the README's 'From 2.7'". There
+    is no abort left to point to.
+- **To #115:** dropping the proposal handling and the leftover-state handling needs its own registration later, once
+  no repo the user names still holds such state.
 
-  Every other case passes unchanged. The list of deleted cases is recorded with the result.
+**The cleanup and the release note:**
+- The README's "From 2.7" section says what went and offers optional commands:
+  - delete `.project-map/dreams.md` and the merge line;
+  - for a leftover `.project-map/.dream-run/`: how to check `git diff` and restore from the data folder's
+    `repos/<key>/run/snapshot`, then delete the folder;
+  - the data folder's `repos/`: **with a warning** that `undone/` holds saved copies of the person's own files, so
+    keep it until those are checked.
+- The plugin deletes nothing in a repo.
+- The description and the README drop the dream. The version becomes 2.8.0.
+
+**The ledger notes:**
+- D18's surface becomes 3 skills (setup, status, tailor) and no plugin agent.
+- D29's file set loses `dreams.md` and `.gitattributes`.
+- D36 (open) rests on the dream: a note.
+
+**Before the self-test first runs,** the build's commit holds `results/16-cases.md`:
+- every deleted case, with why each assertion in it exercises only `dream.mjs`, the due line or the dream's skill or
+  agent text;
+- every edited case, with the edit.
+
+A case may be deleted only on that ground. Two are named now:
+- `trial8e.mjs` 365-369, D33's handoff from the dream to tailor (it reads `skills/dream/SKILL.md`), is deleted, since
+  that handoff goes;
+- `fix8l.mjs` 85, the cap with the due line, is edited to the cap without it.
+
+**The baseline:** 2.7.0 is `git archive v2.7.0 plugin`.
+
+**The checks (each runs on the copy, a git worktree of this repo, so that `git ls-files` works):**
+- **(a)** The self-test passes. Cases change only as `16-cases.md` lists. The template hash pins change only for the
+  project-map README (its new hash) and the earlier-hash cases for 2.7.0.
 - **(b)** `claude plugin validate` passes on the copy.
-- **(c)** The comment baseline does not rise (`comments.mjs`).
-- **(d)** No dream is left. A script lists every case-insensitive "dream" in the copy and passes only on this
-  allowlist:
-  - map-review's and the path rule's `proposed: dream` handling;
+- **(c)** `comments.mjs --update` runs once, as a build step, after the tests are deleted. Then `comments.mjs` passes,
+  and the baseline rises for no file.
+- **(d)** No dream is left. A script lists every case-insensitive "dream" in the copy's `plugin/` and the root
+  `README.md`, and passes only on lines in this allowlist:
+  - everything under "What stays" above;
   - setup's earlier hashes and `test/earlier/`;
   - the README's "From 2.7" section;
-  - status's count of `proposed: dream` lines.
-- **(e)** Tailor is unchanged in behaviour.
-  - Its trial tests (`trial8e`, `fix8k-trial` and the trial cases in `selftest.mjs`) pass.
-  - The three moved helpers give identical results to 2.7.0's on a table of inputs, run against both copies.
-- **(f)** A repo set up with 2.7.0, holding `dreams.md` (committed), the merge line, a committed `- proposed: dream`
-  entry and dream state in the data folder:
-  - session start, a prompt and a Read through the hook all exit 0;
-  - the session-start text equals 2.7.0's, less the due line;
-  - status runs, exits 0, has no "Dreams:" line and counts the proposal;
-  - setup leaves `dreams.md`, the merge line and the proposal byte-unchanged, replaces the unchanged 2.7.0
-    templates, and reports the rest.
-- **(g)** A fresh repo: setup creates no `dreams.md` and no merge line; the rest of its output equals 2.7.0's.
+  - status's count of `proposed: dream` lines;
+  - the moved helpers' test names;
+  - `bench.mjs`'s and `benchprep.mjs`'s fixtures, if they still read old state.
+
+  Any other line fails.
+- **(e)** Tailor's script is unchanged in behaviour.
+  - The moved functions' text equals 2.7.0's, byte for byte (a script diffs them).
+  - The trial tests and the moved `PRIVATE` tests pass.
+  - The skill's own text is unchanged (its hash equals 2.7.0's).
+- **(f)** A repo set up with 2.7.0, holding:
+  - `dreams.md` committed and the merge line;
+  - a committed entry with `- proposed: dream`;
+  - in the data folder, 10 unseen transcripts and no lock or `undone.txt`.
+
+  Both versions run its hook with `CLAUDE_PLUGIN_DATA` set and a non-`sdk-` entry point, so 2.7.0 prints its due
+  line. The fixture stays under the 10,000-character cap.
+  - **Session start:** the additionalContext equals 2.7.0's less its due text. The systemMessage equals 2.7.0's less
+    its due note. 2.7.0's output must hold both, or the check is void.
+  - **A Read of the proposal's file and a Bash `cat` of it:** labels byte-equal to 2.7.0's.
+  - **Status:** exits 0, no "Dreams:" line, and the proposal counted.
+  - **Setup:**
+    - leaves `dreams.md`, the merge line and the proposal byte-unchanged;
+    - replaces the unchanged 2.7.0 README template;
+    - reports nothing else as changed.
+  - **With a `dream.lock` in the data folder:** session start exits 0 and gives the new lock note.
+  - **With `undone.txt`:** session start gives 2.7.0's undone note.
+- **(g)** A fresh repo: setup's created list equals 2.7.0's less `.project-map/dreams.md` and `.gitattributes`, and
+  every created file is byte-equal to 2.7.0's, the README template excepted.
 - **(h)** A headless smoke on the installed CLI with `--plugin-dir` on the copy:
-  - one session start and one prompt, both hooks exit 0;
-  - the init event lists no `second-brain:dream` skill and no `dream-analyzer` agent.
+  - the init event's plugin path is the copy's;
+  - it lists no `second-brain:dream` skill and no `dream-analyzer` agent;
+  - one session start and one prompt, with both hooks exiting 0.
 - **(i)** The decision-checker reviews the build's diff against the ledger before it moves into `plugin/`.
 - **Not run, with the reason:**
-  - **D18's reference bench:** the change only removes work from the session-start hook.
-  - **CI:** the user dropped CI as a check (2026-11-24).
-- **Rule 4:** three attempts. A fourth only after a near miss with a known cause.
-- **The release:** tag, release page and install moves wait for the user's word, as before.
+  - **D18's reference bench:** this change only removes work from the session-start hook. 2.7.0's quiet-machine bench
+    is still open in #115, and is not closed by this.
+  - **CI:** dropped as a check on the user's word (2026-11-24).
+- **Rule 4:** three attempts; a fourth only after a near miss with a known cause.
+- **The release:** tag, release page and install moves wait for the user's word.
+- **Clean-up:** the copy's worktree is removed once its result is recorded.
