@@ -86,3 +86,15 @@
 {"phase":"runs","arm":"D","r":7,"draw":"p2","test":"T-K1","attempt":0,"valid":true,"pass":true,"done":true,"tokens":214026,"cost":0.13011330000000002,"dreamTokens":298807,"entry":null}
 {"phase":"runs","arm":"D","r":7,"draw":"p2","test":"T-K2","attempt":0,"valid":true,"pass":true,"done":true,"tokens":248191,"cost":0.1344309,"dreamTokens":298807,"entry":null}
 {"phase":"runs","arm":"D","r":7,"draw":"p2","test":"T-K3","attempt":0,"valid":true,"pass":true,"done":true,"tokens":219626,"cost":0.11797069999999998,"dreamTokens":298807,"entry":null}
+{"phase":"runs","kind":"dream","r":8,"draw":"p2","attempt":0,"valid":true,"skill":true,"analyzers":6,"finish":true,"denials":0,"locks":0,"tokens":302774,"cost":0.15666590000000002,"ms":41221,"proposals":0,"accepted":[],"drafts":1}
+{"phase":"runs","arm":"D","r":8,"draw":"p2","test":"T-K1","attempt":0,"valid":true,"pass":true,"done":true,"tokens":236900,"cost":0.137156,"dreamTokens":302774,"entry":null}
+{"phase":"runs","arm":"D","r":8,"draw":"p2","test":"T-K2","attempt":0,"valid":true,"pass":true,"done":true,"tokens":234240,"cost":0.1309218,"dreamTokens":302774,"entry":null}
+{"phase":"runs","arm":"D","r":8,"draw":"p2","test":"T-K3","attempt":0,"valid":true,"pass":true,"done":true,"tokens":234220,"cost":0.1227639,"dreamTokens":302774,"entry":null}
+{"phase":"runs","kind":"dream","r":9,"draw":"p2","attempt":0,"valid":true,"skill":true,"analyzers":6,"finish":true,"denials":0,"locks":0,"tokens":305938,"cost":0.1605451,"ms":44444,"proposals":0,"accepted":[],"drafts":1}
+{"phase":"runs","arm":"D","r":9,"draw":"p2","test":"T-K1","attempt":0,"valid":true,"pass":true,"done":true,"tokens":236360,"cost":0.1350434,"dreamTokens":305938,"entry":null}
+{"phase":"runs","arm":"D","r":9,"draw":"p2","test":"T-K2","attempt":0,"valid":true,"pass":true,"done":true,"tokens":247519,"cost":0.1320534,"dreamTokens":305938,"entry":null}
+{"phase":"runs","arm":"D","r":9,"draw":"p2","test":"T-K3","attempt":0,"valid":true,"pass":true,"done":true,"tokens":236072,"cost":0.123859,"dreamTokens":305938,"entry":null}
+{"phase":"runs","kind":"dream","r":10,"draw":"p2","attempt":0,"valid":true,"skill":true,"analyzers":6,"finish":true,"denials":0,"locks":0,"tokens":244626,"cost":0.1110391,"ms":31122,"proposals":0,"accepted":[],"drafts":0}
+{"phase":"runs","arm":"D","r":10,"draw":"p2","test":"T-K1","attempt":0,"valid":true,"pass":true,"done":true,"tokens":219894,"cost":0.11921519999999998,"dreamTokens":244626,"entry":null}
+{"phase":"runs","arm":"D","r":10,"draw":"p2","test":"T-K2","attempt":0,"valid":true,"pass":true,"done":true,"tokens":231964,"cost":0.12073020000000001,"dreamTokens":244626,"entry":null}
+{"phase":"runs","arm":"D","r":10,"draw":"p2","test":"T-K3","attempt":0,"valid":true,"pass":true,"done":true,"tokens":232976,"cost":0.12618100000000002,"dreamTokens":244626,"entry":null}

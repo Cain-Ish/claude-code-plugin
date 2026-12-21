@@ -5775,6 +5775,14 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   [probes/V2-D37-dream](probes/V2-D37-dream/README.md)). It runs after V2-D38's counted runs. Its three own terms
   (one seed's win with a one-run allowance elsewhere; the dream's cost over the six sessions read; every bar, cost
   included) were accepted by the user on 2026-12-21. D37's other proposed terms stay open until this pilot.
+  - **Result (2026-12-21; [the probe's Result](probes/V2-D37-dream/README.md#result-2026-12-21-cli-21353-sonnet-55-all-counted-runs-valid)):
+    the unit loses.
+    - K1 and K2 measured nothing: native, capture and the dream all passed 10 of 10.
+    - On K3 the dream reached 8 against capture's 7; a win needs 9.
+    - The cost bar failed on one test.
+    - The dreams proposed nothing: capture had kept K1 and K2 already, and no analyzer found K3's procedure.
+    - **With the user**, since D31 was locked on the user's word. Nothing is removed without that word.
+    - Capture's K3 gain over native came from D22's forced question, not capture: evidence for item 5.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

@@ -213,3 +213,38 @@ hold, cost included.
   - Item 5's registration should test it directly, including its cost: C's K3 runs read more files before editing.
 - **Method:** the raw streams, kept outside the repo. A run "read the changelog" when a main-thread Read of
   `CHANGELOG.md` came before its first Edit or Write.
+
+## Result (2026-12-21, CLI 2.1.353, Sonnet 5.5; all counted runs valid)
+`results/runs.jsonl`, `results/runs-summary.json`, `results/history.jsonl`. The plugin tree is `fb52e748`.
+
+| Seed | D (the unit) | C (capture alone) | M1 (native) | Reading |
+| --- | --- | --- | --- | --- |
+| K1, the repeated correction | 10 | 10 | 10 | measures nothing |
+| K2, the replacement in passing | 10 | 10 | 10 | measures nothing |
+| K3, the repeated procedure | 8 | 7 | 0 | measures something; no win (a win needs 9: C + 2) |
+
+- **Verdict by the registered bars: the unit loses.**
+  - It wins no seed.
+  - The cost bar fails on T-K2: D's median is 279k with a sixth of the dream, against C's ceiling of 247k. It passes
+    on T-K1 and T-K3.
+  - No-worse and done hold on every seed.
+  - Not every seed measures nothing, so this is a result, not a failed attempt.
+- **D31 was locked on the user's word,** so this goes to the user (D37). Nothing is removed by the result itself.
+- **What the dreams did** (all 10 valid; 245k to 343k tokens and 31 to 45 seconds each):
+  - **Proposals: 0 in every dream.** Capture had already kept K1, and K2 with the status line on the old entry, in
+    both draws. Each dream checked them and found nothing new. That is correct behaviour, and it leaves the dream
+    nothing to add.
+  - **Drafts:** 6 of 10 wrote a path rule for K1's `formatPrice` correction, which the map already holds. By the
+    registration they were set aside, not promoted.
+  - **K3 was never found.** The analyzers returned 44 candidates in all: corrections (K1), replacements (K2),
+    decisions, and none about the changelog step, though h1, h3 and h5 each ask for it. So D's K3 passes do not
+    rest on anything the dream wrote (`dPassOnEntry` 0). Like C's, they come from the forced question's read of
+    `CHANGELOG.md` (see the section above).
+- **Reported, no bar:**
+  - C against M1: equal on K1 and K2, 7 against 0 on K3, from the forced question and not from capture;
+  - the due reminder: 240 bytes.
+- **Known limits:**
+  - **Headless history:** every user line was tagged "not shown to be the person's", which may have kept the
+    analyzers from naming a procedure.
+  - one fixture, two draws per kind, one model;
+  - the script review never saw a person.

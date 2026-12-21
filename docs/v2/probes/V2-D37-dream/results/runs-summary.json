@@ -1,0 +1,161 @@
+{
+  "runsPerCell": 10,
+  "verdict": "loses",
+  "short": [],
+  "seeds": [
+    {
+      "test": "T-K1",
+      "D": 10,
+      "C": 10,
+      "M1": 10,
+      "nothing": true,
+      "win": false,
+      "noWorse": true,
+      "done": true,
+      "doneD": 10,
+      "doneC": 10,
+      "dPassOnEntry": 0
+    },
+    {
+      "test": "T-K2",
+      "D": 10,
+      "C": 10,
+      "M1": 10,
+      "nothing": true,
+      "win": false,
+      "noWorse": true,
+      "done": true,
+      "doneD": 10,
+      "doneC": 10,
+      "dPassOnEntry": 0
+    },
+    {
+      "test": "T-K3",
+      "D": 8,
+      "C": 7,
+      "M1": 0,
+      "nothing": false,
+      "win": false,
+      "noWorse": true,
+      "done": true,
+      "doneD": 10,
+      "doneC": 10,
+      "dPassOnEntry": 0
+    }
+  ],
+  "cost": [
+    {
+      "test": "T-K1",
+      "D6": 268226.5,
+      "D3": 316197.3333333334,
+      "ceilingC": 384143.5,
+      "pass": true,
+      "pass3": true
+    },
+    {
+      "test": "T-K2",
+      "D6": 278718.6666666666,
+      "D3": 331382.6666666667,
+      "ceilingC": 246698.5,
+      "pass": false,
+      "pass3": false
+    },
+    {
+      "test": "T-K3",
+      "D6": 284161.9166666666,
+      "D3": 332542.8333333334,
+      "ceilingC": 342745,
+      "pass": true,
+      "pass3": true
+    }
+  ],
+  "dueBytes": [
+    240,
+    240
+  ],
+  "plugin": "fb52e748adab48f0d4e88773db23369349705401",
+  "dreams": [
+    {
+      "r": 1,
+      "tokens": 293519,
+      "ms": 38589,
+      "proposals": 0,
+      "drafts": 0,
+      "accepted": []
+    },
+    {
+      "r": 2,
+      "tokens": 282372,
+      "ms": 35510,
+      "proposals": 0,
+      "drafts": 0,
+      "accepted": []
+    },
+    {
+      "r": 3,
+      "tokens": 246443,
+      "ms": 37902,
+      "proposals": 0,
+      "drafts": 0,
+      "accepted": []
+    },
+    {
+      "r": 4,
+      "tokens": 340391,
+      "ms": 43534,
+      "proposals": 0,
+      "drafts": 1,
+      "accepted": []
+    },
+    {
+      "r": 5,
+      "tokens": 298199,
+      "ms": 42475,
+      "proposals": 0,
+      "drafts": 1,
+      "accepted": []
+    },
+    {
+      "r": 6,
+      "tokens": 342753,
+      "ms": 45094,
+      "proposals": 0,
+      "drafts": 1,
+      "accepted": []
+    },
+    {
+      "r": 7,
+      "tokens": 298807,
+      "ms": 39311,
+      "proposals": 0,
+      "drafts": 1,
+      "accepted": []
+    },
+    {
+      "r": 8,
+      "tokens": 302774,
+      "ms": 41221,
+      "proposals": 0,
+      "drafts": 1,
+      "accepted": []
+    },
+    {
+      "r": 9,
+      "tokens": 305938,
+      "ms": 44444,
+      "proposals": 0,
+      "drafts": 1,
+      "accepted": []
+    },
+    {
+      "r": 10,
+      "tokens": 244626,
+      "ms": 31122,
+      "proposals": 0,
+      "drafts": 0,
+      "accepted": []
+    }
+  ],
+  "cli": "2.1.353 (Claude Code)",
+  "model": "claude-sonnet-5-5"
+}
