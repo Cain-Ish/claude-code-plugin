@@ -198,16 +198,6 @@ function catalog(root, files) {
 }
 
 export const stateDir = (root, data) => path.join(data, 'repos', repoKey(root));
-export const loadState = (dir) => {
-  let s = {};
-  try { s = JSON.parse(fs.readFileSync(path.join(dir, 'state.json'), 'utf8')); } catch {}
-  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
-  s = obj(s) ?? {};
-  const p = obj(s.pending);
-  return { ...s, seen: obj(s.seen) ?? {}, lastDream: typeof s.lastDream === 'string' && !Number.isNaN(Date.parse(s.lastDream)) ? s.lastDream : null, pending: p && typeof p.line === 'string' && obj(p.prevSeen) ? p : null };
-};
-export const dreamDate = (st) => (typeof st.lastDreamDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(st.lastDreamDate) ? st.lastDreamDate : st.lastDream?.slice(0, 10) ?? null);
-export const knownDirs = (dir) => { try { return [...new Set(fs.readFileSync(path.join(dir, 'dirs.log'), 'utf8').split(/\r?\n/).filter(Boolean))]; } catch { return []; } };
 function drafts(root) {
   const out = [];
   for (const d of ['rules', 'agents']) try { for (const f of fs.readdirSync(path.join(root, '.claude', d))) if (f.endsWith('.md.draft')) out.push(`.claude/${d}/${f}`); } catch {}
@@ -226,71 +216,13 @@ export const reviewStep = (root) => (fs.existsSync(path.join(root, '.claude', 's
 export function dreamLeft(root, data) {
   const f = path.join(stateDir(root, data), 'dream.lock');
   if (!fs.existsSync(f)) return '';
-  return 'second-brain: a dream is running in another session, or stopped before it finished. If none is running, run /second-brain:dream: it offers to abort the old one.';
+  return 'second-brain: a 2.7.0 dream stopped before it finished; see the README\'s "From 2.7".';
 }
-function cleanupDays() {
-  try {
-    const v = JSON.parse(fs.readFileSync(path.join(configDir(), 'settings.json'), 'utf8')).cleanupPeriodDays;
-    return Number.isFinite(v) && v >= 1 ? v : 30;
-  } catch { return 30; }
-}
-const grown = (p, size) => { try { return fs.statSync(p).size > (size ?? 0); } catch { return false; } };
-export const unseenIn = (dirs, seen, current = null) => dirs.flatMap((d) => {
-  let names = [];
-  try { names = fs.readdirSync(d); } catch {}
-  return names.filter((f) => f.endsWith('.jsonl') && f !== current && (!Object.hasOwn(seen, f) || grown(path.join(d, f), seen[f]))).map((f) => path.join(d, f));
-});
-export function lastDream(root, st) {
-  if (!st.pending) return null;
-  const here = fs.realpathSync.native(root);
-  const at = typeof st.pending.root === 'string' && fs.existsSync(st.pending.root) ? st.pending.root : here;
-  const tips = [...(git(at, 'for-each-ref', '--format=%(objectname)', 'refs/heads').stdout?.split('\n') ?? []), git(at, 'rev-parse', '--verify', '-q', 'HEAD').stdout?.trim()].filter(Boolean);
-  const kept = tips.length > 0 && git(at, 'grep', '-q', '-F', '-e', st.pending.line, ...tips, '--', `${MAP}/dreams.md`).status === 0;
-  const work = (() => { try { return fs.readFileSync(path.join(at, MAP, 'dreams.md'), 'utf8'); } catch { return ''; } })();
-  return { at, here, kept, waits: !kept && work.includes(st.pending.line) };
-}
-function logWaits(root, st) {
-  if (!st.pending || !st.lastDream) return false;
-  const at = typeof st.pending.root === 'string' && fs.existsSync(st.pending.root) ? st.pending.root : root;
-  try {
-    if (!fs.readFileSync(path.join(at, MAP, 'dreams.md'), 'utf8').includes(st.pending.line)) return false;
-    let g = path.join(at, '.git');
-    if (fs.statSync(g).isFile()) g = path.resolve(at, /^gitdir:\s*(.+?)\s*$/m.exec(fs.readFileSync(g, 'utf8'))[1]);
-    return fs.statSync(path.join(g, 'index')).mtimeMs < Date.parse(st.lastDream);
-  } catch { return false; }
-}
-export function dreamDue(root, data, transcriptPath, now = Date.now()) {
-  const dir = stateDir(root, data);
-  const st = loadState(dir);
-  const dirs = knownDirs(dir);
-  const here = transcriptPath ? path.dirname(transcriptPath) : null;
-  if (here && !dirs.includes(here)) { fs.mkdirSync(dir, { recursive: true }); fs.appendFileSync(path.join(dir, 'dirs.log'), `${here}\n`); dirs.push(here); }
-  const unseen = unseenIn(dirs, st.seen, transcriptPath ? path.basename(transcriptPath) : null);
-  const day = 864e5;
-  const keep = cleanupDays();
-  let expiring = 0, oldest = now;
-  for (const p of unseen.slice(0, 50)) {
-    let m;
-    try { m = fs.statSync(p, { throwIfNoEntry: false })?.mtimeMs; } catch {}
-    if (m === undefined) continue;
-    oldest = Math.min(oldest, m);
-    if (m < now - (keep - 5) * day) expiring++;
-  }
-  const n = unseen.length;
-  const days = (now - (st.lastDream ? Date.parse(st.lastDream) : oldest)) / day;
-  if (!(n >= 10 || (days >= 7 && n >= 3) || expiring > 0)) return '';
-  if (logWaits(root, st)) return `second-brain: a dream would be due (${n} new session${n === 1 ? '' : 's'}), but the last dream's line in ${MAP}/dreams.md is not committed. ${reviewStep(root)} and commit that file with the review; the next dream waits for it.`;
-  return `second-brain: a dream is due: ${n} new session${n === 1 ? '' : 's'} since ${st.lastDream ? `the dream of ${dreamDate(st)}` : 'tracking began'}`
-    + `${expiring ? `; ${expiring} will be deleted by Claude Code's cleanup within 5 days` : ''}. Run /second-brain:dream.`;
-}
-
 export const CAP = 10_000;
 const notListed = (n) => `(${n} more ${n === 1 ? 'directory' : 'directories'} not listed: session start is past the `
   + '10,000-character limit of one hook output.)';
-export const DUE = 'A dream is due for this project\'s team memory. After the person\'s current task, say so, then start '
-  + 'the second-brain:dream skill unless they decline.';
-export function startText(idx, due = false) {
-  const end = due ? `${NAME}\n${DUE}` : NAME;
+export function startText(idx) {
+  const end = NAME;
   const full = idx ? `${INSTRUCTION}\n\n${idx}\n${end}` : `${INSTRUCTION}\n\n${end}`;
   let [head, ...dirs] = (idx ?? '').trimEnd().split('\n');
   if (full.length <= CAP) return { text: full, listed: dirs.length, total: dirs.length };

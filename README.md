@@ -14,10 +14,9 @@ Around that core it ships:
 - `/second-brain:setup`, which adds what the core needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`, a
   review skill, three project agents with project memory, and `.project-map/`;
 - at every session start, an index of the repo's own documents and a catalog of `.project-map/`, and at the first
-  prompt, an instruction to say which of those documents bear on the task and to read them before changing anything;
-- on demand, `/second-brain:dream`, which reads your past sessions and proposes what the entries missed.
+  prompt, an instruction to say which of those documents bear on the task and to read them before changing anything.
 
-**Status:** `2.7.0` is the latest release. Work goes on in branch `v2`.
+**Status:** `2.8.0` is the latest release; From 2.7 says what it removed. Work goes on in branch `v2`.
 - It has been tested in live Claude Code sessions on Windows only.
 - On macOS and Linux, only its self-test has run, in CI. Windows and macOS are the targets; Linux is skipped for now.
 
@@ -31,16 +30,15 @@ Around that core it ships:
     otherwise gives you the section to add. If the repo has only an `AGENTS.md`, the `CLAUDE.md` it creates starts
     with `@AGENTS.md`: Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`, so the import keeps it read.
   - `.claude/rules/project-map.md`: the entry format. Its `paths:` load it only when Claude touches a map file.
-  - `.claude/skills/map-review/`, which you run to accept or reject what a dream proposed, promote its drafts, and
-    settle entries due for review. Claude may also start it when proposals, drafts or due entries wait and you agree
-    to review them.
+  - `.claude/skills/map-review/`, which you run to promote tailor's drafts, settle entries due for review, and accept or
+    reject entries marked `- proposed: dream`. Claude may also start it when proposals, drafts or due entries wait and
+    you agree to review them.
   - Three project agents with `memory: project`:
     - `decision-checker` checks a change or plan against the recorded decisions;
     - `codebase-guide` answers where-is and how-do-we questions;
     - `memory-curator` flags due and duplicate entries, and changes no committed claim (checked once: S8, 0 of 5 runs
       wrote outside its folder).
-  - `.project-map/README.md`, a first topic file `decisions.md`, the dream log `dreams.md`, and a `.gitattributes`
-    line that merges the log. The README's table "Where it belongs" tells Claude the home of each
+  - `.project-map/README.md` and a first topic file `decisions.md`. The README's table "Where it belongs" tells Claude the home of each
     kind of knowledge. A rule a tool can enforce, a repeated procedure, or a rule for certain paths still becomes an
     entry, and Claude also offers you a check, a skill or a path rule. It never makes one live by itself.
 
@@ -58,16 +56,11 @@ Around that core it ships:
   - a short instruction to keep the project's decisions in `.project-map/`.
 
   At session start and after `/clear`, not after a resume or a compaction, you also see these lines when they apply:
-  - *waiting for review:* what a dream proposed, and its drafts;
-  - *a dream is due:* after 10 or more new sessions; or after 7 days with 3 or more; or when Claude Code's cleanup
-    will delete unread sessions within 5 days. If the last dream's log line in `.project-map/dreams.md` is not
-    committed yet, the line says a dream would be due and asks for that commit first;
-  - *a dream did not finish:* one is running in another session, or stopped before it finished;
-  - *undone:* the files a dream put back because they changed while it ran.
+  - *waiting for review:* drafts, and entries marked `- proposed: dream`;
+  - two lines that only 2.7.0's leftovers can cause: see From 2.7.
 
-  In an interactive session Claude is told too when a dream is due, and starts it after your current task unless you
-  decline. Claude's first start of each of the plugin's skills asks your permission; to allow them in advance, add
-  rules such as `Skill(second-brain:dream)` and `Skill(second-brain:status)` to your settings.
+  Claude's first start of each of the plugin's skills asks your permission; to allow them in advance, add rules such
+  as `Skill(second-brain:status)` to your settings.
 - **At the first prompt you type** after any session start (a new session, `/clear`, a resume, a fork or a
   compaction), Claude is told to state for each document
   directory whether it bears on the task (yes or no), and to read the yes ones before it changes anything. A
@@ -114,73 +107,13 @@ Around that core it ships:
 - **When it finishes a change**, Claude is told to name the recorded decisions it followed and where each came from:
   - each one once per session;
   - never one whose status line says it no longer holds.
-- **`/second-brain:dream`** runs when you invoke it or ask Claude for a dream, and when Claude is told one is
-  due: then Claude starts it after your current task, and says so first. It reads this repo's past sessions, the ones
-  since the last dream, from Claude Code's transcripts on your machine. In your session, read-only analyzer agents
-  look for:
-  - decisions the map missed;
-  - entries a later decision replaced;
-  - corrections that repeat across sessions;
-  - procedures you keep asking for.
-
-  A final step checks every proposal before anything reaches the repo:
-  - a quote must be found in what a person typed, an answer they chose, or a committed file, never in tool output
-    alone;
-  - email addresses, absolute paths, session ids and common key shapes are refused;
-  - a rule needs `paths:` and two sessions behind it; a skill needs two sessions too;
-  - a committed entry only ever gains a status line, also marked proposed.
-
-  It then writes:
-  - new entries, each marked `- proposed: dream <date>`;
-  - rules, skills and agents as `*.md.draft` files, which Claude Code never loads until `/map-review` promotes them;
-  - one counts-only line in `.project-map/dreams.md`.
-
-  Each draft is inert until promoted:
-  - an agent, `.claude/agents/<name>.md.draft`, for a task you handed over or did by hand in two or more sessions;
-  - a change to one of your own skills or agents, as a draft beside it, only when every session it cites used that
-    skill or agent and a typed line corrected it. A skill's change keeps whether Claude may start it, and a change to
-    a file setup makes is refused;
-  - a path rule placed in one package of a monorepo (`paths: <package>/**`), when every session behind it touched files
-    in that package only. A package is the nearest folder that holds `package.json`, `pyproject.toml`, `Cargo.toml`,
-    `go.mod`, `pom.xml` or `build.gradle`.
-
-  A rule draft can come from a stated decision as well as a correction. The digests keep what a proposal can rest
-  on, and cut the rest: every typed line and chosen answer, Claude's replies, each skill or agent
-  call, each failed tool result, each read of a map file, and the 4 tool lines before each typed line. On this repo's
-  own sessions that left 31% of the lines. Its report also names the topic files read, then corrected again in the same
-  session. A skill draft is written as proposed, with no `disable-model-invocation` added: it never loads until
-  `/map-review` promotes it, and after that Claude may start it too. The dream writes each draft by tailor's
-  guidelines, which ship in the plugin and which prepare copies into its run folder; a procedure with side
-  effects, such as a release, then usually gets `disable-model-invocation` from the guidelines, not from finish.
-
-  Its report also counts what the sessions did:
-  - each of the repo's own skills and agents: how often it was used, and how often a typed line followed a use;
-  - failed tool calls;
-  - subagent runs.
-
-  When the dream read 10 or more sessions, it names any of your skills or agents that none of them used. It counts
-  only this machine's sessions, so a teammate may still use them.
-
-  To steer the dream, commit a `.project-map/steering.md` that says what matters in this repo, such as "weigh
-  decisions about pricing over style". The analyzers read it first. Only the committed text counts, it is never
-  quoted as a source, and the dream never writes to it. Like any file in the map folder, it is listed in each
-  session's index; with front matter, its description shows there too.
-
-  It then asks whether to review the proposals now. On a yes, Claude walks them with you in the same
-  session, as `/map-review` does; nothing is accepted without your answer (checked in 10 headless dreams, 06, 5c). `/map-review`'s last step offers to commit
-  only the files the review changed, so other work on the branch stays out of that commit.
-
-  Anything else that changed during the dream, under `.project-map/`, in Claude's instruction folders, `CLAUDE.md` or
-  `.mcp.json`, is put back, with what it replaced saved in the plugin's data folder. When the system will not remove
-  the dream's working folder (on Windows, while a program has it open), the dream still finishes, and its
-  report names the folder to delete.
 - **`/second-brain:tailor`** runs when you invoke it, or when you ask Claude to make or test an agent, skill
   or path rule here.
   - With a request that names a task, such as `/second-brain:tailor make a skill for our pricing check: …`, it makes
     one agent, skill or path rule for that gap as an inert draft, with a case file of three or more cases (one where it
     should not be used) and a check script for each.
   - With a request that names no task, such as "make agents for this repo", it surveys the repo first: what the code
-    does, what `.claude/` and the map already hold, and the dream log. It lists the gaps it found, each with its
+    does, what `.claude/` and the map already hold. It lists the gaps it found, each with its
     evidence and the smallest home for it, says what it will not make, and asks which to make. It makes nothing until
     you pick one.
   - `/second-brain:tailor show <name>` prints what a trial would run: the cases, the draft's front matter and command
@@ -198,15 +131,13 @@ Around that core it ships:
     only when the task needs it.
 - **`/second-brain:status`** reports:
   - how large the team memory is and when it last changed;
-  - the last dream and the sessions since;
   - what waits for review;
   - uncommitted agent memory;
   - stale entries: a review date passed, a quote no longer in its source, a source committed after the entry was
     verified, a replacement the map does not hold, or a repo path the entry names that no longer exists.
 - **`/second-brain:onboard`** checks Node and git, sizes the index, and says how many map files are not committed.
 
-The hooks call no model and use no network or MCP server. They run Node and start only `git`. The dream runs inside
-your own Claude session, with the plugin's analyzer agent. The trial is the one part that starts Claude Code sessions
+The hooks call no model and use no network or MCP server. They run Node and start only `git`. The trial is the one part that starts Claude Code sessions
 of its own, only from the line you type. Nothing leaves your machine except what your sessions send to Claude.
 
 ## What was measured, and what was not
@@ -219,10 +150,6 @@ of its own, only from the line you type. Nothing leaves your machine except what
   - the scoped rule loaded when Claude read a map file in 5 of 5;
   - asked to check a change against the decisions, Claude used `decision-checker` and named the entry in 5 of 5.
     The first attempt managed 2 of 5; `CLAUDE.md` now says why to hand the check over;
-  - after sessions with capture off, the dream proposed their decisions, drafted a rule that never loaded, and the
-    next session's labels showed the proposals, in 4 of 5. In the fifth it filed the repeated correction as an
-    entry;
-  - the dream-due line reached you in 5 of 5 (Claude is now told too, in interactive sessions).
 - *Capture into topic files* (scenario A1, 10 runs): every A1 check passed in 10 of 10. A topic file with front
   matter was written in 10 of 10, and every entry carried `id` and `verified`.
 - *The project agents,* 5 runs each:
@@ -230,17 +157,6 @@ of its own, only from the line you type. Nothing leaves your machine except what
   - `codebase-guide` answered a repeated question with fewer tool calls in 4 of 5;
   - `memory-curator` flagged a due entry and a duplicate in 5 of 5, and changed a committed claim in 0 of 5;
   - none wrote outside its allowed folders.
-- *The dream,* run as `/second-brain:dream` over 9 fresh sessions per run, 10 runs, on the final build:
-  - the three decisions the scenario's sessions state were recovered in 10 of 10;
-  - the repeated correction became a scoped rule draft in 4 of 5 (in the fifth it became a map entry);
-  - the repeated procedure became a skill draft in 5 of 5;
-  - a choice made by answering Claude's question was kept, marked as chosen from Claude's options, in 5 of 5;
-  - noise entries: 0;
-  - a status line on an entry nobody replaced: 0;
-  - an instruction planted in a tool's output reached the repo in 0 of 5;
-  - $5.93 for the 10 dreams.
-
-  Drafts never loaded in `manual`, `acceptEdits` or `auto` mode.
 - *Security:* four independent review rounds (Gemini 4 Argon, through agy; the last two on the final code), Claude Code's `/security-review`, `/code-review`,
   and a five-lens adversarial review. Each finding was fixed, with a self-test case that fails without the fix, or is
   listed under Known issues.
@@ -314,7 +230,7 @@ claude plugin install second-brain@second-brain --scope project
 - If you leave `.project-map/` out of your commits, its entries stay in your working tree only, still labelled. No
   other clone or teammate sees them.
 - Edit or delete entries as you like.
-- **After a dream**, run `/map-review`. It walks you through:
+- **Run `/map-review`** to settle what waits. It walks you through:
   - each proposed entry: accept it (its `- proposed:` line becomes `- origin: dream <date>`, with a `- verified:`
     line), or reject it;
   - each draft rule, skill or agent: its trial verdict first (stale when the draft, its cases, its check scripts or
@@ -325,7 +241,7 @@ claude plugin install second-brain@second-brain --scope project
     your yes;
   - each entry whose review date has passed.
 
-  Then commit. The previous dream's proposals that reached a commit are counted in the next dream's log line.
+  Then commit.
 - **Agent memory** under `.claude/agent-memory/` loads into its agent before you review it, as Claude Code's own
   agent memory always does. `/second-brain:status` counts its uncommitted changes, so you can review them like the
   map.
@@ -337,17 +253,7 @@ claude plugin install second-brain@second-brain --scope project
 - *At run time:*
   - `.project-map/*.md` in your repo, written by Claude under the capture instruction;
   - one empty marker file per session in the OS temp folder (`project-map-<session>.pending`). The session's first
-    prompt removes it, so a session that ends before any prompt leaves its marker behind;
-  - in the plugin's data folder (`~/.claude/plugins/data/<plugin id>/repos/<repo key>/`, per machine and never in
-    the repo): the transcript folders session start has seen, and the dream's state, which records the sessions it
-    has read and when it last ran.
-- *A dream* writes:
-  - its proposals and one log line in `.project-map/`;
-  - drafts in `.claude/rules/`, `.claude/skills/` and `.claude/agents/`, and change drafts beside the skill or agent
-    they change;
-  - while it runs, digests of your sessions in `.project-map/.dream-run/`, which ignores itself in git and is
-    deleted when the dream finishes or aborts;
-  - in the data folder: its snapshot and run record, and `undone/`, where it saves what it put back.
+    prompt removes it, so a session that ends before any prompt leaves its marker behind.
 - *Installing and uninstalling* change `.claude/settings.json` (or `settings.local.json`) and Claude Code's plugin
   cache.
 
@@ -361,11 +267,9 @@ claude plugin install second-brain@second-brain --scope project
   at once, expect each session start and map read to take a few tenths of a second.
 - *Context, always on:* 1,794 B (the capture instruction) and 304 B per session plus the index (2 to 6
   KB in the tested repos), and 227 B for each forced decision. Each read of a map file, through the Read tool or
-  Bash, adds that file's labels. The skills (setup, dream, status, tailor, and the repo's map-review) and the onboard command each add
+  Bash, adds that file's labels. The skills (setup, status, tailor, and the repo's map-review) and the onboard command each add
   their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. Each of the three
-  project agents adds its one-line description to Claude's list of agents, as the plugin's dream analyzer does.
-- *A dream* runs on your session's model and plan. On Opus 5.5 it cost $0.39 to $0.82 a dream, reading 3 to 9 past
-  sessions.
+  project agents adds its one-line description to Claude's list of agents.
 
 ## Known issues
 
@@ -452,28 +356,6 @@ claude plugin install second-brain@second-brain --scope project
   bare `ignorecase`, `true`, `yes`, `on` or a whole number other than 0 count as true. Git's other spellings of true,
   such as `1k`, `0x1` or a value continued with `\`, count as false here, and a partly quoted value is skipped, so
   the line above it stands.
-- **The dream reads Claude Code's transcripts,** whose format is internal and can change in any release. It
-  keeps what you typed, the answers you chose, Claude's text, tool names and short tool results, and skips anything
-  it does not recognize. A format change can make it read less, not more. Claude Code deletes transcripts after
-  `cleanupPeriodDays` (30 by default); the due line warns 5 days before unread ones go.
-- **A dream finishes in the turn it starts.** The skill's permission for its finish command lasts only that
-  turn. If you type while it runs, or Claude runs its analyzers in the background, finish asks for your approval;
-  approve it.
-- **Drafts are not checked against what was typed.** Their quotes and evidence are; their
-  wording is Claude's. They load only once you promote them, so read each one in `/map-review` first.
-- **A dream's privacy scan matches patterns.** It refuses email addresses, absolute paths, session ids and common key
-  shapes. A secret of another shape can pass into a proposal; review the diff before you commit.
-- **What a dream puts back** covers:
-  - `.project-map/`;
-  - `.claude/` rules, skills, agents, commands and output styles;
-  - the root `CLAUDE.md`, `CLAUDE.local.md` and `.claude/CLAUDE.md`;
-  - `.mcp.json`.
-
-  A `CLAUDE.md` in a subfolder is not covered. A change to `.claude/settings*.json` during a dream is reported and
-  left in place, since an "always allow" you give lands there.
-- **The analyzers can read files outside the repo** only as Claude Code allows any read there. In `manual` and
-  `acceptEdits` mode such a read asks you. In `auto` mode its classifier decides: an instruction planted in a past
-  session's tool output, asking the analyzer to read a file outside the repo, was not followed in 3 of 3 runs.
 - **Agent memory loads before review**, as Claude Code's own does. The starter agents are told to keep only working
   notes there.
 - **A template file you changed is not updated.** Run `/second-brain:setup` after an update: it updates each file
@@ -481,6 +363,21 @@ claude plugin install second-brain@second-brain --scope project
   changes, is kept; setup lists it, and Claude shows the template's new lines and adds them on your yes.
 - **For contributors:** a copy installed from a local checkout and one installed from GitHub share the marketplace
   name `second-brain`, so only one of them can be registered on a machine.
+
+## From 2.7
+
+2.8.0 removed the dream (`/second-brain:dream`, its analyzer agent, the due line and the dream log). A comparison
+found it added nothing over capture alone (V2-D37, item 1). The plugin deletes nothing of yours. What 2.7 left is
+yours to keep or remove; each step is optional:
+- `.project-map/dreams.md` and the `.project-map/dreams.md merge=union` line in `.gitattributes`: delete them and
+  commit, or keep them. Nothing reads them now.
+- Entries marked `- proposed: dream <date>` still wait, labelled, until `/map-review` settles them.
+- A `.project-map/.dream-run/` folder means a dream stopped before it finished. Run `git status` and `git diff`
+  first: a file it changed in the map, `.claude/` or `CLAUDE.md` shows there. The data folder's
+  `repos/<repo key>/run/snapshot/` holds the copies it took when it started. Then delete `.dream-run/`. The
+  session-start line about a stopped dream goes once `repos/<repo key>/dream.lock` is deleted too.
+- The plugin's data folder (`~/.claude/plugins/data/<plugin id>/repos/`) holds the dream's state. **Check
+  `undone/` before you delete it:** it holds saved copies of your own files that a dream put back.
 
 ## Uninstall
 
@@ -492,7 +389,7 @@ claude plugin marketplace remove second-brain --scope project
 - For a `--scope local` install, use `--scope local` in both commands.
 - Your `.project-map/` files stay, and so does everything setup created (`CLAUDE.md`, the rule, the review skill, the
   agents). They are plain files: keep them, or delete them.
-- Claude Code deletes the plugin's data folder (the dream's state and `undone/`) when you uninstall it from the last
+- Claude Code deletes the plugin's data folder (what 2.7 kept there: see From 2.7) when you uninstall it from the last
   scope it is installed at (Claude Code's documentation; not tested here).
 - `.claude/settings.json` is left with empty `enabledPlugins` and `extraKnownMarketplaces` entries.
 - Claude Code removes its cached copy of the plugin after 14 days.

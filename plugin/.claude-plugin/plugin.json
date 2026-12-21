@@ -1,6 +1,6 @@
 {
   "name": "second-brain",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Keeps the decisions your team makes with Claude (rules, specs, rejected options) as reviewed Markdown in git, so later sessions and teammates see them and can check a change against them.",
   "author": { "name": "Cain-Ish" },
   "license": "MIT"

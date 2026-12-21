@@ -5,7 +5,30 @@ import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { MAP, toplevel, inRepo, configDir, exe, gitDir } from './map.mjs';
-import { PRIVATE, powersIn, commandLines } from './dream.mjs';
+export const PRIVATE = /[\w.+-]+@(?!\d+x\.(?:png|jpe?g|gif|webp|svg|avif)\b)[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?![\w-]|\.[\w-]|:[\w~.-]*\/)|(?<![a-z0-9])[a-z]:[\\/]|\\\\[\w.$-]+\\|(?:^|[\s([{`'"=:;,<>*_~|]|\/\/)\/(?:users\/[\w.+$-]|home\/[\w.+$-]+(?:\/|(?=["'`\\\r\n]|$))|(?:root|var|tmp|mnt|private|volumes)\/)|(?:^|[\s([{`'"=:;,<>*_~|]|\/\/)\/(?:cygdrive\/)?[a-z]\/(?:users|home)\/|(?<![a-z0-9])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![a-z0-9])|(?<![a-z0-9])(?:[sr]k[-_][a-z0-9_-]{10,}|sg\.[a-z0-9_-]{16,}\.[a-z0-9_-]{16,}|hf_[a-z0-9]{30,}|gh[pousr]_[a-z0-9]{10,}|github_pat_[a-z0-9_]{10,}|(?:akia|asia)[0-9a-z]{12,}|xox[abpr]-[a-z0-9-]{10,}|glpat-[a-z0-9_-]{15,}|npm_[a-z0-9]{30,}|aiza[0-9a-z_-]{30,}|eyj[a-z0-9_-]{10,}\.[a-z0-9_-]{10,})|(?<![a-z0-9])session_[a-z0-9]{20,}(?![a-z0-9])|begin [a-z0-9 ]*private key|hooks\.slack\.com\/services\/|:\/\/[^\s/:@]*:[^\s/@]+@|bearer\s+[a-z0-9._~+/=-]{16,}|\[private\]/i;
+const front = (t) => /^﻿?---\n([\s\S]*?)\n---\n/.exec(t.replace(/\r/g, ''));
+const entry = (fm, k) => { let on = false; return (fm?.[1] ?? '').split('\n').filter((l) => (on = /^([ \t#-]|$)/.test(l) ? on : new RegExp(`^${k}[ \\t]*:`).test(l))).join('\n'); };
+const POWERS = ['permissionMode', 'hooks', 'mcpServers'];
+const odd = (fm) => !(fm?.[1] ?? '').split('\n').every((l) => /^([ \t#-]|$)|^[\w-]+[ \t]*:/.test(l));
+const userMemory = (fm) => Boolean(entry(fm, 'memory')) && !/^memory[ \t]*:[ \t]*(["']?)(project|local)\1[ \t]*$/.test(entry(fm, 'memory'));
+export function powersIn(kind, t) {
+  const fm = front(`${t.replace(/\r/g, '').replace(/^---[ \t]+$/gm, '---')}\n`);
+  const set = POWERS.filter((k) => entry(fm, k));
+  if (kind === 'skill' && entry(fm, 'allowed-tools')) set.push('allowed-tools');
+  if (kind === 'agent' && userMemory(fm)) set.push('memory');
+  if (odd(fm)) set.push('odd');
+  return set;
+}
+export const commandLines = (t, fences = false) => {
+  let fenced = false, open = false;
+  return t.split('\n').filter((l) => {
+    if (fenced) { fenced = !/^\s*```\s*$/.test(l); return true; }
+    if (open) { open = !l.includes('`'); return true; }
+    if (/^\s*```!/.test(l)) { fenced = true; return true; }
+    if (/!`/.test(l)) { open = !l.slice(l.lastIndexOf('!`') + 2).includes('`'); return true; }
+    return fences && /^\s*```/.test(l);
+  });
+};
 
 export const casesFile = (root, name) => path.join(root, MAP, 'evals', `${name}.json`);
 const CHECKS = `${MAP}/evals/checks/`;
