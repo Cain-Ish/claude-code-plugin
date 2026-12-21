@@ -11624,7 +11624,7 @@ what the purpose of the plugin was, and modify its code and description."
 - **(c), attempt 2** (CLI 2.1.353, outside the home folder, the control's nonce arriving in 9 of 9 runs):
   - no setup: `AGENTS.md`'s nonce in 3 of 3;
   - 2.7.0's setup: 0 of 3, so the bug is real;
-  - the build's setup: 3 of 3, with `CLAUDE.md` starting `@AGENTS.md`.
+  - the build's setup: 3 of 3, with `CLAUDE.md` starting `@AGENTS.md` ([probes/V2-D12-agents-md](probes/V2-D12-agents-md/README.md)).
   - **Order:** the no-setup and 2.7.0 arms ran before the amendment's text was written into this section, and the
     build's arm after. The pass condition for the 2.7.0 and build arms is the one registered before attempt 1.
 - **(d)** Every behaviour statement in the new texts was traced. A self-review stands in for 13's adversarial pass:
@@ -11643,3 +11643,6 @@ what the purpose of the plugin was, and modify its code and description."
   fixture repo is byte-identical on 2.7.0's `hook.mjs` and the build's, for `startup`, `clear` and `resume` (2,521 bytes
   each).
 - **Into #115:** item 43 (the second tier, the migration points, rule 9's consequence, the watch items).
+- **Not covered, into #115 item 43 (j):** a repo that ran an earlier setup beside an `AGENTS.md` already holds a
+  `CLAUDE.md` without the import. P-1 creates only a missing file, so nothing repairs or reports it. The smallest
+  fix is a "For you" line in setup's report, registered as its own step.
