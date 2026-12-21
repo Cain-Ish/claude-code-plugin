@@ -369,15 +369,24 @@ claude plugin install second-brain@second-brain --scope project
 2.8.0 removed the dream (`/second-brain:dream`, its analyzer agent, the due line and the dream log). A comparison
 found it added nothing over capture alone (V2-D37, item 1). The plugin deletes nothing of yours. What 2.7 left is
 yours to keep or remove; each step is optional:
-- `.project-map/dreams.md` and the `.project-map/dreams.md merge=union` line in `.gitattributes`: delete them and
-  commit, or keep them. Nothing reads them now.
+- `.project-map/dreams.md`, the dream's log: tailor and status still read it as a map file. Keep it, or delete it
+  and commit. The `.project-map/dreams.md merge=union` line in `.gitattributes`: nothing reads it now.
 - Entries marked `- proposed: dream <date>` still wait, labelled, until `/map-review` settles them.
-- A `.project-map/.dream-run/` folder means a dream stopped before it finished. Run `git status` and `git diff`
-  first: a file it changed in the map, `.claude/` or `CLAUDE.md` shows there. The data folder's
-  `repos/<repo key>/run/snapshot/` holds the copies it took when it started. Then delete `.dream-run/`. The
-  session-start line about a stopped dream goes once `repos/<repo key>/dream.lock` is deleted too.
+- A `.project-map/.dream-run/` folder is a dream's working folder. Most often the dream stopped before it finished;
+  on Windows a finished dream can also leave it, when a program held it open. Before you delete it:
+  - in the plugin's data folder, `repos/<repo key>/run/snapshot/` holds the copies the dream took when it started:
+    the map, `.claude/` (rules, skills, agents, commands, output styles, hooks), `CLAUDE.md`, `CLAUDE.local.md`,
+    `.claude/CLAUDE.md` and `.mcp.json`;
+  - compare each with your repo's file. `git diff` shows tracked files; `CLAUDE.local.md` is usually ignored, so
+    compare it by hand. A difference may be your own work since: copy a file back from `snapshot/` only when the
+    change is not yours;
+  - then delete `.dream-run/` and `repos/<repo key>/dream.lock`. The session-start line about a stopped dream goes
+    with the lock.
+- A one-time session-start line beginning "Undone" names files a dream put back, and where it saved what they
+  replaced. It comes from `undone.txt` in the same folder, and goes once shown.
 - The plugin's data folder (`~/.claude/plugins/data/<plugin id>/repos/`) holds the dream's state. **Check
-  `undone/` before you delete it:** it holds saved copies of your own files that a dream put back.
+  `undone/` before you delete it:** `undone/<time>/` holds your own files that a dream put back, and
+  `undone/<time>-stale/` the snapshot of a dream that did not finish, moved aside by the next one.
 
 ## Uninstall
 
