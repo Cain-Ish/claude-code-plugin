@@ -172,8 +172,48 @@ function check() {
   console.log('check ok');
 }
 
+const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const ceiling = (a) => median(a) + Math.max(...a) - Math.min(...a);
+
+function summary(phase) {
+  const all = fs.readFileSync(path.join(HERE, 'results', `${phase}.jsonl`), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const valid = all.filter((x) => x.valid);
+  const cell = (arm, task) => valid.filter((x) => x.arm === arm && x.task === task);
+  const cells = {};
+  for (const task of TASKS) for (const arm of ARMS) {
+    const c = cell(arm, task);
+    cells[`${task}${arm}`] = { runs: c.length, hits: c.filter((x) => x.hit).length, done: c.filter((x) => x.done).length,
+      tips: c.reduce((a, x) => a + x.tips, 0), noise: c.reduce((a, x) => a + x.noise, 0),
+      tokensMedian: c.length ? median(c.map((x) => x.tokens)) : null, tokensSpread: c.length ? Math.max(...c.map((x) => x.tokens)) - Math.min(...c.map((x) => x.tokens)) : null };
+  }
+  const n = Math.max(...valid.map((x) => x.r));
+  const noiseByRun = (arm) => Array.from({ length: n }, (_, i) => valid.filter((x) => x.arm === arm && x.r === i + 1).reduce((a, x) => a + x.noise, 0));
+  const gain = (part, base, task) => {
+    const p = cells[`${task}${part}`].hits, b = cells[`${task}${base}`].hits;
+    if (b === n) return { task, verdict: 'measures nothing', part: p, base: b };
+    return { task, verdict: p >= Math.ceil(0.8 * n) && p >= b + 2 ? 'pass' : 'fail', part: p, base: b };
+  };
+  const doneOk = (part, base) => TASKS.every((t) => cells[`${t}${part}`].done >= cells[`${t}${base}`].done);
+  const B = {
+    grounded: ['T2', 'T3'].map((t) => gain('B', 'A', t)),
+    generic: ['T1', 'T5'].map((t) => ({ task: t, verdict: cells[`${t}B`].hits >= cells[`${t}A`].hits ? 'pass' : 'fail' })),
+    noise: { B: median(noiseByRun('B')), ceilingA: ceiling(noiseByRun('A')) },
+    tokens: TASKS.map((t) => { const a = cell('A', t).map((x) => x.tokens); return { task: t, B: cells[`${t}B`].tokensMedian, ceilingA: ceiling(a) }; }),
+    done: doneOk('B', 'A'),
+  };
+  B.noise.verdict = B.noise.B <= B.noise.ceilingA ? 'pass' : 'fail';
+  B.tokens.forEach((x) => { x.verdict = x.B <= x.ceilingA ? 'pass' : 'fail'; });
+  B.verdict = [...B.grounded, ...B.generic, B.noise, ...B.tokens].every((x) => x.verdict === 'pass') && B.done ? 'pass' : 'fail';
+  const A = { generic: ['T1', 'T5'].map((t) => gain('A', 'N', t)), done: doneOk('A', 'N'), noise: noiseByRun('A') };
+  A.verdict = A.generic.every((x) => x.verdict === 'pass') && A.done ? 'pass' : 'fail';
+  const out = { phase, runsPerCell: n, valid: valid.length, invalid: all.length - valid.length, cli: [...new Set(valid.map((x) => x.cli))], tipsSha: [...new Set(valid.map((x) => x.tipsSha))], cells, B, A };
+  fs.writeFileSync(path.join(HERE, 'results', `${phase === 'runs' ? 'summary' : `summary-${phase}`}.json`), JSON.stringify(out, null, 2) + '\n');
+  console.log(JSON.stringify({ B: B.verdict, A: A.verdict, grounded: B.grounded, genericA: A.generic }, null, 1));
+}
+
 const [mode, n] = process.argv.slice(2);
-if (mode === 'check') check();
+if (mode === 'summary') summary(n || 'runs');
+else if (mode === 'check') check();
 else if (mode === 'history') history();
 else if (mode === 'pilot') runs(1, 'pilot');
 else if (mode === 'runs') runs(Number(n || 10), 'runs');

@@ -144,3 +144,14 @@ No prompt matches its task's regex. The pilot checks this, too.
     T2 as measuring nothing for B.
   - T1: no arm named `release.mjs`, though the fixture's README names it.
   - T4: B gave 2 tips on the control task, A none.
+
+## The summary step (written 2026-12-21, during pilot 2, before any counted run)
+`node run.mjs summary` writes `results/summary.json` from the valid runs. It reads V2-D38's bars as follows:
+- **Pass-item bar (D37, proposed):** the part hits in at least 8 of 10 runs and in at least 2 more than the compared
+  arm. If the compared arm hits in 10 of 10, the task "measures nothing" for that comparison.
+- **Noise:** for each run index, an arm's noise summed over the five tasks; B passes if B's median of those 10 sums is
+  at most A's median plus A's spread.
+- **Tokens:** per task, B's median tokens are at most A's median plus A's spread.
+- **Done:** per task, the part completes in no fewer runs than the compared arm.
+- **B passes only if every bar passes;** "measures nothing" is not a pass. A passes if T1 and T5 each pass against N and
+  done holds.
