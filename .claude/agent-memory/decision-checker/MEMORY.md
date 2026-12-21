@@ -1,2 +1,2 @@
-- [Recurring breaks](recurring_breaks.md) — 06 steps whose registered promises (How list, section rules) the record does not show done; gate copies, tautological or never-passing bars, vacuous scorers, later steps undoing a LOCKED step's build; note vs section mismatch, pre-lock triggers (14)
-- [Builders widen the registration](builders-widen-registration.md) — recurring (8j, 8k, 8l, 11): code widens or narrows a registered mechanism, often on its failure path
+- [Recurring breaks](recurring_breaks.md) — 06 steps and ledger registrations (D37/D38): unshown promises, gate copies, never-passing bars, floor-arm guards only, vacuous scorers, locks on REOPENED parents (14)
+- [Builders widen the registration](builders-widen-registration.md) — recurring (8j, 8k, 8l, 11, D37): code or a lock goes wider than what was registered or what the user said
