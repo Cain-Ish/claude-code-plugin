@@ -11905,3 +11905,38 @@ A case may be deleted only on that ground. Two are named now:
   - the product files are unchanged since attempt 2, so (b), (e), (f), (g) and (h) stand.
 
   If attempt 4 fails, no fifth is run. The discovery problem goes up a level: a new registration, or to the user.
+
+**16: attempt 4 (2026-12-21), on build commit 51aa0812: (a) passes** (`selftest ok`, exit 0, every sub-file included).
+
+**(i) The decision-checker's review** of the diff, at 51aa0812, against the ledger:
+- **No conflict** with D14, D16, D28, D22, D29, D33's review half, D34, D18, D37's route, D03 or D05.
+- **The root README's "From 2.7" was wrong in six places.** All are fixed in build commit 919a3359, checked against 2.7.0's
+  `dream.mjs` and README:
+  1. `dreams.md` is still read (by tailor and status, and map-review offers to commit it); only the merge line is unread.
+  2. On Windows, a finished dream can also leave `.dream-run/`.
+  3. The snapshot also covers `CLAUDE.local.md`, `.mcp.json` and `.claude/` commands, output styles and hooks.
+  4. A difference may be the person's own work, and the restore step (copy back from `snapshot/`) was missing.
+  5. The one-time "Undone" line was promised but not explained.
+  6. `undone/<time>-stale/` holds a stopped dream's snapshot.
+
+  The self-test reads no root README, and (d) passes again at 919a3359.
+- **Coverage lost:** fix261's AU-3 also asserted that session start runs no git command but `ls-files`. fix8k-hook
+  still counts one `ls-files` call, but no test now asserts that no other git command runs.
+  This is a kept property; its case is a follow-up, registered before it is added (#115).
+- **The ground for `dream8d` was wrong as written.** Its "(4) and (5) texts" case also pinned map-review's template
+  text and an earlier hash. Both stay covered, by the template hash pin and setup's earlier-list case, so nothing is
+  lost. `16-cases.md` is corrected.
+- **(e)'s calls to `powersIn` and `commandLines` live only in the probe's `check.mjs`.** No lasting test calls them.
+  The probe's line-set comparison is weaker than "byte for byte", but the reviewer compared each moved definition
+  with `dream.mjs` 442-473 and found them identical.
+- **The epoch comment** went back to its base text at attempt 4 so that (d) could pass. The record: section 16,
+  2.8.0, product hash c86e0f65cbbf, dc10a8bda097 before.
+- **Stale test comments are left as they are**, because tests are not edited after the counted run: selftest's
+  "1 plugin agent" and "a trial in a dream's sessions", and fix8l's due-line comments. They go with the comment
+  baseline's next lowering.
+
+**Result: section 16 passes, checks (a) to (i), on build commit 919a3359 (branch `build-16`).**
+- The probe's `check.mjs` and `results/16-cases.md` are on that branch. They reach this branch with the move.
+- **The move into `plugin/` waits for D38 to close**, as registered (D38's fixture reads the templates).
+- The tag, the release page and the install moves wait for the user's word.
+- The build worktree is removed. The branch keeps the build.

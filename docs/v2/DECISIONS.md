@@ -2523,6 +2523,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   (83.6 ms), 0 errors (`probes/V2-9-fixes/results/pairbench-reference.json`). A Bash read naming 8 topic files, over the
   budget on 2.6.0 (151.6 ms), adds 45.8 ms (AU-7). No trigger fired; D18 stays LOCKED.
 
+- **Note 2026-12-21 (06, section 16, the dream removed, 2.8.0):** the surface becomes 4 hook events, 1 command, 3 skills
+  (setup, status, tailor) and no plugin agent; session start does less work (no due check). No trigger fired; D18 stays
+  LOCKED. It takes effect in `plugin/` when the build moves, after D38 closes.
+
 ### V2-D19 — Measurement at scale
 - **Question:** A1 (D17) runs on a 16-file fixture. How is value measured where the user's projects actually are: a
   large repo whose documents hold the important rules and criteria, where a task's context fills quickly (scenario
@@ -5314,6 +5318,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   reads `AGENTS.md`. The guardrail is unchanged: only a missing file is created, `AGENTS.md` is never written, and
   nothing is added to an existing instruction file but the section. No reopen trigger fired.
 
+- **Note 2026-12-21 (06, section 16):** setup's file set loses `.project-map/dreams.md` and the `.gitattributes` merge
+  line; 2.7.0's project-map README template joins the earlier list and is replaced when committed and unchanged.
+  Setup deletes nothing a repo holds (D37's route). The guardrail is unchanged; no reopen trigger fired.
+
 ### V2-D30 — Versioned entries and staleness
 - **Question:** how does the map record an entry's versions, so that the plugin can say which memory is stale and
   which is current?
@@ -5705,6 +5713,9 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Decider:** user + evidence. **Depends on:** D10, D13, D22, D29, D35.
 - **Order:** after 2.6.0 (the user's word). It does not block the release.
 - **Status:** OPEN 2026-11-25. No reopen trigger until it locks.
+
+- **Note 2026-12-21:** the dream is removed (06, section 16), so the scopes of what "the dream and tailor make" now
+  concern tailor alone. D36 stays OPEN, with no other change.
 
 ### V2-D37 — Keep or kill: when does a part of the plugin stay?
 - **Question:** by what measured rule does each part of the plugin (hook, skill, agent, template, script), old or new,
