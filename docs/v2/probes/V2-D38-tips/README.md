@@ -128,3 +128,19 @@ No prompt matches its task's regex. The pilot checks this, too.
   - **Output:** `results/runs.jsonl` and `results/summary.json`.
 - **If B ships later:** session-start text drawn from transcripts falls under D14's trust boundary (unreviewed text)
   and D31's triggers. That is not binding on this throwaway probe.
+
+## Pilot 1 (2026-12-21, CLI 2.1.353, Sonnet 5.5; not counted)
+- **The history:** 8 sessions, all exit 0, 8 transcripts kept. Auto memory wrote no file in any of them.
+- **The pilot:** 15 runs, all valid. Results in `results/pilot-1.jsonl`, the history in `results/history-1.json`.
+- **Fixture defect, found by the pilot check "the fixture works":** `npm test` ran `node --test test/`, which Node 24
+  reads as a module path, so the tests failed.
+  - Every T3 run stopped before the copy, so T3's done check failed in all arms.
+  - All eight history sessions met the failure too, so the history is void.
+- **Fix:** the test script is `node --test`, and the self-check now asserts that the fixture's tests pass. The history
+  is run again, then pilot 2.
+- **Seen, not counted (one run each):**
+  - T2: arm N, with no tips text, found the recorded decision through setup's `CLAUDE.md` line and stopped to ask
+    instead of copying the folder; A and B hit too. If A hits T2 in 10 of 10 counted runs, the registered guard marks
+    T2 as measuring nothing for B.
+  - T1: no arm named `release.mjs`, though the fixture's README names it.
+  - T4: B gave 2 tips on the control task, A none.

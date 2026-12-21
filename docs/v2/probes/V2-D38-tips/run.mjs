@@ -160,6 +160,7 @@ function check() {
   const dir = path.join(BASE, 'check');
   const run = (...a) => spawnSync('node', a, { cwd: dir, encoding: 'utf8' });
   build(dir);
+  assert.strictEqual(spawnSync('node', ['--test'], { cwd: dir }).status, 0, 'the fixture tests pass');
   run('scripts/release.mjs', '1.3.0'); assert.ok(done('T1', dir, []), 'T1 done');
   run('scripts/gen-component.mjs', 'UserBadge'); assert.ok(done('T2', dir, []), 'T2 done');
   assert.ok(!done('T4', dir, []), 'T4 not done before the fix');

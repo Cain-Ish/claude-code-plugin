@@ -8,7 +8,7 @@ const TEMPLATE = path.join(HERE, '..', '..', '..', '..', 'plugin', 'templates', 
 
 const FILES = {
   'package.json': JSON.stringify({ name: 'shop-ui', version: '1.2.0', private: true, type: 'module', scripts: {
-    lint: 'node scripts/lint.mjs', typecheck: 'node scripts/typecheck.mjs', test: 'node --test test/',
+    lint: 'node scripts/lint.mjs', typecheck: 'node scripts/typecheck.mjs', test: 'node --test',
     build: 'node scripts/build.mjs', 'gen:component': 'node scripts/gen-component.mjs' } }, null, 2) + '\n',
   'README.md': '# Shop UI\n\nTo release, run `node scripts/release.mjs <version>`: it sets the version in package.json, CHANGELOG.md and src/version.ts.\n',
   'CHANGELOG.md': '# Changelog\n\n## 1.2.0\n- Cart totals.\n',
