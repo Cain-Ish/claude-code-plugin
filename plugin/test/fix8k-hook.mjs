@@ -214,16 +214,6 @@ await tryCheck('Q-9 an ended entry is never due', () => {
   check('Q-9 an ended entry is never due', s.out.includes('ui.md (UI.; 2 entries, 1 due)') && !/1\. old:[^\n]*review due/.test(x.out) && /2\. new:[^\n]*review due since 2000-01-01/.test(x.out), `${s.out.split('\n').find((l) => l.startsWith('.project-map/'))} | ${x.out}`);
 });
 
-// Q-10: a transcript the dream read that grew since (a resumed session) counts as new
-await tryCheck('Q-10 a grown transcript counts', async () => {
-  const { unseenIn } = await import(pathToFileURL(path.join(PLUGIN, 'scripts', 'map.mjs')).href);
-  const d = path.join(tmp, 'q10');
-  fs.mkdirSync(d);
-  for (const f of ['same.jsonl', 'grown.jsonl', 'new.jsonl']) fs.writeFileSync(path.join(d, f), '{"x":1}\n');
-  const got = unseenIn([d], { 'same.jsonl': 8, 'grown.jsonl': 4 }).map((p) => path.basename(p)).sort();
-  check('Q-10 a grown transcript counts', JSON.stringify(got) === '["grown.jsonl","new.jsonl"]', JSON.stringify(got));
-});
-
 // Q-11: status with no .git says so plainly: no raw error and no absolute path
 await tryCheck('Q-11 status with no .git', () => {
   const r = path.join(tmp, 'q11');

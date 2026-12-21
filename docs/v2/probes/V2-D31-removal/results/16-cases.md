@@ -34,6 +34,7 @@ dream's skill or analyzer text.
 | 4b pins | `project-map/README.md` pinned at 2.7.0's hash | edited: pinned at 2.8.0's hash; 2.7.0's hash and text listed as earlier |
 | 4c | the analyzer has no failure kind | deleted (dream only) |
 | 5a | the dream skill's rule and skill lines | deleted (dream only) |
+| 5c | D33 (M): the dream asks before any walk | deleted (dream only; found while editing, before any counted run) |
 | S7 block | the dream's deterministic steps, `mapReads`, `loadState` | deleted (dream only) |
 | N12 | `PRIVATE`: a version pin is not an address | kept, `PRIVATE` now from trial.mjs |
 | S8 | "Dreams:" line and "A dream is due" line | edited: a repo with 2.7.0's state shows neither |
