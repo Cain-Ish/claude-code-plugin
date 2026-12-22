@@ -89,13 +89,13 @@ export function toplevel(dir) {
     if (path.dirname(d) === d) return path.resolve(dir);
   }
 }
+const within = (base, real) => real === base || real.startsWith(base.endsWith(path.sep) ? base : base + path.sep);
+export const lstat = (p) => { try { return fs.lstatSync(p, { throwIfNoEntry: false }); } catch (e) { if (e.code !== 'ENOTDIR') throw e; } };
 export function inRepo(root, p) {
   try {
     let q = path.resolve(p);
-    while (!fs.lstatSync(q, { throwIfNoEntry: false })) { if (path.dirname(q) === q) return false; q = path.dirname(q); }
-    const real = fs.realpathSync.native(q);
-    const base = fs.realpathSync.native(root);
-    return real === base || real.startsWith(base + path.sep);
+    while (!lstat(q)) { if (path.dirname(q) === q) return false; q = path.dirname(q); }
+    return within(fs.realpathSync.native(root), fs.realpathSync.native(q));
   } catch { return false; }
 }
 
@@ -307,7 +307,7 @@ export const refinder = (root) => {
       if (!docs.has(at)) {
         base ??= fs.realpathSync.native(root);
         const real = fs.realpathSync.native(p);
-        docs.set(at, st.size <= MAP_CAP && (real === base || real.startsWith(base + path.sep)) ? decode(fs.readFileSync(p)).toLowerCase() : null);
+        docs.set(at, st.size <= MAP_CAP && within(base, real) ? decode(fs.readFileSync(p)).toLowerCase() : null);
       }
       return docs.get(at) === null ? null : foundIn(quote, docs.get(at));
     } catch { return null; }
@@ -354,7 +354,7 @@ export function headTexts(root, files) {
   return heads;
 }
 
-export function labels(root, file, output, heads) {
+export function labels(root, file, output, heads, shared = { refind: refinder(root) }) {
   let bytes;
   try { bytes = readMapFile(root, file); } catch (e) { if (e.code === 'ENOENT') return ''; throw e; }
   if (bytes === null) { if (!fs.existsSync(path.join(root, file))) return ''; throw new Error('not a regular file under 4 MB inside the repo'); }
@@ -365,9 +365,7 @@ export function labels(root, file, output, heads) {
   const held = new Set(head ? entries(decode(head)) : []);
   const seen = output === undefined ? null : shown(all, output);
   const picked = all.map((b, i) => !seen || !held.has(b) || seen[i]);
-  const refind = refinder(root);
-  let ids;
-  const mapIds = () => (ids === undefined ? (ids = mapIdsOf(root)) : ids);
+  const mapIds = () => (shared.ids === undefined ? (shared.ids = mapIdsOf(root)) : shared.ids);
   const today = localDate();
   const plain = [];
   const out = all.flatMap((b, i) => {
@@ -387,7 +385,7 @@ export function labels(root, file, output, heads) {
     if (by && mapIds()?.size && !mapIds().has(by)) ls.push(`replaced by ${by}, which the map does not hold`);
     if (!at) ls.push(`unverified quote${date ? `, captured ${date}` : ''}`);
     else {
-      const found = refind(at, quoteOf(b));
+      const found = shared.refind(at, quoteOf(b));
       if (found === null) ls.push(`cannot read ${at}; check it${date ? `, captured ${date}` : ''}`);
       else if (!found) ls.push(`not found word for word in ${at}; check it${date ? `, captured ${date}` : ''}`);
     }

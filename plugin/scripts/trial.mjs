@@ -6,17 +6,19 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { MAP, toplevel, inRepo, configDir, exe, gitDir } from './map.mjs';
 export const PRIVATE = /[\w.+-]+@(?!\d+x\.(?:png|jpe?g|gif|webp|svg|avif)\b)[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?![\w-]|\.[\w-]|:[\w~.-]*\/)|(?<![a-z0-9])[a-z]:[\\/]|\\\\[\w.$-]+\\|(?:^|[\s([{`'"=:;,<>*_~|]|\/\/)\/(?:users\/[\w.+$-]|home\/[\w.+$-]+(?:\/|(?=["'`\\\r\n]|$))|(?:root|var|tmp|mnt|private|volumes)\/)|(?:^|[\s([{`'"=:;,<>*_~|]|\/\/)\/(?:cygdrive\/)?[a-z]\/(?:users|home)\/|(?<![a-z0-9])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![a-z0-9])|(?<![a-z0-9])(?:[sr]k[-_][a-z0-9_-]{10,}|sg\.[a-z0-9_-]{16,}\.[a-z0-9_-]{16,}|hf_[a-z0-9]{30,}|gh[pousr]_[a-z0-9]{10,}|github_pat_[a-z0-9_]{10,}|(?:akia|asia)[0-9a-z]{12,}|xox[abpr]-[a-z0-9-]{10,}|glpat-[a-z0-9_-]{15,}|npm_[a-z0-9]{30,}|aiza[0-9a-z_-]{30,}|eyj[a-z0-9_-]{10,}\.[a-z0-9_-]{10,})|(?<![a-z0-9])session_[a-z0-9]{20,}(?![a-z0-9])|begin [a-z0-9 ]*private key|hooks\.slack\.com\/services\/|:\/\/[^\s/:@]*:[^\s/@]+@|bearer\s+[a-z0-9._~+/=-]{16,}|\[private\]/i;
-const front = (t) => /^﻿?---\n([\s\S]*?)\n---\n/.exec(t.replace(/\r/g, ''));
+const front = (t) => /^﻿?---\n([\s\S]*?)\n---\n/.exec(t);
+const plain = (t) => `${t.replace(/\r\n?/g, '\n').replace(/^---[ \t]+$/gm, '---')}\n`;
+const unread = (t) => { const fm = front(plain(t)); return fm ? /^[ \t]/.test(fm[1].split('\n').find((l) => /^\s*[^\s#]/.test(l)) ?? '') : /^\s*---/.test(t); };
 const entry = (fm, k) => { let on = false; return (fm?.[1] ?? '').split('\n').filter((l) => (on = /^([ \t#-]|$)/.test(l) ? on : new RegExp(`^${k}[ \\t]*:`).test(l))).join('\n'); };
 const POWERS = ['permissionMode', 'hooks', 'mcpServers'];
 const odd = (fm) => !(fm?.[1] ?? '').split('\n').every((l) => /^([ \t#-]|$)|^[\w-]+[ \t]*:/.test(l));
 const userMemory = (fm) => Boolean(entry(fm, 'memory')) && !/^memory[ \t]*:[ \t]*(["']?)(project|local)\1[ \t]*$/.test(entry(fm, 'memory'));
 export function powersIn(kind, t) {
-  const fm = front(`${t.replace(/\r/g, '').replace(/^---[ \t]+$/gm, '---')}\n`);
+  const fm = front(plain(t));
   const set = POWERS.filter((k) => entry(fm, k));
   if (kind === 'skill' && entry(fm, 'allowed-tools')) set.push('allowed-tools');
   if (kind === 'agent' && userMemory(fm)) set.push('memory');
-  if (odd(fm)) set.push('odd');
+  if (odd(fm) || unread(t)) set.push('odd');
   return set;
 }
 export const commandLines = (t, fences = false) => {
@@ -38,6 +40,9 @@ const CASE_FIELDS = ['id', 'prompt', 'tools', 'check', 'use', 'runs'];
 export const DEFAULT_TOOLS = ['Read', 'Write', 'Edit', 'Glob', 'Grep'];
 const NEEDS = { skill: ['Skill'], agent: ['Agent', 'Task'], rule: [] };
 const kindOf = (a) => (a.startsWith('.claude/skills/') ? 'skill' : a.startsWith('.claude/agents/') ? 'agent' : 'rule');
+const TOOL = /^\w[\w-]*(?:\([^(),\x00-\x1f\x7f]*\))?$/;
+const CONTROL = /[\x00-\x08\x0b-\x1f\x7f-\x9f\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g;
+const visible = (t) => t.replace(CONTROL, (c) => { const h = c.charCodeAt(0).toString(16); return h.length > 2 ? `\\u${h.padStart(4, '0')}` : `\\x${h.padStart(2, '0')}`; });
 const plainFile = (p) => { try { return fs.lstatSync(p).isFile(); } catch { return false; } };
 const runsOk = (n) => Number.isInteger(n) && n >= 3 && n <= 5;
 
@@ -73,7 +78,7 @@ export function validate(root, spec, text = JSON.stringify(spec)) {
     if (!/^[\w-]+$/.test(String(c?.id ?? '')) || ids.has(c.id)) errs.push(`case id: ${c?.id}`);
     ids.add(c?.id);
     if (typeof c?.prompt !== 'string' || !c.prompt.trim() || c.prompt.trim().startsWith('-')) errs.push(`case ${c?.id}: a prompt, not starting with -`);
-    if (c?.tools !== undefined && (!Array.isArray(c.tools) || c.tools.some((t) => typeof t !== 'string' || !t.trim() || t.trim().startsWith('-')))) errs.push(`case ${c?.id}: tools must be a list of tool names`);
+    if (c?.tools !== undefined && (!Array.isArray(c.tools) || c.tools.some((t) => typeof t !== 'string' || !TOOL.test(t.trim())))) errs.push(`case ${c?.id}: tools must be a list, each entry one tool name with at most one pattern, such as Bash(git status)`);
     else if (NEEDS[kindOf(a)].length && !(c?.tools ?? DEFAULT_TOOLS).some((t) => NEEDS[kindOf(a)].includes(t.trim()))) errs.push(`case ${c?.id}: tools must list ${NEEDS[kindOf(a)].join(' or ')}`);
     const k = String(c?.check ?? '');
     if (!k.startsWith(CHECKS) || k.split('/').includes('..') || !k.endsWith('.mjs') || !plainFile(path.join(root, k)) || !inRepo(root, path.join(root, k))) errs.push(`case ${c?.id}: a check script under ${CHECKS}`);
@@ -138,24 +143,24 @@ function load(root, name) {
 
 const POWER = { permissionMode: 'permissionMode, so its sessions may skip permission prompts', hooks: 'hooks, commands that run as you on Claude Code\'s events',
   mcpServers: 'mcpServers, servers its sessions start', 'allowed-tools': 'allowed-tools, what it runs without asking', memory: 'a memory other than project or local, so its notes are written outside the repo (memory: user is your home folder)',
-  odd: 'a top-level line that is not a plain key, which can spell any power unseen' };
+  odd: 'a top-level line that is not a plain key, or front matter that cannot be read as plain lines, which can spell any power unseen' };
 const quote = (t) => t.split(/\r?\n/).map((l) => `  | ${l}`).join('\n');
 export function show(root, name, self = fileURLToPath(import.meta.url)) {
   const { spec, info, checks, hash, runs } = load(root, name);
   const fm = info.text.match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/)?.[1];
   const bangs = commandLines(info.text);
   const sessions = spec.cases.reduce((s, c) => s + runs(c) * 2, 0);
-  return [`Trial of ${spec.artifact} (${info.kind}${info.name ? ` "${info.name}"` : ''}): "with" ${info.draft ? 'has the draft in place' : 'has it as the commit holds it'}, "without" ${info.change ? 'has the file as the commit holds it' : info.draft ? 'has nothing there' : 'has it removed'}.`,
+  return visible([`Trial of ${spec.artifact} (${info.kind}${info.name ? ` "${info.name}"` : ''}): "with" ${info.draft ? 'has the draft in place' : 'has it as the commit holds it'}, "without" ${info.change ? 'has the file as the commit holds it' : info.draft ? 'has nothing there' : 'has it removed'}.`,
     `${sessions} sessions, each in its own copy of the last commit outside the repo, as claude -p with acceptEdits, only the case's tools, project settings only, every hook off, no MCP server and no transcript kept. Each one costs usage. Each case's check script decides a pass.`,
     fm ? `Its front matter:\n${fm.split(/\r?\n/).map((l) => `  ${l}`).join('\n')}` : 'It has no front matter.',
     ...(info.kind === 'rule' ? [] : powersIn(info.kind, info.text).map((k) => `Warning: it sets ${POWER[k]}. "with" runs that way, and promoting it keeps it.`)),
     bangs.length ? `Its command lines:\n${bangs.map((l) => `  ${l.trim()}`).join('\n')}` : 'It runs no command lines.',
     `Its whole text, which "with" runs:\n${quote(info.text)}`,
     ...(info.extras.length ? [`Files beside it, which "with" adds: ${info.extras.map((e) => e.rel).join(', ')}`, ...info.extras.map((e) => (e.body.includes(0) ? `The file ${e.rel} is binary (${e.body.length} bytes), so it is not shown.` : `The file ${e.rel}:\n${quote(e.body.toString('utf8'))}`))] : []),
-    ...spec.cases.map((c) => `- case ${c.id} (${c.use === false ? 'should not be used' : 'should be used'}), ${runs(c)} run(s) per arm\n  prompt: ${c.prompt}\n  tools: ${(c.tools ?? DEFAULT_TOOLS).join(', ')}${[...new Set((c.tools ?? []).map((t) => /^(Bash|PowerShell)(?:\(\s*\*\s*\))?$/.exec(t.trim())?.[1]).filter(Boolean))].map((s) => `\n  ${s} with no pattern: its sessions may run any command as you, outside the copy too.`).join('')}\n  check: ${c.check}`),
+    ...spec.cases.map((c) => `- case ${c.id} (${c.use === false ? 'should not be used' : 'should be used'}), ${runs(c)} run(s) per arm\n  prompt:\n${quote(c.prompt)}\n  tools: ${(c.tools ?? DEFAULT_TOOLS).join(', ')}${[...new Set((c.tools ?? []).map((t) => /^(Bash|PowerShell)(?:\([\s*:]*\))?$/.exec(t.trim())?.[1]).filter(Boolean))].map((s) => `\n  ${s} with no pattern: its sessions may run any command as you, outside the copy too.`).join('')}\n  check: ${c.check}`),
     ...Object.entries(checks).map(([k, t]) => `The check script ${k}, which runs with node on each session's work:\n${quote(t)}`),
     'To run it, type this line yourself; the ! runs it in your shell, so no model starts it:',
-    `! node "${self.split(path.sep).join('/')}" run ${name} ${hash}`].join('\n');
+    `! node "${self.split(path.sep).join('/')}" run ${name} ${hash}`].join('\n'));
 }
 
 export function start(root, name, hash, self = fileURLToPath(import.meta.url)) {
@@ -339,6 +344,7 @@ export function draft(root, name, kind) {
   const text = fs.readFileSync(path.join(src, main), 'utf8');
   const fm = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
   for (const k of kind === 'rule' ? ['paths'] : kind === 'agent' ? ['name', 'description', 'tools'] : ['name', 'description']) if (!new RegExp(`^${k}:[ \\t]*(?:\\S|\\r?\\n[ \\t]*-[ \\t]+\\S)`, 'm').test(fm)) throw new Error(`the front matter needs ${k}`);
+  if (unread(text)) throw new Error('the front matter cannot be read as plain lines: start each key at the line\'s start, and close with a line that is only ---');
   if (kind !== 'rule' && fm.match(/^name:[ \t]*["']?([^"'\r\n]+?)["']?[ \t]*$/m)?.[1] !== name) throw new Error(`the front matter's name must be ${name}`);
   const files = [[path.join(src, main), target], ...beside.map((f) => [path.join(src, f), `.claude/skills/${name}/${f}`])];
   for (const [from, to] of files) {
@@ -378,7 +384,7 @@ if (path.basename(process.argv[1] ?? '') === 'trial.mjs') {
     } else if (cmd === 'draft') console.log(`Written, as drafts: ${draft(root, rest[0], rest[1]).join(', ')}`);
     else throw new Error('use: trial.mjs cli (words on stdin) | run <name> <hash> | draft <name> <skill|agent|rule>');
   } catch (e) {
-    console.log(`The trial stopped: ${e.message}`);
+    console.log(`The trial stopped: ${visible(e.message).replaceAll('\n', '\\x0a')}`);
     process.exitCode = cmd === 'cli' ? 0 : 1;
   }
 }

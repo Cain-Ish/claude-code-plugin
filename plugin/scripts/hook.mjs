@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { MAP, CAP, git, index, openEpoch, takeForce, labels, headTexts, rel, toplevel, startText, instructed, INSTRUCTION, under, waiting, dreamLeft, safeName, stateDir } from './map.mjs';
+import { MAP, CAP, git, index, openEpoch, takeForce, labels, headTexts, rel, toplevel, startText, instructed, INSTRUCTION, under, waiting, dreamLeft, safeName, stateDir, refinder, lstat } from './map.mjs';
 import { setup } from './setup.mjs';
 
 const emit = (ev, text, note) => { if (text || note) process.stdout.write(JSON.stringify({ ...(note && { systemMessage: note }), hookSpecificOutput: { hookEventName: ev, additionalContext: text } })); };
@@ -13,8 +13,16 @@ const readInput = () => {
 const old = !['onboard', 'setup'].includes(which) && Number(process.versions.node.split('.')[0]) < 20;
 const input = old || ['onboard', 'setup'].includes(which) ? {} : JSON.parse(readInput());
 const root = toplevel(process.env.CLAUDE_PROJECT_DIR ?? input.cwd ?? process.cwd());
+const stopped = (what, e, wrote = []) => {
+  let at = e.path ?? root;
+  while (!lstat(at) && path.dirname(at) !== at) at = path.dirname(at);
+  const p = rel(root, at);
+  const why = !p || p.startsWith('..') || path.isAbsolute(p) ? e.code ?? 'an unexpected error' : ['EEXIST', 'ENOTDIR'].includes(e.code) ? `${safeName(p)} is not a folder` : `${e.code} at ${safeName(p)}`;
+  console.log(`second-brain ${what} stopped: ${why}.${what === 'setup' ? ` Already written: ${wrote.join(', ') || 'nothing'}.` : ''}`);
+};
 const closed = (file, why = 'could not be computed') => `[project map] The labels for ${safeName(file)} ${why}: treat every entry in it as unreviewed and unverified.\n`;
-const labelled = (file, output, heads) => { try { return labels(root, file, output, heads); } catch { return closed(file); } };
+const shared = { refind: refinder(root) };
+const labelled = (file, output, heads) => { try { return labels(root, file, output, heads, shared); } catch { return closed(file); } };
 
 if (old) {
   if (which === 'session-start') process.stdout.write(JSON.stringify({ systemMessage: 'The project map needs Node 20 or later; install it, or disable the plugin.' }));
@@ -62,8 +70,9 @@ if (old) {
   emit(ev, got.length ? out + tail
     : '[project map] The output of this command could not be read, so the map entries it showed are not labelled: treat every map entry it showed as unreviewed and unverified.\n');
 } else if (which === 'setup') {
-  console.log(setup(root, path.resolve(path.dirname(process.argv[1]), '..')));
-} else if (which === 'onboard') {
+  const wrote = [];
+  try { console.log(setup(root, path.resolve(path.dirname(process.argv[1]), '..'), wrote)); } catch (e) { stopped('setup', e, wrote); }
+} else if (which === 'onboard') try {
   const gitVersion = git(root, '--version').stdout?.trim();
   const why = [];
   const idx = index(root, why);
@@ -80,4 +89,4 @@ if (old) {
     ...(fit.listed < fit.total ? [`Warning: session start is past the 10,000-character limit of one hook output, so it lists ${fit.listed} of the index's ${fit.total} directories.`] : []),
     `Map: ${mapFiles.length} file(s) in ${MAP}/${loose ? `; ${loose} not committed, so their entries stay labelled "unreviewed" until they are` : ''}.`,
   ].join('\n'));
-}
+} catch (e) { stopped('onboard', e); }
