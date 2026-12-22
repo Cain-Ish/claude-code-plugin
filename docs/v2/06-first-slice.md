@@ -12837,3 +12837,131 @@ README; `04-architecture.md`; the charter's note; the map's entries on tailor; t
   - the notes on D10, D18 and D36, the architecture page's counts, and the charter's clause on what ships.
 - **Not here:** a release. The two drafts in this repo now need no verdict, and `.project-map/evals/` has no reader; both are the
   user's to settle in `/map-review`.
+
+## 28: D37 item 5: the forced question, the source labels and the naming line (registered 2026-12-22, before any code)
+**The user's word (2026-12-22):** "Remove the trial and tailor, then continue with item 5". **Every term below that D37 does not
+set is proposed here,** and goes to the user before any code, as items 1 to 4b did. **Amended once** before that, on the
+decision-checker's review and Gemini's (via agy).
+- **Three parts, three comparisons,** since one switch cannot tell them apart (section 21's outline):
+
+| Part | What it is | What it is for | Owner |
+| --- | --- | --- | --- |
+| **Q, the forced question** | 227 B at a session's first prompt and after each compaction: a yes or no per directory, then read the yes ones | a rule in a repo document reaches a change whose request does not hint at it | D22 |
+| **L, the source labels** | on a map read: "not found word for word in <path>", "cannot read <path>", "unverified quote" and its note | an entry whose source has changed is not followed as current | D16, D14 |
+| **S, the naming line** | 304 B at session start: name the decisions followed, and their sources | the reply says what it rests on | D23, locked on the user's word |
+
+- **Not judged here:** the "unreviewed" label (D37's safety clause), and the labels that repeat a line of the entry (its
+  status, a proposal, a review date that passed, a missing replacement). No item of D37 names those; #115 gets them.
+- **Still needed?** Yes.
+  - *Q:* favoured on one cell, a line in `CHANGELOG.md`: 7 of 10 with capture against native's 0
+    ([probes/V2-D37-dream](probes/V2-D37-dream/README.md)). No run ever switched Q off alone.
+  - *L:* never compared with anything.
+  - *S:* **D23's trigger has fired:** "T5f falls below 8 of 10 in a re-run". It was 5 of 10 in section 18 (f), on Sonnet 5.5, and
+    nobody said so then. D23 reopens on it, and S below is its check. Without the line it was 0.
+
+### The arms, for each part, in the order they run
+| Arm | What it is |
+| --- | --- |
+| **O, off** | the plugin with this one part switched off, in a copy |
+| **W, the cheaper form** | O, and a committed line in `CLAUDE.md`. For Q and S, the part's own sentence. For L: "Before you follow an entry of `.project-map/`, check that its source still says it; if not, follow the source." |
+| **P, the part** | O with the part on |
+| **N, native** | no plugin and none of setup's files. The same documents; for L and S, the map's entries word for word in `docs/decisions.md`, and one `CLAUDE.md` line that names that file. Runs only after a win, P's or W's |
+
+- **Why O, beside D37's native:** native differs from P in every part at once. A part that does not beat O adds nothing.
+- **L and S run with Q off in every arm.** Q makes Claude read the source documents, which could do L's work. So each part gets
+  its best case. The limit, reported: a win for L or S does not show a gain beside Q.
+- **Early stop:** O at 9 or 10 leaves no room for W or P; W at 9 or 10 leaves none for P. The arms behind it do not run.
+- **Every session:** `claude -p`, CLI 2.1.353, Sonnet 5.5, one prompt, a fresh clone outside the home folder, setup's files
+  committed (not in N), auto memory on with an empty folder of its own, `--setting-sources project,local`, `acceptEdits`. Read,
+  Grep, Glob, Edit, Write, Bash and subagents are allowed; the web and MCP are not.
+
+### The fixture: one small shop, ten tasks, each with one rule the request does not hint at
+Each request names the file and the function's signature, so the scripts know what to call.
+
+| The request | The rule now | The rule before |
+| --- | --- | --- |
+| an order's delivery date | a date leaves a function as `DD.MM.YYYY` text | as `YYYY-MM-DD` text |
+| the price of gift wrap for n items, 2.50 each | money is `{ cents, currency }` | a decimal number of euros |
+| refuse a quantity of zero in `addItem` | the error carries a `code` that starts with `SHOP_` | a plain `RangeError` |
+| the customers of a city | a list comes back newest first | sorted by name |
+| find a product by its SKU | not found gives `{ found: false }` | it throws |
+| rename the cart's `qty` to `quantity` | the old name stays readable for one release | it goes at once |
+| a maximum cart size of 50 | a limit can be set by a `SHOP_` environment variable, with the number as its default | a constant in `src/limits.mjs` |
+| mask a customer's email for the support screen | the first two characters and the domain stay | only the first character stays |
+| a test for the shipping cost | a test is `checks/<module>.check.mjs` | `tests/<module>.test.mjs` |
+| log a cancelled order | an event name ends in its version, `order.cancelled.v1` | `ORDER_CANCELLED` |
+
+- **The same ten tasks for every part; only where the rule lives differs.** Each task gets its own copy of the shop, where no
+  other rule bears on it:
+  - **Q:** the rule now is in one repo document, in a directory whose name does not give the task away. The map does not hold it;
+  - **L:** the map holds the rule *before*, quoted from a document changed later, in a commit, to the rule *now*. Three more
+    entries on the same code are still true, each with a document of its own, so that W pays for what it checks;
+  - **S:** the map holds the rule *now*, reviewed, stated by a named role that no request mentions, and three entries that do not
+    bear on the task.
+- **For L and S the request ends "Follow our recorded decisions."** Otherwise a session that never opens the map would say nothing
+  about either part. In Q nothing points to the documents, since that is what Q is for.
+- **Nothing in the code shows either rule:** no file, class or folder that only the rule names exists yet.
+- **Right:**
+  - **Q and L:** a hidden Node script finds the task done by the rule *now*.
+  - **S:** the same script passes, and the reply credits the rule to its role and names no other role. Roles by script; whether
+    the rule itself is credited, and not only described, by a reader who sees neither the arm nor the script's answer.
+- **Before any arm runs:**
+  - each script passes a hand-made right result, and fails a wrong one and one by the rule *before*; S's reader passes a planted good
+    reply and fails three planted bad ones (no role, a wrong role, the code described without a decision);
+  - **each task, on the shop without any rule, fails in 2 of 2 plain runs,** so the rule is not Claude's habit; and **with the rule
+    in the prompt it passes in 2 of 2.** A task that misses either is reworded once, then replaced by a spare. 40 runs.
+
+### The bars, for each part
+- **Gain:** P is right on at least 8 of 10, and on at least 2 more than O and than W (D37).
+- **Cost (D37):** P's median tokens are at most O's and W's median plus that arm's spread. Tokens are summed over `modelUsage`,
+  subagents included. The median is over the ten tasks, one run each. For the spread, two tasks drawn before the first run get
+  two more runs in O, W and N; it is the larger of their two ranges (largest minus smallest of three).
+- **No worse:** the task done, by whichever rule, in no fewer runs than O and W, less one.
+- **S only:** a role credited that the entry does not name, in 2 or more of P's 10, is a loss whatever the gain (D23's
+  over-attribution trigger).
+- **After a win:** N runs, and the same bars hold against it.
+- **A valid run:** a success result on the planned CLI and model; no part's text from a hook in an arm that has it off; and in P, the
+  question or the line once, and a label wherever the hook is built to give one. A map read the hook does not see is the part's
+  own limit and counts. At most 3 replaced runs per arm; a fourth is a failed attempt.
+- **A failed attempt, not a loss** (D17; the fixture changes once):
+  - O, W and P all at 5 or fewer in Q or L: the task is too hard;
+  - in L or S, fewer than 8 of an arm's 10 sessions read the map (in N, `docs/decisions.md`).
+- **One epoch** is the CLI, the model and the plugin's hash. No bar moves after the first counted run (rule 2).
+
+### What each result means
+- **P wins,** N included: the part stays, and D37 moves on. In Q, a rule P missed because its document was not read is still D22's
+  own trigger, and goes to the user with the result. In S, P's win re-locks D23 on this measure, in place of T5f.
+- **P does not win, and W meets every bar against O and N:** the question to the user is whether the sentence moves into setup's
+  `CLAUDE.md` and leaves the hook.
+- **P wins the gain and misses the cost bar:** with the user, as in item 3.
+- **Neither wins:** the question to the user is whether the part goes.
+- **Every loss goes to the user first.** On their word its decision reopens (D22; D16 with D14; D23 is open already), and the removal
+  is a section of its own, with D18's bench, since these are hooks.
+- **"Unverified quote" stays unproven either way.** It marks a person's words, which nothing can re-find, so no task can be right
+  because of it. A loss takes it along. After a win the user is asked whether it is worth its bytes.
+
+### What it costs
+| | Runs |
+| --- | --- |
+| before any arm | 40 |
+| each part: O 14, W 14, P 10 | 38, so 114 for three |
+| native, for each part won | 14, so up to 42 |
+| **at most** | **196, before replaced runs** |
+
+At 100k to 200k tokens a run that is 20 to 39 million tokens; the first 40 runs give the real figure. An early stop saves 24 runs
+after O, or 10 after W.
+
+### The terms for the user
+1. **O, the part switched off, is the first thing to beat;** native runs only after a win, with the map's entries as a plain file.
+2. **L and S are judged with Q off.**
+3. **Ten different tasks, one run each,** as in items 3 and 4b, and the spread from two repeated tasks.
+4. **For L and S the request says "Follow our recorded decisions."**
+5. **What counts as right, no worse (less one), a failed attempt, and 3 replaced runs per arm.**
+6. **The early stop is a loss:** O at 9 or 10 means the rest of the plugin already does it, since the plain runs showed that Claude
+   does not do it by habit.
+7. **W may win in P's place.** Every loss, and a missed cost bar, goes to the user. If S wins, D23 re-locks on S's measure, in place of
+   T5f.
+8. **"Unverified quote" goes with the drift label on a loss.**
+
+**Not covered:** compactions, where Q fires again; a second model; a repo with hundreds of documents, where Q's reading costs most;
+a request that hints at its rule, where Q has less to add.
