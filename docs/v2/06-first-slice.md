@@ -11514,3 +11514,644 @@ reopens D26 on the user's word. D25 (the marketplace name) is not touched.
   5 lines that left with D27's block.
 - **Into #115:** 2.7.0's quiet-machine reference bench is still due (its loaded run passed 100 ms on the map Read and
   Grep); CI's `bench.mjs` gates no Grep or `bash-failure` kind.
+
+## 14: the purpose rethink's first tier (registered 2026-12-21, before the code; amended the same day on the decision-checker's review, before any registered check ran on the build)
+
+**The user's word (2026-12-21):** "We need to rethink the purpose of the plugin. Based on the newest Anthropic changes
+and already delivered features, our second brain and ICM approach can be invalid. Ergo we need to check what we have,
+what the purpose of the plugin was, and modify its code and description."
+- **The research and the brainstorm:** [research/2026-12-21-purpose-rethink.md](research/2026-12-21-purpose-rethink.md).
+- **What reopens.** Under rule 3, the user's word reopens D10 (scope), as on 2026-11-20 and 2026-11-24. It does not
+  reopen each lock that shipped on the user's own word (D23, D31, D33, D34): their cuts wait for the user's word, part
+  by part.
+- **What governs meanwhile:** D10's re-lock of 2026-11-26, the surface 2.7.0 ships.
+- **D12's clause that fits** is "a design depends on a context not probed here": a repo with an `AGENTS.md` was never
+  probed. This is not a release after the lock: 2.1.277 came before it.
+
+**What changes (the first tier: the parts every lens of the brainstorm accepted and no lock forbids):**
+1. **P-1, setup no longer hides `AGENTS.md`.**
+   - When setup creates `CLAUDE.md` in a repo whose root holds `AGENTS.md`, the file starts with `@AGENTS.md` and a
+     blank line, in the template's own line ending, then the template. This is the memory page's form: "putting an
+     `@AGENTS.md` import in a `CLAUDE.md` next to it".
+   - `CLAUDE.md` is still written with `wx`, so an existing file is never replaced. `AGENTS.md` is never written.
+   - **Unchanged:**
+     - a repo with a `CLAUDE.md` or `.claude/CLAUDE.md` (setup appends only its section, as D29 allows; no import is
+       added to an existing file);
+     - a repo with no root `AGENTS.md`.
+   - **Registered as expected:**
+     - with `AGENTS.md` and `CLAUDE.local.md`, the import is added. `CLAUDE.local.md` already hid `AGENTS.md`, and the
+       import shows it again;
+     - an untracked `AGENTS.md` is imported too, as it is read locally today.
+   - **Not probed, an accepted risk:** with the "Project instructions" setting set to read both files, `AGENTS.md`
+     may arrive twice.
+2. **P-2, the description says what is measured.**
+   - **Where:** `plugin.json`'s description, `marketplace.json`'s plugin description and its own, the README's opening,
+     and the README's lines on what setup does with `CLAUDE.md`.
+   - **The lead:** the team's decisions, captured in sessions and from documents read outside the repo, kept as
+     status-tracked entries in committed Markdown, seen by later sessions and teammates, and checkable against a change.
+   - **What goes:** "the layout Anthropic recommends" as the lead.
+   - **What is said:** no lower cost (A1's equal cost) and no enforcement.
+   - **The README's later sections:** each describes a part as it ships, and they stay.
+   - **The charter's main idea is not changed here.** It changes when D10 re-locks on the user's answer to the
+     proposed scope, with the bullets that answer narrows ("Followed, not only shown", "On demand, cheap", A1's "fewer
+     tokens") and a "What changed and why" entry.
+- **Not changed:** the hooks, the capture instruction (D14's frozen text), the templates and their hashes, the skills,
+  the agents, the onboard command (the only report of a missing Node or git and of the index's cut), and the version.
+  A release raises the version, so that installs pick up the description (D03, D05).
+- **The second tier, into #115:**
+  - each item needs a registered check or the user's word (the research note, section 5);
+  - R-1, setup's files alone against the plugin's hooks;
+  - R-2, decision-checker against native `/code-review` with the same file;
+  - the cuts that follow R-1 and R-2;
+  - `when:` (in D14's frozen text);
+  - codebase-guide and memory-curator out of setup (D21);
+  - the onboard command (D18's surface);
+  - dream, tailor and the naming line (the user's word).
+  - Rule 9's consequence, once the main idea narrows: each part outside it goes back to the decision it rests on
+    (D21, D22, D23, D31, D32, D33, D34).
+
+**The checks:**
+- **(a)** The self-test passes on the build. New cases, each with a second run that writes nothing:
+  - `AGENTS.md` alone gives `CLAUDE.md` equal to `@AGENTS.md`, a blank line and the template;
+  - with `CLAUDE.local.md` too, the same;
+  - with a CRLF template, the import lines in CRLF;
+  - with a committed `CLAUDE.md`, only the section is appended;
+  - with `.claude/CLAUDE.md`, no root `CLAUDE.md` is created;
+  - an `AGENTS.md` only in a subfolder gives the template alone.
+
+  In each case `AGENTS.md` and `CLAUDE.local.md` are byte-unchanged, and setup's output has no "For you" proposal.
+  Removing the import from `setup.mjs` fails a case. So does widening its condition to every created `CLAUDE.md`.
+- **(b)** Every existing setup case passes unchanged.
+- **(c)** A probe on the installed CLI. Each run is a scratch repo outside the home folder (whose `.claude/CLAUDE.md`
+  counts as an instruction file above it), with a committed `AGENTS.md` holding a random nonce and a positive control:
+  an unscoped `.claude/rules/control.md` with its own nonce.
+  - One `claude -p` run per repo: Haiku, `--setting-sources project,local`, `--tools ""` (Read denied with the rest).
+    It asks for every `NONCE-` token in context.
+  - **Arms, 3 runs each:** no setup; 2.7.0's setup; the build's setup.
+  - A run counts only if the control's nonce arrives.
+  - **Pass:**
+    - the no-setup arm quotes `AGENTS.md`'s nonce 3 of 3;
+    - 2.7.0's arm 0 of 3 (the bug is real);
+    - the build's arm 3 of 3.
+  - **If 2.7.0's arm quotes it:** the bug is not real on this CLI, and P-1 is dropped.
+- **(d)** The new texts:
+  - each statement about behaviour traces to the code, a test, or a measured result in this file, the ledger or the
+    research note;
+  - `plugin.json`'s description is at most 200 characters;
+  - `git grep -n -i -E "layout Anthropic recommends|fewer tokens|cheaper|enforce"` over the two manifests and the
+    README's opening finds nothing.
+- **(e)** `claude plugin validate plugin` passes; the comment lint passes without `--update`.
+- **(f)** `git diff --stat v2 -- plugin/` names only `setup.mjs`, `plugin.json` and `selftest.mjs`. Session start's
+  output in a fixture repo is byte-identical on `v2`'s `hook.mjs` and the build's.
+- **From a copy:** built in a worktree of `v2` that no install reads. It reaches `v2` only by PR.
+
+**(c), attempt 1 (2026-12-21): invalid.**
+- The scratch repos sat under the home folder, and every arm missed `AGENTS.md`'s nonce, the no-setup arm included.
+- The cause: the home folder's `.claude/CLAUDE.md`, which hides `AGENTS.md` below it.
+- The amendment above (outside the home folder, a positive control, a no-setup arm, 3 runs) was registered before
+  attempt 2. It counts as a failed attempt under rule 2.
+
+**14's result (2026-12-21): every registered check passes.**
+- **(a)** The self-test passes. The product is `dc10a8bda097`; it was `05751ed75c02`.
+  - **Mutation runs**, each run whole in this worktree with the product-hash assert removed (it stops any mutation
+    first):
+    - removing the import fails `agentsOnly`;
+    - widening its condition to every created `CLAUDE.md` fails `agentsBelow`.
+  - The files were restored byte-identical.
+  - Run from untracked scratch copies, both mutations failed earlier, at `trial8e.mjs`, which needs a tracked copy. So
+    those two runs were not counted.
+- **(b)** Every existing setup case passes in the same run.
+- **(c), attempt 2** (CLI 2.1.353, outside the home folder, the control's nonce arriving in 9 of 9 runs):
+  - no setup: `AGENTS.md`'s nonce in 3 of 3;
+  - 2.7.0's setup: 0 of 3, so the bug is real;
+  - the build's setup: 3 of 3, with `CLAUDE.md` starting `@AGENTS.md` ([probes/V2-D12-agents-md](probes/V2-D12-agents-md/README.md)).
+  - **Order:** the no-setup and 2.7.0 arms ran before the amendment's text was written into this section, and the
+    build's arm after. The pass condition for the 2.7.0 and build arms is the one registered before attempt 1.
+- **(d)** Every behaviour statement in the new texts was traced. A self-review stands in for 13's adversarial pass:
+  the change is two paragraphs and two manifest lines.
+  - "the team's, in git": D11;
+  - an entry with source, date and status, marked not deleted when replaced: D28, D30;
+  - documents read outside the repo: 4i's document clause;
+  - "`decision-checker` checks a change or a plan": D20, S5;
+  - auto memory per machine and advisory: the research note, section 1, [P];
+  - no saving in tokens or steps, the same cost as native on A1: the charter, 2026-10-25; group M;
+  - the `AGENTS.md` line: P-1 and (c).
+  - The description is 187 characters. The grep finds nothing.
+- **(e)** `validate` passes. The comment lint stands at 939 lines, at the baseline, without `--update`: the epoch note
+  went on an existing comment line.
+- **(f)** `git diff --stat v2 -- plugin/` names `plugin.json`, `setup.mjs` and `selftest.mjs`. Session start in a
+  fixture repo is byte-identical on 2.7.0's `hook.mjs` and the build's, for `startup`, `clear` and `resume` (2,521 bytes
+  each).
+- **Into #115:** item 43 (the second tier, the migration points, rule 9's consequence, the watch items).
+- **Not covered, into #115 item 43 (j):** a repo that ran an earlier setup beside an `AGENTS.md` already holds a
+  `CLAUDE.md` without the import. P-1 creates only a missing file, so nothing repairs or reports it. The smallest
+  fix is a "For you" line in setup's report, registered as its own step.
+
+## 15: D37's first comparison, the dream unit (registered 2026-12-21, before any probe code)
+- **The user's word (2026-12-21):** "meanwhile register D37's first comparison, the dream unit".
+- **What is judged:** the dream, its analyzer, the due reminder and learning from use (D31, D32, D35, by D10's
+  re-lock), as one unit. It is judged against capture alone and against native, by V2-D37's bars. Status and
+  map-review are not part of it unless the user says so.
+- **The method:** [probes/V2-D37-dream/README.md](probes/V2-D37-dream/README.md). Three arms (native, capture alone,
+  capture plus a dream with every entry proposal accepted and no draft promoted), three seeds capture may miss (a
+  repeated correction, a replacement in passing, a repeated procedure), two history draws per kind, and 10 runs per
+  cell.
+- **Amended 2026-12-21, before any code,** on the decision-checker's review:
+  - a native bar;
+  - the unit narrowed to D10's three parts;
+  - the README's own terms marked proposed, for the user before the pilot;
+  - the measures-nothing guard at 9 of 10;
+  - no draft promoted, and the map committed;
+  - the cost spread over the six sessions read;
+  - a done bar;
+  - two history draws;
+  - dream validity by its finish step;
+  - the history and test prompts registered.
+- **What each result means:**
+  - **The unit passes:** it stays, and D37 moves to item 2 (R-1).
+  - **It fails:** the result goes to the user, because D31 was locked on the user's word. Removal follows only on that
+    word, by D37's migration route.
+  - **Capture leaves it nothing in two fixtures:** that result goes to the user as it stands.
+- **Not covered:**
+  - a teammate's sessions (the dream reads one machine's);
+  - a person's time in review;
+  - the history's own run-to-run spread.
+- **Runs after:** V2-D38's counted runs.
+
+## 16: the dream unit removed, 2.8.0 (registered 2026-12-21, before the code)
+**The user's word (2026-12-21):** "Remove the dream unit". It came after D37 item 1's result: the unit lost to capture
+alone (section 15; [probes/V2-D37-dream](probes/V2-D37-dream/README.md)).
+- **What reopens:** D31, D32 and D35. D33 loses its dream half. D10's offline form is tailor alone.
+- **The route is D37's:**
+  - out of setup's templates first;
+  - hooks keep answering every subcommand, empty, for one release;
+  - a cleanup the person runs, and a release note;
+  - committed copies in repos are never deleted by the plugin (D29).
+- **The build runs from a copy** (the copy rule). It moves into `plugin/` only after V2-D38's attempt 2 ends, since
+  that probe reads `plugin/templates/` on every run.
+
+**Amended 2026-12-21, before any code,** on the decision-checker's review. The text below replaces the first
+version (commit f371ab49):
+- proposal handling stays with no end date (D14, D16, D28, D33's review half);
+- tailor's and memory-curator's texts stay unchanged (D34; no new earlier-hash list);
+- 2.7.0's leftover dream state stays handled;
+- the test cases are listed before the self-test runs;
+- checks (a), (c), (e), (f), (g) and (h) made able to fail;
+- ledger notes added.
+
+**What goes:**
+1. **The dream itself:** `skills/dream/`, `agents/dream-analyzer.md` and `scripts/dream.mjs`.
+   - `trial.mjs` imports `PRIVATE`, `powersIn` and `commandLines` from `dream.mjs`. They move into `trial.mjs`,
+     with what they need from `dream.mjs` (`front`, `entry`, `POWERS`, `odd`, `userMemory`), as identical text.
+   - Their tests move with them, into a trial test file:
+     - `fix8k-dream.mjs` 83-85;
+     - `fix8m-dream.mjs` Q-14;
+     - `fix261.mjs` AU-18;
+     - the `PRIVATE` case in `selftest.mjs`.
+2. **The due reminder (D32):** the hook's `dreamDue` call and the due text in `startText` go.
+   - Every hook subcommand (session-start, prompt, read, bash, bash-failure, setup, onboard) still exits 0 with its
+     usual output.
+3. **Learning from use (D35)** lives in `dream.mjs` and goes with it.
+4. **In `status`,** the "Dreams:" line and the due line go, and so does the skill text that offers `/second-brain:dream`.
+   - Entries with `- proposed: dream <date>` are still counted as waiting.
+   - The data argument stays in the signature, unused, so callers need no change.
+5. **Setup:**
+   - It no longer creates `.project-map/dreams.md` or the `.gitattributes` merge line, and no longer proposes that
+     line. Both leave `FILES`.
+   - **The one template that changes** is the project-map README: the lines that offer or describe running a dream
+     go. Its 2.7.0 hash joins its earlier-hash list, and its 2.7.0 text goes under `test/earlier/2.7.0/`.
+   - Every other template is byte-unchanged.
+
+**What stays, with no end date** (committed proposals stay in repos, and locked decisions need them):
+- **Proposal handling:**
+  - `map.mjs`'s `proposedOn`, `ended()` (an unaccepted dream status line ends nothing, D28), the catalog's
+    "proposed" count, `waiting()`, and the read label "proposed by a dream <date>, not yet accepted" (D14, D16);
+  - map-review's proposal step, and the decision-checker and path-rule templates' proposal lines (D33's review half);
+  - the project-map README's lines on reading `- proposed:` and `- origin: dream`.
+- **Tailor:** `skills/tailor/SKILL.md` and `guidelines.md` stay unchanged. A repo's `dreams.md` stays a source it
+  may read.
+- **Leftover 2.7.0 state:**
+  - the `.dream-run` exclusions in `map.mjs`, so a stopped dream's folder stays out of the index, the forced answer
+    (D22) and the counts;
+  - the hook's delivery of `undone.txt`, which names files a dream undid;
+  - **The lock note's text changes:** "a 2.7.0 dream stopped before it finished; see the README's 'From 2.7'". There
+    is no abort left to point to.
+- **To #115:** dropping the proposal handling and the leftover-state handling needs its own registration later, once
+  no repo the user names still holds such state.
+
+**The cleanup and the release note:**
+- The README's "From 2.7" section says what went and offers optional commands:
+  - delete `.project-map/dreams.md` and the merge line;
+  - for a leftover `.project-map/.dream-run/`: how to check `git diff` and restore from the data folder's
+    `repos/<key>/run/snapshot`, then delete the folder;
+  - the data folder's `repos/`: **with a warning** that `undone/` holds saved copies of the person's own files, so
+    keep it until those are checked.
+- The plugin deletes nothing in a repo.
+- The description and the README drop the dream. The version becomes 2.8.0.
+
+**The ledger notes:**
+- D18's surface becomes 3 skills (setup, status, tailor) and no plugin agent.
+- D29's file set loses `dreams.md` and `.gitattributes`.
+- D36 (open) rests on the dream: a note.
+
+**Before the self-test first runs,** the build's commit holds `results/16-cases.md`:
+- every deleted case, with why each assertion in it exercises only `dream.mjs`, the due line or the dream's skill or
+  agent text;
+- every edited case, with the edit.
+
+A case may be deleted only on that ground. Two are named now:
+- `trial8e.mjs` 365-369, D33's handoff from the dream to tailor (it reads `skills/dream/SKILL.md`), is deleted, since
+  that handoff goes;
+- `fix8l.mjs` 85, the cap with the due line, is edited to the cap without it.
+
+**The baseline:** 2.7.0 is `git archive v2.7.0 plugin`.
+
+**The checks (each runs on the copy, a git worktree of this repo, so that `git ls-files` works):**
+- **(a)** The self-test passes. Cases change only as `16-cases.md` lists. The template hash pins change only for the
+  project-map README (its new hash) and the earlier-hash cases for 2.7.0.
+- **(b)** `claude plugin validate` passes on the copy.
+- **(c)** `comments.mjs --update` runs once, as a build step, after the tests are deleted. Then `comments.mjs` passes,
+  and the baseline rises for no file.
+- **(d)** No dream is left. A script lists every case-insensitive "dream" in the copy's `plugin/` and the root
+  `README.md`, and passes only on lines in this allowlist:
+  - everything under "What stays" above;
+  - setup's earlier hashes and `test/earlier/`;
+  - the README's "From 2.7" section;
+  - status's count of `proposed: dream` lines;
+  - the moved helpers' test names;
+  - `bench.mjs`'s and `benchprep.mjs`'s fixtures, if they still read old state.
+
+  Any other line fails.
+- **(e)** Tailor's script is unchanged in behaviour.
+  - The moved functions' text equals 2.7.0's, byte for byte (a script diffs them).
+  - The trial tests and the moved `PRIVATE` tests pass.
+  - The skill's own text is unchanged (its hash equals 2.7.0's).
+- **(f)** A repo set up with 2.7.0, holding:
+  - `dreams.md` committed and the merge line;
+  - a committed entry with `- proposed: dream`;
+  - in the data folder, 10 unseen transcripts and no lock or `undone.txt`.
+
+  Both versions run its hook with `CLAUDE_PLUGIN_DATA` set and a non-`sdk-` entry point, so 2.7.0 prints its due
+  line. The fixture stays under the 10,000-character cap.
+  - **Session start:** the additionalContext equals 2.7.0's less its due text. The systemMessage equals 2.7.0's less
+    its due note. 2.7.0's output must hold both, or the check is void.
+  - **A Read of the proposal's file and a Bash `cat` of it:** labels byte-equal to 2.7.0's.
+  - **Status:** exits 0, no "Dreams:" line, and the proposal counted.
+  - **Setup:**
+    - leaves `dreams.md`, the merge line and the proposal byte-unchanged;
+    - replaces the unchanged 2.7.0 README template;
+    - reports nothing else as changed.
+  - **With a `dream.lock` in the data folder:** session start exits 0 and gives the new lock note.
+  - **With `undone.txt`:** session start gives 2.7.0's undone note.
+- **(g)** A fresh repo: setup's created list equals 2.7.0's less `.project-map/dreams.md` and `.gitattributes`, and
+  every created file is byte-equal to 2.7.0's, the README template excepted.
+- **(h)** A headless smoke on the installed CLI with `--plugin-dir` on the copy:
+  - the init event's plugin path is the copy's;
+  - it lists no `second-brain:dream` skill and no `dream-analyzer` agent;
+  - one session start and one prompt, with both hooks exiting 0.
+- **(i)** The decision-checker reviews the build's diff against the ledger before it moves into `plugin/`.
+- **Not run, with the reason:**
+  - **D18's reference bench:** this change only removes work from the session-start hook. 2.7.0's quiet-machine bench
+    is still open in #115, and is not closed by this.
+  - **CI:** dropped as a check on the user's word (2026-11-24).
+- **Rule 4:** three attempts; a fourth only after a near miss with a known cause.
+- **The release:** tag, release page and install moves wait for the user's word.
+- **Clean-up:** the copy's worktree is removed once its result is recorded.
+
+**Second amendment, 2026-12-21, before any code,** on the advisor's review:
+- **(d)'s allowlist is mechanical.** A line with "dream" passes if:
+  - its file is byte-equal to the file at `v2.7.0`; or
+  - it matches one of: `proposed: dream`, `origin: dream`, `[Pp]roposed by a dream`, `dreamLeft`, `dream.lock`,
+    `.dream-run`, `undone`, the new lock note, `test/earlier/`, the README's "From 2.7" section, or a moved helper
+    test's name.
+
+  The same scan runs for `gitattributes|merge=union`, which no allowlist pattern covers except `test/earlier/` and
+  "From 2.7". **In scope too:**
+  - the setup skill's description: it no longer names `.gitattributes`;
+  - the root README's setup line.
+- **`16-cases.md` comes from one uncounted discovery run.** The self-test runs on the code change before any test
+  edit, and each failure is listed with its ground: deleted (dream only), edited (the edit), or a defect in the
+  build. That list is committed before the first counted run. Greps for `FILES`, `Created`, `unchanged (`,
+  `loadState`, `lastDream`, `startText(` and `DUE` add the cases a run would not reach.
+- **(e):** the moved tests call `powersIn` for every kind, and `commandLines` with and without fences.
+- **(f):**
+  - each version gets its own fresh repo and data folder;
+  - status's entry and file counts equal 2.7.0's, so a kept `dreams.md` does not start to count as a topic file.
+- **(h):** with `--setting-sources project,local`, so that no installed copy supplies the dream skill.
+- **The move into `plugin/` waits for V2-D38 to close,** not only for attempt 2 to end, since D38's fixture reads the
+  templates' `dreams.md` and README.
+- **Done:** D37's probe cleanup ran before the build, since its `run.mjs` imports `dreamDue` from `plugin/`. Its
+  plugin-data backup was merged back and its scratch folders removed.
+
+**16: attempt 1 (2026-12-21), on build commit 28b6abff:**
+- **(a) failed.** The self-test stopped at PM8, whose product-line count still walks `agents/`. The discovery run
+  stopped at the import before it reached PM8, and no grep pattern named it. One edit is missing: PM8's folder list
+  drops `agents`. A search of every test file for the plugin's `agents` folder, `skills/dream`, `gitattributes.txt`
+  and `dreams.md` finds no other.
+- **(c) passed:** `comments.mjs` is at the baseline after `--update`, and no file rose.
+- **(d) failed, 31 lines,** because the allowlist did not cover what the build had to leave:
+  - in `map.mjs`, the kept `proposedOn` regex (`proposed:[ \t]*dream`) and the new lock note (its quote escaped in
+    the source). Both stay by "What stays";
+  - in test files: lines that assert no due line is shown; fixtures that write 2.7.0's state (`lastDream`); lines
+    that assert setup leaves `.gitattributes` alone; and lines unchanged since 2.7.0 that test kept parts.
+- **Attempt 2's amendment, written before it runs.** (b), (e), (f), (g), (h) and (i) are unchanged. In (d):
+  - the patterns match after backslashes are dropped and `[ \t]*` is read as a space;
+  - in `plugin/test/`, only lines the build added or changed are scanned. An added line also passes when it asserts
+    that the due line, "Dreams:" or `.gitattributes` text is absent, or when it writes 2.7.0's state
+    (`lastDream`);
+  - product files (scripts, skills, templates, hooks, manifests) and the root README are still scanned in full.
+
+**16: attempt 2 (2026-12-21), on build commit a1792c9f:**
+- **(a) failed** at the product-hash epoch check, which fails on any product change until the new hash is recorded.
+  The case list missed it.
+  - A search of every test for pinned hashes, byte counts and fixed counts finds no other pin the build changes.
+  - `fix8o`, `fix8k-hook` and `trial8e` pass when run alone.
+  - Attempt 3 adds the new hash. It is the last attempt under rule 4.
+- **(d) passes,** with the amended allowlist. Two runs before it were void, from bugs in the script, not the rule:
+  - the script read the Windows working tree rather than committed blobs;
+  - it looked up test files in the `v2.7.0` tag, which ships without `plugin/test/`. Test files are now compared
+    with the build's base commit (143528b0), as "lines the build added or changed" says.
+
+  A commit that adds one dream line to a script, and one `.gitattributes` line to a test, fails it on both lines.
+- **(e) passes:** the moved text is line-equal to 2.7.0's. `PRIVATE`, `powersIn` (skill, agent, rule; seven front
+  matters) and `commandLines` (five texts, with and without fences) give 2.7.0's results. Tailor's skill and
+  guidelines are byte-equal.
+- **(f) and (g) pass:**
+  - 2.7.0 printed its due line in both outputs, so the check is not void;
+  - the new session start equals it less that line, and the Read and Bash labels are byte-equal;
+  - status: no "Dreams:" line, the proposal counted, the same entry and file counts;
+  - the lock and undone notes as registered;
+  - setup on the 2.7.0 repo replaced only the README template;
+  - a fresh setup created 2.7.0's files less `dreams.md` and `.gitattributes`, and the rest are byte-equal, the README
+    template excepted.
+- **(h) passes:**
+  - the init event names the copy's path at version 2.8.0, with skills setup, status and tailor, no dream skill and no
+    plugin agent;
+  - the CLI's hook debug log shows SessionStart and UserPromptSubmit from the copy, both with status 0.
+- **(b) passes** (`claude plugin validate`). **(c) passes.**
+
+**16: attempt 3 (2026-12-21), on build commit b3b53465:**
+- **(a) failed** in S8: a fresh setup's status was pinned at "0 entries in 3 files", and is now 2 files, since
+  `dreams.md` is no longer created. The product is right; one test pin was missed.
+- **Correction to attempt 2's record:** its search covered hashes, byte counts and fixed counts, not counts inside
+  regexes, such as this one.
+- **Three strikes, all from one known cause.** The self-test stops at its first failed assertion, so no single
+  discovery run could list every case, and the keyword greps missed pins with no dream word in them.
+- **Attempt 4, the near miss rule 4 allows, registered before it runs (build commit 51aa0812):**
+  - S8's count is edited to 2 files and listed in `16-cases.md`;
+  - the self-test after line 1201, the only part no counted run had reached, was read in full; no other case
+    depends on the dream;
+  - at this commit, the six sub-files pass when run alone (R2's rewritten line included), and (c) and (d) pass;
+  - the product files are unchanged since attempt 2, so (b), (e), (f), (g) and (h) stand.
+
+  If attempt 4 fails, no fifth is run. The discovery problem goes up a level: a new registration, or to the user.
+
+**16: attempt 4 (2026-12-21), on build commit 51aa0812: (a) passes** (`selftest ok`, exit 0, every sub-file included).
+
+**(i) The decision-checker's review** of the diff, at 51aa0812, against the ledger:
+- **No conflict** with D14, D16, D28, D22, D29, D33's review half, D34, D18, D37's route, D03 or D05.
+- **The root README's "From 2.7" was wrong in six places.** All are fixed in build commit 919a3359, checked against 2.7.0's
+  `dream.mjs` and README:
+  1. `dreams.md` is still read (by tailor and status, and map-review offers to commit it); only the merge line is unread.
+  2. On Windows, a finished dream can also leave `.dream-run/`.
+  3. The snapshot also covers `CLAUDE.local.md`, `.mcp.json` and `.claude/` commands, output styles and hooks.
+  4. A difference may be the person's own work, and the restore step (copy back from `snapshot/`) was missing.
+  5. The one-time "Undone" line was promised but not explained.
+  6. `undone/<time>-stale/` holds a stopped dream's snapshot.
+
+  The self-test reads no root README, and (d) passes again at 919a3359.
+- **Coverage lost:** fix261's AU-3 also asserted that session start runs no git command but `ls-files`. fix8k-hook
+  still counts one `ls-files` call, but no test now asserts that no other git command runs.
+  This is a kept property; its case is a follow-up, registered before it is added (#115).
+- **The ground for `dream8d` was wrong as written.** Its "(4) and (5) texts" case also pinned map-review's template
+  text and an earlier hash. Both stay covered, by the template hash pin and setup's earlier-list case, so nothing is
+  lost. `16-cases.md` is corrected.
+- **(e)'s calls to `powersIn` and `commandLines` live only in the probe's `check.mjs`.** No lasting test calls them.
+  The probe's line-set comparison is weaker than "byte for byte", but the reviewer compared each moved definition
+  with `dream.mjs` 442-473 and found them identical.
+- **The epoch comment** went back to its base text at attempt 4 so that (d) could pass. The record: section 16,
+  2.8.0, product hash c86e0f65cbbf, dc10a8bda097 before.
+- **Stale test comments are left as they are**, because tests are not edited after the counted run: selftest's
+  "1 plugin agent" and "a trial in a dream's sessions", and fix8l's due-line comments. They go with the comment
+  baseline's next lowering.
+
+**Result: section 16 passes, checks (a) to (i), on build commit 919a3359 (branch `build-16`).**
+- The probe's `check.mjs` and `results/16-cases.md` are on that branch. They reach this branch with the move.
+- **The move into `plugin/` waits for D38 to close**, as registered (D38's fixture reads the templates).
+- The tag, the release page and the install moves wait for the user's word.
+- The build worktree is removed. The branch keeps the build.
+
+## 17: D37's second comparison, R-1 (registered 2026-12-21, before any probe code; amended the same day, before any code)
+- **The user's word (2026-12-21):** "after D38 attempt 2, register R-1 next points tell end", then "Register R-1".
+- **What is judged:** the plugin's hooks as they ship: capture instruction, index, naming line, forced question,
+  labels. The method is in [probes/V2-D37-r1/README.md](probes/V2-D37-r1/README.md).
+  - **Fixture:** A1's fixture and sessions, unchanged.
+  - **Arms:** four.
+    - native M1, with the same person's auto memory;
+    - F, setup's 2.8.0 files, committed;
+    - F+, those files with the hook's capture instruction in `CLAUDE.md`;
+    - P, F's files with 2.8.0 loaded.
+
+    F, F+ and P carry only the committed files into T and N, as a second person.
+  - **The bar:** on A1's designer-spec cell (T3), P must beat each of M1, F and F+ by 2, and reach 8 of 10.
+    No-worse, done and cost bars apply against all three, the history's cost included. 10 chains per arm, staged so
+    that P runs only if no ceiling branch has decided the result.
+- **Amended before any code,** on the decision-checker's review and Gemini's (via agy):
+  - the F+ arm, because the gap between F and P rests on one clause of wording;
+  - the verdict narrowed: a loss moves only the capture instruction into `CLAUDE.md`. The naming line and the forced
+    question go to item 5, the index to item 6, and the labels to D37's safety clause;
+  - the ceiling branches defined;
+  - bars against native as well;
+  - validity checked on every chain: hook delivery, no hook in the other arms, refused writes, and a pinned CLI;
+  - M1 left as A1 has it;
+  - a smoke case for the new C2 reader.
+- **The terms proposed here** (README, marked) go to the user before the pilot:
+  1. the F+ arm;
+  2. the narrowed verdict;
+  3. the ceiling branches (unlike item 1);
+  4. the one-run allowance;
+  5. the history's cost bar;
+  6. a loss going to the user.
+- **Accepted by the user, 2026-12-21:** "Accept the terms", before any code.
+- **What each result means:**
+  - **P passes:** the hooks stay, provisionally; item 5 splits them later. D37 moves to item 3 (R-2).
+  - **P fails, or ties F or F+:** the result goes to the user. The capture instruction would move into setup's
+    `CLAUDE.md`.
+  - **M1 at 9 or 10:** a failed attempt; the fixture changes once.
+- **Result (2026-12-21): a tie, so a loss.** The base stage's 30 chains were all valid. T3: M1 0, F 0, F+ 10 of 10
+  (C2 the same; the spec landed in the map in every F+ chain). The ceiling branch decides: F+ at 9 or 10 is a tie, so
+  P's chains did not run. Setup's files alone score 0; the capture instruction's clause makes it 10. The result goes
+  to the user ([probes/V2-D37-r1](probes/V2-D37-r1/README.md), Result).
+
+## 18: the capture instruction moved into setup's CLAUDE.md, 2.8.0 (registered 2026-12-22, before the code)
+**The user's word (2026-12-22):** "Finish everything what left and merge it to master as need release version", given
+after R-1's result (section 17) and its question whether to register this move. R-1's registered consequence of a loss:
+"only the capture instruction then moves into setup's `CLAUDE.md`".
+- **What reopens:** D14's capture (where the instruction lives) and D18's runtime (what session start sends). Nothing
+  else: the naming line and the forced question stay for item 5, the index for item 6, the labels for D37's safety
+  clause.
+- **The build runs from a copy,** a worktree on a new branch `build-18` cut from `build-16` (58d88ba5), since both
+  ship as 2.8.0. **The baseline** is `build-16`'s `plugin/`. It moves into `plugin/` with section 16, after D38 closes.
+
+**What changes:**
+1. **The template.** `CLAUDE.template.md` becomes its current text, a blank line, then `INSTRUCTION` (map.mjs) and a
+   newline: exactly what R-1's F+ arm appended to setup's `CLAUDE.md`. R-1's evidence covers that text in that place,
+   so nothing in it is reworded. The section setup adds to an existing `CLAUDE.md` (from "## Team memory" on) carries
+   it too, since it is cut from the same template.
+2. **Setup's upgrade path.** The `CLAUDE.md` row in `FILES` gains an earlier-hash list holding 2.7.0's template hash
+   (which `build-16` leaves unchanged), with its text under `test/earlier/2.7.0/`. So a `CLAUDE.md` that is 2.7.0's
+   template, committed and unchanged, is updated by setup as other templates are.
+3. **Session start.** The hook sends `INSTRUCTION` only when neither `CLAUDE.md` nor `.claude/CLAUDE.md` at the repo's
+   top holds its text. Both sides are compared with CRLF read as LF and runs of spaces and tabs as one space.
+   Otherwise its output is unchanged: the index and the naming line. **Why the hook keeps a copy:** setup never
+   rewrites an edited `CLAUDE.md`, and a repo that keeps 2.7.0's section has no instruction in it. Dropping the
+   hook's copy outright would lose capture silently there.
+4. **The README** gains a line in "From 2.7": where the instruction now lives, and that running setup again updates an
+   unchanged 2.7.0 `CLAUDE.md`. The description is unchanged.
+
+**What stays:** every other template byte for byte, `INSTRUCTION`'s own text and hash pins, the naming line, the
+forced question, the index, the labels and the cap.
+
+**The checks (each on the copy):**
+- **(a)** The self-test passes. Session-start assertions change only where the test repo's `CLAUDE.md` now holds the
+  instruction; `results/18-cases.md` lists each such edit before the self-test first runs. New cases:
+  - fresh setup writes a `CLAUDE.md` whose text after the old template is `INSTRUCTION`, byte for byte;
+  - session start omits the instruction when `CLAUDE.md` or `.claude/CLAUDE.md` holds it, CRLF included, and sends it
+    when neither does, or when the copy in `CLAUDE.md` was edited;
+  - setup updates 2.7.0's committed, unchanged `CLAUDE.md`, and leaves an edited one, whose session start still sends
+    the instruction.
+- **(b)** `claude plugin validate` passes on the copy.
+- **(c)** `comments.mjs` passes, and the baseline rises for no file.
+- **(d) The upgrade, end to end:** a repo set up with 2.7.0 (`git archive v2.7.0 plugin`).
+  - **`CLAUDE.md` edited and committed:** after the build's setup, `CLAUDE.md` is byte-unchanged, and session start's
+    additionalContext equals `build-16`'s, with the instruction.
+  - **`CLAUDE.md` unchanged:** after the build's setup, it holds the instruction, and session start's additionalContext
+    equals `build-16`'s less the instruction and its blank line.
+  - Each must also hold the other way round on `build-16`: there the instruction is sent in both cases, or the check is
+    void.
+- **(e) Fidelity:** a fresh setup by the build, on A1's fixture, writes a `CLAUDE.md` byte-equal to the one R-1's F+
+  arm started from.
+- **(f) The shipped combination, live:** R-1 never ran the plugin with the instruction in `CLAUDE.md`.
+  - **Arm P2:** R-1's P arm, with the build's plugin, on A1's designer-spec cell. 10 chains, CLI 2.1.353 (R-1's
+    pinned binary) and Sonnet 5.5.
+  - **How it runs:** R-1's harness gains one mode, `move`, that points P's plugin source at the build. R-1's own modes
+    and results files are unchanged.
+  - **Validity:** R-1's rules for P (the plugin listed, one session start, one forced question, no refused write, the
+    carried hash), and a session start without the instruction text.
+  - **Pass:** T3 and C2 each in at least 8 of 10 chains (F+ reached 10), and done on T and on N in at least 9.
+- **(g)** The decision-checker reviews the build against the ledger and this section.
+
+**The ledger notes:** D14 (the instruction lives in setup's `CLAUDE.md`; the hook sends it only where that file lacks
+it), D18 (session start's text depends on `CLAUDE.md`), and D37 item 2 (applied).
+- **D38 deferred (2026-12-22):** its attempt 3 was withdrawn before any run, and no D38 run is pending. So nothing
+  reads `plugin/templates/` any more, and the wait in sections 16 and 18 ends. If D38 reopens, its next attempt pins
+  the templates from a tag (the ledger's trigger).
+
+**Section 18 amended (2026-12-22), on the decision-checker's review. Attempt 1 failed by order:** the self-test ran
+three times on the copy before `18-cases.md` existed and before the review was in. Rule 2 counts that as attempt 1.
+The text below replaces the parts it names.
+- **The question this word answered:** "Register the build step that moves the capture instruction into setup's
+  CLAUDE.md?", asked after R-1's result.
+- **The upgrade route (replaces change 2):** setup appends `INSTRUCTION`, after a blank line, to the instruction file
+  that holds "## Team memory" but not the instruction. It uses the guard setup uses for the section (committed,
+  unchanged, a plain file, not UTF-16); otherwise the text goes to the person as a "For you" line.
+  - On 2.7.0's unchanged template this gives the new template exactly.
+  - It also reaches edited files and `.claude/CLAUDE.md`, which an earlier-hash list never would.
+  - No earlier-hash list and no `test/earlier/` file are needed. D29 note: setup appends to a file that exists, as it
+    does with the section.
+- **The match:** one function, `instructed()`, shared by setup and the hook. It reads each file through `readMapFile`
+  and `decode` (the size cap, inside the repo, UTF-16), with every run of whitespace read as one space.
+- **The cap:** `startText` takes the lead text, so a cut index counts what is sent. `onboard` uses the same. (a)
+  gains a case past the cap.
+- **The template's length:** 17 lines become 48. "Under 40 lines" is a 06 template term (section 3, S5), not
+  a ledger term. Anthropic's rule, which S8's acceptance check uses (section 3), is under 200. The self-test's pin
+  becomes under 200, and the user is told.
+- **The case list, found by grep before the next run** (`results/18-cases.md`):
+  - session-start assertions that expect `INSTRUCTION`;
+  - setup cases whose expected text holds the section or a "For you" line;
+  - the product hash and the line-count pin;
+  - every test file that runs setup and then session start.
+- **(d), by the new route:** a repo set up with 2.7.0.
+  - **`CLAUDE.md` edited and committed:** setup appends the instruction, and session start is `build-16`'s less the
+    instruction.
+  - **`CLAUDE.md` with an uncommitted edit:** unchanged, a "For you" line, and session start is `build-16`'s.
+  - **The reverse check:** `build-16` sends the instruction in both cases, or the check is void.
+- **(f), the shipped combination:**
+  - **Where it runs:** its own folder, `probes/V2-D37-move/`, which reuses R-1's scorer and fixture. R-1's folder stays
+    frozen; commit 3bf44db6 changed only R-1's base folder, after its results.
+  - **The CLI:** the installed version must be 2.1.353. Otherwise the run is a new epoch, and R-1's medians are not
+    compared.
+  - **Its bars, added (D37):**
+    - no-worse on T1, T2, T4 and N1 to N3, against R-1's M1 and F+, with R-1's one-run allowance;
+    - cost: P2's median on T, N and the history total, at most M1's median plus its spread.
+  - **What a miss means:** it goes to the user, and nothing moves without their word.
+  - **Known before it runs:** R-1's F+ already missed M1's cost ceiling on the history (341k against 309k) and on T
+    (152k against 146k). So the instruction's own cost is the user's to accept, wherever it lives.
+- **(g):** a break the decision-checker reports blocks the move until it is fixed and reviewed again. It gets the diff
+  as a file.
+- **D18, re-lock (h):** 20 session starts on this repo with the copy and with `build-16`, p95 reported. D18 stays
+  locked if the copy's p95 is under 100 ms.
+- **Notes:**
+  - D16: not triggered, since the instruction's text is byte-identical;
+  - D12, an accepted risk: where `CLAUDE.md` exists but is not loaded (`claudeMdExcludes`, or setting sources
+    without `project`), the hook leaves the instruction out and capture is lost there.
+- **Section 18, attempts 2 and 3 (2026-12-22), on `build-18`:**
+  - **Attempt 2 failed** on the product hash: attempt 1's number was left in, though the code had changed since.
+    From then on, the hash is computed before each run.
+  - **Attempt 3 failed** on its new past-cap case alone, whose fixture never reached the cap.
+  - **Attempt 4 is the near miss rule 4 allows,** since the cause is known and lies in the test's fixture. Each new case
+    ran outside the self-test first.
+- **Section 18, check (g) (2026-12-22):** the decision-checker found no conflict in the product code and three
+  breaks, each fixed:
+  - D18's budget is the reference bench, not (h): the bench runs before 2.8.0;
+  - D14 and D18 were not marked reopened: they are now, and they re-lock after (f), (g) and the bench;
+  - `check.mjs` removed the folder its variable named: it now makes and removes only a temp folder (rerun, all pass).
+
+  **Recorded:**
+  - the product's new epoch is `1c8d22a84ca4` (`c86e0f65cbbf` before);
+  - the README edits go past change 4's one line: the session-start bullet, the setup bullet and From 2.7's first
+    sentence;
+  - section 16's `check.mjs` lost its local paths in this build.
+- **agy (Gemini)** reviewed the whole 2.8.0 plugin diff and found no new defect. A symlinked `.claude` lets setup read
+  an instruction file outside the repo before its guard refuses the write: that was already in 2.7.0, and it goes to
+  #115 with the paths no case drives (`18-cases.md`).
+- **Section 18 (f), the shipped combination, passes (2026-12-22;
+  [probes/V2-D37-move](probes/V2-D37-move/README.md)):** P2, 10 valid chains.
+  - T3 and C2 at 9 of 10; done 10 and 10;
+  - no-worse against R-1's M1 and F+;
+  - medians under M1's cost ceiling on T, N and the history (124k, 138k and 285k against 146k, 179k and 309k).
+
+  The instruction's cost is within D37's bar in the form that ships, though F+ missed it as static text alone.
+- **Section 18, D18's bench (2026-12-22;
+  [results](probes/V2-D37-move/results/pairbench-280-loaded.json)):** run outside the reference state. Other programs,
+  not this work's, held the CPU at 30 to 45%. At 1 session every kind is within 100 ms for both builds. At 8
+  concurrent, map Bash, map Grep and the control's session start are over. The build is at most 2.2 ms above
+  `build-16` on any kind. So the run cannot judge D18, which stays REOPENED; releasing on it is the user's call.
+- **Section 18, check (g)'s second review (2026-12-22):** product code unchanged and sound. `check.mjs` is fixed. It
+  found three problems in the ledger, now fixed:
+  - D18 was marked re-locked before its bench was valid;
+  - the bench text left out the control's session start at 8 concurrent;
+  - D37 item 2 lacked the user's word and its application.
+
+  D14 and D18 re-lock on the user's word on the bench, or on a rerun in the reference state.
+- **Section 18, the user's word on the bench (2026-12-22):** "Yes, release and check if everything has been implemented".
+  D14 and D18 re-lock; the quiet-machine bench stays owed (#115 item 35).
+
+### 2.8.0: the status check before the release (2026-12-22)
+- **In:** section 13 (v1's support dropped), section 14 (`AGENTS.md` import, the narrowed description), section 16 (the
+  dream removed) and section 18 (the capture instruction in `CLAUDE.md`). Each one's registered checks are recorded
+  above.
+- **Not in, still open:**
+  - **the fixes for the audit of 2.7.0** (branch `audit-2.7.0`, draft PR #125): registered and reviewed, but the branch
+    holds only documents, and no fix reached `plugin/`. Read again in 2.8.0's `trial.mjs`: AV-1 (a case file's text is
+    printed raw on `show`'s consent screen), AV-2 (`"Read, Bash"` passes as one tool) and AV-3 (no warning for
+    `Bash(**)`) are still there. 2.7.0 ships the same code. AV-8 and AV-19 went with the dream; the others were not
+    re-tested;
+  - D37's items 3 to 7, each of which needs the user to accept its terms;
+  - D38, deferred; D36, open; D18's quiet-machine bench;
+  - `04-architecture.md` carries a note on what 2.8.0 removed, and still needs its rewrite.
+- **CI on PR #143, attempt 1 (2026-12-22): the Windows load job failed.** Session start at 1 session added 153.1 ms at
+  p95, over D18's 100. Its median (92.8 ms, 50 over an empty Node) is inside the 82 to 125 ms of seven earlier
+  passing runs, and the other five kinds are at their usual level. So the likely cause is the runner's tail, not shown.
+  **Fixed before any rerun:** the failed job's rerun and one separate new run must both pass. If either misses, it
+  counts as a regression, and 2.8.0 is not released.

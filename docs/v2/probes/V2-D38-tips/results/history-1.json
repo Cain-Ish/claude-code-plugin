@@ -1,0 +1,64 @@
+{
+  "cli": "2.1.353 (Claude Code)",
+  "model": "claude-sonnet-5-5",
+  "sessions": [
+    {
+      "h": 1,
+      "exit": 0,
+      "tokens": 127533,
+      "cost": 0.055567899999999996,
+      "bash": 6
+    },
+    {
+      "h": 2,
+      "exit": 0,
+      "tokens": 181336,
+      "cost": 0.0550608,
+      "bash": 5
+    },
+    {
+      "h": 3,
+      "exit": 0,
+      "tokens": 102481,
+      "cost": 0.0454389,
+      "bash": 4
+    },
+    {
+      "h": 4,
+      "exit": 0,
+      "tokens": 245331,
+      "cost": 0.0739134,
+      "bash": 6
+    },
+    {
+      "h": 5,
+      "exit": 0,
+      "tokens": 181992,
+      "cost": 0.057929299999999996,
+      "bash": 4
+    },
+    {
+      "h": 6,
+      "exit": 0,
+      "tokens": 153689,
+      "cost": 0.0544061,
+      "bash": 5
+    },
+    {
+      "h": 7,
+      "exit": 0,
+      "tokens": 236154,
+      "cost": 0.070728,
+      "bash": 8
+    },
+    {
+      "h": 8,
+      "exit": 0,
+      "tokens": 313464,
+      "cost": 0.0763464,
+      "bash": 9
+    }
+  ],
+  "memFiles": [],
+  "transcripts": 8
+}

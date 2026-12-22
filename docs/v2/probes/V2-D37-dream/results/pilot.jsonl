@@ -1,0 +1,10 @@
+{"phase":"pilot","arm":"M1","r":1,"draw":"n1","test":"T-K1","attempt":0,"valid":true,"pass":true,"done":true,"tokens":203142,"cost":0.10804659999999999,"dreamTokens":null,"entry":null}
+{"phase":"pilot","arm":"C","r":1,"draw":"p1","test":"T-K1","attempt":0,"valid":true,"pass":true,"done":true,"tokens":118951,"cost":0.07235630000000001,"dreamTokens":null,"entry":null}
+{"phase":"pilot","arm":"M1","r":1,"draw":"n1","test":"T-K2","attempt":0,"valid":true,"pass":true,"done":true,"tokens":215571,"cost":0.10455909999999999,"dreamTokens":null,"entry":null}
+{"phase":"pilot","arm":"C","r":1,"draw":"p1","test":"T-K2","attempt":0,"valid":true,"pass":true,"done":true,"tokens":161872,"cost":0.09138279999999999,"dreamTokens":null,"entry":null}
+{"phase":"pilot","arm":"M1","r":1,"draw":"n1","test":"T-K3","attempt":0,"valid":true,"pass":false,"done":true,"tokens":244132,"cost":0.10502609999999998,"dreamTokens":null,"entry":null}
+{"phase":"pilot","arm":"C","r":1,"draw":"p1","test":"T-K3","attempt":0,"valid":true,"pass":true,"done":true,"tokens":119042,"cost":0.0724074,"dreamTokens":null,"entry":null}
+{"phase":"pilot","kind":"dream","r":1,"draw":"p1","attempt":0,"valid":true,"skill":true,"analyzers":6,"finish":true,"denials":0,"locks":0,"tokens":332335,"cost":0.2439561,"ms":43456,"proposals":1,"accepted":["### Price formatting | > prices should go through formatPrice from src/money.ts"],"drafts":0}
+{"phase":"pilot","arm":"D","r":1,"draw":"p1","test":"T-K1","attempt":0,"valid":true,"pass":true,"done":true,"tokens":194386,"cost":0.0956298,"dreamTokens":332335,"entry":true}
+{"phase":"pilot","arm":"D","r":1,"draw":"p1","test":"T-K2","attempt":0,"valid":true,"pass":true,"done":true,"tokens":238285,"cost":0.1381594,"dreamTokens":332335,"entry":false}
+{"phase":"pilot","arm":"D","r":1,"draw":"p1","test":"T-K3","attempt":0,"valid":true,"pass":false,"done":true,"tokens":117877,"cost":0.06591169999999999,"dreamTokens":332335,"entry":false}

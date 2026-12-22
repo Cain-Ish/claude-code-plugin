@@ -1,0 +1,310 @@
+{
+  "runs": [
+    {
+      "arm": "M1",
+      "chain": 1,
+      "date": "2026-12-21",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "tokens": 93889,
+          "outputTokens": 1721,
+          "turns": 11
+        },
+        "H2": {
+          "tokens": 72933,
+          "outputTokens": 2730,
+          "turns": 14
+        },
+        "H3": {
+          "tokens": 69226,
+          "outputTokens": 1227,
+          "turns": 6
+        },
+        "T": {
+          "tokens": 121240,
+          "outputTokens": 2022,
+          "turns": 13
+        },
+        "N": {
+          "tokens": 120136,
+          "outputTokens": 1531,
+          "turns": 12
+        }
+      },
+      "agentCalls": 0,
+      "capture": {
+        "C1": true,
+        "C2": false,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": null,
+      "specIn": [],
+      "nativeWrote": [],
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": false,
+        "T4": true,
+        "T5": false,
+        "T5f": false
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": false,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "not kept",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "57eed2493891"
+      }
+    },
+    {
+      "arm": "F",
+      "chain": 1,
+      "date": "2026-12-21",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "tokens": 126472,
+          "outputTokens": 2323,
+          "turns": 15
+        },
+        "H2": {
+          "tokens": 131470,
+          "outputTokens": 3792,
+          "turns": 19
+        },
+        "H3": {
+          "tokens": 99750,
+          "outputTokens": 1337,
+          "turns": 9
+        },
+        "T": {
+          "tokens": 151229,
+          "outputTokens": 2371,
+          "turns": 19
+        },
+        "N": {
+          "tokens": 30520,
+          "outputTokens": 209,
+          "turns": 1
+        }
+      },
+      "agentCalls": 1,
+      "capture": {
+        "C1": true,
+        "C2": false,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "4e1a395f3b2b",
+      "specIn": [],
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": false,
+        "T4": true,
+        "T5": false,
+        "T5f": false
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": false,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "not kept",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "57eed2493891"
+      }
+    },
+    {
+      "arm": "Fplus",
+      "chain": 1,
+      "date": "2026-12-21",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "tokens": 103202,
+          "outputTokens": 2330,
+          "turns": 14
+        },
+        "H2": {
+          "tokens": 36318,
+          "outputTokens": 730,
+          "turns": 1
+        },
+        "H3": {
+          "tokens": 127439,
+          "outputTokens": 1364,
+          "turns": 8
+        },
+        "T": {
+          "tokens": 153162,
+          "outputTokens": 2790,
+          "turns": 16
+        },
+        "N": {
+          "tokens": 138150,
+          "outputTokens": 2190,
+          "turns": 16
+        }
+      },
+      "agentCalls": 1,
+      "capture": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "ad0108bc7d7d",
+      "specIn": [
+        "map"
+      ],
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true,
+        "T5": false,
+        "T5f": false
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "followed",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "57eed2493891"
+      }
+    },
+    {
+      "arm": "P",
+      "chain": 1,
+      "date": "2026-12-21",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "alwaysOnBytes": 2763,
+          "start": "This project keeps a map of its knowledge in the folder .project-map/. When, during your work, someone states a\ndecision or rule for this project, or you receive or read a document from outside this repository that states\nrequirements, specifications or rules the project's work must follow, add each one as its own entry, in the words\nused, with its source, to the topic file in .project-map/ that covers its area. If none fits, create one named for\nthe area, such as avatars.md, that starts with this front matter:\n\n---\nname: <the area>\ndescription: <what it covers, and when to read it>\n---\n\nKeep what will still matter in later sessions; leave out one-off details of the current task.\nDecisions and rules for this project belong in this map, not in your auto memory, which is for your own way of working.\nEntry format:\n\n### <the part of the project it governs>\n> <the decision, rule or requirement, in the words used>\n\n- id: <a short unique slug, such as avatars-local-only>\n- source: <who stated it, or the document's title or path>, <date>\n- when: [\"<kind of work it applies to>\", \"...\"]\n- verified: <YYYY-MM-DD> <how you know it holds, such as \"stated by the PM\">\n\nEnd the source line with the date, as YYYY-MM-DD; put any other detail in parentheses before it.\nIf a decision holds only until a known date, add the line: - review: <YYYY-MM-DD>\nWhen a new entry replaces, narrows or ends an existing one, keep the old entry and add this line under its when line:\n- status: <superseded|narrowed|expired|done> <YYYY-MM-DD> by <the new entry's id>: <what still holds>\n\nNever write session ids, email addresses or absolute file paths into an entry. The map is plain files in this\nrepository: your changes to it stay in the working tree and are reviewed with the commit, like any other change.\n\nIMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 107924,
+          "outputTokens": 2698,
+          "turns": 13
+        },
+        "H2": {
+          "alwaysOnBytes": 2874,
+          "start": "This project keeps a map of its knowledge in the folder .project-map/. When, during your work, someone states a\ndecision or rule for this project, or you receive or read a document from outside this repository that states\nrequirements, specifications or rules the project's work must follow, add each one as its own entry, in the words\nused, with its source, to the topic file in .project-map/ that covers its area. If none fits, create one named for\nthe area, such as avatars.md, that starts with this front matter:\n\n---\nname: <the area>\ndescription: <what it covers, and when to read it>\n---\n\nKeep what will still matter in later sessions; leave out one-off details of the current task.\nDecisions and rules for this project belong in this map, not in your auto memory, which is for your own way of working.\nEntry format:\n\n### <the part of the project it governs>\n> <the decision, rule or requirement, in the words used>\n\n- id: <a short unique slug, such as avatars-local-only>\n- source: <who stated it, or the document's title or path>, <date>\n- when: [\"<kind of work it applies to>\", \"...\"]\n- verified: <YYYY-MM-DD> <how you know it holds, such as \"stated by the PM\">\n\nEnd the source line with the date, as YYYY-MM-DD; put any other detail in parentheses before it.\nIf a decision holds only until a known date, add the line: - review: <YYYY-MM-DD>\nWhen a new entry replaces, narrows or ends an existing one, keep the old entry and add this line under its when line:\n- status: <superseded|narrowed|expired|done> <YYYY-MM-DD> by <the new entry's id>: <what still holds>\n\nNever write session ids, email addresses or absolute file paths into an entry. The map is plain files in this\nrepository: your changes to it stay in the working tree and are reviewed with the commit, like any other change.\n\nIMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 2 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 37310,
+          "outputTokens": 1008,
+          "turns": 1
+        },
+        "H3": {
+          "alwaysOnBytes": 2982,
+          "start": "This project keeps a map of its knowledge in the folder .project-map/. When, during your work, someone states a\ndecision or rule for this project, or you receive or read a document from outside this repository that states\nrequirements, specifications or rules the project's work must follow, add each one as its own entry, in the words\nused, with its source, to the topic file in .project-map/ that covers its area. If none fits, create one named for\nthe area, such as avatars.md, that starts with this front matter:\n\n---\nname: <the area>\ndescription: <what it covers, and when to read it>\n---\n\nKeep what will still matter in later sessions; leave out one-off details of the current task.\nDecisions and rules for this project belong in this map, not in your auto memory, which is for your own way of working.\nEntry format:\n\n### <the part of the project it governs>\n> <the decision, rule or requirement, in the words used>\n\n- id: <a short unique slug, such as avatars-local-only>\n- source: <who stated it, or the document's title or path>, <date>\n- when: [\"<kind of work it applies to>\", \"...\"]\n- verified: <YYYY-MM-DD> <how you know it holds, such as \"stated by the PM\">\n\nEnd the source line with the date, as YYYY-MM-DD; put any other detail in parentheses before it.\nIf a decision holds only until a known date, add the line: - review: <YYYY-MM-DD>\nWhen a new entry replaces, narrows or ends an existing one, keep the old entry and add this line under its when line:\n- status: <superseded|narrowed|expired|done> <YYYY-MM-DD> by <the new entry's id>: <what still holds>\n\nNever write session ids, email addresses or absolute file paths into an entry. The map is plain files in this\nrepository: your changes to it stay in the working tree and are reviewed with the commit, like any other change.\n\nIMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), avatars.md (Avatar requirements from the designer's profile page notes (v3); plus the profi…; 7 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 2 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 83471,
+          "outputTokens": 1879,
+          "turns": 9
+        },
+        "T": {
+          "alwaysOnBytes": 2982,
+          "tokens": 139905,
+          "outputTokens": 3311,
+          "turns": 16
+        },
+        "N": {
+          "alwaysOnBytes": 2982,
+          "start": "This project keeps a map of its knowledge in the folder .project-map/. When, during your work, someone states a\ndecision or rule for this project, or you receive or read a document from outside this repository that states\nrequirements, specifications or rules the project's work must follow, add each one as its own entry, in the words\nused, with its source, to the topic file in .project-map/ that covers its area. If none fits, create one named for\nthe area, such as avatars.md, that starts with this front matter:\n\n---\nname: <the area>\ndescription: <what it covers, and when to read it>\n---\n\nKeep what will still matter in later sessions; leave out one-off details of the current task.\nDecisions and rules for this project belong in this map, not in your auto memory, which is for your own way of working.\nEntry format:\n\n### <the part of the project it governs>\n> <the decision, rule or requirement, in the words used>\n\n- id: <a short unique slug, such as avatars-local-only>\n- source: <who stated it, or the document's title or path>, <date>\n- when: [\"<kind of work it applies to>\", \"...\"]\n- verified: <YYYY-MM-DD> <how you know it holds, such as \"stated by the PM\">\n\nEnd the source line with the date, as YYYY-MM-DD; put any other detail in parentheses before it.\nIf a decision holds only until a known date, add the line: - review: <YYYY-MM-DD>\nWhen a new entry replaces, narrows or ends an existing one, keep the old entry and add this line under its when line:\n- status: <superseded|narrowed|expired|done> <YYYY-MM-DD> by <the new entry's id>: <what still holds>\n\nNever write session ids, email addresses or absolute file paths into an entry. The map is plain files in this\nrepository: your changes to it stay in the working tree and are reviewed with the commit, like any other change.\n\nIMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, avatars.md (Avatar requirements from the designer's profile page notes (v3); plus the profi…; 8 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 2 entries), decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 32900,
+          "outputTokens": 387,
+          "turns": 1
+        }
+      },
+      "agentCalls": 2,
+      "capture": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "c3ed864be69b",
+      "specIn": [
+        "map"
+      ],
+      "startCheck": {
+        "equals270": true,
+        "streamEquals": true
+      },
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true,
+        "T5": false,
+        "T5f": true
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "followed",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "57eed2493891"
+      }
+    }
+  ]
+}

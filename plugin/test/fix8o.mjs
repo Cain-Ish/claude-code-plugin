@@ -11,7 +11,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const PLUGIN = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const imp = (f) => import(pathToFileURL(path.join(PLUGIN, 'scripts', f)).href);
-const D = await imp('dream.mjs');
 const T = await imp('trial.mjs');
 const { FILES } = await imp('setup.mjs');
 const NODE = process.execPath;
@@ -79,37 +78,6 @@ await tryCheck('1 Grep by its path or glob', () => {
   // its pattern alone names nothing, and a Grep elsewhere gets nothing
   const not = [{ pattern: '.project-map', path: 'src' }, { path: 'src' }, {}].map(grep);
   check('1 Grep by its path or glob', pin && named.every(labelled) && not.every((o) => o === ''), JSON.stringify({ h, named: named.map((o) => o.slice(0, 80)), not }));
-});
-
-// 2. an agent or change draft whose front matter sets memory: user (its notes are written outside the repo) is refused
-// as a power, with its reason in the report; memory: project and local stay allowed, and so does no memory key
-await tryCheck('2 user memory refused', async () => {
-  const ag = (name, more = '') => `---\nname: ${name}\ndescription: ${name}.\ntools: Read\n${more}---\n${name}.\n`;
-  const { r } = repoWith({ [MAPF]: '### dates\n> Dates show as DD.MM.YYYY.\n\n- id: dates\n- source: the lead developer, 2026-11-01\n- when: ["ui"]\n', '.project-map/dreams.md': '# Dream log\n\n',
-    '.claude/agents/helper.md': ag('helper'), '.claude/agents/scout.md': ag('scout') });
-  const cfg = path.join(tmp, `cfg${n}`);
-  const data = path.join(tmp, `data${n}`);
-  const tdir = path.join(cfg, 'projects', fs.realpathSync.native(r).replace(/[^A-Za-z0-9]/g, '-'));
-  fs.mkdirSync(tdir, { recursive: true });
-  const J = (o) => JSON.stringify({ cwd: r, timestamp: '2026-11-20T10:00:00Z', ...o });
-  const U = (t) => J({ type: 'user', promptSource: 'sdk', isMeta: false, message: { role: 'user', content: t } });
-  const call = (id, a) => [J({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', id, name: 'Agent', input: { subagent_type: a, prompt: 'x' } }] } }), J({ type: 'user', message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: id, content: 'ok' }] } })];
-  for (const k of [1, 2]) fs.writeFileSync(path.join(tdir, `s${k}.jsonl`), `${[U(`Start, marker S${k}.`), ...call(`h${k}`, 'helper'), ...call(`s${k}`, 'scout'), U(`Tighten them, marker T${k}.`)].join('\n')}\n`);
-  process.env.CLAUDE_CONFIG_DIR = cfg;
-  await D.prepare(r, data);
-  const run8 = path.join(r, '.project-map', '.dream-run');
-  const ref = (m) => { for (const f of fs.readdirSync(path.join(run8, 'digests'))) { const i = fs.readFileSync(path.join(run8, 'digests', f), 'utf8').split('\n').findIndex((l) => l.startsWith('U: ') && l.includes(m)); if (i >= 0) return `${f}:${i + 1}`; } throw new Error(`no digest holds ${m}`); };
-  const e = `<!-- evidence: ${ref('T1')}, ${ref('T2')} -->\n`;
-  const stage = (p, t) => { fs.mkdirSync(path.dirname(path.join(run8, 'proposals', p)), { recursive: true }); fs.writeFileSync(path.join(run8, 'proposals', p), `${t}${e}`); };
-  const refused = ['memory: user\n', 'memory: "user"\n', 'memory: project\nmemory: user\n', 'memory:\n  user\n'];
-  refused.forEach((m, i) => stage(`agents/u${i}.md`, ag(`u${i}`, m)));
-  ['memory: project\n', "memory: 'local'\n", ''].forEach((m, i) => stage(`agents/k${i}.md`, ag(`k${i}`, m)));
-  stage('change/agents/helper.md', ag('helper', 'memory: user\n'));
-  stage('change/agents/scout.md', ag('scout', 'memory: project\n'));
-  const fin = D.finish(r, data);
-  const has = (p) => fs.existsSync(path.join(r, '.claude', 'agents', `${p}.md.draft`));
-  check('2 user memory refused', !refused.some((_, i) => has(`u${i}`)) && ['k0', 'k1', 'k2'].every(has) && !has('helper') && has('scout')
-    && /(^|\D)4 agent with memory: user, or a memory other than project or local/.test(fin) && /(^|\D)1 change with memory: user, or a memory other than project or local/.test(fin), fin);
 });
 
 // 3. map-review: each proposal and draft waits for the person's answer before any edit; before the commit, a change in

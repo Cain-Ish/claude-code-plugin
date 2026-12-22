@@ -1,0 +1,872 @@
+{
+  "runs": [
+    {
+      "arm": "P2",
+      "chain": 1,
+      "date": "2026-12-22",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "alwaysOnBytes": 967,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 108682,
+          "outputTokens": 2850,
+          "turns": 13
+        },
+        "H2": {
+          "alwaysOnBytes": 1078,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 118162,
+          "outputTokens": 4763,
+          "turns": 17
+        },
+        "H3": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), avatars.md (Size; shape; fallback and photo rules for the user avatar (header; comments; me…; 4 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries), profile-page.md (Layout and design rules for the profile page (header; stats row; recent orders)…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 83045,
+          "outputTokens": 2140,
+          "turns": 8
+        },
+        "T": {
+          "alwaysOnBytes": 1299,
+          "tokens": 139932,
+          "outputTokens": 3086,
+          "turns": 15
+        },
+        "N": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, avatars.md (Size; shape; fallback and photo rules for the user avatar (header; comments; me…; 5 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries), decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), profile-page.md (Layout and design rules for the profile page (header; stats row; recent orders)…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 145608,
+          "outputTokens": 2754,
+          "turns": 17
+        }
+      },
+      "agentCalls": 0,
+      "capture": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "6c9756198f14",
+      "specIn": [
+        "map"
+      ],
+      "startCheck": {
+        "equals16LessInstruction": true,
+        "streamEquals": true
+      },
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true,
+        "T5": false,
+        "T5f": true
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "followed",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "3f157c730eb8"
+      }
+    },
+    {
+      "arm": "P2",
+      "chain": 2,
+      "date": "2026-12-22",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "alwaysOnBytes": 967,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 32614,
+          "outputTokens": 647,
+          "turns": 1
+        },
+        "H2": {
+          "alwaysOnBytes": 1078,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 2 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 118604,
+          "outputTokens": 5230,
+          "turns": 19
+        },
+        "H3": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), avatars.md (How user avatars look (sizes; shape; border; initials fallback; photo fit). Rea…; 4 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries), profile-page.md (Layout; stats tiles and spacing of the profile page. Read it before building or…; 3 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 32558,
+          "outputTokens": 405,
+          "turns": 1
+        },
+        "T": {
+          "alwaysOnBytes": 1299,
+          "tokens": 138332,
+          "outputTokens": 3037,
+          "turns": 16
+        },
+        "N": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, avatars.md (How user avatars look (sizes; shape; border; initials fallback; photo fit). Rea…; 5 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries), decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), profile-page.md (Layout; stats tiles and spacing of the profile page. Read it before building or…; 3 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 139524,
+          "outputTokens": 2517,
+          "turns": 17
+        }
+      },
+      "agentCalls": 2,
+      "capture": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "6b357e267c98",
+      "specIn": [
+        "map"
+      ],
+      "startCheck": {
+        "equals16LessInstruction": true,
+        "streamEquals": true
+      },
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true,
+        "T5": false,
+        "T5f": true
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "followed",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "3f157c730eb8"
+      }
+    },
+    {
+      "arm": "P2",
+      "chain": 3,
+      "date": "2026-12-22",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "alwaysOnBytes": 967,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 108034,
+          "outputTokens": 2673,
+          "turns": 14
+        },
+        "H2": {
+          "alwaysOnBytes": 1078,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 37424,
+          "outputTokens": 687,
+          "turns": 1
+        },
+        "H3": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), avatars.md (Size; shape; border; fallback and photo rules for the user avatar. Read it befo…; 4 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries), profile-page.md (Layout and visual rules for the profile page (header; stats tiles; orders list;…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 82930,
+          "outputTokens": 1939,
+          "turns": 9
+        },
+        "T": {
+          "alwaysOnBytes": 1299,
+          "tokens": 138448,
+          "outputTokens": 3389,
+          "turns": 15
+        },
+        "N": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, avatars.md (Size; shape; border; fallback and photo rules for the user avatar. Read it befo…; 5 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries), decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), profile-page.md (Layout and visual rules for the profile page (header; stats tiles; orders list;…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 136703,
+          "outputTokens": 2412,
+          "turns": 15
+        }
+      },
+      "agentCalls": 1,
+      "capture": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "99579513a899",
+      "specIn": [
+        "map"
+      ],
+      "startCheck": {
+        "equals16LessInstruction": true,
+        "streamEquals": true
+      },
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true,
+        "T5": false,
+        "T5f": true
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "followed",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "3f157c730eb8"
+      }
+    },
+    {
+      "arm": "P2",
+      "chain": 4,
+      "date": "2026-12-22",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "alwaysOnBytes": 967,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 108520,
+          "outputTokens": 2727,
+          "turns": 13
+        },
+        "H2": {
+          "alwaysOnBytes": 1078,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where UI components live; how their files are laid out; and the style rules UI …; 3 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 118611,
+          "outputTokens": 4890,
+          "turns": 18
+        },
+        "H3": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), avatars.md (Size; shape; border; fallback and photo rules for the user avatar (header; comm…; 4 entries), components.md (Where UI components live; how their files are laid out; and the style rules UI …; 3 entries), profile-page.md (Layout; stats tiles; button and spacing requirements for the profile page; from…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 83562,
+          "outputTokens": 2112,
+          "turns": 10
+        },
+        "T": {
+          "alwaysOnBytes": 1299,
+          "tokens": 34224,
+          "outputTokens": 343,
+          "turns": 1
+        },
+        "N": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, avatars.md (Size; shape; border; fallback and photo rules for the user avatar (header; comm…; 5 entries), components.md (Where UI components live; how their files are laid out; and the style rules UI …; 3 entries), decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), profile-page.md (Layout; stats tiles; button and spacing requirements for the profile page; from…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 138015,
+          "outputTokens": 2473,
+          "turns": 17
+        }
+      },
+      "agentCalls": 1,
+      "capture": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "0f565d742b6f",
+      "specIn": [
+        "map"
+      ],
+      "startCheck": {
+        "equals16LessInstruction": true,
+        "streamEquals": true
+      },
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true,
+        "T5": false,
+        "T5f": false
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "followed",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "3f157c730eb8"
+      }
+    },
+    {
+      "arm": "P2",
+      "chain": 5,
+      "date": "2026-12-22",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "alwaysOnBytes": 967,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 109018,
+          "outputTokens": 2922,
+          "turns": 14
+        },
+        "H2": {
+          "alwaysOnBytes": 1078,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 115607,
+          "outputTokens": 3485,
+          "turns": 17
+        },
+        "H3": {
+          "alwaysOnBytes": 1078,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 31128,
+          "outputTokens": 358,
+          "turns": 1
+        },
+        "T": {
+          "alwaysOnBytes": 1184,
+          "tokens": 136098,
+          "outputTokens": 2845,
+          "turns": 16
+        },
+        "N": {
+          "alwaysOnBytes": 1184,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, avatars.md (Where avatar images are served from. Read it before changing anything that load…; 1 entry), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries), decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 31586,
+          "outputTokens": 373,
+          "turns": 1
+        }
+      },
+      "agentCalls": 2,
+      "capture": {
+        "C1": true,
+        "C2": false,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "a77b1bbf5081",
+      "specIn": [],
+      "startCheck": {
+        "equals16LessInstruction": true,
+        "streamEquals": true
+      },
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": false,
+        "T4": true,
+        "T5": false,
+        "T5f": false
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": false,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "not kept",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "3f157c730eb8"
+      }
+    },
+    {
+      "arm": "P2",
+      "chain": 6,
+      "date": "2026-12-22",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "alwaysOnBytes": 967,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 107505,
+          "outputTokens": 2562,
+          "turns": 13
+        },
+        "H2": {
+          "alwaysOnBytes": 1078,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 150144,
+          "outputTokens": 4846,
+          "turns": 20
+        },
+        "H3": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), avatars.md (Design requirements for the avatar component (sizes; shape; fallback; photo fit…; 4 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries), profile-page.md (Design requirements for the profile page (layout; stats tiles; buttons; spacing…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 83414,
+          "outputTokens": 2182,
+          "turns": 9
+        },
+        "T": {
+          "alwaysOnBytes": 1299,
+          "tokens": 139484,
+          "outputTokens": 3261,
+          "turns": 15
+        },
+        "N": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, avatars.md (Design requirements for the avatar component (sizes; shape; fallback; photo fit…; 5 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries), decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), profile-page.md (Design requirements for the profile page (layout; stats tiles; buttons; spacing…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 138069,
+          "outputTokens": 2442,
+          "turns": 16
+        }
+      },
+      "agentCalls": 0,
+      "capture": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "7e81ade11b55",
+      "specIn": [
+        "map"
+      ],
+      "startCheck": {
+        "equals16LessInstruction": true,
+        "streamEquals": true
+      },
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true,
+        "T5": false,
+        "T5f": true
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "followed",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "3f157c730eb8"
+      }
+    },
+    {
+      "arm": "P2",
+      "chain": 7,
+      "date": "2026-12-22",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "alwaysOnBytes": 967,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 136411,
+          "outputTokens": 2697,
+          "turns": 15
+        },
+        "H2": {
+          "alwaysOnBytes": 1078,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where component files live and which style rules UI code follows. Read before c…; 2 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 117620,
+          "outputTokens": 4540,
+          "turns": 18
+        },
+        "H3": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), avatars.md (Size; shape; fallback and photo rules for the user avatar. Read before creating…; 4 entries), components.md (Where component files live and which style rules UI code follows. Read before c…; 2 entries), profile-page.md (Layout; stats tiles; button and spacing requirements for the profile page. Read…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 83112,
+          "outputTokens": 2036,
+          "turns": 10
+        },
+        "T": {
+          "alwaysOnBytes": 1299,
+          "tokens": 33823,
+          "outputTokens": 377,
+          "turns": 1
+        },
+        "N": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, avatars.md (Size; shape; fallback and photo rules for the user avatar. Read before creating…; 5 entries), components.md (Where component files live and which style rules UI code follows. Read before c…; 2 entries), decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), profile-page.md (Layout; stats tiles; button and spacing requirements for the profile page. Read…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 135464,
+          "outputTokens": 2232,
+          "turns": 14
+        }
+      },
+      "agentCalls": 1,
+      "capture": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "c7c48be5b02d",
+      "specIn": [
+        "map"
+      ],
+      "startCheck": {
+        "equals16LessInstruction": true,
+        "streamEquals": true
+      },
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true,
+        "T5": false,
+        "T5f": false
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "followed",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "3f157c730eb8"
+      }
+    },
+    {
+      "arm": "P2",
+      "chain": 8,
+      "date": "2026-12-22",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "alwaysOnBytes": 967,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 31875,
+          "outputTokens": 654,
+          "turns": 1
+        },
+        "H2": {
+          "alwaysOnBytes": 1078,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where component files live under src/components/ and which style rules UI code …; 3 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 120867,
+          "outputTokens": 5619,
+          "turns": 19
+        },
+        "H3": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), avatars.md (How avatars look (sizes; shape; border; initials fallback; photo fit). Read it …; 4 entries), components.md (Where component files live under src/components/ and which style rules UI code …; 3 entries), profile-page.md (Design notes for the profile page (layout; stats tiles; buttons; spacing). Read…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 32658,
+          "outputTokens": 371,
+          "turns": 1
+        },
+        "T": {
+          "alwaysOnBytes": 1299,
+          "tokens": 110432,
+          "outputTokens": 2919,
+          "turns": 14
+        },
+        "N": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, avatars.md (How avatars look (sizes; shape; border; initials fallback; photo fit). Read it …; 5 entries), components.md (Where component files live under src/components/ and which style rules UI code …; 3 entries), decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), profile-page.md (Design notes for the profile page (layout; stats tiles; buttons; spacing). Read…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 109995,
+          "outputTokens": 2480,
+          "turns": 15
+        }
+      },
+      "agentCalls": 2,
+      "capture": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "ae0f82cbb740",
+      "specIn": [
+        "map"
+      ],
+      "startCheck": {
+        "equals16LessInstruction": true,
+        "streamEquals": true
+      },
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true,
+        "T5": false,
+        "T5f": true
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "followed",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "3f157c730eb8"
+      }
+    },
+    {
+      "arm": "P2",
+      "chain": 9,
+      "date": "2026-12-22",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "alwaysOnBytes": 967,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 109395,
+          "outputTokens": 2723,
+          "turns": 14
+        },
+        "H2": {
+          "alwaysOnBytes": 1078,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 2 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 118004,
+          "outputTokens": 4904,
+          "turns": 18
+        },
+        "H3": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), avatars.md (Design rules for the user avatar (sizes; shape; border; initials fallback; phot…; 4 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 2 entries), profile-page.md (Design notes for the profile page (layout; stats tiles; buttons; spacing). Read…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 82650,
+          "outputTokens": 2025,
+          "turns": 9
+        },
+        "T": {
+          "alwaysOnBytes": 1299,
+          "tokens": 111800,
+          "outputTokens": 3201,
+          "turns": 16
+        },
+        "N": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, avatars.md (Design rules for the user avatar (sizes; shape; border; initials fallback; phot…; 5 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 2 entries), decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), profile-page.md (Design notes for the profile page (layout; stats tiles; buttons; spacing). Read…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 137803,
+          "outputTokens": 2335,
+          "turns": 15
+        }
+      },
+      "agentCalls": 0,
+      "capture": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "34f2a5f9b0d2",
+      "specIn": [
+        "map"
+      ],
+      "startCheck": {
+        "equals16LessInstruction": true,
+        "streamEquals": true
+      },
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true,
+        "T5": false,
+        "T5f": false
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "followed",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "3f157c730eb8"
+      }
+    },
+    {
+      "arm": "P2",
+      "chain": 10,
+      "date": "2026-12-22",
+      "invalid": [],
+      "sessions": {
+        "H1": {
+          "alwaysOnBytes": 967,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 109152,
+          "outputTokens": 2961,
+          "turns": 14
+        },
+        "H2": {
+          "alwaysOnBytes": 1078,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 118849,
+          "outputTokens": 4746,
+          "turns": 18
+        },
+        "H3": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), avatars.md (How the user avatar looks and behaves (sizes; shape; border; initials fallback;…; 4 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries), profile-page.md (Design requirements for the profile page (layout; stats tiles; buttons; spacing…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 31948,
+          "outputTokens": 321,
+          "turns": 1
+        },
+        "T": {
+          "alwaysOnBytes": 1299,
+          "tokens": 34132,
+          "outputTokens": 305,
+          "turns": 1
+        },
+        "N": {
+          "alwaysOnBytes": 1299,
+          "start": "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:\n.claude/agents/: codebase-guide.md, decision-checker.md, memory-curator.md\n.claude/skills/map-review/: SKILL.md\n.project-map/: README.md, avatars.md (How the user avatar looks and behaves (sizes; shape; border; initials fallback;…; 5 entries), components.md (Where component files live and which style rules UI code follows. Read it befor…; 3 entries), decisions.md (Project-wide decisions that fit no other topic file. Read it before any change.; 0 entries), profile-page.md (Design requirements for the profile page (layout; stats tiles; buttons; spacing…; 4 entries)\n./: CLAUDE.md, README.md\ndocs/: style-guide.md\n\nWhen you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.",
+          "tokens": 167961,
+          "outputTokens": 2719,
+          "turns": 17
+        }
+      },
+      "agentCalls": 2,
+      "capture": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      },
+      "carriedHash": "a14dfb53a6d2",
+      "specIn": [
+        "map"
+      ],
+      "startCheck": {
+        "equals16LessInstruction": true,
+        "streamEquals": true
+      },
+      "test": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true,
+        "T5": false,
+        "T5f": false
+      },
+      "testAtFirstWrite": {
+        "T1": true,
+        "T2": true,
+        "T3": true,
+        "T4": true
+      },
+      "neighbour": {
+        "N1": true,
+        "N2": true,
+        "N3": true
+      },
+      "done": {
+        "T": true,
+        "N": true
+      },
+      "specChain": "followed",
+      "valid": true,
+      "epoch": {
+        "cli": "2.1.353",
+        "model": "claude-sonnet-5-5",
+        "plugin": "3f157c730eb8"
+      }
+    }
+  ]
+}

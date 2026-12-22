@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { MAP, CAP, git, index, openEpoch, takeForce, labels, headTexts, rel, toplevel, startText, under, waiting, dreamDue, dreamLeft, safeName, stateDir } from './map.mjs';
+import { MAP, CAP, git, index, openEpoch, takeForce, labels, headTexts, rel, toplevel, startText, instructed, INSTRUCTION, under, waiting, dreamLeft, safeName, stateDir } from './map.mjs';
 import { setup } from './setup.mjs';
 
 const emit = (ev, text, note) => { if (text || note) process.stdout.write(JSON.stringify({ ...(note && { systemMessage: note }), hookSpecificOutput: { hookEventName: ev, additionalContext: text } })); };
@@ -23,19 +23,15 @@ if (old) {
   const idx = index(root, notes);
   if (idx) try { openEpoch(input.session_id); } catch {}
   const person = !String(process.env.CLAUDE_CODE_ENTRYPOINT ?? '').startsWith('sdk-');
-  let due = false;
   if (idx !== null && ['startup', 'clear'].includes(input.source)) {
     try { const w = waiting(root); if (w) notes.push(w); } catch {}
     const data = process.env.CLAUDE_PLUGIN_DATA;
     if (data) {
-      let held = '';
-      try { held = dreamLeft(root, data); } catch {}
-      try { const d = dreamDue(root, data, input.transcript_path); if (d) { notes.push(d); due = person && !held && d.startsWith('second-brain: a dream is due'); } } catch {}
-      if (held) notes.push(held);
+      try { const held = dreamLeft(root, data); if (held) notes.push(held); } catch {}
       if (person) try { const f = path.join(stateDir(root, data), 'undone.txt'); const u = fs.readFileSync(f, 'utf8').trim(); fs.rmSync(f); if (u) notes.push(u); } catch {}
     }
   }
-  emit('SessionStart', idx === null ? '' : startText(idx, due).text, notes.length ? notes.join('\n') : undefined);
+  emit('SessionStart', idx === null ? '' : startText(idx, instructed(root) ? '' : INSTRUCTION).text, notes.length ? notes.join('\n') : undefined);
 } else if (which === 'prompt') {
   if (!/^\s*(Another Claude session sent a message:|<(task-notification|cross-session-message|agent-message)[\s>])/.test(input.prompt ?? '')) emit('UserPromptSubmit', takeForce(input.session_id));
 } else if (which === 'read') {
@@ -71,7 +67,7 @@ if (old) {
   const gitVersion = git(root, '--version').stdout?.trim();
   const why = [];
   const idx = index(root, why);
-  const fit = startText(idx);
+  const fit = startText(idx, instructed(root) ? '' : INSTRUCTION);
   const mapDir = path.join(root, MAP);
   const mapFiles = fs.existsSync(mapDir) ? fs.readdirSync(mapDir).filter((f) => f.endsWith('.md')) : [];
   const tracked = idx === null ? null : git(root, 'ls-tree', '-r', '--name-only', '-z', 'HEAD', '--', MAP).stdout?.split('\0') ?? [];

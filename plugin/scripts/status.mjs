@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { MAP, entries, sourcePath, stateDir, loadState, knownDirs, dreamDue, waiting, localDate, toplevel, dreamDate, git, quoteOf, proposedOn, reviewOn, statusOf, replacedBy, refinder, unseenIn, mapMd, mapIdsOf, readMapFile, decode, gitWhy, ended as isEnded } from './map.mjs';
+import { MAP, entries, sourcePath, waiting, localDate, toplevel, git, quoteOf, proposedOn, reviewOn, statusOf, replacedBy, refinder, mapMd, mapIdsOf, readMapFile, decode, gitWhy, ended as isEnded } from './map.mjs';
 import { FILES, sum } from './setup.mjs';
 
 const count = (s) => (s ?? '').split('\n').filter(Boolean).length;
@@ -52,10 +52,6 @@ export function status(root, data) {
       else current++;
     });
   }
-  const dir = stateDir(root, data);
-  const state = loadState(dir);
-  const since = unseenIn(knownDirs(dir), state.seen).length;
-  const due = dreamDue(root, data, null).replace(/^second-brain: a dream/, 'A dream');
   const wait = waiting(root).replace(/^second-brain: waiting/, 'Waiting');
   const last = lastCommit(MAP);
   const dirty = count(git(root, '--no-optional-locks', 'status', '--porcelain', '--', MAP).stdout);
@@ -66,8 +62,6 @@ export function status(root, data) {
     `- Team memory: ${plural(total, 'entry', 'entries')} in ${plural(files.length, 'file', 'files')} under ${MAP}/; last committed ${last || 'never'}${dirty ? `; ${plural(dirty, 'uncommitted change', 'uncommitted changes')}` : ''}.`,
     unread.length ? `- Cannot read ${unread.join(', ')} (not a regular file under 4 MB inside the repo, or not readable), so ${unread.length === 1 ? 'its' : 'their'} entries are not counted.` : '',
     old.length ? `- Out of date: ${old.join(', ')}, each an earlier release's template, unchanged. Run /second-brain:setup to update ${old.length === 1 ? 'it' : 'them'}.` : '',
-    `- Dreams: ${state.lastDream ? `the last on ${dreamDate(state)}` : 'none yet'}; ${plural(since, 'session', 'sessions')} since${due ? '' : '; no dream is due'}.`,
-    due ? `- ${due}` : '',
     `- ${wait || 'Nothing waits for review.'}`,
     agents ? `- Agent memory: ${plural(agents, 'uncommitted change', 'uncommitted changes')} under .claude/agent-memory/; review them as you review the map.` : '',
     stale.length ? `- Stale: ${plural(stale.length, 'entry', 'entries')} to verify, update or retire with /map-review:\n${stale.join('\n')}` : '- Stale: none.',

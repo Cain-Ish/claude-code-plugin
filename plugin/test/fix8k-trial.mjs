@@ -262,7 +262,6 @@ await tryCheck('X-3 no user token reaches a session', async () => {
 });
 
 // D-2, the trial's share: the private-data filter's wider shapes (8a's) refuse a case file, a verdict and a draft.
-// The filter is dream.mjs's PRIVATE (group B), so this case passes once that lands
 await tryCheck('D-2 the wider filter in the trial', () => {
   const { r, put } = repo();
   const shapes = ['sk_live_51HxYzAbCdEfGhIjKl', 'https://hooks.slack.com/services/T0/B0/x', 'postgres://admin:hunter2@10.0.0.5/app', 'Authorization: Bearer abcdef0123456789abcdef'];
@@ -270,6 +269,26 @@ await tryCheck('D-2 the wider filter in the trial', () => {
   const recorded = shapes.map((s, i) => { try { T.record(r, `leak${i}`, { note: s }); return false; } catch { return !fs.existsSync(path.join(r, '.project-map', '.trial', `leak${i}.json`)); } });
   const drafted = shapes.map((s, i) => { put(`.project-map/drafts/leak${i}/SKILL.md`, `---\nname: leak${i}\ndescription: Leaks.\n---\nUse ${s}.\n`); try { T.draft(r, `leak${i}`, 'skill'); return false; } catch (e) { return /private data/.test(e.message); } });
   check('D-2 the wider filter in the trial', [...valid, ...recorded, ...drafted].every(Boolean), JSON.stringify({ valid, recorded, drafted }));
+});
+
+await tryCheck('D-2 key shapes', () => {
+  const keys = ['sk_live_51HxYzAbCdEfGhIjKl', 'rk_test_51HxYzAbCdEfGhIjKl', 'SG.abcdefghijklmnopqrst.abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG', 'hf_abcdefghijklmnopqrstuvwxyz0123456789',
+    'https://hooks.slack.com/services/T0/B0/x', 'postgres://admin:hunter2@10.0.0.5/app', 'redis://:hunter2@10.0.0.7:6379/0', 'Authorization: Bearer abcdef0123456789abcdef', 'a quote of [private] text', 'see </Users/alice/x.md>', '-----BEGIN ED25519 PRIVATE KEY-----'];
+  const fine = ['Settings live in ~/.claude/settings.json.', 'See https://example.com/docs for the API.', 'The token is short-lived.', 'Use sk-style names only in tests.', 'Ports: http://localhost:8080/app', 'The bearer of bad news is late.'];
+  const missed = keys.filter((k) => !T.PRIVATE.test(k)), wrong = fine.filter((k) => T.PRIVATE.test(k));
+  check('D-2 key shapes', !missed.length && !wrong.length, `missed ${JSON.stringify(missed)}; wrongly private ${JSON.stringify(wrong)}`);
+});
+await tryCheck('3 Q-14 PRIVATE takes no route, web path, file name, remote or config folder', () => {
+  const fine = ['GET /users/:id returns one user.', 'Open /home/dashboard first.', 'Use avatar@2x.png for retina.', 'Clone git@github.com:org/repo then build.', 'Edit /etc/nginx/ then reload.', 'Binaries go in /opt/app/bin.'];
+  const priv = ['see /Users/alice/notes.md', 'in /home/alice/work/x', 'C:\\Users\\alice\\x', 'mail alice@example.com today', 'mail alice@example.com: ok', '/tmp/pm-x/r1/a.md', '/var/folders/ab/T/x', '/private/var/folders/x', 'sk_live_51HxYzAbCdEfGhIjKl', 'file:///Users/bob/x'];
+  const wrong = fine.filter((s) => T.PRIVATE.test(s)), missed = priv.filter((s) => !T.PRIVATE.test(s));
+  check('3 Q-14 PRIVATE takes no route, web path, file name, remote or config folder', !wrong.length && !missed.length, `wrongly private ${JSON.stringify(wrong)}; missed ${JSON.stringify(missed)}`);
+});
+await tryCheck('R1-R3 Q-14 PRIVATE lists', () => {
+  const priv = ['HOME=/Users/alice', 'cd /home/alice', 'ls "/Users/alice"', '{"command":"ls \\"/home/alice\\""}', 'see /Users/al+ice/x', 'see /home/a$b/x', 'alice@10x.dev', 'bob@1x.com', 'alice@example.com:password123', 'mail alice@example.com.', 'file:///c/Users/alice/notes.md', 'file:///cygdrive/c/Users/alice/x'];
+  const fine = ['git@ssh.github.com:org/repo', 'Clone git@github.com:org/repo then build.', 'Use avatar@2x.png for retina.', 'npm i react@18.3.1', 'GET /users/:id returns one user.', 'Open /home/dashboard first.'];
+  const wrong = fine.filter((s) => T.PRIVATE.test(s)), missed = priv.filter((s) => !T.PRIVATE.test(s));
+  check('R1-R3 Q-14 PRIVATE lists', !wrong.length && !missed.length, `wrongly private ${JSON.stringify(wrong)}; missed ${JSON.stringify(missed)}`);
 });
 
 fs.rmSync(tmp, { recursive: true, force: true });
