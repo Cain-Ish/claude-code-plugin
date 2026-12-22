@@ -12350,6 +12350,13 @@ with one bar not measured.**
   - **D wins:** the checker stays, and D37 moves to item 4.
   - **A tie or a loss:** with the user; D20 reopens only on that word.
 - **Nothing in `plugin/` changes here.**
+- **Result (2026-12-22): the gain is won, the cost bar is missed; with the user**
+  ([probes/V2-D37-r2](probes/V2-D37-r2/README.md), Result). 85 valid runs.
+  - Breaks found, of 10: D 10, N 8, R 8. Right on the 13 others: D 11, N 11, R 8.
+  - Cost against N: a median of 134k tokens, over the ceiling of 127k by 5%. Against R it holds.
+  - The gain is the smallest that wins, and one of its two runs rests on the exact-match rule.
+  - R's line loses to N, so it does not ship.
+  - Both of D's misses come from not seeing the diff, as the agent has no Bash.
 
 ### 21: items 4 to 7, an outline (2026-12-22; not registrations)
 Each gets its own registration, review and terms when its turn comes. This is what each would compare, so the user can

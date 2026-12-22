@@ -5905,6 +5905,11 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     break a decision and 13 that do not. Its own terms were accepted by the user on 2026-12-22 ("Accept the terms"), before
     any code. From here on, tokens are
     summed over `modelUsage`, not `usage`.
+    - **Result (2026-12-22): the gain is won, the cost bar is missed.** Breaks found: the agent 10 of 10, `/code-review`
+      8, with the `REVIEW.md` line 8. Right on the 13 others: 11, 11 and 8. The agent's median is 134k tokens against
+      a ceiling of 127k. The margin is the smallest that wins.
+    - **With the user.** D20 stays LOCKED and the agent ships until that word. The `REVIEW.md` line does not ship. D10's
+      trigger does not fire.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

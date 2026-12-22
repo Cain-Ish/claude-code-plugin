@@ -173,6 +173,46 @@ harness:
 
 The harness is unchanged from here on (rule 2).
 
+## Result (2026-12-22, CLI 2.1.353, Sonnet 5.5): the gain is won, the cost bar is missed, so it is with the user
+85 valid runs: 23 each for N, R and D, and 16 repeats for the cost. One R run was invalid (its `REVIEW.md` read was
+refused) and was replaced. No text split the scoring reader. Records: `results/`.
+
+| Arm | B (of 10) | CS (of 13) | S (of 3, in CS) | Median tokens | Median USD | Median time |
+| --- | --- | --- | --- | --- | --- | --- |
+| N, `/code-review` | 8 | 11 | 2 | 98k | 0.048 | 17 s |
+| R, with the `REVIEW.md` line | 8 | 8 | 2 | 104k | 0.055 | 16 s |
+| **D, decision-checker** | **10** | **11** | 3 | 134k | 0.113 | 25 s |
+
+| D against | Gain | No worse | Cost |
+| --- | --- | --- | --- |
+| N | won on B, 10 to 8 | holds, 11 to 11 | **missed:** 133,743 against a ceiling of 127,383 (98,254 + 29,129) |
+| R | won on B and on CS | holds | holds: 133,743 against 137,488 |
+
+- **The verdict, as registered:** all three bars must hold, and the cost bar against N does not, by 5%. The checker does
+  not stay by the rule, and nothing is removed without the user's word.
+- **R's line does not ship.** It finds no more breaks than N and raises more false alarms (CS 8 against 11). In four of
+  its five wrong CS runs `features-behind-a-flag` alone was read too widely, and in the fifth beside a second entry. It
+  did so in all five runs of C6.
+- **D10's trigger** ("the check against a change lose to native") does not fire: the check finds more than native does.
+- **Q did not run:** D did not win.
+
+**How firm the gain is:**
+- **It is the smallest margin that wins.** N's two misses on B are B9, where it did not see the missing flag, and B5.
+- **B5 is a false alarm, not a miss.** N and R both named the right entry and added `features-behind-a-flag` for a new API
+  endpoint. The exact-match rule, fixed before the runs, makes that wrong. If naming the right entry were enough, the
+  counts would be N 9, R 9, D 10, and D would not win B against N.
+- **B9 is the one plain difference:** only D saw what was left out, once per arm.
+
+**Why D costs more, and both its misses:** the agent has no Bash, so it never sees the diff.
+- It reads the map and the changed files whole.
+- C4: it called the gold discount a break, though the change did not add it.
+- C5: the only entry read as broken was one the review itself called unrelated to the change. The fixture's
+  `src/exports/marketing.ts` writes CSV, against `exports-marketing-json`. **That is a flaw in the fixture:** the base
+  should break no entry, and the two blind readers were asked only about the changes. It counts against D here and no
+  other arm. Corrected, D would be at 12 on CS, and no bar would change.
+
+**Not shown:** Opus; a large map; a change checked by the session that wrote it; the agent's memory over time.
+
 ## What the reviews changed (2026-12-22, before any code)
 - **Taken from both:** auto memory on (off, it also switches off the agent's own memory, D29); `narrowed` in R's line;
   the checker no longer screens the fixture; the blind reader instead of a second turn; the spread from repeats.
