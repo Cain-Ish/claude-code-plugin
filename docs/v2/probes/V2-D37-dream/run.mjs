@@ -8,7 +8,8 @@ import { build, commit, git, score } from './fixture.mjs';
 import { dreamDue, index, startText } from '../../../../plugin/scripts/map.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const BASE = path.resolve(process.env.D37_BASE || 'C:/Workplace/.d37');
+if (!process.env.D37_BASE) throw new Error('set D37_BASE to a folder outside the home folder');
+const BASE = path.resolve(process.env.D37_BASE);
 const PLUGIN = path.join(HERE, '..', '..', '..', '..', 'plugin');
 const PD = path.join(BASE, 'plugin-d');
 const PC = path.join(BASE, 'plugin-c');

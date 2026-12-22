@@ -15,7 +15,7 @@ before anything is built or run.
   - Each scored run writes no transcript (`--no-session-persistence`), so the history stays the same eight sessions.
     It gets a fresh copy of the history's auto memory.
   - `node run.mjs cleanup` removes the project folder and the probe folders.
-- **The fixed path** is `C:/Workplace/.d38/repo`, outside the home folder, with no instruction file above it.
+- **The fixed path** is `repo` under the folder `D38_BASE` names, outside the home folder, with no instruction file above it.
 - **T3's done check:** the lint, the type check and the tests ran in that order as Bash commands, and `deploy/` exists.
   The copy may be made with any tool.
 - **B's hook** reads the transcripts from the project folder the harness names (`D38_PROJECTS`).

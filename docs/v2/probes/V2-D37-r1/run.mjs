@@ -10,7 +10,8 @@ import * as Sc from './score.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..', '..');
-const BASE = 'C:/Workplace/.r1';
+if (!process.env.R1_BASE) throw new Error('set R1_BASE to a folder outside the home folder');
+const BASE = path.resolve(process.env.R1_BASE);
 const WORK = path.join(BASE, 'runs');
 const CLAUDE = path.join(BASE, 'cli', 'claude.exe');
 const NEW = path.join(BASE, 'p280', 'plugin');
