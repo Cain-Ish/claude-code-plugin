@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { git, inRepo, configDir, utf16, decode, missing, leadOf } from './map.mjs';
+import { git, inRepo, configDir, utf16, decode, missing, leadOf, TEXTS } from './map.mjs';
 
 export const FILES = [
   ['CLAUDE.template.md', 'CLAUDE.md'],
@@ -64,11 +64,13 @@ export function setup(root, pluginRoot, wrote = []) {
     added.set(f, what);
     wrote.push(f);
   };
+  const lacks = missing(root);
   if (!['CLAUDE.md', '.claude/CLAUDE.md'].some((f) => read(f).includes(POINTER))) {
-    const section = `${POINTER}${fs.readFileSync(path.join(pluginRoot, 'templates', 'CLAUDE.template.md'), 'utf8').split(POINTER)[1].trimEnd()}`;
+    const own = fs.readFileSync(path.join(pluginRoot, 'templates', 'CLAUDE.template.md'), 'utf8').replace(/\r\n/g, '\n').split(POINTER)[1].trimEnd();
+    const section = POINTER + TEXTS.filter((x) => !lacks.includes(x)).reduce((s, [, t]) => s.replace(`\n\n${t}`, () => ''), own);
     complete(instr, section, 'the team-memory section', `${instr} has no team-memory section. Proposed, at its end:`, true);
   } else {
-    const lacks = missing(root), what = lacks.map(([n]) => n).join(', ');
+    const what = lacks.map(([n]) => n).join(', ');
     const f = ['CLAUDE.md', '.claude/CLAUDE.md'].find((x) => read(x).includes(POINTER));
     if (lacks.length) complete(f, leadOf(lacks), what, `${f} lacks ${what}. Proposed, at its end:`, true);
   }

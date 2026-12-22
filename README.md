@@ -256,7 +256,7 @@ claude plugin install second-brain@second-brain --scope project
   to 100 ms added p95 at 1 session, on every CI system. "Added" is the p95 over an empty Node process; each hook also
   pays Node's start. On a 3- or 4-core machine that runs many sessions
   at once, expect each session start and map read to take a few tenths of a second.
-- *Context, always on:* 1,794 B (the capture instruction) and 304 B per session plus the index (2 to 6
+- *Context, always on:* about 2.2 KB of instructions in `CLAUDE.md` per session, plus the index (2 to 6
   KB in the tested repos), and 227 B for each forced decision. Each read of a map file, through the Read tool or
   Bash, adds that file's labels. The skills (setup, status, and the repo's map-review and check-decisions) and the onboard command each add
   their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. Each of the three
@@ -268,7 +268,7 @@ claude plugin install second-brain@second-brain --scope project
   Bash or PowerShell command that names `.project-map`.
   Install Node 20 or later, or disable the plugin.
 - **A large index is cut.** Claude Code documents a 10,000-character limit for one hook's output. Once the
-  session-start text would pass it (an index of about 7,800 characters, roughly 220 one-document directories), the
+  session-start text would pass it (an index of about 10,000 characters, or 7,800 where `CLAUDE.md` lacks the instructions), the
   index lists as many directories as fit, and says how many more there are. Onboarding warns. The forced decision
   then covers only the listed directories. On 2.1.311 the real limit sat higher, between about 12,400 and 16,300
   characters. Past it, Claude saw only a 2,000-character preview. Claude then searches past the cut: in a
@@ -317,7 +317,7 @@ claude plugin install second-brain@second-brain --scope project
   - The parentheses rule keeps a file a person merely mentioned from being taken as the source.
   - In scenario A1 (measured on 2.2.0), capture put the path first in 114 of 120 file-citing entries.
 - **A changed source is Claude's to notice.** No label says so any more. With the instruction, Claude followed the changed
-  source in 9 of 10 runs; without it, in 5 of 10 (V2-D37, item 5).
+  source in 9 of 10 runs; without it, in 4 of 10, and Claude Code without the plugin in 5 of 10 (V2-D37, item 5).
 - **Decisions are named once per session.** A later report in the same session does not repeat them, so it is
   not a full list on its own. After a compaction, "named earlier" rests on what the summary kept.
 - **Each read repeats its labels.** A Read carries the whole file's, and a Bash command those of the uncommitted
@@ -389,7 +389,8 @@ Not yet released. **Run `/second-brain:setup` again, and commit what it changes.
 **Two instructions moved into `CLAUDE.md`:** check an entry's source before following it, and name the decisions you
 followed. They replace the read labels "not found word for word", "cannot read" and "unverified quote", and the line
 session start sent. In 20 tasks on Sonnet 5.5, the `CLAUDE.md` lines did both jobs: right in 9 of 10 and 10 of 10, against
-5 and 0 without them (V2-D37, item 5). Setup adds them to your `CLAUDE.md`. Until you run it, session start sends them.
+4 and 0 without them, and 5 and 0 for Claude Code without the plugin (V2-D37, item 5). The naming line cost more tokens
+than its bar allowed, and ships by the maintainer's choice. Setup adds them to your `CLAUDE.md`. Until you run it, session start sends them.
 
 **`/second-brain:tailor` and its trials are gone.** Ask Claude in your own words instead:
 - *To make* a skill, agent or path rule. It is live from the next session, unless you ask for a draft: the same file with

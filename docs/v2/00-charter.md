@@ -60,7 +60,8 @@ one language or stack.
   non-goal. *Since 2026-12-21 (V2-D10): "checkable against a change". D20's delivery and the decision-checker stand;
   hard rules belong to the platform's deny rules, hooks and CI.*
 - **Checked, not trusted.** A claim points at the code or doc it describes and is checked before use. Stale
-  knowledge is flagged, never delivered as current.
+  knowledge is flagged, never delivered as current. *Since 2026-12-23 (V2-D16): a changed source gets no flag on a read;
+  a `CLAUDE.md` line asks Claude to check it, and status reports it.*
 - **Grows from work.** Decisions and lessons are recorded when they are made, with little friction.
 
 **Acceptance scenario A1** (the user's, 2026-10-20). In earlier sessions in a front-end repo, three things happened

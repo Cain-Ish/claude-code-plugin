@@ -2,7 +2,7 @@
 
 **Status:** written for 2.3.0; the plugin is now 2.8.1, released 2026-12-22. **2.8.0 removed the dream
 and its analyzer, and moved the capture instruction into setup's `CLAUDE.md`; where this page still describes them,
-06 sections 16 and 18 hold; tailor and the trial went with section 27 (not yet released)** (06, sections 8 to 27; [DECISIONS.md](DECISIONS.md): D10
+06 sections 16 and 18 hold; tailor and the trial went with section 27, and the labels about an entry's source with section 29 (neither released)** (06, sections 8 to 29; [DECISIONS.md](DECISIONS.md): D10
 re-locked on the built surface, D18 re-locked on the release bench). Rewritten for the redesign onto Anthropic's layout (06, section 3; D29-D32). The 2.2.0 page is in git
 history. One page by design (charter, definition of done item 3).
 
@@ -94,6 +94,8 @@ may start each, and its first start by Claude asks the person for permission onc
 - **An automatic compaction inside a turn** is followed by writes before the next prompt, so the re-forced decision
   comes too late. A D22 trigger.
 - **Capture may copy repo rules** into the map. D14's accepted risk, watched by its noise trigger.
+- **A changed source.** No label says that an entry's source no longer holds its quote; a `CLAUDE.md` line asks Claude to
+  check, and `/second-brain:status` reports it (06, section 29). A D16 trigger if field sessions follow old entries.
 - **Stale documents.** A stale document that contradicts a binding rule is not flagged. Only map entries are labelled.
 - **Session start builds the index each time:** 41 ms (2.2.0) and 55 ms (2.3.0, with the nudge's worst case) of
   added p95 at 8 concurrent on P2's shape. A repo with a much larger file list may pass 100 ms; a cache is the fallback.

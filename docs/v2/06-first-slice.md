@@ -13041,3 +13041,10 @@ setup appends). D22 stays as it is: the user kept its part.
 - **(c)** The decision-checker reviews the diff, then Gemini (agy).
 - **From a copy:** as in sections 25 and 27, this worktree is the copy. **Not here:** a release, its version, and D18's bench, which the
   release owes on a quiet machine; the hooks only lose work.
+
+**Added on the reviews, 2026-12-23, before any run of new** (the decision-checker, and Gemini through agy). D30 reopens too: its
+trigger is a label that differs from 2.2.0's on an entry with no new fields. A committed entry with a person as source had "unverified
+quote" and now has none. No check changed. Fixed in the build: setup wrote a text twice into a file that held it without the "## Team
+memory" heading; `benchmap.mjs` counted a label that no longer exists, so it could not fail; `status` had no case for a quote its source
+file no longer holds; the README gave native's scores as "without the lines". Gemini's one finding is older and stays, in #115: setup
+repeats its "For you" line for a `CLAUDE.md` that is a link out of the repo.
