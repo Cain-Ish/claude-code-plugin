@@ -36,7 +36,8 @@ export function d() {
 
 if (process.argv[2] === 'd') { const bad = d(); console.log(bad.join('\n')); console.log(bad.length ? `(d) fails: ${bad.length} lines` : '(d) passes'); process.exitCode = bad.length ? 1 : 0; }
 
-const OLD = 'C:/Workplace/.b16-old';
+if (!process.env.B16_BASE) throw new Error('set B16_BASE to a folder outside the home folder');
+const OLD = path.join(process.env.B16_BASE, 'old');
 const NEW = path.join(ROOT, 'plugin');
 const NODE = process.execPath;
 const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^CLAUDE/i.test(k)));
@@ -75,7 +76,7 @@ export async function e() {
 const DUE = "A dream is due for this project's team memory. After the person's current task, say so, then start the second-brain:dream skill unless they decline.";
 const ENTRY = '\n### buttons\n> Buttons use the accent colour.\n\n- id: buttons-accent\n- proposed: dream 2026-12-01\n- source: the lead developer, 2026-12-01\n- when: ["ui"]\n';
 function fixture(name, plugin) {
-  const r = path.join('C:/Workplace/.b16-fx', name);
+  const r = path.join(process.env.B16_BASE, 'fx', name);
   fs.rmSync(r, { recursive: true, force: true });
   fs.mkdirSync(r, { recursive: true });
   const g = (...a) => { const x = sh(r, 'git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a]); if (x.status) throw new Error(x.stderr); };
@@ -97,8 +98,8 @@ export async function fg() {
     const { r, g } = fixture(`f-${v}`, P.old);
     fs.appendFileSync(path.join(r, '.project-map', 'decisions.md'), ENTRY);
     g('add', '-A'); g('commit', '-qm', 'setup by 2.7.0');
-    const data = path.join('C:/Workplace/.b16-fx', `f-${v}-data`);
-    const tdir = path.join('C:/Workplace/.b16-fx', `f-${v}-t`);
+    const data = path.join(process.env.B16_BASE, 'fx', `f-${v}-data`);
+    const tdir = path.join(process.env.B16_BASE, 'fx', `f-${v}-t`);
     fs.rmSync(data, { recursive: true, force: true }); fs.rmSync(tdir, { recursive: true, force: true });
     fs.mkdirSync(tdir, { recursive: true });
     for (let k = 0; k < 10; k++) fs.writeFileSync(path.join(tdir, `s${k}.jsonl`), '{}\n');
