@@ -5938,7 +5938,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
       **With the user** (D34 is locked on their word): remove the making steps, keep them as their override, or run 4b
       first.
     - **The user's word (2026-12-22): "Remove the making steps, then continue with 4b".** Built as 06, section 25. 4b, the
-      trial, is registered in 06, section 26, amended on two reviews. Its terms wait for the user.
+      trial, is registered in 06, section 26, amended on two reviews. The user, 2026-12-22: "Accept the terms and run 4b".
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

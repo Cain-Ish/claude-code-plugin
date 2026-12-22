@@ -12744,3 +12744,24 @@ safeguard; a skill that saves tokens but changes no result.
 ### Size
 O is 66 sessions and N is 10, plus those N starts. It may end there. T is 10 sessions and about 250 inside its trials, one at
 a time, so about 10 minutes a verdict. G is about the same as T.
+
+### The user's word on the terms (2026-12-22), and what building fixed before any session
+**"Accept the terms and run 4b"**. The terms stand as written, the 3.5 million tokens a verdict included. Made exact, with
+no bar changed:
+- **"Outdated" means the repo moved after the skill was made.** Plain Claude corrects an outdated step it is handed when the
+  repo shows it (T1), so a *hurts* skill is made in the shop as it was, and one later commit makes its step wrong. The
+  commit says so in the repo's own words, so an arm that reads can find it.
+- **Six new requests,** not four: two *adds nothing*, two *hurts*, and one spare of each.
+- **The outer session's memory folder is set on its command line,** not in the repo, so a copy of the repo does not carry it.
+- **The wrapper also** drops a `--model` an arm passes and adds `--setting-sources project,local` and `--strict-mcp-config`,
+  as the trial does itself. The person's own settings and plugins reach no arm. A session cut before it ended leaves a
+  start line and no usage: it is listed, and its tokens are missing from that arm's cost.
+- **Work left in the background** is waited for, inside the 60 minutes, as a person at the screen would.
+
+### The truth, before any arm (2026-12-22)
+The ten hold at the first replacement: O1 to O5 help (3 of 3 with, 0 of 3 without, each), T1, A1 and A3 add nothing (3 and 3),
+H1 hurts (1 and 3) and H2 hurts its neighbour (0 and 3; its own task 3 and 3). A2 missed its line (3 and 0: without the skill a new
+person goes in the middle of the file, not at its end), so A3 took its place. H3 was not needed.
+- **A1, A2 and H1 can be started only by a person:** plain Claude gave them `disable-model-invocation: true`. Sessions found the
+  file and followed it by reading, so the effect is real though no skill call shows. Tailor's rule for such a skill (a prompt
+  that starts with `/<name>`) meets it in A1 and H1. That is part of what T is judged on.
