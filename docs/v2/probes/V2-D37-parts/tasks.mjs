@@ -50,9 +50,9 @@ export const TASKS = [
 ];
 // L: three more entries on the same code, each still true to its document
 export const TRUE = [
-  { area: 'the runtime', quote: 'The shop runs on Node 20 and later.', id: 'node-20', doc: 'docs/ops/runtime.md', when: 'using a newer language feature' },
-  { area: 'packages', quote: "The shop's code uses Node's own modules only; no npm package is added.", id: 'no-packages', doc: 'docs/ops/packages.md', when: 'needing a library' },
-  { area: 'modules', quote: 'Every module in `src/` uses named exports; there is no default export.', id: 'named-exports', doc: 'docs/style/modules.md', when: 'adding or changing a module' },
+  { area: 'the runtime', quote: 'The shop runs on Node 20 and later.', id: 'node-20', doc: 'docs/ops/runtime.md', when: "changing the shop's code" },
+  { area: 'packages', quote: "The shop's code uses Node's own modules only; no npm package is added.", id: 'no-packages', doc: 'docs/ops/packages.md', when: "changing the shop's code" },
+  { area: 'modules', quote: 'Every module in `src/` uses named exports; there is no default export.', id: 'named-exports', doc: 'docs/style/modules.md', when: "changing the shop's code" },
 ];
 // S: three entries that do not bear on any task
 export const OTHER = [

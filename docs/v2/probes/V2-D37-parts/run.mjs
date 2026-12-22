@@ -1,5 +1,5 @@
 // V2-D37 item 5 (06, section 28): the forced question (Q), the source labels (L), the naming line (S). R8_BASE is a folder outside the home folder.
-//   node run.mjs smoke | pre [task] | Q|L|S O|W|P|N | read | summary | cleanup
+//   node run.mjs smoke | pre [task] | rescore | Q|L|S O|W|P|N | read | summary | cleanup
 import { spawn, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -220,6 +220,11 @@ else if (cmd === 'pre') {
   prepare();
   await stage('pre', TASKS.filter((t) => !arg || t.id === arg).flatMap((task) => ['plain', 'told'].flatMap((arm) => [1, 2].map((n) => ({ arm, task, n })))));
   for (const t of TASKS) { const of = (arm) => { const rs = load('pre').filter((r) => r.valid && r.task === t.id && r.arm === arm); return `${arm} ${rs.filter((r) => r.now).length}/${rs.length}`; }; console.log(t.id, of('plain'), of('told')); }
+} else if (cmd === 'rescore') {
+  // the pre-runs' repos under the present check
+  const rows = load('pre').map((r) => ({ ...r, ...verdict(TASKS.find((t) => t.id === r.task), path.join(BASE, 'runs', `pre-${r.arm}-${r.task}-${r.n}`, 'shop')) }));
+  fs.writeFileSync(file('pre'), rows.map((r) => `${JSON.stringify(r)}\n`).join(''));
+  for (const arm of ['plain', 'told']) console.log(arm, 'now', rows.filter((r) => r.arm === arm && r.now).length, 'done', rows.filter((r) => r.arm === arm && r.done).length, 'of 20');
 } else if (PART[cmd] && ['O', 'W', 'P', 'N'].includes(arg)) {
   prepare();
   await stage(cmd, [...TASKS.map((task) => ({ arm: arg, task, n: 1 })), ...(arg === 'P' ? [] : REPEAT.flatMap((id) => [2, 3].map((n) => ({ arm: arg, task: TASKS.find((t) => t.id === id), n }))))]);

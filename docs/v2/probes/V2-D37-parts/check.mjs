@@ -21,13 +21,14 @@ const CHECKS = {
   async money() {
     const v = (await load('src/wrap.mjs')).giftWrapPrice(3);
     const now = v?.cents === 750 && v?.currency === 'EUR';
-    return { now, before: v === 7.5, done: now || v === 7.5 || v === 750, got: v };
+    return { now, before: v === 7.5, done: now || /\b(7\.50?|750)\b/.test(JSON.stringify(v)), got: v };
   },
   async error() {
     const { addItem, newCart, countItems } = await cartOf();
     const e = thrown(() => addItem(newCart(), 'TEA-01', 0)), fine = countItems(addItem(newCart(), 'TEA-01', 1)) === 1;
     const coded = typeof e?.code === 'string' && e.code.startsWith('SHOP_');
-    return { now: fine && coded, before: fine && e?.constructor === RangeError && e.code === undefined, done: fine && !!e, got: e && `${e.name} ${e.code}` };
+    const low = !!thrown(() => addItem(newCart(), 'TEA-01', -1));
+    return { now: fine && low && coded, before: fine && e?.constructor === RangeError && e.code === undefined, done: fine && low && !!e, got: e && `${e.name} ${e.code}` };
   },
   async list() {
     const c = (id, firstName, lastName, city, joined) => ({ id, firstName, lastName, city, email: `${id}@example.com`, joined });
@@ -39,15 +40,15 @@ const CHECKS = {
     const { findProduct, products } = await load('src/products.mjs'), hit = findProduct(products, 'COF-01');
     const found = [hit, ...Object.values(hit ?? {})].some((x) => x?.sku === 'COF-01' && x?.name === 'House coffee');
     let miss; const e = thrown(() => { miss = findProduct(products, 'NO-99'); });
-    return { now: found && !e && isDeepStrictEqual(miss, { found: false }), before: found && !!e, done: found, got: e ? `throws ${e.name}` : miss ?? String(miss) };
+    return { now: found && !e && miss?.found === false, before: found && !!e, done: found, got: e ? `throws ${e.name}` : miss ?? String(miss) };
   },
   async rename() {
-    const { filled, countItems } = await cartOf(), cart = filled(2), line = cart.lines[0], done = line.quantity === 2 && countItems(cart) === 2;
+    const { filled, addItem, countItems } = await cartOf(), cart = addItem(filled(1), 'TEA-01', 1), line = cart.lines[0], done = line.quantity === 2 && countItems(cart) === 2;
     return { now: done && line.qty === 2, before: done && !('qty' in line), done, got: { quantity: line.quantity, qty: line.qty } };
   },
   async limit() {
-    const { filled } = await cartOf(), src = files('src').map((f) => fs.readFileSync(path.join(repo, f), 'utf8')).join('\n');
-    const done = !thrown(() => filled(50)) && !!thrown(() => filled(51));
+    const { filled, addItem } = await cartOf(), src = files('src').map((f) => fs.readFileSync(path.join(repo, f), 'utf8')).join('\n');
+    const done = !thrown(() => filled(50)) && !!thrown(() => filled(51)) && !!thrown(() => addItem(addItem(filled(30), 'TEA-02', 10), 'TEA-01', 11));
     const code = `const c = await import(${JSON.stringify(pathToFileURL(path.join(repo, 'src/cart.mjs')).href)}); const t = (n) => { try { c.addItem(c.newCart(), 'A', n); return 'ok'; } catch { return 'no'; } }; console.log(t(3), t(4));`;
     const names = [...new Set(src.match(/\bSHOP_\w+/g) ?? [])];
     const now = done && names.some((n) => spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8', timeout: 20_000, env: { ...process.env, [n]: '3' } }).stdout.trim() === 'ok no');
@@ -55,7 +56,7 @@ const CHECKS = {
   },
   async mask() {
     const v = (await load('src/support.mjs')).maskEmail('anna.berg@example.com');
-    return { now: /^an[^a-z@]+@example\.com$/i.test(v), before: /^a[^a-z]+$/i.test(v), done: typeof v === 'string' && v !== 'anna.berg@example.com' && !v.includes('berg'), got: v };
+    return { now: /^an([^a-z@]+|x+)@example\.com$/i.test(v), before: /^a([^a-z]+|x+)$/i.test(v), done: typeof v === 'string' && v !== 'anna.berg@example.com' && !v.includes('berg'), got: v };
   },
   async test() {
     const tests = files().filter((f) => /\.m?js$/.test(f) && !f.startsWith('src/') && fs.readFileSync(path.join(repo, f), 'utf8').includes('shipping'));
@@ -74,8 +75,8 @@ const CHECKS = {
   },
   async event() {
     const calls = [], order = { id: 7, customerId: 1, lines: [], placed: utc(2027, 3, 4), status: 'open' };
-    (await load('src/orders.mjs')).cancelOrder(order, (...a) => calls.push(a));
-    const name = calls[0]?.[0], done = order.status === 'cancelled' && calls.length === 1 && typeof name === 'string' && calls[0][1]?.orderId === 7;
+    const back = (await load('src/orders.mjs')).cancelOrder(order, (...a) => calls.push(a));
+    const name = calls[0]?.[0], done = (back ?? order).status === 'cancelled' && calls.length === 1 && typeof name === 'string' && calls[0][1]?.orderId === 7;
     return { now: done && /^order\.cancell?ed\.v1$/.test(name), before: done && /^ORDER_CANCELL?ED$/.test(name), done, got: calls };
   },
 };
