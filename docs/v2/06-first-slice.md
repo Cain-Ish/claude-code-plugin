@@ -12046,3 +12046,52 @@ it), D18 (session start's text depends on `CLAUDE.md`), and D37 item 2 (applied)
 - **D38 deferred (2026-12-22):** its attempt 3 was withdrawn before any run, and no D38 run is pending. So nothing
   reads `plugin/templates/` any more, and the wait in sections 16 and 18 ends. If D38 reopens, its next attempt pins
   the templates from a tag (the ledger's trigger).
+
+**Section 18 amended (2026-12-22), on the decision-checker's review. Attempt 1 failed by order:** the self-test ran
+three times on the copy before `18-cases.md` existed and before the review was in. Rule 2 counts that as attempt 1.
+The text below replaces the parts it names.
+- **The question this word answered:** "Register the build step that moves the capture instruction into setup's
+  CLAUDE.md?", asked after R-1's result.
+- **The upgrade route (replaces change 2):** setup appends `INSTRUCTION`, after a blank line, to the instruction file
+  that holds "## Team memory" but not the instruction. It uses the guard setup uses for the section (committed,
+  unchanged, a plain file, not UTF-16); otherwise the text goes to the person as a "For you" line.
+  - On 2.7.0's unchanged template this gives the new template exactly.
+  - It also reaches edited files and `.claude/CLAUDE.md`, which an earlier-hash list never would.
+  - No earlier-hash list and no `test/earlier/` file are needed. D29 note: setup appends to a file that exists, as it
+    does with the section.
+- **The match:** one function, `instructed()`, shared by setup and the hook. It reads each file through `readMapFile`
+  and `decode` (the size cap, inside the repo, UTF-16), with every run of whitespace read as one space.
+- **The cap:** `startText` takes the lead text, so a cut index counts what is sent. `onboard` uses the same. (a)
+  gains a case past the cap.
+- **The template's length:** 17 lines become 48. "Under 40 lines" is a 06 template term (section 7's templates), not
+  a ledger term. Anthropic's rule, which the release check uses (section 7, 7k), is under 200. The self-test's pin
+  becomes under 200, and the user is told.
+- **The case list, found by grep before the next run** (`results/18-cases.md`):
+  - session-start assertions that expect `INSTRUCTION`;
+  - setup cases whose expected text holds the section or a "For you" line;
+  - the product hash and the line-count pin;
+  - every test file that runs setup and then session start.
+- **(d), by the new route:** a repo set up with 2.7.0.
+  - **`CLAUDE.md` edited and committed:** setup appends the instruction, and session start is `build-16`'s less the
+    instruction.
+  - **`CLAUDE.md` with an uncommitted edit:** unchanged, a "For you" line, and session start is `build-16`'s.
+  - **The reverse check:** `build-16` sends the instruction in both cases, or the check is void.
+- **(f), the shipped combination:**
+  - **Where it runs:** its own folder, `probes/V2-D37-move/`, which reuses R-1's scorer and fixture. R-1's folder stays
+    frozen; commit 3bf44db6 changed only R-1's base folder, after its results.
+  - **The CLI:** the installed version must be 2.1.353. Otherwise the run is a new epoch, and R-1's medians are not
+    compared.
+  - **Its bars, added (D37):**
+    - no-worse on T1, T2, T4 and N1 to N3, against R-1's M1 and F+, with R-1's one-run allowance;
+    - cost: P2's median on T, N and the history total, at most M1's median plus its spread.
+  - **What a miss means:** it goes to the user, and nothing moves without their word.
+  - **Known before it runs:** R-1's F+ already missed M1's cost ceiling on the history (341k against 309k) and on T
+    (152k against 146k). So the instruction's own cost is the user's to accept, wherever it lives.
+- **(g):** a break the decision-checker reports blocks the move until it is fixed and reviewed again. It gets the diff
+  as a file.
+- **D18, re-lock (h):** 20 session starts on this repo with the copy and with `build-16`, p95 reported. D18 stays
+  locked if the copy's p95 is under 100 ms.
+- **Notes:**
+  - D16: not triggered, since the instruction's text is byte-identical;
+  - D12, an accepted risk: where `CLAUDE.md` exists but is not loaded (`claudeMdExcludes`, or setting sources
+    without `project`), the hook leaves the instruction out and capture is lost there.
