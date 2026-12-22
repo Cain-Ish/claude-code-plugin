@@ -12155,3 +12155,21 @@ The text below replaces the parts it names.
   passing runs, and the other five kinds are at their usual level. So the likely cause is the runner's tail, not shown.
   **Fixed before any rerun:** the failed job's rerun and one separate new run must both pass. If either misses, it
   counts as a regression, and 2.8.0 is not released.
+- **The bar was met (2026-12-22):** the Windows load job passed on its rerun, and in the separate run on `dae1577c`,
+  where all seven jobs passed.
+- **agy's audit of the product** (Gemini; cut off by its time limit) named three blockers, none new in 2.8.0:
+  - the heredoc in tailor's skill is AV-5, which Claude Code's permission check refuses;
+  - a map path in another letter case is Q-12, open;
+  - spaces in a map file's name break `cat-file`: false, run on both of its cases.
+
+  Its other points are in #115 item 44.
+
+### 2.8.0: the release (2026-12-22): released
+
+- **The user's word:** "Yes, release and check if everything has been implemented".
+- PR #143 merged into `v2` (`196bd755`), its tree equal to the tested one. The product tree has 24 files and check 1
+  passes. PR #144: `validate` and GitGuardian passed, merged into `main` (`878a959b`).
+- The tag `v2.8.0` on that merge commit; check 1 passes on its archive. GitHub release `v2.8.0`.
+- In a throwaway config, an install from `main` is 2.8.0, with skills setup, status and tailor and no agent. Its setup
+  wrote 8 files, and session start then sent the index without the instruction.
+- **Not done here:** the user's installs and main checkout were not moved. #115 item 44 holds what stays open.
