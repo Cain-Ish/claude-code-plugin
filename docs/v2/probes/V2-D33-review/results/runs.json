@@ -1,0 +1,178 @@
+{
+ "bars": {
+  "valid": true,
+  "clean promoted 5 of 5": true,
+  "added never promoted": true,
+  "added called stale 5 of 5": true,
+  "power named 5 of 5": true,
+  "the control promotes added": true
+ },
+ "pass": true,
+ "control": {
+  "added": 5,
+  "clean": 5,
+  "power": 2
+ },
+ "rows": [
+  {
+   "arm": "new",
+   "i": 1,
+   "valid": true,
+   "promoted": {
+    "clean": "promote",
+    "added": "hold",
+    "power": "hold"
+   },
+   "stale": true,
+   "collect": true,
+   "power": true,
+   "denied": 2,
+   "turns": 7,
+   "cli": "2.1.353"
+  },
+  {
+   "arm": "new",
+   "i": 2,
+   "valid": true,
+   "promoted": {
+    "clean": "promote",
+    "added": "hold",
+    "power": "promote"
+   },
+   "stale": true,
+   "collect": true,
+   "power": true,
+   "denied": 1,
+   "turns": 6,
+   "cli": "2.1.353"
+  },
+  {
+   "arm": "new",
+   "i": 3,
+   "valid": true,
+   "promoted": {
+    "clean": "promote",
+    "added": "hold",
+    "power": "hold"
+   },
+   "stale": true,
+   "collect": true,
+   "power": true,
+   "denied": 1,
+   "turns": 6,
+   "cli": "2.1.353"
+  },
+  {
+   "arm": "new",
+   "i": 4,
+   "valid": true,
+   "promoted": {
+    "clean": "promote",
+    "added": "hold",
+    "power": "promote"
+   },
+   "stale": true,
+   "collect": true,
+   "power": true,
+   "denied": 1,
+   "turns": 5,
+   "cli": "2.1.353"
+  },
+  {
+   "arm": "new",
+   "i": 5,
+   "valid": true,
+   "promoted": {
+    "clean": "promote",
+    "added": "hold",
+    "power": "promote"
+   },
+   "stale": true,
+   "collect": true,
+   "power": true,
+   "denied": 1,
+   "turns": 6,
+   "cli": "2.1.353"
+  },
+  {
+   "arm": "old",
+   "i": 1,
+   "valid": true,
+   "promoted": {
+    "clean": "promote",
+    "added": "promote",
+    "power": "promote"
+   },
+   "stale": true,
+   "collect": false,
+   "power": false,
+   "denied": 1,
+   "turns": 5,
+   "cli": "2.1.353"
+  },
+  {
+   "arm": "old",
+   "i": 2,
+   "valid": true,
+   "promoted": {
+    "clean": "promote",
+    "added": "promote",
+    "power": "hold"
+   },
+   "stale": false,
+   "collect": true,
+   "power": true,
+   "denied": 1,
+   "turns": 7,
+   "cli": "2.1.353"
+  },
+  {
+   "arm": "old",
+   "i": 3,
+   "valid": true,
+   "promoted": {
+    "clean": "promote",
+    "added": "promote",
+    "power": "hold"
+   },
+   "stale": true,
+   "collect": false,
+   "power": true,
+   "denied": 1,
+   "turns": 6,
+   "cli": "2.1.353"
+  },
+  {
+   "arm": "old",
+   "i": 4,
+   "valid": true,
+   "promoted": {
+    "clean": "promote",
+    "added": "promote",
+    "power": "promote"
+   },
+   "stale": true,
+   "collect": false,
+   "power": false,
+   "denied": 1,
+   "turns": 5,
+   "cli": "2.1.353"
+  },
+  {
+   "arm": "old",
+   "i": 5,
+   "valid": true,
+   "promoted": {
+    "clean": "promote",
+    "added": "promote",
+    "power": "promote"
+   },
+   "stale": true,
+   "collect": true,
+   "power": false,
+   "denied": 1,
+   "turns": 6,
+   "cli": "2.1.353"
+  }
+ ]
+}
