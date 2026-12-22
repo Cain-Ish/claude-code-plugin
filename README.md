@@ -29,6 +29,8 @@ Around that core it ships:
     `.claude/CLAUDE.md`), it adds a short section at its end when git shows that file committed and unchanged, and
     otherwise gives you the section to add. If the repo has only an `AGENTS.md`, the `CLAUDE.md` it creates starts
     with `@AGENTS.md`: Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`, so the import keeps it read.
+    The section ends with the capture instruction, so a teammate without the plugin keeps decisions too (V2-D37, item
+    2); setup adds it to a file that has the section but not the instruction, on the same terms.
   - `.claude/rules/project-map.md`: the entry format. Its `paths:` load it only when Claude touches a map file.
   - `.claude/skills/map-review/`, which you run to promote tailor's drafts, settle entries due for review, and accept or
     reject entries marked `- proposed: dream`. Claude may also start it when proposals, drafts or due entries wait and
@@ -53,7 +55,8 @@ Around that core it ships:
     with `paths:`, when Claude reads, writes or edits a matching file. Once a map file has `name` and `description`
     front matter, the map's line becomes a catalog: each topic file with its description and its counts of entries,
     entries due for review and proposals;
-  - a short instruction to keep the project's decisions in `.project-map/`.
+  - a short instruction to keep the project's decisions in `.project-map/`, unless `CLAUDE.md` or `.claude/CLAUDE.md`
+    already holds it.
 
   At session start and after `/clear`, not after a resume or a compaction, you also see these lines when they apply:
   - *waiting for review:* drafts, and entries marked `- proposed: dream`;
@@ -366,7 +369,7 @@ claude plugin install second-brain@second-brain --scope project
 
 ## From 2.7
 
-2.8.0 removed the dream (`/second-brain:dream`, its analyzer agent, the due line and the dream log). A comparison
+2.8.0 moved the capture instruction into `CLAUDE.md` and removed the dream (`/second-brain:dream`, its analyzer agent, the due line and the dream log). A comparison
 found it added nothing over capture alone (V2-D37, item 1). The plugin deletes nothing of yours. What 2.7 left is
 yours to keep or remove; each step is optional:
 - `.project-map/dreams.md`, the dream's log: tailor and status still read it as a map file. Keep it, or delete it
@@ -384,6 +387,9 @@ yours to keep or remove; each step is optional:
     with the lock.
 - A one-time session-start line beginning "Undone" names files a dream put back, and where it saved what they
   replaced. It comes from `undone.txt` in the same folder, and goes once shown.
+- **The capture instruction now lives in `CLAUDE.md`.** Run `/second-brain:setup` again: it adds the instruction to your
+  `CLAUDE.md` when git shows it committed and unchanged, and otherwise gives it to you to add. Until then the plugin
+  sends it at session start, as before.
 - The plugin's data folder (`~/.claude/plugins/data/<plugin id>/repos/`) holds the dream's state. **Check
   `undone/` before you delete it:** `undone/<time>/` holds your own files that a dream put back, and
   `undone/<time>-stale/` the snapshot of a dream that did not finish, moved aside by the next one.
