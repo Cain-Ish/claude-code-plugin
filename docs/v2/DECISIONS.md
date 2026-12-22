@@ -2537,8 +2537,17 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   LOCKED. It takes effect in `plugin/` when the build moves, after D38 closes.
 - **REOPENED 2026-12-22 (06, section 18, the capture instruction in `CLAUDE.md`):** session start reads up to two
   instruction files to decide whether to send the instruction. Check (h), 20 serial starts on this repo: p95 85 ms,
-  against `build-16`'s 82 ms. That is not D18's budget, so the reference bench (`pairbench.mjs`, `build-16` the
-  control) runs before 2.8.0, and D18 re-locks on it.
+  against `build-16`'s 82 ms. That is not D18's budget, so the reference bench ran before 2.8.0.
+- **The bench, not in its reference state (2026-12-22;
+  [results](probes/V2-D37-move/results/pairbench-280-loaded.json)):** `build-16` the control, 200 calls per kind at 1
+  and 8 concurrent, on this repo. Other programs held the CPU at 30 to 45%, against the 10% the reference state asks.
+  - At 1 session, every kind's added p95 is within 100 ms for both builds (session start: build 92.8 ms, control 96.5).
+  - At 8 concurrent, both builds exceed it on the two map kinds by the same margin: map Bash 107.3 and 111.4 ms, map
+    Grep 120.9 and 119.3 ms. 2.7.0's loaded bench showed the same.
+  - The build adds nothing over its control on any kind beyond 2 ms.
+
+  **Re-LOCKED 2026-12-22:** section 18 adds no measurable runtime. The quiet-machine bench stays owed in #115 (item
+  35), now for 2.8.0.
 
 ### V2-D19 — Measurement at scale
 - **Question:** A1 (D17) runs on a 16-file fixture. How is value measured where the user's projects actually are: a
