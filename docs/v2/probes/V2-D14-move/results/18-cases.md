@@ -26,3 +26,9 @@ Found by grep in `plugin/test/` for `INSTRUCTION`, `startText`, `session-start`,
 - `fix261.mjs` AU-14: a UTF-16 `CLAUDE.md` built from the new template holds the instruction, so setup appends
   nothing; its check reads only the team-memory line.
 - `fix8k-hook.mjs` session starts compare git calls and timing, not the text.
+
+## After attempt 3 (2026-12-22)
+Attempt 3 passed every case up to the new past-cap case, which failed on its own fixture: 400 directory lines of about
+20 characters stay under the 10,000-character cap, so nothing was cut. The fixture now uses `fix8l.mjs`'s 400
+`packages/package-<n>/` lines. Each new case was run outside the self-test before attempt 4 (cut at 235 directories
+with the instruction, 289 without).

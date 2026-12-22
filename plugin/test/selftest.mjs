@@ -722,7 +722,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), `${INST
   assert.equal(hook('session-start', { session_id: `${sid}-i4` }, ins), want(false));
 }
 {
-  const big = `${HEADER}\n${Array.from({ length: 400 }, (_, i) => `p/q${i}/: README.md`).join('\n')}\n`;
+  const big = `${HEADER}\n${Array.from({ length: 400 }, (_, i) => `packages/package-${i}/: README.md`).join('\n')}\n`;
   const a = startText(big), b = startText(big, '');
   assert.ok(a.text.length <= CAP && b.text.length <= CAP && b.listed > a.listed && a.text.startsWith(INSTRUCTION) && !b.text.includes(INSTRUCTION.slice(0, 60)) && b.text.endsWith(NAME), `${a.listed} ${b.listed}`);
 }
