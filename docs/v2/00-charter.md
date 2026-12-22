@@ -213,6 +213,9 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
     - `map-review` runs the test before promoting an agent or skill draft.
   - **The making half is removed (2026-12-22, the user's word),** after D37 item 4a: plain Claude's skills were right in 9 of
     10. `tailor` only tests (06, section 25), until item 4b.
+  - **The testing half too (2026-12-22, the user's word),** after item 4b: plain Claude judged 9 skills of 10 right. The plugin holds no
+    `tailor` and starts no Claude Code session (06, section 27). It guides the repo's own agents and skills only by the
+    map README's placement table and `map-review`'s part on drafts.
   - **Improving from sessions is D35's question.**
 
   The non-goals stand:
@@ -242,7 +245,8 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
   - **What changes:**
     - The main idea is now: Claude works like a senior member of this team. It knows what the team decided (the
       core, shipped), and it notices when the work could be done a better way (the direction: the dream and tailor
-      ship its offline form; an in-session form enters only through V2-D38).
+      ship its offline form; an in-session form enters only through V2-D38). Both went on 2026-12-21 and 2026-12-22
+      (V2-D37, items 1 and 4), so no form of it ships now.
     - Every part, old or new, stays only if it measurably beats native Claude Code at a token cost the user accepts
       (V2-D37). Until its comparison, a shipped part stands.
     - "Followed, not only shown" becomes "checkable against a change". The claim of fewer tokens and steps is

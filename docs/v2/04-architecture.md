@@ -2,13 +2,13 @@
 
 **Status:** written for 2.3.0; the plugin is now 2.8.1, released 2026-12-22. **2.8.0 removed the dream
 and its analyzer, and moved the capture instruction into setup's `CLAUDE.md`; where this page still describes them,
-06 sections 16 and 18 hold** (06, sections 8 to 18; [DECISIONS.md](DECISIONS.md): D10
+06 sections 16 and 18 hold; tailor and the trial went with section 27 (not yet released)** (06, sections 8 to 27; [DECISIONS.md](DECISIONS.md): D10
 re-locked on the built surface, D18 re-locked on the release bench). Rewritten for the redesign onto Anthropic's layout (06, section 3; D29-D32). The 2.2.0 page is in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
 
-A Claude Code plugin with 4 hook events, 4 skills, 1 command and 1 read-only plugin agent. It has no MCP server and
+A Claude Code plugin with 4 hook events, 2 skills and 1 command. It has no MCP server and
 makes no model call in a hook (V2-D18). Setup puts Anthropic's layout into the repo: `CLAUDE.md`, a path-scoped rule,
 a review skill, a skill that checks a change, three project agents and the team memory in `.project-map/` (V2-D29). The repo's own documents and
 that memory stay the source of its knowledge.
@@ -29,7 +29,7 @@ Everything a person needs is readable and correctable with the plugin off (PM4).
 | `.claude/agent-memory/<agent>/` | the project agents' notes (`memory: project`; needs Claude Code's auto memory on) | the agents | D21, D29 |
 | `.project-map/*.md` | topic files with `name` and `description` front matter, holding entries: a heading, the quote, `id`, `source` ending in a date, `when`, `verified`, and optionally `review`, `status` (naming the replacing `id`), and `proposed` (a dream's, until accepted; then `origin`). `README.md` explains the format, and `dreams.md` logs each dream. `captured.md` from 2.2.0 stays valid | Claude under the capture instruction; a dream's proposals; committed with the work | D11, D13, D14, D16, D28, D30 |
 | `.claude/rules/*.md.draft`, `.claude/skills/*/SKILL.md.draft`, `.claude/agents/*.md.draft`, and `<live file>.draft` beside a skill or agent a draft changes | rule, skill and agent drafts. Claude Code loads only names ending in `.md`, so a draft binds nothing until `/map-review` promotes it | a person or Claude, by hand (tailor's `draft` until 2.8.1; the dream's finish step until 2.7) | D31, D34 |
-| `.project-map/drafts/<name>/`, `.project-map/evals/<name>.json`, `.project-map/evals/checks/` | draft sources tailor left (until 2.8.1), and the cases and check scripts a trial runs. The index's map catalog and the trial's copy leave them out | `/second-brain:tailor` | D34, D35 |
+| `.project-map/drafts/<name>/`, `.project-map/evals/<name>.json`, `.project-map/evals/checks/` | what tailor left (until 2.8.1): draft sources, and cases and check scripts nothing reads now. The index's map catalog leaves `drafts/` out | nothing since 2.8.1 | D34, D35 |
 | `.project-map/.dream-run/` | one dream's digests and staged proposals, removed when it closes; never listed | `/second-brain:dream` | D31 |
 | `${CLAUDE_PLUGIN_DATA}/repos/<repoKey>/` | per machine: `dirs.log` (the transcript folders session start has seen), `state.json` (sessions a dream has read, the last dream), `dream.lock`, `undone/` (snapshots a failed dream restores), `run/` (the open dream's `run.json` and snapshot), `undone.txt` (the restore notice session start shows once) | session start (one `dirs.log` line); the dream | D31, D32 |
 | `.project-map/index.ignore` (optional) | lines naming folders or patterns, from the repo's root, that the index and the forced decision leave out. The map's own folder is always listed | the team, committed | D22 (8k) |
@@ -63,7 +63,6 @@ may start each, and its first start by Claude asks the person for permission onc
 | `/second-brain:setup` | creates the layout above at the top of a git repo. Refuses a home folder, and any target a link would carry out of the repo. Warns when auto memory is off. Its report names the branch and the uncommitted work already there (N9), the kept plugin files that differ from this version's templates (N10), and where the agents keep notes (N11) | D29 |
 | `/second-brain:dream` | *prepare*: lock, snapshot, and turn unread transcripts into tagged digests. *Analyze*: one `dream-analyzer` call per digest. *Stage*: the main session writes proposals. *Finish*: format lint, privacy and secret scan, and provenance (a proposal must rest on the user's typed lines, a chosen answer or a tracked file); committed entries are never changed; drafts are written. *Close*: compare with the snapshot, write the log line, move the watermark. All in one turn, since the skill's grant ends with it | D31 |
 | `/second-brain:status` | the report: stale entries (the read hook's states, plus a source committed after its `verified` date, and a repo path the entry names that is gone (N12)), what waits for review, the last dream and the sessions since, uncommitted agent memory. Changes no file | D30, D32 |
-| `/second-brain:tailor` | tests a skill, agent or path rule; it makes none since D37 item 4a (06, section 25). `cases <path>` writes cases for a draft or live artifact, and `show <name>` prints the trial. The trial runs each case with and without the artifact in a copy, only cases the person was shown and approved; it gives a verdict and never promotes or commits | D34, D35 |
 | `/second-brain:onboard` | checks that Node and git are present and reports the index, with a count of uncommitted map files | D15 |
 | `dream-analyzer` (plugin agent) | reads one digest and returns candidates, each resting on a typed or chosen line. Tools: Read, Grep, Glob | D31 |
 | `decision-checker`, `codebase-guide`, `memory-curator` (project agents, from setup) | check a change against the recorded decisions; keep navigation notes; flag due and duplicate entries. `memory: project`, no Bash. It also gives them Write and Edit with no path scope, so their limit to their memory folder is an instruction, not a guard | D20, D21, D29 |
@@ -75,7 +74,7 @@ may start each, and its first start by Claude asks the person for permission onc
 - Always on, per session: 1,794 B of instruction, 304 B of naming, and the index: 0.3 KB in a fresh repo after setup,
   2 KB in P1, 6 KB in P2. Plus 227 B per forced decision.
 - Hooks: added p95 at most 100 ms (V2-D18). 2.3.0's release bench: at most 62.7 ms at 8 concurrent (06, S8).
-- Surface: 4 hook events, 4 skills, 1 command, 1 plugin agent, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
+- Surface: 4 hook events, 2 skills, 1 command, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
   (`claude plugin details`); its hook bench is due at the release (D18).
 
 ## Known weaknesses, each with its trigger

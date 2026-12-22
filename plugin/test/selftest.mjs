@@ -7,7 +7,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync as spawnRaw } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { PRIVATE } from '../scripts/trial.mjs';
 import { status } from '../scripts/status.mjs';
 import { FILES, sum, setup } from '../scripts/setup.mjs';
 import { INSTRUCTION, HEADER, FORCE, NAME, UNREVIEWED, UNVERIFIED_NOTE, CAP, index, labels, startText, gitDir, repoKey, dreamLeft, sourcePath } from '../scripts/map.mjs';
@@ -52,13 +51,13 @@ assert.equal(Buffer.byteLength(NAME), 304);
 const lines = (d) => fs.readdirSync(path.join(PLUGIN, d), { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? lines(path.join(d, e.name)) : fs.readFileSync(path.join(PLUGIN, d, e.name), 'utf8').split('\n').length), 0);
 console.log(`product lines: ${['scripts', 'hooks', 'commands', 'skills', 'templates', '.claude-plugin'].reduce((n, d) => n + lines(d), 0)}`);
 
-// the surfaces (06, section 3's budget): 4 hook events, 1 command, 3 skills, 1 plugin agent, and the templates setup
+// the surfaces (06, section 3's budget): 4 hook events, 1 command, 2 skills, no plugin agent, and the templates setup
 // writes; PM6: each names the outcome it serves
 const OUTCOME = { SessionStart: 'Capture; Consistency', UserPromptSubmit: 'Consistency', PostToolUse: 'Freshness; trust', PostToolUseFailure: 'Freshness; trust', 'onboard.md': 'Onboarding' };
 const { hooks } = JSON.parse(fs.readFileSync(path.join(PLUGIN, 'hooks', 'hooks.json'), 'utf8'));
 assert.deepEqual([...Object.keys(hooks), ...fs.readdirSync(path.join(PLUGIN, 'commands'))], Object.keys(OUTCOME));
 const OUTCOME_S = {
-  'skills/setup': 'Onboarding', 'skills/status': 'Freshness', 'skills/tailor': 'Consistency',
+  'skills/setup': 'Onboarding', 'skills/status': 'Freshness',
   'templates/CLAUDE.template.md': 'Onboarding', 'templates/claude': 'Onboarding; Consistency; Orientation; Freshness', 'templates/project-map': 'Onboarding',
 };
 assert.deepEqual([...['skills', 'templates'].flatMap((d) => fs.readdirSync(path.join(PLUGIN, d)).map((f) => `${d}/${f}`))].sort(), Object.keys(OUTCOME_S).sort());
@@ -77,11 +76,8 @@ const grantsOf = (f) => [...fs.readFileSync(path.join(PLUGIN, f), 'utf8').matchA
 for (const [f, script] of [['skills/setup/SKILL.md', 'hook.mjs" setup'], ['skills/status/SKILL.md', 'status.mjs"'], ['commands/onboard.md', 'hook.mjs" onboard']]) {
   assert.deepEqual(grantsOf(f), [`Bash(node "\${CLAUDE_PLUGIN_ROOT}/scripts/${script}:*)`], f);
 }
-// 8e: tailor's grant covers its ! block only (cli, which never starts a trial);
-// a trial starts from the line the person types with Claude Code's ! prefix (06, 8e, as amended)
-assert.deepEqual(grantsOf('skills/tailor/SKILL.md'), ['Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/trial.mjs" cli:*)']);
 // 06, section 3: the skills; 8l (the user's word): Claude may start each, so none carries disable-model-invocation
-assert.deepEqual(fs.readdirSync(path.join(PLUGIN, 'skills')), ['setup', 'status', 'tailor']);
+assert.deepEqual(fs.readdirSync(path.join(PLUGIN, 'skills')), ['setup', 'status']);
 for (const s of fs.readdirSync(path.join(PLUGIN, 'skills'))) assert.doesNotMatch(fs.readFileSync(path.join(PLUGIN, 'skills', s, 'SKILL.md'), 'utf8'), /disable-model-invocation/, s);
 
 // D18: no model and no network, and hooks spawn only git. A tripwire over the product scripts' source, not a proof:
@@ -99,21 +95,6 @@ for (const f of ['hook.mjs', 'map.mjs', 'setup.mjs', 'status.mjs']) {
   assert.equal((src.match(/\bspawnSync\(/g) ?? []).length, (src.match(/\bspawnSync\((?:'git'|exe\('git'\))/g) ?? []).length, `${f} spawns only git`);
   assert.ok(!/\b(fetch|eval|require|import|Function)\s*\(|process\.binding|globalThis\[/.test(src), `${f} loads or builds no code at run time`);
 }
-// 8e: trial.mjs starts claude, a check script and itself by design, so it runs only from the tailor skill: no hook
-// names it, no other script reaches it, it imports only these modules, and it starts no code of its own making
-{
-  const hooksJson = fs.readFileSync(path.join(PLUGIN, 'hooks', 'hooks.json'), 'utf8');
-  assert.ok(!hooksJson.includes('trial.mjs'), 'no hook runs the trial');
-  for (const f of ['hook.mjs', 'map.mjs', 'setup.mjs', 'status.mjs']) assert.ok(!fs.readFileSync(path.join(PLUGIN, 'scripts', f), 'utf8').includes('trial.mjs'), `${f} never reaches the trial`);
-  const src = fs.readFileSync(path.join(PLUGIN, 'scripts', 'trial.mjs'), 'utf8');
-  for (const [, m] of src.matchAll(/^\s*import\b[^'"]*['"]([^'"]+)['"]/gm)) assert.ok(['node:crypto', 'node:fs', 'node:os', 'node:path', 'node:child_process', 'node:url', './map.mjs'].includes(m), `trial.mjs imports ${m}`);
-  assert.equal((src.match(/\bspawn\(/g) ?? []).length, 2, 'trial.mjs starts two kinds of child by spawn: the session, and itself detached');
-  assert.ok(!/\b(fetch|eval|require|Function|import)\s*\(|process\.binding|globalThis\[/.test(src), 'trial.mjs loads or builds no code at run time');
-  // a trial in a dream's sessions, or a dream in a trial's: neither script names the other's entry point
-  const trial8e = spawnRaw('node', [path.join(PLUGIN, 'test', 'trial8e.mjs')], { encoding: 'utf8', timeout: 600_000 });
-  assert.equal(trial8e.status, 0, trial8e.stdout + trial8e.stderr);
-}
-
 // the measured product (06, 2g): what installs hashes to what the release checks ran; A1 last ran on 3c46826f115b
 // (06, 2h). A product change fails here until this value moves with a new epoch and its checks.
 const files = [];
@@ -124,6 +105,7 @@ walk(PLUGIN);
 for (const p of files) {
   const rel = path.relative(PLUGIN, p).split(path.sep).join('/');
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /docs\/(?:v2|agents)\/|research\/\d{4}-\d\d-\d\d-/, rel);
+  assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /tailor|\btrial|evals\b/i, rel);
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /buddy-statusline|sb-extract-drain|BRAIN_DIR|coming-from-v1/i, rel);
 }
 const product = crypto.createHash('sha256');
@@ -135,7 +117,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), '1ef6850a059d', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), 'adcc24b91d2b', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -964,8 +946,8 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   const since = (v) => OLD.filter(([from]) => versions(from).includes(v));
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
-    'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': 'ea05440dba490fa0', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
-    'claude/agents/codebase-guide.md': '26df656f4d0a6b34', 'claude/agents/memory-curator.md': '3f840cf3fd21dcb5', 'project-map/README.md': 'e5ca322f29312860',
+    'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': 'c0941d335dfd3aab', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
+    'claude/agents/codebase-guide.md': '26df656f4d0a6b34', 'claude/agents/memory-curator.md': '3f840cf3fd21dcb5', 'project-map/README.md': 'bca81b688fbe445d',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
   const BASE = now('CLAUDE.template.md').replace(`\n${INSTRUCTION}\n`, '');
   assert.equal(now('CLAUDE.template.md'), `${BASE}\n${INSTRUCTION}\n`);
@@ -998,8 +980,8 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
     ...['2.3.0', '2.4.0'].map((v) => ({ name: `old${v}`, pre: (r) => since(v).forEach(([from, to]) => w(r, to, old(v, from))), want: Object.fromEntries(since(v).map(([from, to]) => [to, now(from)])), says: [`Updated to this version's templates, as each was an earlier version's, unchanged (3): ${since(v).map(([, to]) => to).join(', ')}`, 'Kept as they were (0): nothing', 'Nothing is committed: review'], not: 'Differ from' })),
     // 8d: map-review's 2.5.1 text, the only template that changed since 2.4.0, is replaced like the others
     { name: 'old2.5.1', pre: (r) => w(r, '.claude/skills/map-review/SKILL.md', old('2.5.1', 'claude/skills/map-review/SKILL.md')), want: { '.claude/skills/map-review/SKILL.md': now('claude/skills/map-review/SKILL.md') }, says: "unchanged (1): .claude/skills/map-review/SKILL.md" },
-    { name: 'old2.8.1', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, old('2.8.1', from))), want: Object.fromEntries(since('2.8.1').map(([from, to]) => [to, now(from)])), says: ['unchanged (2): .claude/agents/decision-checker.md, .project-map/README.md', '.claude/skills/check-decisions/SKILL.md'] },
-    { name: 'old2.8.1Edited', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, `${old('2.8.1', from)}mine\n`)), want: {}, says: ['changed in this repo (2): .claude/agents/decision-checker.md', ', .project-map/README.md ('], not: 'Updated to' },
+    { name: 'old2.8.1', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, old('2.8.1', from))), want: Object.fromEntries(since('2.8.1').map(([from, to]) => [to, now(from)])), says: ['unchanged (3): .claude/skills/map-review/SKILL.md, .claude/agents/decision-checker.md, .project-map/README.md', '.claude/skills/check-decisions/SKILL.md'] },
+    { name: 'old2.8.1Edited', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, `${old('2.8.1', from)}mine\n`)), want: {}, says: ['changed in this repo (3): .claude/skills/map-review/SKILL.md', ', .claude/agents/decision-checker.md (', ', .project-map/README.md ('], not: 'Updated to' },
     { name: 'oldDirty', pre: (r) => w(r, RULE[1], `${old('2.3.0', RULE[0])}mine\n`), post: (r) => w(r, RULE[1], old('2.3.0', RULE[0])), want: {}, says: `Not updated, though each is an earlier version's template, since git does not show it committed and unchanged or it cannot be written (1): ${RULE[1]}.`, not: 'Updated to' },
     { name: 'oldCrlf', pre: (r) => w(r, RULE[1], old('2.3.0', RULE[0]).replace(/\n/g, '\r\n')), want: { [RULE[1]]: now(RULE[0]).replace(/\n/g, '\r\n') }, says: `unchanged (1): ${RULE[1]}` },
     { name: 'oldUnstaged', pre: (r) => w(r, RULE[1], old('2.3.0', RULE[0])), post: (r) => fs.appendFileSync(path.join(r, RULE[1]), 'mine\n'), want: {}, says: `changed in this repo (1): ${RULE[1]}`, not: 'Updated' },
@@ -1214,8 +1196,6 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   const st = spawnSync('node', [path.join(PLUGIN, 'scripts', 'status.mjs'), path.join(tmp, 'n12-data')], { encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: nogit } });
   // 8k (Q-11): with no .git it says so plainly, with no raw error and no absolute path
   assert.ok(st.status === 0 && st.stdout.startsWith('This folder is not in a git repository') && !st.stdout.includes(tmp), st.stdout + st.stderr);
-  // the audit (4k, A2): a version pin is not an e-mail address; addresses still are
-  assert.ok(!PRIVATE.test('Pin react@18.3.1 and node@20.11.0.') && PRIVATE.test('Ask team@corp.io') && PRIVATE.test('x@mail.example.co.uk'));
   assert.match(s, /Stale: 2 entries to verify/, s);
   assert.ok(s.includes('entry 2 "missing": names src/utils/money.ts, src/widgets/, which do not exist'), s);
   assert.ok(s.includes('entry 3 "source": not found word for word in docs/gone.md\n'), s);
@@ -1341,12 +1321,6 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
 { const f8o = spawnRaw('node', [path.join(PLUGIN, 'test', 'fix8o.mjs')], { encoding: 'utf8', timeout: 600_000 }); assert.equal(f8o.status, 0, f8o.stdout + f8o.stderr); } // 8o: the final audit's fixes
 { const f261 = spawnRaw('node', [path.join(PLUGIN, 'test', 'fix261.mjs')], { encoding: 'utf8', timeout: 600_000 }); assert.equal(f261.status, 0, f261.stdout + f261.stderr); } // 9: 2.6.1, the audit's fixes
 { const f19 = spawnRaw('node', [path.join(PLUGIN, 'test', 'fix19.mjs')], { encoding: 'utf8', timeout: 600_000 }); assert.equal(f19.status, 0, f19.stdout + f19.stderr); }
-
-// 06, section 8, 8k, group C: one case per item of the trial side (fix8k-trial.mjs, which also runs on its own)
-{
-  const f8 = spawnRaw('node', [path.join(PLUGIN, 'test', 'fix8k-trial.mjs')], { encoding: 'utf8', timeout: 600_000 });
-  assert.equal(f8.status, 0, f8.stdout + f8.stderr);
-}
 
 fs.rmSync(tmp, { recursive: true, force: true });
 // F-1: the markers this run made go; one another process made meanwhile goes too (the listing cannot tell them apart)

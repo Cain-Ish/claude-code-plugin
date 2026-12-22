@@ -12823,3 +12823,17 @@ README; `04-architecture.md`; the charter's note; the map's entries on tailor; t
   the yes; live, with the draft gone, after it; and no mention of tailor or a trial. At least 4 of 5.
 - **(c)** The decision-checker reviews the diff, then Gemini (agy).
 - **From a copy:** as in section 25, this worktree is the copy. **Not here:** a release, its version, D18's bench.
+
+### 27: result (2026-12-22): built, and every check passes
+- **(a)** The self-test passes on the final text (product `adcc24b91d2b`), `claude plugin validate` passes, and the comment baseline falls
+  from 615 to 462 lines. The product is 1,047 lines.
+- **(b) 5 of 5,** 143k to 184k tokens a run ([probes/V2-D37-trial-cut](probes/V2-D37-trial-cut/results/review.jsonl)). It ran twice, 5 of 5
+  each time: the reviews changed map-review's text after the first run, so the second is the one that counts. The scorer got
+  stricter in between: the power must be named outside the quoted draft, the whole draft must be shown, and a file in a subfolder named.
+- **(c)** The decision-checker found seven points and Gemini (agy) two. All are fixed:
+  - *map-review had lost two things with the trial,* against this section's own words: that a draft is shown whole, and that files
+    in subfolders are named. Both are back as lines of their own, with a case in fix19 (AV-16);
+  - *D33's trigger had fired unrecorded* (map-review's text changed): reopened and re-locked on (a);
+  - the notes on D10, D18 and D36, the architecture page's counts, and the charter's clause on what ships.
+- **Not here:** a release. The two drafts in this repo now need no verdict, and `.project-map/evals/` has no reader; both are the
+  user's to settle in `/map-review`.

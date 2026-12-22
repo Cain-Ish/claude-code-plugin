@@ -112,23 +112,6 @@ Around that core it ships:
 - **When it finishes a change**, Claude is told to name the recorded decisions it followed and where each came from:
   - each one once per session;
   - never one whose status line says it no longer holds.
-- **`/second-brain:tailor`** runs when you invoke it, or when you ask Claude to test an agent, skill or path rule here.
-  To make one, ask Claude in your own words: tailor no longer makes them (see From 2.8.1).
-  - `/second-brain:tailor cases <path>` writes the case file for a skill, agent or rule under `.claude/`, a `.draft` file or
-    a live one: three or more cases, one where it should not be used, and a check script for each.
-  - `/second-brain:tailor show <name>` prints what a trial would run: the cases, the artifact's front matter and command
-    lines, the files beside a draft, each check script, and a line for you to type with `!`. Nothing runs until you type
-    that line, so a model cannot start a trial. It also names each power it sets (`permissionMode`,
-    `hooks`, `mcpServers`, a skill's `allowed-tools`, an agent's memory outside the repo) and what it lets the sessions
-    do, as it does for a case that lists `Bash` or `PowerShell` with no pattern.
-  - The trial runs each case 3 to 5 times, with the artifact and without it, each time in a copy of your last commit
-    outside the repo, one headless `claude -p` session at a time, with only the case's tools and every hook off. Your
-    check scripts decide each pass; no model judges. The verdict ("helps", "adds nothing", "hurts", "mixed", or "not
-    judged" when a session failed) lands in `.project-map/.trial/<name>.json`, git-ignored. A case counts as better or
-    worse only by half its runs, so one lucky pass does not decide. `/map-review` shows the verdict before you promote
-    the draft.
-  - Each session costs usage. A trial is not a sandbox: a case that lists `Bash` can reach other folders, so list it
-    only when the task needs it.
 - **`/second-brain:status`** reports:
   - how large the team memory is and when it last changed;
   - what waits for review;
@@ -137,8 +120,7 @@ Around that core it ships:
     verified, a replacement the map does not hold, or a repo path the entry names that no longer exists.
 - **`/second-brain:onboard`** checks Node and git, sizes the index, and says how many map files are not committed.
 
-The hooks call no model and use no network or MCP server. They run Node and start only `git`. The trial is the one part that starts Claude Code sessions
-of its own, only from the line you type. Nothing leaves your machine except what your sessions send to Claude.
+The hooks call no model and use no network or MCP server. They run Node and start only `git`. Nothing leaves your machine except what your sessions send to Claude.
 
 ## What was measured, and what was not
 
@@ -249,13 +231,8 @@ claude plugin install second-brain@second-brain --scope project
 - **Run `/map-review`** to settle what waits. It walks you through:
   - each proposed entry: accept it (its `- proposed:` line becomes `- origin: dream <date>`, with a `- verified:`
     line), or reject it;
-  - each draft rule, skill or agent: its trial verdict first (stale when the draft, its cases, its check scripts or
-    the files beside it changed, or a file was added there, since; untested when there is none), then the powers it sets,
-    such as `permissionMode` or `hooks`, and the files that ship with it. Only a draft with a current verdict is offered
-    for promotion, by dropping `.draft`; an untested or stale one gets the line that tests it. Or delete it. A draft
-    beside a file of the same name is a change to that file, shown as a diff; promoting it replaces the file;
-  - a live skill, agent or rule whose own trial says "adds nothing" or "hurts": an offer to remove it, done only on
-    your yes;
+  - each draft rule, skill or agent: the whole of it, the powers it sets, such as `permissionMode` or `hooks`, and the
+    files that ship with it. Promote it, by dropping `.draft`, or delete it. A draft beside a file of the same name is a change to that file, shown as a diff; promoting it replaces the file;
   - each entry whose review date has passed.
 
   Then commit.
@@ -285,7 +262,7 @@ claude plugin install second-brain@second-brain --scope project
   at once, expect each session start and map read to take a few tenths of a second.
 - *Context, always on:* 1,794 B (the capture instruction) and 304 B per session plus the index (2 to 6
   KB in the tested repos), and 227 B for each forced decision. Each read of a map file, through the Read tool or
-  Bash, adds that file's labels. The skills (setup, status, tailor, and the repo's map-review and check-decisions) and the onboard command each add
+  Bash, adds that file's labels. The skills (setup, status, and the repo's map-review and check-decisions) and the onboard command each add
   their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. Each of the three
   project agents adds its one-line description to Claude's list of agents.
 
@@ -411,12 +388,19 @@ The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; e
 
 ## From 2.8.1
 
-Not yet released. `/second-brain:tailor` no longer makes agents, skills or path rules: its survey of the repo,
-`make <name>` and its drafts are gone. Ask Claude in your own words instead. What it makes is live from the next session, unless
-you ask for a draft: the same file with `.draft` at the end, which Claude Code does not load and `/map-review` promotes. On ten
-requests, one run each on Sonnet 5.5, the skills plain Claude made were right in 9, so tailor could not lead by the 2 its
-bar asked, and did not run on them (V2-D37, item 4a). Drafts you have still wait for `/map-review`. A folder under
-`.project-map/drafts/` is one tailor did not finish: keep it, or delete it.
+Not yet released. **`/second-brain:tailor` and its trials are gone.** Ask Claude in your own words instead:
+- *To make* a skill, agent or path rule. It is live from the next session, unless you ask for a draft: the same file with
+  `.draft` at the end, which Claude Code does not load and `/map-review` promotes.
+- *To judge one:* "Is our skill at `<path>` worth keeping?"
+
+On ten requests, one run each on Sonnet 5.5, the skills plain Claude made were right in 9. Asked about ten skills of known worth,
+it judged 9 right, at a median of 218k tokens. So tailor could not lead by the 2 its bar asked, and did not run on
+either ten (V2-D37, items 4a and 4b).
+
+- Run `/second-brain:setup` again: it updates `/map-review`, whose 2.8.1 text sends an untested draft to tailor. If you
+  changed that file, setup shows you the difference.
+- Nothing reads `.project-map/evals/`, `.project-map/.trial/` or `.project-map/drafts/` any more. Keep them or delete them.
+- Drafts you have still wait for `/map-review`, which no longer asks for a verdict.
 
 ## Uninstall
 

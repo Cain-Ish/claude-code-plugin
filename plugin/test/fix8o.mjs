@@ -11,7 +11,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const PLUGIN = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const imp = (f) => import(pathToFileURL(path.join(PLUGIN, 'scripts', f)).href);
-const T = await imp('trial.mjs');
 const { FILES } = await imp('setup.mjs');
 const NODE = process.execPath;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-fix8o-'));
@@ -92,21 +91,6 @@ await tryCheck("3 the template's 2.6.0 text for setup", () => {
   const kept = text('test/earlier/2.6.0/claude/skills/map-review/SKILL.md');
   const sum = crypto.createHash('sha256').update(kept.replace(/\r\n/g, '\n')).digest('hex').slice(0, 16);
   check("3 the template's 2.6.0 text for setup", sum === '2c564cbd2d263dac' && (row?.[2] ?? []).includes(sum), `${sum} ${JSON.stringify(row)}`);
-});
-
-// 4. show: a case that lists bare Bash says its sessions may run any command as the person, outside the copy too; one
-// that lists Bash(...) with a pattern, or no Bash, does not
-await tryCheck('4 show warns of bare Bash', () => {
-  const spec = { artifact: '.claude/skills/pricing/SKILL.md.draft', runs: 3, cases: [
-    { id: 'bare', prompt: 'Price the cart.', tools: ['Read', 'Skill', 'Bash'], check: '.project-map/evals/checks/ok.mjs' },
-    { id: 'pattern', prompt: 'Price the order.', tools: ['Read', 'Skill', 'Bash(git status)'], check: '.project-map/evals/checks/ok.mjs' },
-    { id: 'other', prompt: 'An unrelated task.', tools: ['Read', 'Skill'], use: false, check: '.project-map/evals/checks/ok.mjs' },
-  ] };
-  const { r } = repoWith({ 'README.md': '# r\n', '.project-map/evals/checks/ok.mjs': 'process.exit(0);\n', '.project-map/evals/pricing.json': JSON.stringify(spec, null, 1) },
-    { '.claude/skills/pricing/SKILL.md.draft': '---\nname: pricing\ndescription: Prices the cart. Use when asked to price it.\n---\nPrice it.\n' });
-  const out = T.show(r, 'pricing');
-  const line = '  Bash with no pattern: its sessions may run any command as you, outside the copy too.';
-  check('4 show warns of bare Bash', out.split(line).length === 2 && out.includes(`tools: Read, Skill, Bash\n${line}\n  check:`), out.split('\n').filter((l) => /case|tools|Bash/.test(l)).join(' | '));
 });
 
 if (savedCfg === undefined) delete process.env.CLAUDE_CONFIG_DIR; else process.env.CLAUDE_CONFIG_DIR = savedCfg;
