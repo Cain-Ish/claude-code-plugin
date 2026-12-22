@@ -12063,8 +12063,8 @@ The text below replaces the parts it names.
   and `decode` (the size cap, inside the repo, UTF-16), with every run of whitespace read as one space.
 - **The cap:** `startText` takes the lead text, so a cut index counts what is sent. `onboard` uses the same. (a)
   gains a case past the cap.
-- **The template's length:** 17 lines become 48. "Under 40 lines" is a 06 template term (section 7's templates), not
-  a ledger term. Anthropic's rule, which the release check uses (section 7, 7k), is under 200. The self-test's pin
+- **The template's length:** 17 lines become 48. "Under 40 lines" is a 06 template term (section 3, S5), not
+  a ledger term. Anthropic's rule, which S8's acceptance check uses (section 3), is under 200. The self-test's pin
   becomes under 200, and the user is told.
 - **The case list, found by grep before the next run** (`results/18-cases.md`):
   - session-start assertions that expect `INSTRUCTION`;
