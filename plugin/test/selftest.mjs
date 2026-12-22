@@ -36,7 +36,7 @@ const spawnSync = (cmd, args = [], opts = {}) => {
 
 // the texts, as the ledger fixed them (06, 2s: INSTRUCTION 8aa72396af72 at 904 bytes until 2.1.0, kept line for line;
 // 06, section 4, 4i: 392c26c2a5e9 at 1,765 bytes until the document clause was narrowed)
-assert.equal(crypto.createHash('sha256').update(INSTRUCTION).digest('hex').slice(0, 12), '105cdd6d3d4a');
+assert.equal(crypto.createHash('sha256').update(INSTRUCTION).digest('hex').slice(0, 12), 'f644f2b9108e');
 assert.equal(Buffer.byteLength(INSTRUCTION), 1794);
 assert.ok(INSTRUCTION.includes('a document from outside this repository that states'));
 assert.equal(Buffer.byteLength(FORCE), 227);

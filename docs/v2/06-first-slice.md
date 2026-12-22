@@ -12223,3 +12223,23 @@ An item that fails leaves this step for #115.
 - **(d)** The decision-checker and Gemini (through `agy`) review the diff before it reaches `v2`. CI runs on the PR.
 - **Before a release, not here:** D18's bench, and the user's word.
 - **From a copy:** this worktree, which no install reads. **The version stays 2.8.0** until a release.
+
+**19's result (2026-12-22), on branch `claude/audit-fixes` (cut from `v2`), product `f644f2b9108e` (`1c8d22a84ca4` before): all
+eight items pass, before CI.**
+- **(a)** All eight cases of `fix19.mjs` fail on 2.8.0 and pass on the build. AV-10's first fixture showed no entry, so
+  it could not fail for the right reason; it was corrected before any fix was written. 200 map files take about 0.5 s,
+  against 12 to 15 s on 2.8.0. In CI the bar is 8 s, since the registered 2 s is this machine's.
+- **The 50-file map:** output byte-equal to 2.8.0's, with 12 and with 50 entries shown (a scratch script, not kept).
+- **(b)** Every mutation is caught, 24 of 24. One survived the first round, so AV-4's case gained an assertion.
+- **(c)** The self-test and `validate` pass; the comment baseline is unchanged.
+- **(d), the decision-checker:** no locked decision broken, no trigger fired. Two breaks, both fixed: `draft` took text
+  after the closing line when the body had a later `---`; and on macOS and Linux a file name with a line break forged a
+  `!` line (its case runs only there).
+- **(d), Gemini through `agy`:** the repo boundary, the shared cache and setup's refusal hold. Beside the points above,
+  two new ones, both fixed: a tool entry `default`, which the CLI reads as its whole default set, is refused; and a
+  shell pattern that starts with `*`, such as `Bash(* #)`, warns as a bare one does.
+- **Side effect:** `inRepo` reads a path below a plain file as inside the repo on macOS and Linux, so `.claude` as a file
+  stops setup with item 8's line there too. Before, setup listed those files as refused.
+- **Into #115:** `trial.mjs`'s stop line can still print an absolute path from a file error; empty front matter warns
+  though it holds no power.
+- **Still owed before a release:** D18's bench, and the user's word.
