@@ -964,6 +964,15 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     map quoted none of the style guide's rules, against all 6 in the same-day control.
   - INSTRUCTION is `105cdd6d3d4a`, 1,794 bytes. *Reopen if:* the triggers above; or a field session repeats, in a
     later session, a correction the user gave with its reason, while the map lacks it.
+- **Note 2026-12-22 (06, section 18; D37 item 2, R-1):** the instruction's home moves. Its text is unchanged
+  (`105cdd6d3d4a`, so D16 is not triggered). R-1 found the hooks tie the same text in `CLAUDE.md` on A1's designer-spec
+  cell (F+ 10 of 10, native 0).
+  - Setup's `CLAUDE.md` ends with it, and setup appends it, under its usual guard, to a file that has the team-memory
+    section but not the instruction.
+  - Session start sends it only where neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds it.
+  - **Accepted risk (D12):** a `CLAUDE.md` that exists but is not loaded (`claudeMdExcludes`, setting sources without
+    `project`) gets no instruction.
+  - The reopen came through D37's accepted terms and the user's word on R-1's question.
 
 ### V2-D15 — Onboarding (bootstrap)
 - **Question (widened 2026-10-20 by the user):** the plugin's entry point. On install, how does it turn a project's
@@ -2526,6 +2535,9 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Note 2026-12-21 (06, section 16, the dream removed, 2.8.0):** the surface becomes 4 hook events, 1 command, 3 skills
   (setup, status, tailor) and no plugin agent; session start does less work (no due check). No trigger fired; D18 stays
   LOCKED. It takes effect in `plugin/` when the build moves, after D38 closes.
+- **Note 2026-12-22 (06, section 18, the capture instruction in `CLAUDE.md`):** session start reads up to two instruction
+  files to decide whether to send the instruction. Check (h): p95 85 ms on this repo, against `build-16`'s 82 ms. No
+  trigger fired; D18 stays LOCKED.
 
 ### V2-D19 — Measurement at scale
 - **Question:** A1 (D17) runs on a 16-file fixture. How is value measured where the user's projects actually are: a
@@ -5321,6 +5333,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Note 2026-12-21 (06, section 16):** setup's file set loses `.project-map/dreams.md` and the `.gitattributes` merge
   line; 2.7.0's project-map README template joins the earlier list and is replaced when committed and unchanged.
   Setup deletes nothing a repo holds (D37's route). The guardrail is unchanged; no reopen trigger fired.
+- **Note 2026-12-22 (06, section 18):** setup appends the capture instruction to an instruction file that has the
+  team-memory section but not the instruction, when git shows it committed and unchanged, as it appends the section.
+  The `CLAUDE.md` template grows from 17 to 48 lines, under Anthropic's 200. The guardrail is unchanged; no reopen
+  trigger fired.
 
 ### V2-D30 — Versioned entries and staleness
 - **Question:** how does the map record an entry's versions, so that the plugin can say which memory is stale and
