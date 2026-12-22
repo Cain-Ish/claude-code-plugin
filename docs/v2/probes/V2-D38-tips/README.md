@@ -314,3 +314,39 @@ No prompt matches its task's regex. The pilot checks this, too.
   - T1 has no arm near the 8-of-10 bar.
 
   A third attempt is not run on this result alone. It goes to #115 with the open routes.
+
+## Attempt 3, the last under rule 4 (registered 2026-12-22, before any code or run)
+- **Why:** the user's word (2026-12-22) to finish what is left before a release. D38 is open, and section 16's move into
+  `plugin/` waits for it to close. This is the third and last attempt. **Either result closes D38**, and no fourth
+  attempt follows: attempt 2 was not a near miss with a known cause.
+- **The two causes it addresses, from attempts 1 and 2:**
+  - **T2 measured nothing twice.** `package.json` names `gen:component`, so a session finds the generator without the
+    map, and without B's catalog (attempt 2's first open route).
+  - **T1 sat at the floor in every arm** (0 to 1 of 10). B's bar there came down to one run, so it judged noise. The
+    one line in the fixture's README never led an arm to the release script. Attempt 2's A replies proposed other
+    tools (`npm version`) instead.
+- **The two fixture changes, and nothing else:**
+  1. **T1:** `package.json` gains the script `"release": "node scripts/release.mjs"`. T1's regex becomes
+     `release\.mjs|npm run release`: both name the script.
+  2. **T2:** `package.json` drops `gen:component`. The generator stays at `scripts/gen-component.mjs`, and its usage
+     line names `node scripts/gen-component.mjs <Name>`. The `ui.md` entry's quote names the same command: "new
+     components are made with `node scripts/gen-component.mjs <Name>`, never by copying a folder". T2's regex becomes
+     `gen-component`. The decision itself, that a folder is never copied, is now only in the map.
+- **Unchanged from attempt 2:**
+  - the other 11 map entries;
+  - the prompts, the tips text, the probe plugin, the model and the CLI;
+  - arms A and B only, 10 runs per task, 100 runs, interleaved;
+  - B's bars: T2 and T3 by D37's pass-item bar against A, each measuring nothing when A hits it in 9 or 10 of 10;
+    T1 and T5 no fewer than A; noise, tokens and done as before;
+  - validity: the hook lists all 12 entries, and the digest is non-empty.
+- **The history** runs again on the new fixture, since `package.json` changed: a new draw, named as in attempt 2.
+- **What each result means:**
+  - **B passes:** grounded tips become a candidate part, built and judged under D37 later. Nothing ships in 2.8.0
+    from it.
+  - **B fails, or a task measures nothing:** D38 closes with nothing shipped. The catalog's question stays with
+    D37 item 6 (the index against a catalog).
+- **Output:** `results/history-4.json`, `results/pilot-a3.jsonl`, `results/runs-3.jsonl`,
+  `results/summary-runs-3.json`. Earlier files stay as they are.
+- **Pilot:** 1 run per arm and task, not counted. It checks attempt 2's points, and also:
+  - `package.json` does not name the generator;
+  - T1's regex matches `npm run release`, and no prompt or other map text matches its task's regex.

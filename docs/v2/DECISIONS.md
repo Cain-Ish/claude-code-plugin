@@ -5922,4 +5922,12 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   B fails. T2 measured nothing again (A 9 of 10), and T1 fails "no fewer than A" (0 against 1). T3 passes (10
   against 8), as does T5. Noise, tokens and done pass, and B's median tokens are lower on every task. A third attempt
   is the last under rule 4. It is not run on this result alone: the open routes go to #115. Nothing ships from D38.
+- **Attempt 3, the last (registered 2026-12-22, before any code;
+  [the probe](probes/V2-D38-tips/README.md#attempt-3-the-last-under-rule-4-registered-2026-12-22-before-any-code-or-run)):**
+  on the user's word to finish before a release. Two fixture changes:
+  - T1's release script gets an npm script;
+  - T2's generator leaves `package.json`, so the decision is only in the map.
+
+  Everything else is attempt 2's. Either result closes D38: a pass makes grounded tips a candidate under D37, and a
+  fail ships nothing.
 - **Status:** OPEN 2026-12-21 (attempt 1 failed for B; A failed; attempt 2 failed for B).
