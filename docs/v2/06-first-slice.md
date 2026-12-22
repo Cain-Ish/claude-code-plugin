@@ -12442,3 +12442,77 @@ Attempt 1 is a failed attempt (rule 4): it missed the cost bar.
   - Cost: a median of 38k tokens against 99k, under the ceiling.
   - D37 lets the user ship a part against its result, recorded as their override. Nothing in `plugin/` changes until
     that word.
+
+## 23: D37 item 4a: does tailor make better skills than plain Claude? (registered 2026-12-22, before any code)
+**Amended once,** the same day, before any code, on the decision-checker's review and Gemini's (via agy).
+- **The user's word (2026-12-22):** "When you finish with this one then continue with next from the plan". **Every term
+  below that D37 does not set is proposed here,** and goes to the user before the pilot, as items 1 to 3 did.
+- **Item 4 is two parts, so two comparisons.** This one is tailor's making steps and guidelines. **4b, the trial,** has
+  another native form (`claude plugin eval`, or asking Claude for a verdict), and gets its own registration.
+- **Still needed?** Yes, but made to stop early.
+  - The guided arm has never run against plain Claude: on both of 7a's fixtures the unguided arms were at the ceiling
+    (D34). The user kept the making steps by their own word.
+  - In two field repos nothing made with tailor is live (a count over the local sessions and files since 2026-11-24,
+    read 2026-12-22). One draft was discarded after its trial (`work-status`); `release` and `source-sweep` wait as
+    drafts since November. A signal by D37, not a verdict.
+- **The question:** when a person asks for a skill in their own words, does tailor's skill do the job in a later session
+  more often than the skill plain Claude makes from the same words?
+
+### The arms, in the order they run
+| Arm | The maker session |
+| --- | --- |
+| **N, native** | the request, as typed |
+| **T, the part** | `/second-brain:tailor` and the request, plugin on |
+| **G, the cheaper form** | the request, and: "Open every file and command the skill names before you write it, and say in its description when to use it and when not to." |
+
+- **Every session:** CLI 2.1.353, Sonnet 5.5, a fresh clone of the same repo with setup's 2.8.1 files and a map, auto
+  memory on (D37) with an empty folder of its own, so no maker can pass notes to a use session.
+- **Permissions, the same in every maker session:** `acceptEdits`, the `Skill` tool allowed, and writes to
+  `.claude/skills/` allowed. In 7a headless writes there were refused, which would stop N and G and not T.
+- **What a use session gets:** a clean clone and only the made skill's folder, helper scripts included, with `.draft`
+  dropped. That stands in for the person who promotes it. Cases, checks, map entries, rules and `CLAUDE.md` lines the
+  maker wrote stay out. The plugin is off.
+- **A maker that leaves no skill** (it asked, stopped, or chose another home) is not right, in any arm, and is listed.
+- **T is tailor with the plugin's hooks on,** as it ships. A win is the two together.
+
+### The fixture
+A small ticket service. **Ten requests, one maker each per arm,** so no request counts twice.
+- **Five are ordinary:** a procedure of three to five steps, and an example.
+- **Five hold a trap** that real requests hold: a script under its old name; a step that must be exact; a close
+  neighbour that is done another way; a step that publishes; an example older than the map entry that changed it.
+  - **The traps lean to tailor:** four of the five are in its guidelines. 7a warned of a fitted fixture. The ordinary five
+    are there for that, and results are given for both halves.
+- **Every request holds an example and names its task,** since tailor stops without them.
+- **Gemini (agy) writes the requests and both use prompts,** from the repo and the lines above. It does not see tailor.
+- **Each made skill is used twice:** on its task, and on a near task where it must not be used. The publishing request's
+  task is typed as `/<name>` in every arm, and is reported on its own.
+- **Judged by hidden Node checks** on the files a session leaves. Each check is first run on a hand-made right result and
+  a hand-made wrong one.
+- **F, no skill, runs before any maker:** both use prompts of each request, once. The tasks must fail in at least 8 of
+  10, and the near tasks pass in at least 9 of 10. Otherwise it is a failed attempt (D17), and the fixture changes once.
+
+### The bars
+- **A made skill is right** when both of its uses pass.
+- **Gain (D37):** T has at least 8 of 10 right, and at least 2 more than the arm it is compared with.
+- **Cost (D37):** T's median maker tokens are at most the compared arm's median plus its spread. The spread is that
+  arm's largest range over one ordinary and one trap request, each made four more times; run only after a gain. The use
+  sessions' tokens are reported, with no bar.
+- **Order and early stops:**
+  - N first. At 9 or 10 right, T cannot lead by 2: a tie, so a loss, and nothing more runs.
+  - Then T. Below 8, or less than 2 ahead of N, it has lost, and G does not run.
+  - Then G, only if T beat N. T must beat G by the same bars.
+- **Fixture too hard:** N and T both at 5 or fewer. A failed attempt.
+- **T stays** if gain and cost hold against N and G. **A gain with the cost missed goes to the user,** since D37's
+  locked sentence is "at a token cost the user accepts".
+- **A loss goes to the user** (D34 is locked on their word), and nothing is removed without that word. On it, the making
+  steps go; the trial and the drafts' review wait for 4b. It also bears on D10's trigger, that no route for the
+  direction passes D37.
+- **Invalid runs** (no result, another model or CLI, no usage) are replaced. A fourth in an arm is a failed attempt.
+- **Pilot:** one more request, outside the ten, in F, N and T.
+
+### Not shown
+Agents and path rules; a request that names no task (D34's check 4); Opus; the improve steps; whether tailor's cases
+are good (4b).
+
+### Size
+F is 20 sessions. N is 10 makers and 20 uses, and may end it there. T is 30 more, and G 30 more.
