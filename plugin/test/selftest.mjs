@@ -135,7 +135,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), 'c86e0f65cbbf', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '4d74ca59ca93', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -704,6 +704,28 @@ fs.mkdirSync(bare);
 spawnSync('git', ['init', '-q'], { cwd: bare });
 assert.equal(index(bare), '');
 assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), `${INSTRUCTION}\n\n${NAME}`);
+{
+  const ins = path.join(tmp, 'instr');
+  fs.mkdirSync(path.join(ins, '.claude'), { recursive: true });
+  spawnSync('git', ['init', '-q'], { cwd: ins });
+  const at = (f, t) => fs.writeFileSync(path.join(ins, f), t);
+  const want = (lead) => { const idx = index(ins); return `${lead ? `${INSTRUCTION}\n\n` : ''}${idx ? `${idx}\n` : ''}${NAME}`; };
+  assert.equal(hook('session-start', { session_id: `${sid}-i0` }, ins), want(true));
+  at('CLAUDE.md', `# Mine\n\n${INSTRUCTION}\n`);
+  assert.equal(hook('session-start', { session_id: `${sid}-i1` }, ins), want(false));
+  at('CLAUDE.md', `# Mine\r\n\r\n${INSTRUCTION.replace(/\n/g, '\r\n').replace(' ', ' \t ')}\r\n`);
+  assert.equal(hook('session-start', { session_id: `${sid}-i2` }, ins), want(false));
+  at('CLAUDE.md', `# Mine\n\n${INSTRUCTION.replace('in the words used', 'in our words')}\n`);
+  assert.equal(hook('session-start', { session_id: `${sid}-i3` }, ins), want(true));
+  fs.rmSync(path.join(ins, 'CLAUDE.md'));
+  at('.claude/CLAUDE.md', `${INSTRUCTION}\n`);
+  assert.equal(hook('session-start', { session_id: `${sid}-i4` }, ins), want(false));
+}
+{
+  const big = `${HEADER}\n${Array.from({ length: 400 }, (_, i) => `p/q${i}/: README.md`).join('\n')}\n`;
+  const a = startText(big), b = startText(big, '');
+  assert.ok(a.text.length <= CAP && b.text.length <= CAP && b.listed > a.listed && a.text.startsWith(INSTRUCTION) && !b.text.includes(INSTRUCTION.slice(0, 60)) && b.text.endsWith(NAME), `${a.listed} ${b.listed}`);
+}
 // a map file in a repo with no commit yet (no HEAD): listed, and every entry unreviewed
 fs.mkdirSync(path.join(bare, '.project-map'));
 fs.writeFileSync(path.join(bare, '.project-map', 'captured.md'), entry('a', 'b', '2026-10-27'));
@@ -944,11 +966,19 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
     'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': 'da81cf1cd9c2d7cc','claude/agents/decision-checker.md': 'f0eeade059f64cce',
     'claude/agents/codebase-guide.md': '26df656f4d0a6b34', 'claude/agents/memory-curator.md': '3f840cf3fd21dcb5', 'project-map/README.md': 'cbccf642101340f3',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
+  const BASE = now('CLAUDE.template.md').replace(`\n${INSTRUCTION}\n`, '');
+  assert.equal(now('CLAUDE.template.md'), `${BASE}\n${INSTRUCTION}\n`);
+  assert.ok(!BASE.includes(INSTRUCTION.slice(0, 80)));
   const cases = [
+    { name: 'claude2.7.0', pre: (r) => w(r, 'CLAUDE.md', BASE), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: 'Added to files that existed (1): CLAUDE.md (the capture instruction)' },
+    { name: 'claude2.7.0Edited', pre: (r) => w(r, 'CLAUDE.md', `${BASE}mine\n`), want: { 'CLAUDE.md': `${BASE}mine\n\n${INSTRUCTION}\n` }, says: 'CLAUDE.md (the capture instruction)' },
+    { name: 'claude2.7.0Crlf', pre: (r) => w(r, 'CLAUDE.md', BASE.replace(/\n/g, '\r\n')), want: { 'CLAUDE.md': now('CLAUDE.template.md').replace(/\n/g, '\r\n') }, says: 'CLAUDE.md (the capture instruction)' },
+    { name: 'claude2.7.0Unstaged', pre: (r) => w(r, 'CLAUDE.md', BASE), post: (r) => fs.appendFileSync(path.join(r, 'CLAUDE.md'), 'mine\n'), want: {}, says: 'For you: CLAUDE.md has no capture instruction' },
     { name: 'dotClaudeOnly', pre: (r) => w(r, '.claude/CLAUDE.md', '# Mine\n'), want: { '.claude/CLAUDE.md': `# Mine\n\n${SECTION}\n` }, absent: ['CLAUDE.md'], says: 'Added to files that existed (1): .claude/CLAUDE.md (the team-memory section)' },
     { name: 'both', pre: (r) => { w(r, 'CLAUDE.md', '# Root\n'); w(r, '.claude/CLAUDE.md', '# Inner\n'); }, want: { 'CLAUDE.md': `# Root\n\n${SECTION}\n` }, says: 'Added to files that existed (1): CLAUDE.md (the team-memory section)' },
-    { name: 'headingInner', pre: (r) => w(r, '.claude/CLAUDE.md', '# Mine\n\n## Team memory\nOurs.\n'), want: {}, absent: ['CLAUDE.md'], not: 'team-memory section' },
-    { name: 'headingInnerBoth', pre: (r) => { w(r, 'CLAUDE.md', '# Root\n'); w(r, '.claude/CLAUDE.md', '# Mine\n\n## Team memory\nOurs.\n'); }, want: {}, not: 'team-memory section' },
+    { name: 'headingInner', pre: (r) => w(r, '.claude/CLAUDE.md', '# Mine\n\n## Team memory\nOurs.\n'), want: { '.claude/CLAUDE.md': `# Mine\n\n## Team memory\nOurs.\n\n${INSTRUCTION}\n` }, absent: ['CLAUDE.md'], not: 'team-memory section' },
+    { name: 'headingInnerBoth', pre: (r) => { w(r, 'CLAUDE.md', '# Root\n'); w(r, '.claude/CLAUDE.md', '# Mine\n\n## Team memory\nOurs.\n'); }, want: { '.claude/CLAUDE.md': `# Mine\n\n## Team memory\nOurs.\n\n${INSTRUCTION}\n` }, not: 'team-memory section' },
+    { name: 'headingInstructed', pre: (r) => w(r, '.claude/CLAUDE.md', `# Mine\n\n## Team memory\n${INSTRUCTION.replace(/\n/g, '\n  ')}\n`), want: {}, absent: ['CLAUDE.md'], not: 'capture instruction' },
     { name: 'gaNoNewline', pre: (r) => w(r, '.gitattributes', '* text=auto'), want: {}, not: '.gitattributes' },
     { name: 'crlf', pre: (r) => w(r, 'CLAUDE.md', '# Mine\r\n\r\nRun.\r\n'), want: { 'CLAUDE.md': `# Mine\r\n\r\nRun.\r\n\r\n${SECTION.split('\n').join('\r\n')}\r\n` }, says: 'CLAUDE.md (the team-memory section)' },
     // the audit (4k, A3): a committed UTF-16 CLAUDE.md would take UTF-8 bytes; its text goes to the user
@@ -1045,7 +1075,7 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   // the templates obey Anthropic's rules: CLAUDE.md short; the rule scoped by paths; the skill user-invoked; the agents
   // with project memory and no Bash; topic files with front matter
   const T = path.join(tmp, 'setup-empty');
-  assert.ok(fs.readFileSync(path.join(T, 'CLAUDE.md'), 'utf8').split('\n').length < 40);
+  assert.ok(fs.readFileSync(path.join(T, 'CLAUDE.md'), 'utf8').split('\n').length < 200);
   assert.match(fs.readFileSync(path.join(T, '.claude/rules/project-map.md'), 'utf8'), /^---\npaths:\n {2}- "\.project-map\/\*\*"\n---\n/);
   assert.doesNotMatch(fs.readFileSync(path.join(T, '.claude/skills/map-review/SKILL.md'), 'utf8'), /disable-model-invocation/); // 8l: Claude may start it
   // 06, section 4, 4c: N2, the rule names the four status kinds and origin, and the README defines origin; N3, review

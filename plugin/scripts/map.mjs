@@ -221,18 +221,21 @@ export function dreamLeft(root, data) {
 export const CAP = 10_000;
 const notListed = (n) => `(${n} more ${n === 1 ? 'directory' : 'directories'} not listed: session start is past the `
   + '10,000-character limit of one hook output.)';
-export function startText(idx) {
+const same = (s) => s.replace(/\s+/g, ' ');
+export const instructed = (root) => ['CLAUDE.md', '.claude/CLAUDE.md'].some((f) => { try { const b = readMapFile(root, f); return !!b && same(decode(b)).includes(same(INSTRUCTION)); } catch { return false; } });
+export function startText(idx, lead = INSTRUCTION) {
   const end = NAME;
-  const full = idx ? `${INSTRUCTION}\n\n${idx}\n${end}` : `${INSTRUCTION}\n\n${end}`;
+  const pre = lead ? `${lead}\n\n` : '';
+  const full = idx ? `${pre}${idx}\n${end}` : `${pre}${end}`;
   let [head, ...dirs] = (idx ?? '').trimEnd().split('\n');
   if (full.length <= CAP) return { text: full, listed: dirs.length, total: dirs.length };
   const m = dirs.findIndex((l) => l.startsWith(`${MAP}/: `));
   if (m > 0) dirs = [dirs[m], ...dirs.slice(0, m), ...dirs.slice(m + 1)];
-  const fixed = INSTRUCTION.length + 2 + head.length + 1 + 2 + end.length;
+  const fixed = pre.length + head.length + 1 + 2 + end.length;
   const listed = [];
   let used = fixed;
   for (const d of dirs) if (used + d.length + 1 + notListed(dirs.length - listed.length - 1).length <= CAP) { listed.push(d); used += d.length + 1; }
-  return { text: `${INSTRUCTION}\n\n${[head, ...listed].join('\n')}\n${notListed(dirs.length - listed.length)}\n\n${end}`, listed: listed.length, total: dirs.length };
+  return { text: `${pre}${[head, ...listed].join('\n')}\n${notListed(dirs.length - listed.length)}\n\n${end}`, listed: listed.length, total: dirs.length };
 }
 
 const marker = (id) => path.join(os.tmpdir(), `project-map-${String(id).replace(/[^\w-]/g, '')}.pending`);
