@@ -16,7 +16,7 @@ Around that core it ships:
 - at every session start, an index of the repo's own documents and a catalog of `.project-map/`, and at the first
   prompt, an instruction to say which of those documents bear on the task and to read them before changing anything.
 
-**Status:** `2.8.0` is the latest release; From 2.7 says what it removed. Work goes on in branch `v2`.
+**Status:** `2.8.1` is the latest release; From 2.7 says what it removed. Work goes on in branch `v2`.
 - It has been tested in live Claude Code sessions on Windows only.
 - On macOS and Linux, only its self-test has run, in CI. Windows and macOS are the targets; Linux is skipped for now.
 
@@ -214,7 +214,7 @@ claude plugin install second-brain@second-brain --scope project
 ```
 
 - `--scope project` writes `.claude/settings.json`, which your team shares once it is committed.
-- To pin a release, add its tag to the repo in the first command, such as `Cain-Ish/claude-code-plugin#v2.8.0`. From
+- To pin a release, add its tag to the repo in the first command, such as `Cain-Ish/claude-code-plugin#v2.8.1`. From
   `v2.6.1` on, a release tag holds only the plugin; an earlier tag holds the whole repo, its tests and notes included.
   Without a tag, `claude plugin marketplace update second-brain`, then `claude plugin update second-brain@second-brain`,
   bring the latest release.

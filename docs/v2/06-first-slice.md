@@ -12313,3 +12313,8 @@ with one bar not measured.**
 - **Into #115:** a link beside a skill draft makes it stale for good, since a trial records plain files only; and "not
   plain `key: value` lines", read literally, also warns on an ordinary YAML list.
 - **No release.** The version stays 2.8.0; D18's bench and the user's word are still owed.
+
+### 2.8.1: before the release (2026-12-22)
+- **The user's word:** "Yes, merge it and release", on whether to merge PR #145 and release it as 2.8.1.
+- **In:** sections 19 and 20. The version lines move to 2.8.1; the product is `5118bf04851f`.
+- **D18's bench** ran on a loaded machine; its record is in the ledger. No kind is more than 5 ms above 2.8.0.

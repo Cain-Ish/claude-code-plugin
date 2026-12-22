@@ -2570,6 +2570,13 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   **Re-LOCKED 2026-12-22 on the user's word:** "Yes, release and check if everything has been implemented",
   given on the question whether to release 2.8.0 on this loaded bench or free the CPU and rerun it. The budget is
   unchanged and is not shown met at 8 concurrent. The quiet-machine bench stays owed in #115 (item 35).
+- **The bench for 2.8.1 (2026-12-22;
+  [results](probes/V2-D33-review/results/pairbench-281-loaded.json)),** 2.8.0 the control, 200 calls per kind: outside
+  the reference state again (13 to 18% CPU at its start, 57 to 70% at its end). At 1 session every kind is within 100
+  ms (the largest, map Grep, 81.4 ms). At 8 concurrent, session start (144.7, control 147.7), map Bash (159.9, 161.3)
+  and map Grep (171.3, 166.3) are over for both builds. The build is at most 5 ms above 2.8.0 on any kind. It cannot
+  judge D18's budget at 8 concurrent. The user was told that a release needs the bench, ideally on a quiet machine, and
+  answered "Yes, merge it and release". No trigger fired; D18 stays LOCKED, and the quiet run stays owed.
 
 ### V2-D19 — Measurement at scale
 - **Question:** A1 (D17) runs on a 16-file fixture. How is value measured where the user's projects actually are: a
