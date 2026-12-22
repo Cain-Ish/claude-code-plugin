@@ -12101,3 +12101,17 @@ The text below replaces the parts it names.
   - **Attempt 3 failed** on its new past-cap case alone, whose fixture never reached the cap.
   - **Attempt 4 is the near miss rule 4 allows,** since the cause is known and lies in the test's fixture. Each new case
     ran outside the self-test first.
+- **Section 18, check (g) (2026-12-22):** the decision-checker found no conflict in the product code and three
+  breaks, each fixed:
+  - D18's budget is the reference bench, not (h): the bench runs before 2.8.0;
+  - D14 and D18 were not marked reopened: they are now, and they re-lock after (f), (g) and the bench;
+  - `check.mjs` removed the folder its variable named: it now makes and removes only a temp folder (rerun, all pass).
+
+  **Recorded:**
+  - the product's new epoch is `1c8d22a84ca4` (`c86e0f65cbbf` before);
+  - the README edits go past change 4's one line: the session-start bullet, the setup bullet and From 2.7's first
+    sentence;
+  - section 16's `check.mjs` lost its local paths in this build.
+- **agy (Gemini)** reviewed the whole 2.8.0 plugin diff and found no new defect. A symlinked `.claude` lets setup read
+  an instruction file outside the repo before its guard refuses the write: that was already in 2.7.0, and it goes to
+  #115 with the paths no case drives (`18-cases.md`).
