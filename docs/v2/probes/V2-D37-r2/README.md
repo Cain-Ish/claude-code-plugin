@@ -213,6 +213,21 @@ refused) and was replaced. No text split the scoring reader. Records: `results/`
 
 **Not shown:** Opus; a large map; a change checked by the session that wrote it; the agent's memory over time.
 
+## Attempt 2 (terms in 06, section 22)
+**Before the counted runs (2026-12-22):**
+- **The fixture:** 46 changes; the 23 new ones and C2 were read blind and shuffled by Gemini (agy) and a subagent. Both
+  matched the key on all 24. The subagent found no entry that the base breaks, and no give-away in a change seen alone.
+  All type-check, with attempt 1's one exception.
+- **The scoring reader** is right on 6 of 6 planted texts, twice each.
+- **The pilot,** N and D on P1 and P2: 4 of 4 valid and right. D used 37k and 38k tokens, N 73k and 127k.
+- **Tried and dropped on P1 and P2:** the caller pasting the diff (161k and 161k), and the same in the foreground (118k
+  and 133k). One round of the skill was marked invalid by the harness, which looked for an Agent call; a skill starts
+  the agent without one. The sign is now the agent's start with the diff in its prompt.
+- **Always-loaded text:** the agent's description grows from 283 to 294 characters, and the skill's adds 259.
+
+The skill, the agent, the fixture and the harness are unchanged from here on (rule 2). Attempt 1's harness and fixture
+are at commit `435fb236`.
+
 ## What the reviews changed (2026-12-22, before any code)
 - **Taken from both:** auto memory on (off, it also switches off the agent's own memory, D29); `narrowed` in R's line;
   the checker no longer screens the fixture; the blind reader instead of a second turn; the spread from repeats.

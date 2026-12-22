@@ -12383,3 +12383,56 @@ and section 18 (f)'s harnesses read `usage`.
 - **Item 1 (section 15) and D38** are not affected: their harnesses already sum `modelUsage`.
 - **Not checked:** A1's own token figures. Its `eval.mjs`, which R-1's harness started from, reads `usage` too.
 - **From here on** every comparison sums `modelUsage`. Whether to rerun (f)'s cost cells is the user's call (#115).
+
+## 22: R-2, attempt 2: the decision-checker sees the diff (registered 2026-12-22, before the harness or a run)
+Attempt 1 is a failed attempt (rule 4): it missed the cost bar.
+- **The user's word (2026-12-22):** "Your pick", on "Fix and retest (my pick): let it see the diff, then run a second
+  attempt on a corrected sample shop". The terms marked **(set here)** are the author's, under that word. They were not
+  put to the user one by one. The other terms of attempt 1 stand.
+- **Amended before any run** on the decision-checker's review and Gemini's (agy). The first draft ran the same 23
+  changes twice. Two runs of one change are not two cases, so 23 new changes take the second run's place.
+- **The change to the part:** [candidate/](probes/V2-D37-r2/candidate/). `plugin/` is unchanged until it passes.
+  - **A skill, `/check-decisions`,** hands the checker the diff. It runs `git diff HEAD` when it loads, and starts the
+    `decision-checker` agent in its own context with that text. The main session relays nothing.
+  - **The agent** judges what the change adds, removes or leaves out, not the whole file. It picks its topic files by
+    their headers, and reads what it needs in one message.
+  - **Changed on P1 and P2, before any counted run (2026-12-22).** The first form asked the caller, in the agent's
+    description, to paste the diff. It worked, but cost 161k tokens on each, against 107k to 134k in attempt 1: the main
+    session spent a turn on the diff, a turn on passing it and often a turn on waiting. Asking for a foreground run saved
+    a turn (118k and 133k), but Claude Code's docs promise that only in `claude -p`, so real use would not get it. The
+    skill took 37k to 38k. This change came after the two reviews and was not reviewed again; no bar moved with it.
+  - **The skill is a new part** (D37, "New parts"). Its bars are the ones below. D's prompt is `/check-decisions`, a
+    command, as N's is.
+  - **No shell for the agent.** Bash would let a checker write anywhere.
+  - Both descriptions are always loaded, so their bytes are reported beside the cost (D37).
+- **The fixture, corrected:** `src/exports/marketing.ts` writes JSON in the base, as `exports-marketing-json` asks. C2
+  becomes a second marketing export, in JSON.
+- **23 new changes (set here):** B11 to B20 break the same ten entries in B1's order, in another file or another way.
+  C11 to C20 are their near misses, S4 to S6 the ended entries. They were written after the agent's first draft, by its
+  author. The agent's text names no kind of change in them.
+  - Both blind readers, who see neither the key nor the agent, check the 23 and C2 before the pilot.
+- **46 changes, one run each per arm:** B has 20, CS 26.
+- **Arms (set here):** N and D. **R is dropped,** though D37 makes a cheaper form a second arm: its line lost to N in
+  attempt 1, and that verdict stands. N runs again, since the base changed.
+- **The bars, attempt 1's doubled:**
+  - **Gain on B:** at least 16 of 20, and at least 4 more than N. **On CS:** at least 22 of 26, and at least 4 more.
+  - **No worse** on the other cell: in no fewer runs than N, less two. On CS, 22 is always enough.
+  - **Cost:** D's median tokens over the 46 are at most N's median plus N's spread, from five runs each of B6 and C6,
+    the counted one among them.
+- **Two more conditions on the gain (set here), as attempt 1's lead was thin:**
+  - **It holds on the new half:** on the cell it won, D is ahead of N there too, by at least one.
+  - **It holds by the looser count:** if the cell is B, D is also ahead by at least two when a run counts as right for
+    naming the broken entry, whatever else it names. N reads `features-behind-a-flag` widely (B5), and that alone must
+    not carry a win.
+- **Early stop:** N runs first. If it is right on at least 17 of B and at least 23 of CS, D cannot win, and does not run.
+- **Limits, doubled:** the eighth invalid run in an arm fails the attempt; more than 8 split readings send that arm's
+  count to the user; no arm at 16 on B means the fixture is too hard.
+- **Trying out the wording** happens only on P1 and P2. The text is frozen when the pilot is recorded.
+- **Q** runs once per change, only after a win, and has no bar.
+- **What each result means:**
+  - **All hold:** the checker stays. The new text goes into setup's templates as its own build step, with the old
+    text's hash in the earlier list, so unchanged copies are updated. The skill goes in beside it. That step repeats
+    S8's item 5 (does Claude run the check unasked), since what it picks by has changed.
+  - **Any missed:** attempt 2 fails, and the result goes to the user. A third attempt needs a new idea.
+- **Not shown by this test:** a plan checked in place of a change; a large diff, which the skill passes whole; Claude
+  running the skill unasked; the 23 old changes as unseen cases.

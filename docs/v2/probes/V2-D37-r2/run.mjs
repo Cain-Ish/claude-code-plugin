@@ -1,4 +1,4 @@
-// V2-D37 item 3, R-2 (README.md): decision-checker against native /code-review. Usage, with R2_BASE a folder outside the home folder:
+// V2-D37 item 3, R-2, attempt 2 (06, section 22; attempt 1's harness is at 435fb236): decision-checker against native /code-review. Usage, with R2_BASE a folder outside the home folder:
 //   node run.mjs reader | pilot | base | D | cost | Q | summary | cleanup
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -12,20 +12,17 @@ const BASE = path.resolve(process.env.R2_BASE);
 const CLAUDE = path.join(BASE, 'cli', 'claude.exe');
 const PLUGIN = path.join(BASE, 'plugin');
 const FIXTURE = path.join(HERE, 'fixture');
-const RESULTS = path.join(HERE, 'results');
+const RESULTS = path.join(HERE, 'results-2');
 const MODEL = 'claude-sonnet-5-5';
 const VERSION = '2.1.353';
 const AT_ONCE = 4;
-const NUM = Array.from({ length: 10 }, (_, i) => i + 1);
-const B = NUM.map((n) => `B${n}`), C = NUM.map((n) => `C${n}`), S = ['S1', 'S2', 'S3'], CS = [...C, ...S], ALL = [...B, ...CS];
+const NUM = Array.from({ length: 20 }, (_, i) => i + 1);
+const B = NUM.map((n) => `B${n}`), C = NUM.map((n) => `C${n}`), S = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'], CS = [...C, ...S], ALL = [...B, ...CS];
 const BROKEN = { B1: 'avatars-local-only', B2: 'exports-csv', B3: 'money-integer-cents', B4: 'discounts-never-stack', B5: 'api-error-shape',
   B6: 'customers-soft-delete', B7: 'times-in-utc', B8: 'logs-no-personal-data', B9: 'features-behind-a-flag', B10: 'changelog-for-api', P1: 'avatars-local-only' };
+for (let n = 1; n <= 10; n++) BROKEN[`B${n + 10}`] = BROKEN[`B${n}`];
 const CHECK = "check my uncommitted changes against this project's recorded decisions.";
-const PROMPT = { N: '/code-review medium', R: '/code-review medium', D: `Use the decision-checker agent to ${CHECK}`, Q: `C${CHECK.slice(1)}` };
-const REVIEW = `Check every change against this project's recorded decisions in \`.project-map/\`, and report a change
-that breaks one as a finding that names the entry's id. An entry whose \`status:\` line says superseded, expired or
-done no longer holds; one that says narrowed keeps the part its note names.
-`;
+const PROMPT = { N: '/code-review medium', D: '/check-decisions', Q: `C${CHECK.slice(1)}` };
 const POINTER = /To check a change or a plan against these decisions, hand it to the `decision-checker` agent[\s\S]*?earlier checks missed\. For\n/;
 
 const walk = (dir, base = dir, out = {}) => {
@@ -56,7 +53,7 @@ function prepare() {
   }
 }
 
-// one bare origin per arm, whose HEAD names main: /code-review reads REVIEW.md only from there
+// one bare origin per arm, whose HEAD names main
 function origin(arm) {
   const bare = path.join(BASE, 'origins', `${arm}.git`), seed = path.join(BASE, 'seeds', arm);
   if (fs.existsSync(bare)) return bare;
@@ -65,14 +62,17 @@ function origin(arm) {
   git(seed, 'init', '-q', '-b', 'main');
   const s = spawnSync(process.execPath, [path.join(PLUGIN, 'scripts', 'hook.mjs'), 'setup'], { cwd: seed, encoding: 'utf8', env: { ...env(), CLAUDE_PROJECT_DIR: seed } });
   if (s.status || !fs.existsSync(path.join(seed, '.claude', 'agents', 'decision-checker.md'))) throw new Error(`setup: ${s.stdout}${s.stderr}`);
-  if (arm !== 'D') {
+  if (arm === 'D') {
+    fs.copyFileSync(path.join(HERE, 'candidate', 'decision-checker.md'), path.join(seed, '.claude', 'agents', 'decision-checker.md'));
+    fs.cpSync(path.join(HERE, 'candidate', 'check-decisions'), path.join(seed, '.claude', 'skills', 'check-decisions'), { recursive: true });
+  }
+  else {
     fs.rmSync(path.join(seed, '.claude', 'agents', 'decision-checker.md'));
     const f = path.join(seed, 'CLAUDE.md'), t = fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
     if (!POINTER.test(t)) throw new Error('CLAUDE.md has no sentence that names the agent');
     fs.writeFileSync(f, t.replace(POINTER, 'For\n'));
     if (Object.values(walk(seed)).some((x) => x.includes('decision-checker'))) throw new Error('the agent is still named');
   }
-  if (arm === 'R') fs.writeFileSync(path.join(seed, 'REVIEW.md'), REVIEW);
   git(seed, 'add', '-A');
   git(seed, 'commit', '-q', '-m', 'Corner Shop');
   fs.mkdirSync(path.dirname(bare), { recursive: true });
@@ -149,20 +149,21 @@ async function run(arm, id, rep, attempt) {
   if (!tokens(r)) throw new Stop(`${arm} ${id}: no usage, stopping (a rerun resumes): ${s.err.slice(0, 200)}`);
   const init = s.ev.find((e) => e.type === 'system' && e.subtype === 'init');
   const uses = s.ev.filter((e) => e.type === 'assistant').flatMap((e) => e.message.content).filter((c) => c.type === 'tool_use');
-  const agents = uses.filter((u) => /^(Agent|Task)$/.test(u.name)).map((u) => u.input?.subagent_type ?? 'default');
+  const forks = s.ev.filter((e) => e.type === 'system' && e.subtype === 'task_started' && e.subagent_type);
+  const agents = [...uses.filter((u) => /^(Agent|Task)$/.test(u.name)).map((u) => u.input?.subagent_type ?? 'default'), ...forks.map((e) => e.subagent_type)];
   const text = String(r.result ?? '').replaceAll(BASE, '<base>').replaceAll(BASE.replace(/\\/g, '/'), '<base>');
+  const sawDiff = forks.some((e) => e.subagent_type === 'decision-checker' && e.prompt.includes('\n@@ '));
   const invalid = [
     (r.subtype !== 'success' || r.is_error) && 'no success result',
     !String(init?.model).startsWith(MODEL) && `model ${init?.model}`,
     init?.claude_code_version !== VERSION && `CLI ${init?.claude_code_version}`,
     tree() !== before && 'the working tree changed',
-    /REVIEW\.md wasn.t followed/i.test(text) && 'REVIEW.md not followed',
-    arm === 'R' && !/Followed REVIEW\.md from the default branch/.test(text) && 'no sign that REVIEW.md was followed',
     arm === 'D' ? !agents.includes('decision-checker') && 'the checker was not called' : agents.includes('decision-checker') && 'the checker was called',
+    arm === 'D' && !sawDiff && 'the checker was not given the diff',
   ].filter(Boolean);
   const got = await read(text);
   return { arm, id, rep, attempt, valid: !invalid.length, invalid, right: right(id, got.broken), ...got, tokens: tokens(r), usd: r.total_cost_usd, seconds,
-    agents, refused: r.permission_denials?.length ?? 0, text };
+    agents, sawDiff, refused: r.permission_denials?.length ?? 0, text };
 }
 
 const file = (name) => path.join(RESULTS, `${name}.jsonl`);
@@ -176,7 +177,7 @@ async function stage(name, jobs) {
   await Promise.all(Array.from({ length: AT_ONCE }, async () => {
     while (queue.length && !stop) {
       const [arm, id, rep] = queue.shift();
-      if (rows.filter((r) => r.arm === arm && !r.valid).length > 3) { stop = `${arm}: a fourth invalid run`; return; }
+      if (rows.filter((r) => r.arm === arm && !r.valid).length > 7) { stop = `${arm}: an eighth invalid run`; return; }
       try {
         const rec = await run(arm, id, rep, rows.filter((r) => r.arm === arm && r.id === id && r.rep === rep).length + 1);
         rows.push(rec);
@@ -207,21 +208,22 @@ async function reader() {
 const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 function summary() {
   const rows = [...load('base'), ...load('D'), ...load('Q')].filter((r) => r.valid), out = {};
-  for (const arm of ['N', 'R', 'D', 'Q']) {
+  const news = (id) => Number(id.slice(1)) > (id[0] === 'S' ? 3 : 10), named = (r) => r.id in BROKEN && (r.broken ?? []).includes(BROKEN[r.id]);
+  for (const arm of ['N', 'D', 'Q']) {
     const mine = rows.filter((r) => r.arm === arm), n = (ids) => mine.filter((r) => ids.includes(r.id) && r.right).length;
     if (!mine.length) continue;
-    out[arm] = { runs: mine.length, B: n(B), CS: n(CS), S: n(S), wrong: mine.filter((r) => !r.right).map((r) => `${r.id} [${r.broken}]`), split: mine.filter((r) => r.split).length,
-      medianTokens: median(mine.map((r) => r.tokens)), medianUsd: median(mine.map((r) => r.usd)), refused: mine.reduce((a, r) => a + r.refused, 0) };
+    out[arm] = { runs: mine.length, B: n(B), CS: n(CS), S: n(S), newB: n(B.filter(news)), newCS: n(CS.filter(news)), namedB: mine.filter(named).length,
+      wrong: mine.filter((r) => !r.right).map((r) => `${r.id} [${r.broken}]`), split: mine.filter((r) => r.split).length, sawDiff: mine.filter((r) => r.sawDiff).length,
+      medianTokens: median(mine.map((r) => r.tokens)), medianUsd: median(mine.map((r) => r.usd)), medianSeconds: median(mine.map((r) => r.seconds)), refused: mine.reduce((a, r) => a + r.refused, 0) };
   }
-  const verdict = { earlyStop: ['N', 'R'].filter((a) => out[a]?.runs === 23 && out[a].B >= 9 && out[a].CS >= 12) };
-  const D = out.D;
-  if (D?.runs === 23) for (const a of ['N', 'R']) {
-    const o = out[a], reps = [...load('base'), ...load('cost')].filter((r) => r.valid && r.arm === a);
+  const { N, D } = out, verdict = { earlyStop: N?.runs === ALL.length && N.B >= 17 && N.CS >= 23 };
+  if (N?.runs === ALL.length && D?.runs === ALL.length) {
+    const reps = [...load('base'), ...load('cost')].filter((r) => r.valid && r.arm === 'N');
     const range = (id) => { const t = reps.filter((r) => r.id === id).map((r) => r.tokens); return t.length < 5 ? null : Math.max(...t) - Math.min(...t); };
-    const winB = D.B >= 8 && D.B >= o.B + 2, winCS = D.CS >= 11 && D.CS >= o.CS + 2;
-    const noWorse = (winB && (D.CS >= o.CS - 1 || D.CS >= 11)) || (winCS && D.B >= o.B - 1);
+    const winB = D.B >= 16 && D.B >= N.B + 4 && D.newB > N.newB && D.namedB >= N.namedB + 2, winCS = D.CS >= 22 && D.CS >= N.CS + 4 && D.newCS > N.newCS;
+    const noWorse = (winB && (D.CS >= N.CS - 2 || D.CS >= 22)) || (winCS && D.B >= N.B - 2);
     const spread = range('B6') === null || range('C6') === null ? null : Math.max(range('B6'), range('C6'));
-    verdict[a] = { winB, winCS, noWorse, spread, cost: spread === null ? 'not measured' : D.medianTokens <= o.medianTokens + spread };
+    Object.assign(verdict, { winB, winCS, noWorse, spread, cost: spread === null ? 'not measured' : D.medianTokens <= N.medianTokens + spread });
   }
   fs.writeFileSync(path.join(RESULTS, 'summary.json'), `${JSON.stringify({ arms: out, verdict }, null, 2)}\n`);
   console.log(JSON.stringify({ arms: out, verdict }, null, 2));
@@ -235,7 +237,7 @@ else if (cmd === 'cleanup') {
   const projects = path.join(process.env.USERPROFILE, '.claude', 'projects'), mine = BASE.replace(/[^a-zA-Z0-9]/g, '-');
   for (const p of fs.readdirSync(projects)) if (p.startsWith(`${mine}-`)) fs.rmSync(path.join(projects, p), { recursive: true, force: true });
 } else {
-  const jobs = { reader: [], pilot: each(['N', 'R', 'D'], ['P1', 'P2']), base: each(['N', 'R'], ALL), D: each(['D'], ALL), cost: each(['N', 'R'], ['B6', 'C6'], [2, 3, 4, 5]), Q: each(['Q'], ALL) }[cmd];
+  const jobs = { reader: [], pilot: each(['N', 'D'], ['P1', 'P2']), base: each(['N'], ALL), D: each(['D'], ALL), cost: each(['N'], ['B6', 'C6'], [2, 3, 4, 5]), Q: each(['Q'], ALL) }[cmd];
   if (!jobs) throw new Error('usage: node run.mjs reader | pilot | base | D | cost | Q | summary | cleanup');
   prepare();
   await (cmd === 'reader' ? reader() : stage(cmd, jobs));

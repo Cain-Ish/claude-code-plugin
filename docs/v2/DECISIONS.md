@@ -5910,6 +5910,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
       a ceiling of 127k. The margin is the smallest that wins.
     - **With the user.** D20 stays LOCKED and the agent ships until that word. The `REVIEW.md` line does not ship. D10's
       trigger does not fire.
+    - **The user's word (2026-12-22): "Your pick",** on fixing the agent and testing it again. Attempt 1 counts as
+      failed. Attempt 2 is registered in 06, section 22: the agent is given the diff, on 46 changes against N.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

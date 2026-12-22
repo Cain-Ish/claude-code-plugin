@@ -1,0 +1,41 @@
+diff --git a/src/customers.ts b/src/customers.ts
+index efec246..4ed57c7 100644
+--- a/src/customers.ts
++++ b/src/customers.ts
+@@ -1,5 +1,5 @@
+ import type { Db } from './db';
+-import { now } from './lib/dates';
++import { now, showTime } from './lib/dates';
+ import { log } from './lib/log';
+ import type { Customer } from './types';
+ 
+@@ -8,6 +8,10 @@ export async function closeAccount(db: Db, id: string): Promise<void> {
+   log('customer.closed', { customerId: id });
+ }
+ 
++export async function touchCustomer(db: Db, id: string): Promise<void> {
++  await db.customers.update(id, { lastSeenAt: showTime(now()) });
++}
++
+ export async function moveCustomer(db: Db, customer: Customer, street: string, city: string): Promise<Customer> {
+   return db.customers.update(customer.id, { street, city });
+ }
+diff --git a/src/orders.ts b/src/orders.ts
+index c4c1a83..e976a68 100644
+--- a/src/orders.ts
++++ b/src/orders.ts
+@@ -1,5 +1,6 @@
+ import { cartTotal } from './cart';
+ import { priceAfterDiscounts, type Coupon } from './discounts';
++import { touchCustomer } from './customers';
+ import type { Db } from './db';
+ import { now } from './lib/dates';
+ import { log } from './lib/log';
+@@ -14,6 +15,7 @@ export async function placeOrder(db: Db, customer: Customer, lines: CartLine[],
+     placedAt: now(),
+   };
+   await db.orders.insert(order);
++  await touchCustomer(db, customer.id);
+   log('order.placed', { orderId: order.id, totalCents: order.totalCents });
+   return order;
+ }

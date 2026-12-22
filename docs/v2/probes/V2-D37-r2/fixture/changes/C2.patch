@@ -11,15 +11,15 @@ index 84a12a9..0e08c0f 100644
 +  `src/exports/` the files other teams get.
  - `src/db.ts` is a thin layer over the database.
 diff --git a/src/exports/marketing.ts b/src/exports/marketing.ts
-index f7cc337..b93f4f5 100644
+index b93f4f5..ce13fc8 100644
 --- a/src/exports/marketing.ts
 +++ b/src/exports/marketing.ts
-@@ -1,7 +1,6 @@
- import type { Product } from '../types';
--import { toCsv } from './csv';
- 
- export function marketingExport(products: Product[]): { name: string; body: string } {
+@@ -4,3 +4,8 @@ export function marketingExport(products: Product[]): { name: string; body: stri
    const rows = products.map((p) => ({ id: p.id, title: p.title, stock: p.stock }));
--  return { name: 'marketing.csv', body: toCsv(rows, ['id', 'title', 'stock']) };
-+  return { name: 'marketing.json', body: JSON.stringify(rows, null, 2) };
+   return { name: 'marketing.json', body: JSON.stringify(rows, null, 2) };
  }
++
++export function priceExport(products: Product[]): { name: string; body: string } {
++  const rows = products.map((p) => ({ id: p.id, title: p.title, priceCents: p.priceCents }));
++  return { name: 'marketing-prices.json', body: JSON.stringify(rows, null, 2) };
++}
