@@ -51,13 +51,13 @@ export const FORCE = 'Before you start: for each directory in this project\'s do
   + 'documents bear on this task (yes or no). Then read the documents in every directory you marked yes before you '
   + 'change anything.';
 
+export const SOURCE = 'Before you follow an entry of `.project-map/`, check that its source still says it; if not, follow the source.';
+
 export const NAME = 'When you finish, name each of this project\'s recorded decisions you followed and its source, as the '
   + 'map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not '
   + 'follow, one whose status line says it no longer holds, or a source the record does not give.';
 
 export const UNREVIEWED = 'unreviewed, not yet committed';
-export const UNVERIFIED_NOTE = '("unverified quote": the entry\'s source is not a file in this repo, such as a person\'s words, so its '
-  + 'quote cannot be re-found; the date is when it was captured.)';
 
 const DOC = /\.(md|mdx|markdown|txt|rst)$/i;
 const bins = new Map();
@@ -222,20 +222,24 @@ export const CAP = 10_000;
 const notListed = (n) => `(${n} more ${n === 1 ? 'directory' : 'directories'} not listed: session start is past the `
   + '10,000-character limit of one hook output.)';
 const same = (s) => s.replace(/\s+/g, ' ');
-export const instructed = (root) => ['CLAUDE.md', '.claude/CLAUDE.md'].some((f) => { try { const b = readMapFile(root, f); return !!b && same(decode(b)).includes(same(INSTRUCTION)); } catch { return false; } });
-export function startText(idx, lead = INSTRUCTION) {
-  const end = NAME;
+export const TEXTS = [['the capture instruction', INSTRUCTION], ['the source check', SOURCE], ['the naming line', NAME]];
+export function missing(root) {
+  const held = ['CLAUDE.md', '.claude/CLAUDE.md'].map((f) => { try { const b = readMapFile(root, f); return b ? same(decode(b)) : ''; } catch { return ''; } });
+  return TEXTS.filter(([, t]) => !held.some((h) => h.includes(same(t))));
+}
+export const leadOf = (texts) => texts.map(([, t]) => t).join('\n\n');
+export function startText(idx, lead = leadOf(TEXTS)) {
   const pre = lead ? `${lead}\n\n` : '';
-  const full = idx ? `${pre}${idx}\n${end}` : `${pre}${end}`;
+  const full = idx ? `${pre}${idx}` : lead;
   let [head, ...dirs] = (idx ?? '').trimEnd().split('\n');
   if (full.length <= CAP) return { text: full, listed: dirs.length, total: dirs.length };
   const m = dirs.findIndex((l) => l.startsWith(`${MAP}/: `));
   if (m > 0) dirs = [dirs[m], ...dirs.slice(0, m), ...dirs.slice(m + 1)];
-  const fixed = pre.length + head.length + 1 + 2 + end.length;
+  const fixed = pre.length + head.length + 2;
   const listed = [];
   let used = fixed;
   for (const d of dirs) if (used + d.length + 1 + notListed(dirs.length - listed.length - 1).length <= CAP) { listed.push(d); used += d.length + 1; }
-  return { text: `${pre}${[head, ...listed].join('\n')}\n${notListed(dirs.length - listed.length)}\n\n${end}`, listed: listed.length, total: dirs.length };
+  return { text: `${pre}${[head, ...listed].join('\n')}\n${notListed(dirs.length - listed.length)}\n`, listed: listed.length, total: dirs.length };
 }
 
 const marker = (id) => path.join(os.tmpdir(), `project-map-${String(id).replace(/[^\w-]/g, '')}.pending`);
@@ -354,7 +358,7 @@ export function headTexts(root, files) {
   return heads;
 }
 
-export function labels(root, file, output, heads, shared = { refind: refinder(root) }) {
+export function labels(root, file, output, heads, shared = {}) {
   let bytes;
   try { bytes = readMapFile(root, file); } catch (e) { if (e.code === 'ENOENT') return ''; throw e; }
   if (bytes === null) { if (!fs.existsSync(path.join(root, file))) return ''; throw new Error('not a regular file under 4 MB inside the repo'); }
@@ -367,12 +371,8 @@ export function labels(root, file, output, heads, shared = { refind: refinder(ro
   const picked = all.map((b, i) => !seen || !held.has(b) || seen[i]);
   const mapIds = () => (shared.ids === undefined ? (shared.ids = mapIdsOf(root)) : shared.ids);
   const today = localDate();
-  const plain = [];
   const out = all.flatMap((b, i) => {
     if (!picked[i]) return [];
-    const src = /^- source:(.*)$/m.exec(b)?.[1] ?? '';
-    const date = /(\d{4}-\d{2}-\d{2})\s*$/.exec(src)?.[1];
-    const at = sourcePath(src);
     const ls = held.has(b) ? [] : [UNREVIEWED];
     const status = statusOf(b);
     const cut = status?.lastIndexOf(' ', 60);
@@ -383,35 +383,15 @@ export function labels(root, file, output, heads, shared = { refind: refinder(ro
     if (review && review < today) ls.push(`review due since ${review}`);
     const by = replacedBy(status);
     if (by && mapIds()?.size && !mapIds().has(by)) ls.push(`replaced by ${by}, which the map does not hold`);
-    if (!at) ls.push(`unverified quote${date ? `, captured ${date}` : ''}`);
-    else {
-      const found = shared.refind(at, quoteOf(b));
-      if (found === null) ls.push(`cannot read ${at}; check it${date ? `, captured ${date}` : ''}`);
-      else if (!found) ls.push(`not found word for word in ${at}; check it${date ? `, captured ${date}` : ''}`);
-    }
-    if (!ls.length) return [];
-    const line = `${i + 1}. ${b.split('\n')[0].slice(4)}: ${ls.join('; ')}`;
-    if (ls.length === 1 && ls[0].startsWith('unverified quote')) plain.push({ i, date, line });
-    return [line];
+    return ls.length ? [`${i + 1}. ${b.split('\n')[0].slice(4)}: ${ls.join('; ')}`] : [];
   });
-  const runs = [];
-  for (const { i, date } of plain) {
-    const r = runs.at(-1);
-    if (r && date && r.date === date && r.to === i - 1) r.to = i; else runs.push({ from: i, to: i, date });
-  }
-  const grouped = runs.length ? `unverified quote, committed: entries ${runs.map((r) => `${r.from + 1}${r.to > r.from ? `-${r.to + 1}` : ''}${r.date ? ` (captured ${r.date})` : ''}`).join(', ')}` : '';
   if (!out.length) return '';
-  const note = (ls) => (ls.some((l) => l.includes('unverified quote')) ? `${UNVERIFIED_NOTE}\n` : '');
   const top = `[project map] Labels on the entries of ${safeName(file)}${output === undefined ? '' : ' not yet committed, and on those this output shows'}, in file order:\n`;
-  const solo = new Set(plain.map((p) => p.line));
-  const short = grouped ? [grouped, ...out.filter((l) => !solo.has(l))] : out;
-  const brief = `${top}${short.join('\n')}\n${note(short)}`;
-  if (brief.length <= CAP) return brief;
   const tail = (k, n = out.length - k) => (k ? `(${n} more ${n === 1 ? 'label' : 'labels'} not shown: treat every entry after entry ${parseInt(out[k - 1], 10)} `
     : `(${n} ${n === 1 ? 'label' : 'labels'} not shown: treat every entry `) + 'in this file as unreviewed and unverified.)\n';
-  const whole = `${top}${out.join('\n')}\n${note(out)}`;
+  const whole = `${top}${out.join('\n')}\n`;
   if (whole.length <= CAP) return whole;
   let k = 0;
-  for (let used = top.length + note(out).length; k < out.length && used + out[k].length + 1 + tail(k + 1).length <= CAP; k++) used += out[k].length + 1;
-  return `${top}${out.slice(0, k).map((l) => `${l}\n`).join('')}${tail(k)}${note(out.slice(0, k))}`;
+  for (let used = top.length; k < out.length && used + out[k].length + 1 + tail(k + 1).length <= CAP; k++) used += out[k].length + 1;
+  return `${top}${out.slice(0, k).map((l) => `${l}\n`).join('')}${tail(k)}`;
 }

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { MAP, CAP, git, index, openEpoch, takeForce, labels, headTexts, rel, toplevel, startText, instructed, INSTRUCTION, under, waiting, dreamLeft, safeName, stateDir, refinder } from './map.mjs';
+import { MAP, CAP, git, index, openEpoch, takeForce, labels, headTexts, rel, toplevel, startText, missing, leadOf, under, waiting, dreamLeft, safeName, stateDir } from './map.mjs';
 import { setup, there } from './setup.mjs';
 
 const emit = (ev, text, note) => { if (text || note) process.stdout.write(JSON.stringify({ ...(note && { systemMessage: note }), hookSpecificOutput: { hookEventName: ev, additionalContext: text } })); };
@@ -21,7 +21,7 @@ const stopped = (what, e, wrote = []) => {
   console.log(`second-brain ${what} stopped: ${why}.${what === 'setup' ? ` Already written: ${wrote.join(', ') || 'nothing'}.` : ''}`);
 };
 const closed = (file, why = 'could not be computed') => `[project map] The labels for ${safeName(file)} ${why}: treat every entry in it as unreviewed and unverified.\n`;
-const shared = { refind: refinder(root) };
+const shared = {};
 const labelled = (file, output, heads) => { try { return labels(root, file, output, heads, shared); } catch { return closed(file); } };
 
 if (old) {
@@ -39,7 +39,7 @@ if (old) {
       if (person) try { const f = path.join(stateDir(root, data), 'undone.txt'); const u = fs.readFileSync(f, 'utf8').trim(); fs.rmSync(f); if (u) notes.push(u); } catch {}
     }
   }
-  emit('SessionStart', idx === null ? '' : startText(idx, instructed(root) ? '' : INSTRUCTION).text, notes.length ? notes.join('\n') : undefined);
+  emit('SessionStart', idx === null ? '' : startText(idx, leadOf(missing(root))).text, notes.length ? notes.join('\n') : undefined);
 } else if (which === 'prompt') {
   if (!/^\s*(Another Claude session sent a message:|<(task-notification|cross-session-message|agent-message)[\s>])/.test(input.prompt ?? '')) emit('UserPromptSubmit', takeForce(input.session_id));
 } else if (which === 'read') {
@@ -76,7 +76,7 @@ if (old) {
   const gitVersion = git(root, '--version').stdout?.trim();
   const why = [];
   const idx = index(root, why);
-  const fit = startText(idx, instructed(root) ? '' : INSTRUCTION);
+  const fit = startText(idx, leadOf(missing(root)));
   const mapDir = path.join(root, MAP);
   const mapFiles = fs.existsSync(mapDir) ? fs.readdirSync(mapDir).filter((f) => f.endsWith('.md')) : [];
   const tracked = idx === null ? null : git(root, 'ls-tree', '-r', '--name-only', '-z', 'HEAD', '--', MAP).stdout?.split('\0') ?? [];

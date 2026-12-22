@@ -9,7 +9,7 @@ import { spawnSync as spawnRaw } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { status } from '../scripts/status.mjs';
 import { FILES, sum, setup } from '../scripts/setup.mjs';
-import { INSTRUCTION, HEADER, FORCE, NAME, UNREVIEWED, UNVERIFIED_NOTE, CAP, index, labels, startText, gitDir, repoKey, dreamLeft, sourcePath } from '../scripts/map.mjs';
+import { INSTRUCTION, HEADER, FORCE, SOURCE, NAME, TEXTS, leadOf, UNREVIEWED, CAP, index, labels, startText, gitDir, repoKey, dreamLeft, sourcePath, refinder } from '../scripts/map.mjs';
 
 const PLUGIN = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOOK = path.join(PLUGIN, 'scripts', 'hook.mjs');
@@ -45,6 +45,9 @@ assert.equal(UNREVIEWED, 'unreviewed, not yet committed');
 assert.equal(NAME, "When you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.");
 
 assert.equal(Buffer.byteLength(NAME), 304);
+assert.equal(SOURCE, 'Before you follow an entry of `.project-map/`, check that its source still says it; if not, follow the source.');
+const LEAD = `${INSTRUCTION}\n\n${SOURCE}\n\n${NAME}`;
+assert.equal(leadOf(TEXTS), LEAD);
 
 // PM8: product lines, counted and reported (06, section 3's budget has no cap since the redesign); every product
 // folder, the skills, the agent and the templates included (the devils-advocate review)
@@ -117,14 +120,15 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), 'adcc24b91d2b', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '15fc99b20fb8', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
 const repo = path.join(tmp, 'repo');
 const put = (f, s) => { fs.mkdirSync(path.dirname(path.join(repo, f)), { recursive: true }); fs.writeFileSync(path.join(repo, f), s); };
 const git = (...a) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd: repo, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); };
-const entry = (area, q, d) => `### ${area}\n> ${q}\n\n- source: the lead developer, ${d}\n- when: ["components"]\n`;
+const KEPT = 'narrowed 2026-10-01: kept in part', ST = `status: ${KEPT}`;
+const entry = (area, q, d) => `### ${area}\n> ${q}\n\n- source: the lead developer, ${d}\n- when: ["components"]\n- status: ${KEPT}\n`;
 fs.mkdirSync(repo);
 git('init', '-q');
 put('README.md', '# r\n');
@@ -136,8 +140,8 @@ git('add', '-A');
 git('commit', '-q', '-m', 'init');
 put('notes.txt', 'untracked, not listed\n');
 put('.project-map/captured.md', `${entry('components', 'Each component keeps its files in its own folder.', '2026-10-20')}\n${entry('avatars', 'Avatars load locally, never from the CDN.', '2026-10-24')}`);
-// its when line is its own: 2n attempt 2 lets a line that a file's only entry holds show it (a case below)
-put('.project-map/new.md', entry('x', 'y', '2026-10-25').replace('["components"]', '["x"]'));
+// its when and status lines are its own: 2n attempt 2 lets a line that a file's only entry holds show it (a case below)
+put('.project-map/new.md', entry('x', 'y', '2026-10-25').replace('["components"]', '["x"]').replace(KEPT, 'done 2026-10-26'));
 
 // directories in git's path order, as D22's inventory.mjs gave them
 assert.equal(index(repo), `${HEADER}\n.project-map/: captured.md, new.md\n./: README.md\ndocs/: Guide.RST, style.md\n`);
@@ -146,89 +150,60 @@ put('.gitignore', '.project-map/private.md\n');
 put('.project-map/private.md', entry('y', 'z', '2026-10-26'));
 assert.equal(index(repo), `${HEADER}\n.project-map/: captured.md, new.md, private.md\n./: README.md\ndocs/: Guide.RST, style.md\n`);
 // and its entries are labelled like any uncommitted one (the release review, 2026-10-27)
-assert.equal(labels(repo, '.project-map/private.md'), `[project map] Labels on the entries of .project-map/private.md, in file order:\n1. y: ${UNREVIEWED}; unverified quote, captured 2026-10-26\n${UNVERIFIED_NOTE}\n`);
+assert.equal(labels(repo, '.project-map/private.md'), `[project map] Labels on the entries of .project-map/private.md, in file order:\n1. y: ${UNREVIEWED}; ${ST}\n`);
 fs.rmSync(path.join(repo, '.gitignore'));
 fs.rmSync(path.join(repo, '.project-map', 'private.md'));
-assert.equal(labels(repo, '.project-map/captured.md'), `[project map] Labels on the entries of .project-map/captured.md, in file order:\n`
-  + 'unverified quote, committed: entries 1 (captured 2026-10-20)\n'
-  + `2. avatars: ${UNREVIEWED}; unverified quote, captured 2026-10-24\n`
-  + `${UNVERIFIED_NOTE}\n`);
+assert.equal(labels(repo, '.project-map/captured.md'), `[project map] Labels on the entries of .project-map/captured.md, in file order:\n1. components: ${ST}\n2. avatars: ${UNREVIEWED}; ${ST}\n`);
 assert.equal(labels(repo, '.project-map/new.md'), `[project map] Labels on the entries of .project-map/new.md, in file order:\n`
-  + `1. x: ${UNREVIEWED}; unverified quote, captured 2026-10-25\n`
-  + `${UNVERIFIED_NOTE}\n`);
+  + `1. x: ${UNREVIEWED}; status: done 2026-10-26\n`);
 
 // D16, option (b): a source that names a repo file is re-found in it now; a miss claims nothing about change
 put('docs/style.md', '# Style\n\nColours come only from the theme tokens. No hex values anywhere.\n');
-const cited = (area, q, src) => `### ${area}\n> ${q}\n\n- source: ${src}\n- when: ["ui"]\n`;
+const cited = (area, q, src) => `### ${area}\n> ${q}\n\n- source: ${src}\n- when: ["ui"]\n- status: ${KEPT}\n`;
 put('.project-map/cited.md', [
   cited('verbatim', 'Colours come only from the theme tokens.', 'docs/style.md (the client), 2026-10-22'),
   cited('condensed', 'Colours: theme tokens only, never hex.', 'the client style guide, docs/style.md, 2026-10-22'),
   cited('gone', 'Avatars load locally.', 'docs/avatars.md, 2026-10-22'),
   cited('outside', 'Colours come only from the theme tokens.', '../repo/docs/style.md, 2026-10-22'),
 ].join('\n'));
-assert.equal(labels(repo, '.project-map/cited.md'), `[project map] Labels on the entries of .project-map/cited.md, in file order:\n`
-  + `1. verbatim: ${UNREVIEWED}\n`
-  + `2. condensed: ${UNREVIEWED}; not found word for word in docs/style.md; check it, captured 2026-10-22\n`
-  + `3. gone: ${UNREVIEWED}; not found word for word in docs/avatars.md; check it, captured 2026-10-22\n`
-  + `4. outside: ${UNREVIEWED}; unverified quote, captured 2026-10-22\n`
-  + `${UNVERIFIED_NOTE}\n`);
+const found = (q, at) => refinder(repo)(at, q);
+assert.deepEqual([found('Colours come only from the theme tokens.', 'docs/style.md'), found('Colours: theme tokens only, never hex.', 'docs/style.md'), found('Avatars load locally.', 'docs/avatars.md')], [true, false, false]);
+assert.equal(labels(repo, '.project-map/cited.md'), `[project map] Labels on the entries of .project-map/cited.md, in file order:\n${['verbatim', 'condensed', 'gone', 'outside'].map((n, i) => `${i + 1}. ${n}: ${UNREVIEWED}; ${ST}\n`).join('')}`);
 put('.project-map/bare.md', '### pages\n> Each page has one h1.\n');
 git('add', '-A');
 git('commit', '-q', '-m', 'cited');
-// PM5: a committed entry with no source line is still labelled
-assert.equal(labels(repo, '.project-map/bare.md'), `[project map] Labels on the entries of .project-map/bare.md, in file order:\nunverified quote, committed: entries 1\n${UNVERIFIED_NOTE}\n`);
-assert.equal(labels(repo, '.project-map/cited.md'), `[project map] Labels on the entries of .project-map/cited.md, in file order:\n`
-  + 'unverified quote, committed: entries 4 (captured 2026-10-22)\n'
-  + '2. condensed: not found word for word in docs/style.md; check it, captured 2026-10-22\n'
-  + '3. gone: not found word for word in docs/avatars.md; check it, captured 2026-10-22\n'
-  + `${UNVERIFIED_NOTE}\n`);
+// 06, section 29: a committed entry gets no label for its source, whether that is missing, a person, gone or changed
+assert.equal(labels(repo, '.project-map/bare.md'), '');
 put('docs/style.md', '# Style\n\nColours come from the theme tokens. No hex values anywhere.\n');
-assert.ok(labels(repo, '.project-map/cited.md').includes('1. verbatim: not found word for word in docs/style.md; check it, captured 2026-10-22'));
+assert.equal(found('Colours come only from the theme tokens.', 'docs/style.md'), false);
+assert.equal(labels(repo, '.project-map/cited.md'), `[project map] Labels on the entries of .project-map/cited.md, in file order:\n${['verbatim', 'condensed', 'gone', 'outside'].map((n, i) => `${i + 1}. ${n}: ${ST}\n`).join('')}`);
 
-// 06, 2q attempt 3: 2.0.1's path, withheld inside parentheses that pair across the source; 2.0.1's date. Every other
-// shape below keeps 2.0.1's label, the limits included
-put('docs/grid.md', '# Grid\n\nSpacing uses the four-pixel grid everywhere.\n');
-const grid = (area, src) => cited(area, 'Spacing uses the four-pixel grid.', src);
-put('.project-map/sourced.md', [
-  grid('mentioned', 'the lead developer, 2026-11-03 (after docs/grid.md, section 2)'),
-  grid('section', 'docs/grid.md (section 2), 2026-11-04'),
-  grid('via', 'the designer, via docs/grid.md, 2026-11-05'),
-  grid('trailing', 'the PM, 2026-11-06; asked again in the review'),
-  grid('filename', 'the lead developer, in the 2026-01-02-sync call'),
-  grid('inner', 'the PM (asked 2026-11-07)'),
-  grid('quoted', 'the PM (answer to "the 2026-10-28 rule (grid): still on?"), 2026-11-18'),
-  grid('unclosed', 'the PM, 2026-11-08 (from docs/grid.md'),
-  // the verifiers' shapes: each file a reading could take holds the quote, so a kept path shows as no label
-  grid('titled', 'Record 16 (docs/grid.md), 2026-11-09'),
-  grid('stray', 'the PM (1) said it in lib/run.mjs), 2026-11-10'),
-  grid('fused', 'docs/guide(v2).md, 2026-11-11'),
-  grid('url', 'https://example.com/view?file=README.md, 2026-11-12'),
-  grid('folder', 'docs/(archive)/README.md, 2026-11-13'),
-  grid('asked', 'the PM asked "what changed after 2026-10-01?", 2026-11-14'),
-  grid('open quote', 'the PM (asked "why fn(" broke), recorded in lib/run.mjs, 2026-11-15'),
-  grid('build tag', 'the PM, on release 2.0.1+2026-10-01 notes'),
-  grid('range', 'the PM, commits 2026-10-01..2026-10-15 reviewed'),
-  grid('backslash', 'docs\\grid.md, 2026-11-16'),
-].join('\n'));
-const README = fs.readFileSync(path.join(repo, 'README.md'));
-for (const f of ['README.md', 'docs/guide.md', 'lib/run.mjs']) put(f, 'Spacing uses the four-pixel grid everywhere.\n');
-assert.equal(labels(repo, '.project-map/sourced.md'), '[project map] Labels on the entries of .project-map/sourced.md, in file order:\n'
-  + `1. mentioned: ${UNREVIEWED}; unverified quote\n2. section: ${UNREVIEWED}\n3. via: ${UNREVIEWED}\n`
-  + `4. trailing: ${UNREVIEWED}; unverified quote\n5. filename: ${UNREVIEWED}; unverified quote\n`
-  + `6. inner: ${UNREVIEWED}; unverified quote\n7. quoted: ${UNREVIEWED}; unverified quote, captured 2026-11-18\n`
-  + `8. unclosed: ${UNREVIEWED}\n9. titled: ${UNREVIEWED}; unverified quote, captured 2026-11-09\n`
-  + `10. stray: ${UNREVIEWED}\n11. fused: ${UNREVIEWED}; unverified quote, captured 2026-11-11\n`
-  + `12. url: ${UNREVIEWED}; unverified quote, captured 2026-11-12\n13. folder: ${UNREVIEWED}\n`
-  + `14. asked: ${UNREVIEWED}; unverified quote, captured 2026-11-14\n15. open quote: ${UNREVIEWED}\n`
-  + `16. build tag: ${UNREVIEWED}; unverified quote\n17. range: ${UNREVIEWED}; unverified quote\n`
-  + `18. backslash: ${UNREVIEWED}; not found word for word in grid.md; check it, captured 2026-11-16\n${UNVERIFIED_NOTE}\n`);
-fs.writeFileSync(path.join(repo, 'README.md'), README);
+// 06, 2q attempt 3: the path a source names, withheld inside parentheses that pair across it; status re-finds the quote there
+for (const [src, at] of [
+  ['the lead developer, 2026-11-03 (after docs/grid.md, section 2)', undefined],
+  ['docs/grid.md (section 2), 2026-11-04', 'docs/grid.md'],
+  ['the designer, via docs/grid.md, 2026-11-05', 'docs/grid.md'],
+  ['the PM, 2026-11-06; asked again in the review', undefined],
+  ['the lead developer, in the 2026-01-02-sync call', undefined],
+  ['the PM (asked 2026-11-07)', undefined],
+  ['the PM (answer to "the 2026-10-28 rule (grid): still on?"), 2026-11-18', undefined],
+  ['the PM, 2026-11-08 (from docs/grid.md', 'docs/grid.md'],
+  ['Record 16 (docs/grid.md), 2026-11-09', undefined],
+  ['the PM (1) said it in lib/run.mjs), 2026-11-10', 'lib/run.mjs'],
+  ['docs/guide(v2).md, 2026-11-11', undefined],
+  ['https://example.com/view?file=README.md, 2026-11-12', undefined],
+  ['docs/(archive)/README.md, 2026-11-13', 'README.md'],
+  ['the PM asked "what changed after 2026-10-01?", 2026-11-14', undefined],
+  ['the PM (asked "why fn(" broke), recorded in lib/run.mjs, 2026-11-15', 'lib/run.mjs'],
+  ['the PM, on release 2.0.1+2026-10-01 notes', undefined],
+  ['the PM, commits 2026-10-01..2026-10-15 reviewed', undefined],
+  ['docs\\grid.md, 2026-11-16', 'grid.md'],
+]) assert.equal(sourcePath(src), at, src);
 // 06, section 5, 5b (N13): a path inside a URL is no file of this repo; a plain path, or one beside a URL, still is
 assert.equal(sourcePath('https://github.com/o/r/blob/main/docs/adr/001.md, 2026-11-01'), undefined);
 assert.equal(sourcePath('docs/adr/001.md, 2026-11-01'), 'docs/adr/001.md');
 assert.equal(sourcePath('docs/a.md (mirrored at https://x.io/b.md), 2026-11-01'), 'docs/a.md');
-fs.rmSync(path.join(repo, 'docs', 'guide.md'));
-fs.rmSync(path.join(repo, 'lib'), { recursive: true });
+put('.project-map/sourced.md', entry('sourced', 'A rule.', '2026-11-03'));
 // and onboarding counts the map files HEAD lacks, staged ones too
 const onboard = () => spawnSync('node', [HOOK, 'onboard'], { encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: repo } }).stdout;
 assert.ok(onboard().includes('\nMap: 5 file(s) in .project-map/; 1 not committed, so their entries stay labelled "unreviewed" until they are.\n'));
@@ -236,7 +211,6 @@ git('add', '.project-map/sourced.md');
 assert.ok(onboard().includes('; 1 not committed, so'));
 git('rm', '-q', '--cached', '.project-map/sourced.md');
 fs.rmSync(path.join(repo, '.project-map', 'sourced.md'));
-fs.rmSync(path.join(repo, 'docs', 'grid.md'));
 assert.ok(onboard().includes('\nMap: 4 file(s) in .project-map/.\n'));
 
 // each hook as a process, as Claude Code runs it
@@ -246,7 +220,7 @@ const hook = (which, input, dir = repo) => {
   return r.stdout ? JSON.parse(r.stdout).hookSpecificOutput.additionalContext : '';
 };
 const sid = `selftest-${process.pid}`;
-assert.equal(hook('session-start', { session_id: sid, source: 'startup' }), `${INSTRUCTION}\n\n${index(repo)}\n${NAME}`);
+assert.equal(hook('session-start', { session_id: sid, source: 'startup' }), `${LEAD}\n\n${index(repo)}`);
 assert.equal(hook('prompt', { session_id: sid }), FORCE);
 assert.equal(hook('prompt', { session_id: sid }), '');
 hook('session-start', { session_id: sid, source: 'compact' });
@@ -260,21 +234,10 @@ const run = (command) => { const r = spawnSync('bash', ['-c', command], { cwd: r
 const bash = (command, out) => hook('bash', { tool_input: { command }, tool_response: out === undefined ? run(command) : { stdout: out, stderr: '', interrupted: false, isImage: false } });
 // the expected text, written by hand: the labels a Read gives, cut to the entries (by number) a Bash command gets.
 // From 2o that is every uncommitted entry, and the committed ones its output shows
-// 2p: the grouped line is cut to the entries in nums too, its ranges re-formed from what is left
-const GROUP = 'unverified quote, committed: entries ';
-const regroup = (g, nums) => {
-  const kept = g.slice(GROUP.length).split(', ').flatMap((r) => {
-    const [, a, b = a, date] = /^(\d+)(?:-(\d+))?(?: \(captured (.*)\))?$/.exec(r);
-    return Array.from({ length: b - a + 1 }, (_, k) => ({ i: +a + k, date })).filter((e) => nums.includes(e.i));
-  });
-  const runs = [];
-  for (const e of kept) { const r = runs.at(-1); if (r && e.date && r.date === e.date && r.to === e.i - 1) r.to = e.i; else runs.push({ from: e.i, to: e.i, date: e.date }); }
-  return runs.length ? [GROUP + runs.map((r) => `${r.from}${r.to > r.from ? `-${r.to}` : ''}${r.date ? ` (captured ${r.date})` : ''}`).join(', ')] : [];
-};
 const only = (file, nums) => {
   const [head, ...rest] = labels(repo, file).trimEnd().split('\n');
-  const ls = rest.flatMap((l) => (l.startsWith(GROUP) ? regroup(l, nums) : nums.includes(parseInt(l, 10)) ? [l] : []));
-  return ls.length ? `${head.replace(', in file order:', ' not yet committed, and on those this output shows, in file order:')}\n${ls.join('\n')}\n${ls.some((l) => l.includes('unverified quote')) ? `${UNVERIFIED_NOTE}\n` : ''}` : '';
+  const ls = rest.filter((l) => nums.includes(parseInt(l, 10)));
+  return ls.length ? `${head.replace(', in file order:', ' not yet committed, and on those this output shows, in file order:')}\n${ls.join('\n')}\n` : '';
 };
 const C = '.project-map/captured.md';
 assert.equal(bash('tail -5 .project-map/captured.md'), only(C, [2]));
@@ -327,7 +290,7 @@ const RISKS = [
   [[3], 'rg -n "drop" .project-map', '.project-map/captured.md:14:> Never drop tables in a migration.\n'],
 ];
 for (const [nums, command, out] of RISKS) assert.equal(bash(command, out), only(C, nums), command);
-assert.ok(only(C, [3]).includes(`3. migrations: ${UNREVIEWED}; unverified quote, captured 2026-11-08`));
+assert.ok(only(C, [3]).includes(`3. migrations: ${UNREVIEWED}; ${ST}`));
 // a glob over the folder shows every file's entries: each file's labels, in git's order
 const MAPS = ['bare', 'captured', 'cited', 'new'].map((f) => `.project-map/${f}.md`);
 assert.equal(bash('cat .project-map/*.md'), MAPS.map((f) => only(f, [1, 2, 3, 4])).join(''));
@@ -377,10 +340,6 @@ assert.equal(hook('bash', { tool_input: { command: 'tail -5 .project-map/capture
   assert.equal(bash('cat .project-map/wide.md', Buffer.from(text, 'utf16le').toString('latin1')), only(C, [3]) + labels(repo, '.project-map/wide.md'));
   fs.rmSync(path.join(repo, '.project-map', 'wide.md'));
 }
-// the note: present when an "unverified quote" label is listed, absent when none is
-assert.ok(bash('cat .project-map/captured.md').endsWith(`3. migrations: ${UNREVIEWED}; unverified quote, captured 2026-11-08\n${UNVERIFIED_NOTE}\n`));
-const noNote = bash('grep -n "never hex" .project-map/cited.md');
-assert.ok(noNote.endsWith(only('.project-map/cited.md', [2])) && !only('.project-map/cited.md', [2]).includes(UNVERIFIED_NOTE), noNote);
 // 2n attempt 2: the verifier's five findings (06), each failing on attempt 1
 {
   const MAP4 = ['bare', 'captured', 'cited', 'new'].map((f) => `.project-map/${f}.md`);
@@ -411,7 +370,7 @@ assert.ok(noNote.endsWith(only('.project-map/cited.md', [2])) && !only('.project
   assert.deepEqual(fail({ error: `Exit code 1\n${run('grep -n "force" .project-map/captured.md').stdout}` }), { hookEventName: 'PostToolUseFailure', additionalContext: only(C, [3, 4]) });
   fs.writeFileSync(path.join(repo, C), before);
   // 5. filters that re-space the output, over entries with a tab, a double space and plain spacing
-  const sp = (area, q, when) => `### ${area}\n> ${q}\n\n- source: the designer, 2026-11-08\n- when: [${when}]\n`;
+  const sp = (area, q, when) => `### ${area}\n> ${q}\n\n- source: the designer, 2026-11-08\n- when: [${when}]\n- status: ${KEPT}\n`;
   put('.project-map/spaced.md', [sp('tabs', 'Use\ttabs here.', '"a"'), sp('spaces', 'Two  spaces here.', '"a"'), sp('plain', 'A plain single spaced line.', '"unique-x"')].join('\n'));
   // 2o: committed, so its entries come by sight; captured.md's uncommitted entry comes with each case
   git('add', '.project-map/spaced.md');
@@ -472,14 +431,14 @@ assert.equal(hook('prompt', { session_id: `${sid}-typed`, prompt: 'why does the 
 // the release review's fixes (06, 2g attempt 3; D18 reopened 2026-10-27)
 // I1: a session started in a subdirectory takes the git toplevel as its root
 const docs = path.join(repo, 'docs');
-assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), `${INSTRUCTION}\n\n${index(repo)}\n${NAME}`);
+assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), `${LEAD}\n\n${index(repo)}`);
 hook('prompt', { session_id: `${sid}-sub` }, docs);
 assert.equal(hook('read', { tool_input: { file_path: path.join(repo, '.project-map', 'captured.md') } }, docs), labels(repo, '.project-map/captured.md'));
-// I4: a cited source that cannot be read gets its own label; anything else that fails labels the file as a whole
+// I4: a cited source that cannot be read is told apart from one that lacks the quote; a map file that fails is labelled as a whole
 {
   const read = fs.readFileSync;
   fs.readFileSync = (p, ...a) => { if (String(p).endsWith('style.md')) throw Object.assign(new Error('denied'), { code: 'EPERM' }); return read(p, ...a); };
-  try { assert.ok(labels(repo, '.project-map/cited.md').includes('1. verbatim: cannot read docs/style.md; check it, captured 2026-10-22')); } finally { fs.readFileSync = read; }
+  try { assert.equal(found('Colours come only from the theme tokens.', 'docs/style.md'), null); } finally { fs.readFileSync = read; }
 }
 fs.mkdirSync(path.join(repo, '.project-map', 'folder.md'));
 assert.match(hook('read', { tool_input: { file_path: path.join(repo, '.project-map', 'folder.md') } }), /could not be computed: treat every entry in it as unreviewed/);
@@ -547,7 +506,7 @@ if (process.platform === 'linux') {
   const gone = path.join(tmp, 'no-such-temp');
   const r = spawnSync('node', [HOOK, 'session-start'], { input: JSON.stringify({ cwd: repo, session_id: `${sid}-t` }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: repo, TEMP: gone, TMP: gone, TMPDIR: gone } });
   assert.equal(r.status, 0, r.stderr);
-  assert.equal(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, `${INSTRUCTION}\n\n${index(repo)}\n${NAME}`);
+  assert.equal(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, `${LEAD}\n\n${index(repo)}`);
 }
 // I13: a byte-order mark does not hide the first entry
 put('.project-map/bom.md', `﻿${entry('first', 'A rule.', '2026-10-27')}`);
@@ -583,9 +542,9 @@ fs.rmSync(path.join(repo, '.project-map', 'bom.md'));
 {
   const big = `${HEADER}\n${Array.from({ length: 400 }, (_, i) => `packages/package-${i}/: README.md`).join('\n')}\n`;
   const { text, listed, total } = startText(big);
-  assert.ok(text.length <= CAP && total === 400 && listed > 0 && listed < 400 && text.endsWith(`\n\n${NAME}`));
+  assert.ok(text.length <= CAP && total === 400 && listed > 0 && listed < 400 && text.endsWith('of one hook output.)\n'));
   assert.ok(text.includes(`packages/package-${listed - 1}/: README.md\n(${400 - listed} more directories not listed`));
-  assert.equal(startText(index(repo)).text, `${INSTRUCTION}\n\n${index(repo)}\n${NAME}`);
+  assert.equal(startText(index(repo)).text, `${LEAD}\n\n${index(repo)}`);
   // the second review's J2: when cut, the map folder's line comes first; J1: one pass, so 10,000 directories are quick
   const withMap = big.replace(/\n$/, '\n.project-map/: captured.md\n');
   assert.ok(startText(withMap).text.includes(`${HEADER}\n.project-map/: captured.md\npackages/package-0/: README.md\n`));
@@ -599,62 +558,20 @@ fs.rmSync(path.join(repo, '.project-map', 'bom.md'));
   const l = labels(repo, '.project-map/many.md');
   const shown = (l.match(/^\d+\. /gm) ?? []).length;
   assert.ok(l.length <= CAP && shown > 0 && shown < 301);
-  // 2o: the note follows the closing line
-  assert.ok(l.endsWith(`(${301 - shown} more labels not shown: treat every entry after entry ${shown} in this file as unreviewed and unverified.)\n${UNVERIFIED_NOTE}\n`));
+  assert.ok(l.endsWith(`(${301 - shown} more labels not shown: treat every entry after entry ${shown} in this file as unreviewed and unverified.)\n`));
   fs.rmSync(path.join(repo, '.project-map', 'many.md'));
   // 06's 2h (K1): one label left is "label"; so is one label line that does not fit at all
   put('.project-map/long.md', Array.from({ length: 5 }, (_, i) => entry(`${i + 1}${'x'.repeat(2300)}`, 'A rule.', '2026-10-27')).join('\n'));
-  assert.ok(labels(repo, '.project-map/long.md').endsWith(`\n(1 more label not shown: treat every entry after entry 4 in this file as unreviewed and unverified.)\n${UNVERIFIED_NOTE}\n`));
+  assert.ok(labels(repo, '.project-map/long.md').endsWith(`\n(1 more label not shown: treat every entry after entry 4 in this file as unreviewed and unverified.)\n`));
   put('.project-map/long.md', entry('x'.repeat(10_000), 'A rule.', '2026-10-27'));
   assert.equal(labels(repo, '.project-map/long.md'), '[project map] Labels on the entries of .project-map/long.md, in file order:\n(1 label not shown: treat every entry in this file as unreviewed and unverified.)\n');
   fs.rmSync(path.join(repo, '.project-map', 'long.md'));
-}
-// 2p: committed entries whose only label is "unverified quote" share one line of ranges, split by a date change, a
-// gap and an entry with no date; every other entry keeps its own line
-{
-  const G = '.project-map/grouped.md';
-  put(G, [entry('a', 'Rule a.', '2026-10-26'), entry('b', 'Rule b.', '2026-10-26'),
-    cited('mid', 'Not in the file.', 'README.md, 2026-10-26'), entry('c', 'Rule c.', '2026-10-26'),
-    entry('d', 'Rule d.', '2026-10-27'), '### nodate\n> Rule n.\n', entry('e', 'Rule e.', '2026-10-27'), entry('f', 'Rule f.', '2026-10-27')].join('\n'));
-  git('add', '-A'); git('commit', '-q', '-m', 'grouped');
-  fs.appendFileSync(path.join(repo, G), `\n${entry('g', 'Rule g.', '2026-11-01')}`);
-  assert.equal(labels(repo, G), `[project map] Labels on the entries of ${G}, in file order:\n`
-    + 'unverified quote, committed: entries 1-2 (captured 2026-10-26), 4 (captured 2026-10-26), 5 (captured 2026-10-27), 6, 7-8 (captured 2026-10-27)\n'
-    + '3. mid: not found word for word in README.md; check it, captured 2026-10-26\n'
-    + `9. g: ${UNREVIEWED}; unverified quote, captured 2026-11-01\n${UNVERIFIED_NOTE}\n`);
-  // a Bash output that shows entries 2 and 7 only: the uncommitted one, and those two in the line
-  assert.equal(bash(`grep -n "Rule [bf]" ${G}`), `[project map] Labels on the entries of ${G} not yet committed, and on those this output shows, in file order:\n`
-    + `unverified quote, committed: entries 2 (captured 2026-10-26), 8 (captured 2026-10-27)\n9. g: ${UNREVIEWED}; unverified quote, captured 2026-11-01\n${UNVERIFIED_NOTE}\n`);
-  // attempt 2: when the grouped text does not fit, the output is 2.0.0's: one line per entry, cut at the cap, and
-  // every entry after the last one shown fails closed
-  const perEntry = (l, n) => {
-    const last = Math.max(...(l.match(/^\d+(?=\. )/gm) ?? []).map(Number));
-    assert.ok(l.length <= CAP && !l.includes('committed: entries') && l.includes('\n1. ') && last < n);
-    assert.ok(l.endsWith(`(${n - last} more labels not shown: treat every entry after entry ${last} in this file as unreviewed and unverified.)\n${UNVERIFIED_NOTE}\n`));
-  };
-  put(G, Array.from({ length: 150 }, (_, i) => entry(`old ${i + 1}`, `Old rule ${i + 1}.`, '2026-10-26')).join('\n'));
-  git('add', '-A'); git('commit', '-q', '-m', 'grouped 150');
-  fs.appendFileSync(path.join(repo, G), `\n${Array.from({ length: 300 }, (_, i) => entry(`new ${i + 1}`, `New rule ${i + 1}.`, '2026-11-01')).join('\n')}`);
-  perEntry(labels(repo, G), 450);
-  // a grouped line too wide by itself (the verifier's F2)
-  put(G, Array.from({ length: 500 }, (_, i) => entry(`alt ${i + 1}`, `Alt rule ${i + 1}.`, i % 2 ? '2026-10-27' : '2026-10-26')).join('\n'));
-  git('add', '-A'); git('commit', '-q', '-m', 'grouped wide');
-  perEntry(labels(repo, G), 500);
-  // F1: a file that fits on 2.0.0 and whose grouped form does not keeps 2.0.0's whole output
-  put(G, entry('a', 'Rule.', '2026-10-26'));
-  git('add', '-A'); git('commit', '-q', '-m', 'grouped f1');
-  const wideHead = `b${'x'.repeat(9630)}`;
-  fs.appendFileSync(path.join(repo, G), `\n${entry(wideHead, 'Rule b.', '2026-11-01')}`);
-  assert.equal(labels(repo, G), `[project map] Labels on the entries of ${G}, in file order:\n1. a: unverified quote, captured 2026-10-26\n`
-    + `2. ${wideHead}: ${UNREVIEWED}; unverified quote, captured 2026-11-01\n${UNVERIFIED_NOTE}\n`);
-  fs.rmSync(path.join(repo, G));
-  git('add', '-A'); git('commit', '-q', '-m', 'grouped gone');
 }
 // J4: a UTF-16 map file (Windows PowerShell 5.1's Out-File and >) gets its labels
 {
   const text = `${entry('first', 'A rule.', '2026-10-27')}\n${entry('second', 'Another rule.', '2026-10-27')}`;
   fs.writeFileSync(path.join(repo, '.project-map', 'wide.md'), Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(text, 'utf16le')]));
-  assert.equal(labels(repo, '.project-map/wide.md'), `[project map] Labels on the entries of .project-map/wide.md, in file order:\n1. first: ${UNREVIEWED}; unverified quote, captured 2026-10-27\n2. second: ${UNREVIEWED}; unverified quote, captured 2026-10-27\n${UNVERIFIED_NOTE}\n`);
+  assert.equal(labels(repo, '.project-map/wide.md'), `[project map] Labels on the entries of .project-map/wide.md, in file order:\n1. first: ${UNREVIEWED}; ${ST}\n2. second: ${UNREVIEWED}; ${ST}\n`);
   fs.rmSync(path.join(repo, '.project-map', 'wide.md'));
 }
 
@@ -666,7 +583,7 @@ const shell = (env) => {
   assert.equal(r.status, 0, r.stderr);
   return JSON.parse(r.stdout);
 };
-assert.equal(shell(process.env).hookSpecificOutput.additionalContext, `${INSTRUCTION}\n\n${index(repo)}\n${NAME}`);
+assert.equal(shell(process.env).hookSpecificOutput.additionalContext, `${LEAD}\n\n${index(repo)}`);
 assert.equal(hook('prompt', { session_id: `${sid}-sh` }), FORCE);
 assert.deepEqual(shell(noNode), { systemMessage: 'The project map needs Node 20 or later; install it, or disable the plugin.' });
 
@@ -678,41 +595,51 @@ assert.equal(index(loose), null);
 // 8k (Q-8): a folder outside git holds no map to keep, so session start gives Claude nothing there
 assert.equal(hook('session-start', { session_id: `${sid}-loose` }, loose), '');
 assert.equal(hook('prompt', { session_id: `${sid}-loose` }, loose), '');
-assert.ok(labels(loose, '.project-map/captured.md').includes(`1. a: ${UNREVIEWED}; unverified quote, captured 2026-10-25`));
+assert.ok(labels(loose, '.project-map/captured.md').includes(`1. a: ${UNREVIEWED}; ${ST}`));
 
 // a repo with no documents: an empty index, the instruction alone
 const bare = path.join(tmp, 'bare');
 fs.mkdirSync(bare);
 spawnSync('git', ['init', '-q'], { cwd: bare });
 assert.equal(index(bare), '');
-assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), `${INSTRUCTION}\n\n${NAME}`);
+assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
 {
   const ins = path.join(tmp, 'instr');
   fs.mkdirSync(path.join(ins, '.claude'), { recursive: true });
   spawnSync('git', ['init', '-q'], { cwd: ins });
   const at = (f, t) => fs.writeFileSync(path.join(ins, f), t);
-  const want = (lead) => { const idx = index(ins); return `${lead ? `${INSTRUCTION}\n\n` : ''}${idx ? `${idx}\n` : ''}${NAME}`; };
-  assert.equal(hook('session-start', { session_id: `${sid}-i0` }, ins), want(true));
+  const rest = `${SOURCE}\n\n${NAME}`;
+  const want = (lead) => { const idx = index(ins); return [lead, idx].filter(Boolean).join('\n\n'); };
+  assert.equal(hook('session-start', { session_id: `${sid}-i0` }, ins), want(LEAD));
   at('CLAUDE.md', `# Mine\n\n${INSTRUCTION}\n`);
-  assert.equal(hook('session-start', { session_id: `${sid}-i1` }, ins), want(false));
+  assert.equal(hook('session-start', { session_id: `${sid}-i1` }, ins), want(rest));
   at('CLAUDE.md', `# Mine\r\n\r\n${INSTRUCTION.replace(/\n/g, '\r\n').replace(' ', ' \t ')}\r\n`);
-  assert.equal(hook('session-start', { session_id: `${sid}-i2` }, ins), want(false));
+  assert.equal(hook('session-start', { session_id: `${sid}-i2` }, ins), want(rest));
   at('CLAUDE.md', `# Mine\n\n${INSTRUCTION.replace('in the words used', 'in our words')}\n`);
-  assert.equal(hook('session-start', { session_id: `${sid}-i3` }, ins), want(true));
+  assert.equal(hook('session-start', { session_id: `${sid}-i3` }, ins), want(LEAD));
   fs.rmSync(path.join(ins, 'CLAUDE.md'));
   at('.claude/CLAUDE.md', `${INSTRUCTION}\n`);
-  assert.equal(hook('session-start', { session_id: `${sid}-i4` }, ins), want(false));
+  assert.equal(hook('session-start', { session_id: `${sid}-i4` }, ins), want(rest));
+  // 06, section 29: each text is sent only where neither file holds it, and nothing is sent when both together hold all
+  TEXTS.forEach(([name, text], i) => {
+    at('.claude/CLAUDE.md', `${leadOf(TEXTS.filter((x) => x[1] !== text))}\n`);
+    assert.equal(hook('session-start', { session_id: `${sid}-m${i}` }, ins), want(text), name);
+  });
+  at('.claude/CLAUDE.md', `${INSTRUCTION}\n\n${NAME}\n`);
+  at('CLAUDE.md', `${SOURCE}\n`);
+  assert.equal(hook('session-start', { session_id: `${sid}-all` }, ins), index(ins));
+  assert.equal(startText('', '').text, '');
 }
 {
   const big = `${HEADER}\n${Array.from({ length: 400 }, (_, i) => `packages/package-${i}/: README.md`).join('\n')}\n`;
   const a = startText(big), b = startText(big, '');
-  assert.ok(a.text.length <= CAP && b.text.length <= CAP && b.listed > a.listed && a.text.startsWith(INSTRUCTION) && !b.text.includes(INSTRUCTION.slice(0, 60)) && b.text.endsWith(NAME), `${a.listed} ${b.listed}`);
+  assert.ok(a.text.length <= CAP && b.text.length <= CAP && b.listed > a.listed && a.text.startsWith(LEAD) && b.text.startsWith(HEADER), `${a.listed} ${b.listed}`);
 }
 // a map file in a repo with no commit yet (no HEAD): listed, and every entry unreviewed
 fs.mkdirSync(path.join(bare, '.project-map'));
 fs.writeFileSync(path.join(bare, '.project-map', 'captured.md'), entry('a', 'b', '2026-10-27'));
 assert.equal(index(bare), `${HEADER}\n.project-map/: captured.md\n`);
-assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-map', 'captured.md') } }, bare), `[project map] Labels on the entries of .project-map/captured.md, in file order:\n1. a: ${UNREVIEWED}; unverified quote, captured 2026-10-27\n${UNVERIFIED_NOTE}\n`);
+assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-map', 'captured.md') } }, bare), `[project map] Labels on the entries of .project-map/captured.md, in file order:\n1. a: ${UNREVIEWED}; ${ST}\n`);
 // 2i, L2: a control character in a tracked path is printed as ?, so the path stays on its line. Added to git's index
 // only: no file system takes a newline or a tab in a name everywhere
 {
@@ -733,7 +660,7 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   g('commit', '-q', '-m', 'rules');
   // only rules: an empty index, the instruction and the naming line alone, and no forced decision
   assert.equal(index(rules), '');
-  assert.equal(hook('session-start', { session_id: `${sid}-rules` }, rules), `${INSTRUCTION}\n\n${NAME}`);
+  assert.equal(hook('session-start', { session_id: `${sid}-rules` }, rules), `${LEAD}`);
   assert.equal(hook('prompt', { session_id: `${sid}-rules`, prompt: 'add a feature' }, rules), '');
   // an untracked map file beside the rules is listed
   put2('.project-map/captured.md', entry('a', 'b', '2026-11-03'));
@@ -767,16 +694,14 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   g('commit', '-q', '-m', 'c');
   const HEAD = `[project map] Labels on the entries of ${S}, in file order:\n`;
   const cutLong = 'status: superseded 2026-11-18 by "spacing: the eight-pixel grid":…';
-  // committed: b leaves the grouped line, a re-found entry (d) gets its own line, a long status is cut at a space
-  assert.equal(labels(r, S), `${HEAD}unverified quote, committed: entries 1 (captured 2026-11-01), 3 (captured 2026-11-01), 6 (captured 2026-11-04)\n`
-    + '2. b: status: narrowed 2026-11-18: print only; unverified quote, captured 2026-11-01\n4. d: status: done 2026-11-18\n'
-    + `5. e: ${cutLong}; unverified quote, captured 2026-11-03\n${UNVERIFIED_NOTE}\n`);
+  // committed: an entry with no status line gets no label, and a long status is cut at a space
+  assert.equal(labels(r, S), `${HEAD}2. b: status: narrowed 2026-11-18: print only\n4. d: status: done 2026-11-18\n5. e: ${cutLong}\n`);
   // a status line HEAD does not hold never reads as reviewed: the entry is unreviewed
   fs.appendFileSync(path.join(r, S), '- status: superseded 2026-11-19 by "g"\n');
-  assert.ok(labels(r, S).includes(`6. f: ${UNREVIEWED}; status: superseded 2026-11-19 by "g"; unverified quote, captured 2026-11-04\n`));
+  assert.ok(labels(r, S).includes(`6. f: ${UNREVIEWED}; status: superseded 2026-11-19 by "g"\n`));
   // a Bash output that shows the heading and quote but not the status line still carries the status
   const out = hook('bash', { tool_input: { command: 'grep -A1 "### b" .project-map/captured.md' }, tool_response: { stdout: '### b\n> Spacing uses the four-pixel grid.\n', stderr: '', interrupted: false, isImage: false } }, r);
-  assert.ok(out.includes('2. b: status: narrowed 2026-11-18: print only; unverified quote, captured 2026-11-01\n'), out);
+  assert.ok(out.includes('2. b: status: narrowed 2026-11-18: print only\n'), out);
 }
 
 // 06, section 3, S2: one key per repo for the per-machine state, the same from a linked worktree; another repo differs
@@ -817,24 +742,22 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   ].join('\n'));
   // uncommitted: every entry unreviewed, and each new state beside it
   const L = labels(r, F);
-  assert.ok(L.includes(`1. a: ${UNREVIEWED}; proposed by a dream 2026-11-19, not yet accepted; unverified quote, captured 2026-11-01\n`), L);
-  assert.ok(L.includes(`2. b: ${UNREVIEWED}; review due since 2000-01-01; unverified quote, captured 2026-11-01\n`), L);
-  assert.ok(L.includes(`3. c: ${UNREVIEWED}; unverified quote, captured 2026-11-01\n`), L);
-  assert.ok(L.includes(`4. d: ${UNREVIEWED}; status: superseded 2026-11-19 by grid-b: nothing; unverified quote, captured 2026-11-01\n`), L);
-  assert.ok(L.includes(`5. e: ${UNREVIEWED}; status: superseded 2026-11-19 by grid-zz: nothing; replaced by grid-zz, which the map does not hold; unverified quote, captured 2026-11-01\n`), L);
-  assert.ok(L.includes(`6. f: ${UNREVIEWED}; unverified quote, captured 2026-11-01\n`), L);
+  assert.ok(L.includes(`1. a: ${UNREVIEWED}; proposed by a dream 2026-11-19, not yet accepted\n`), L);
+  assert.ok(L.includes(`2. b: ${UNREVIEWED}; review due since 2000-01-01\n`), L);
+  assert.ok(L.includes(`3. c: ${UNREVIEWED}\n`), L);
+  assert.ok(L.includes(`4. d: ${UNREVIEWED}; status: superseded 2026-11-19 by grid-b: nothing\n`), L);
+  assert.ok(L.includes(`5. e: ${UNREVIEWED}; status: superseded 2026-11-19 by grid-zz: nothing; replaced by grid-zz, which the map does not hold\n`), L);
+  assert.ok(L.includes(`6. f: ${UNREVIEWED}\n`), L);
   // committed: the proposal still says so; a future review date and an id that resolves add nothing; verified and
-  // origin add nothing, so f joins the grouped line
+  // origin add nothing, so c and f get no label
   g('add', '-A');
   g('commit', '-q', '-m', 's3');
   const C = labels(r, F);
   assert.equal(C, `[project map] Labels on the entries of ${F}, in file order:\n`
-    + 'unverified quote, committed: entries 3 (captured 2026-11-01), 6 (captured 2026-11-01)\n'
-    + '1. a: proposed by a dream 2026-11-19, not yet accepted; unverified quote, captured 2026-11-01\n'
-    + '2. b: review due since 2000-01-01; unverified quote, captured 2026-11-01\n'
-    + '4. d: status: superseded 2026-11-19 by grid-b: nothing; unverified quote, captured 2026-11-01\n'
-    + '5. e: status: superseded 2026-11-19 by grid-zz: nothing; replaced by grid-zz, which the map does not hold; unverified quote, captured 2026-11-01\n'
-    + `${UNVERIFIED_NOTE}\n`);
+    + '1. a: proposed by a dream 2026-11-19, not yet accepted\n'
+    + '2. b: review due since 2000-01-01\n'
+    + '4. d: status: superseded 2026-11-19 by grid-b: nothing\n'
+    + '5. e: status: superseded 2026-11-19 by grid-zz: nothing; replaced by grid-zz, which the map does not hold\n');
   // an id another map file holds resolves; an id only in the dream's run folder does not
   fs.writeFileSync(path.join(r, '.project-map', 'other.md'), e3('z', '- id: grid-zz\n'));
   assert.ok(!labels(r, F).includes('replaced by grid-zz'));
@@ -949,19 +872,23 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
     'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': 'c0941d335dfd3aab', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
     'claude/agents/codebase-guide.md': '26df656f4d0a6b34', 'claude/agents/memory-curator.md': '3f840cf3fd21dcb5', 'project-map/README.md': 'bca81b688fbe445d',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
-  const BASE = now('CLAUDE.template.md').replace(`\n${INSTRUCTION}\n`, '');
-  assert.equal(now('CLAUDE.template.md'), `${BASE}\n${INSTRUCTION}\n`);
+  const BASE = now('CLAUDE.template.md').replace(`\n${LEAD}\n`, '');
+  assert.equal(now('CLAUDE.template.md'), `${BASE}\n${LEAD}\n`);
+  const ALL3 = 'the capture instruction, the source check, the naming line';
   assert.ok(!BASE.includes(INSTRUCTION.slice(0, 80)));
   const cases = [
-    { name: 'claude2.7.0', pre: (r) => w(r, 'CLAUDE.md', BASE), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: 'Added to files that existed (1): CLAUDE.md (the capture instruction)' },
-    { name: 'claude2.7.0Edited', pre: (r) => w(r, 'CLAUDE.md', `${BASE}mine\n`), want: { 'CLAUDE.md': `${BASE}mine\n\n${INSTRUCTION}\n` }, says: 'CLAUDE.md (the capture instruction)' },
-    { name: 'claude2.7.0Crlf', pre: (r) => w(r, 'CLAUDE.md', BASE.replace(/\n/g, '\r\n')), want: { 'CLAUDE.md': now('CLAUDE.template.md').replace(/\n/g, '\r\n') }, says: 'CLAUDE.md (the capture instruction)' },
-    { name: 'claude2.7.0Unstaged', pre: (r) => w(r, 'CLAUDE.md', BASE), post: (r) => fs.appendFileSync(path.join(r, 'CLAUDE.md'), 'mine\n'), want: {}, says: 'For you: CLAUDE.md has no capture instruction' },
+    { name: 'claude2.7.0', pre: (r) => w(r, 'CLAUDE.md', BASE), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: `Added to files that existed (1): CLAUDE.md (${ALL3})` },
+    { name: 'claude2.7.0Edited', pre: (r) => w(r, 'CLAUDE.md', `${BASE}mine\n`), want: { 'CLAUDE.md': `${BASE}mine\n\n${LEAD}\n` }, says: `CLAUDE.md (${ALL3})` },
+    { name: 'claude2.7.0Crlf', pre: (r) => w(r, 'CLAUDE.md', BASE.replace(/\n/g, '\r\n')), want: { 'CLAUDE.md': now('CLAUDE.template.md').replace(/\n/g, '\r\n') }, says: `CLAUDE.md (${ALL3})` },
+    { name: 'claude2.7.0Unstaged', pre: (r) => w(r, 'CLAUDE.md', BASE), post: (r) => fs.appendFileSync(path.join(r, 'CLAUDE.md'), 'mine\n'), want: {}, says: `For you: CLAUDE.md lacks ${ALL3}. Proposed, at its end:` },
+    // 06, section 29: a file set up by 2.8.1 gains the two sentences it lacks, once
+    { name: 'claude2.8.1', pre: (r) => w(r, 'CLAUDE.md', `${BASE}\n${INSTRUCTION}\n`), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: 'CLAUDE.md (the source check, the naming line)', not: 'capture instruction' },
+    { name: 'claudeNoName', pre: (r) => w(r, 'CLAUDE.md', `${BASE}\n${INSTRUCTION}\n\n${SOURCE}\n`), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: 'CLAUDE.md (the naming line)', not: 'source check' },
     { name: 'dotClaudeOnly', pre: (r) => w(r, '.claude/CLAUDE.md', '# Mine\n'), want: { '.claude/CLAUDE.md': `# Mine\n\n${SECTION}\n` }, absent: ['CLAUDE.md'], says: 'Added to files that existed (1): .claude/CLAUDE.md (the team-memory section)' },
     { name: 'both', pre: (r) => { w(r, 'CLAUDE.md', '# Root\n'); w(r, '.claude/CLAUDE.md', '# Inner\n'); }, want: { 'CLAUDE.md': `# Root\n\n${SECTION}\n` }, says: 'Added to files that existed (1): CLAUDE.md (the team-memory section)' },
-    { name: 'headingInner', pre: (r) => w(r, '.claude/CLAUDE.md', '# Mine\n\n## Team memory\nOurs.\n'), want: { '.claude/CLAUDE.md': `# Mine\n\n## Team memory\nOurs.\n\n${INSTRUCTION}\n` }, absent: ['CLAUDE.md'], not: 'team-memory section' },
-    { name: 'headingInnerBoth', pre: (r) => { w(r, 'CLAUDE.md', '# Root\n'); w(r, '.claude/CLAUDE.md', '# Mine\n\n## Team memory\nOurs.\n'); }, want: { '.claude/CLAUDE.md': `# Mine\n\n## Team memory\nOurs.\n\n${INSTRUCTION}\n` }, not: 'team-memory section' },
-    { name: 'headingInstructed', pre: (r) => w(r, '.claude/CLAUDE.md', `# Mine\n\n## Team memory\n${INSTRUCTION.replace(/\n/g, '\n  ')}\n`), want: {}, absent: ['CLAUDE.md'], not: 'capture instruction' },
+    { name: 'headingInner', pre: (r) => w(r, '.claude/CLAUDE.md', '# Mine\n\n## Team memory\nOurs.\n'), want: { '.claude/CLAUDE.md': `# Mine\n\n## Team memory\nOurs.\n\n${LEAD}\n` }, absent: ['CLAUDE.md'], not: 'team-memory section' },
+    { name: 'headingInnerBoth', pre: (r) => { w(r, 'CLAUDE.md', '# Root\n'); w(r, '.claude/CLAUDE.md', '# Mine\n\n## Team memory\nOurs.\n'); }, want: { '.claude/CLAUDE.md': `# Mine\n\n## Team memory\nOurs.\n\n${LEAD}\n` }, not: 'team-memory section' },
+    { name: 'headingInstructed', pre: (r) => w(r, '.claude/CLAUDE.md', `# Mine\n\n## Team memory\n${LEAD.replace(/\n/g, '\n  ')}\n`), want: {}, absent: ['CLAUDE.md'], not: 'CLAUDE.md lacks' },
     { name: 'gaNoNewline', pre: (r) => w(r, '.gitattributes', '* text=auto'), want: {}, not: '.gitattributes' },
     { name: 'crlf', pre: (r) => w(r, 'CLAUDE.md', '# Mine\r\n\r\nRun.\r\n'), want: { 'CLAUDE.md': `# Mine\r\n\r\nRun.\r\n\r\n${SECTION.split('\n').join('\r\n')}\r\n` }, says: 'CLAUDE.md (the team-memory section)' },
     // the audit (4k, A3): a committed UTF-16 CLAUDE.md would take UTF-8 bytes; its text goes to the user

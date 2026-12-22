@@ -73,7 +73,7 @@ await tryCheck('AU-8 the cut skips what does not fit', () => {
 // AU-11: a map file renamed by letter case only keeps its committed entries; one whose name folds to two tracked
 // names is read as uncommitted
 await tryCheck('AU-11 a case-only rename', () => {
-  const { r, g } = repoWith({ '.project-map/Decisions.md': entry('dates', 'Dates show as DD.MM.YYYY across the app.') });
+  const { r, g } = repoWith({ '.project-map/Decisions.md': `${entry('dates', 'Dates show as DD.MM.YYYY across the app.')}- status: narrowed 2026-11-20: web only\n` });
   g('config', 'core.ignorecase', 'true');
   fs.renameSync(path.join(r, '.project-map', 'Decisions.md'), path.join(r, '.project-map', 'x.tmp'));
   fs.renameSync(path.join(r, '.project-map', 'x.tmp'), path.join(r, '.project-map', 'decisions.md'));
@@ -89,7 +89,7 @@ await tryCheck('AU-11 a case-only rename', () => {
   two.g('commit', '-qm', 'two names');
   put(two.r, '.project-map/rules.md', text);
   const both = ctx(hook('read', two.r, { tool_name: 'Read', tool_input: { file_path: path.join(two.r, '.project-map', 'rules.md') } }));
-  check('AU-11 a case-only rename', [read, bash].every((o) => o.includes('unverified quote, committed') && !o.includes('unreviewed')) && both.includes('unreviewed'), JSON.stringify({ read, bash, both }));
+  check('AU-11 a case-only rename', [read, bash].every((o) => o.includes('1. dates: status: narrowed') && !o.includes('unreviewed')) && both.includes('unreviewed'), JSON.stringify({ read, bash, both }));
 });
 
 // AU-12: onboard and status say why git cannot run, and onboard says nothing then of what is committed
@@ -129,7 +129,7 @@ await tryCheck('AU-16 the re-find reads as map files are read', () => {
   const { r } = repoWith({ [MAPF]: [entry('big', q, 'docs/big.md, 2026-11-01'), entry('out', q, 'docs/out/rules.md, 2026-11-01'), entry('fine', q, 'docs/ok.md, 2026-11-01')].join('\n'),
     'docs/big.md': `${q}\n${'pad '.repeat(1_400_000)}\n`, 'docs/ok.md': `${q}\n` });
   fs.symlinkSync(outside, path.join(r, 'docs', 'out'), 'junction');
-  const o = ctx(hook('read', r, { tool_name: 'Read', tool_input: { file_path: path.join(r, MAPF) } }));
+  const o = spawnSync(NODE, [path.join(PLUGIN, 'scripts', 'status.mjs'), path.join(tmp, 'au16')], { encoding: 'utf8', env: { ...clean, CLAUDE_PROJECT_DIR: r } }).stdout;
   check('AU-16 the re-find reads as map files are read', o.includes('cannot read docs/big.md') && o.includes('cannot read docs/out/rules.md') && !o.includes('docs/ok.md'), o);
 });
 

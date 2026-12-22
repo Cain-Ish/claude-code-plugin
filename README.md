@@ -29,8 +29,9 @@ Around that core it ships:
     `.claude/CLAUDE.md`), it adds a short section at its end when git shows that file committed and unchanged, and
     otherwise gives you the section to add. If the repo has only an `AGENTS.md`, the `CLAUDE.md` it creates starts
     with `@AGENTS.md`: Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`, so the import keeps it read.
-    The section ends with the capture instruction, so a teammate without the plugin keeps decisions too (V2-D37, item
-    2); setup adds it to a file that has the section but not the instruction, on the same terms.
+    The section ends with three instructions: keep decisions in the map, check an entry's source before following it,
+    and name the decisions followed. So a teammate without the plugin gets them too (V2-D37, items 2 and 5). Setup adds
+    each one that a file with the section lacks, on the same terms.
   - `.claude/rules/project-map.md`: the entry format. Its `paths:` load it only when Claude touches a map file.
   - `.claude/skills/map-review/`, which you run to promote drafts, settle entries due for review, and accept or
     reject entries marked `- proposed: dream`. Claude may also start it when proposals, drafts or due entries wait and
@@ -57,8 +58,7 @@ Around that core it ships:
     with `paths:`, when Claude reads, writes or edits a matching file. Once a map file has `name` and `description`
     front matter, the map's line becomes a catalog: each topic file with its description and its counts of entries,
     entries due for review and proposals;
-  - a short instruction to keep the project's decisions in `.project-map/`, unless `CLAUDE.md` or `.claude/CLAUDE.md`
-    already holds it.
+  - each of the three instructions setup writes that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds.
 
   At session start and after `/clear`, not after a resume or a compaction, you also see these lines when they apply:
   - *waiting for review:* drafts, and entries marked `- proposed: dream`;
@@ -93,13 +93,6 @@ Around that core it ships:
   - "unreviewed, not yet committed", until you commit them;
   - an entry with a `- status:` line gets `status: <the line's start>`. So a command that shows the entry without
     that line still says it was superseded or narrowed;
-  - an entry whose source names a repo file has each stretch of three or more words in its quote checked against that
-    file now. A file named only inside parentheses that pair, as in `the PM (after reading docs/x.md)`, is not taken as
-    the source. Write a document's path first: `docs/x.md (section 2), <date>`. If the file is missing, or a stretch is not there word for word, the label says so, and a file that
-    cannot be read gets a label too. Shorter quotes, or stretches between ellipses, are not checked, and get no
-    label once committed;
-  - an entry whose source names no repo file, such as a person's words, is labelled "unverified quote", with its
-    capture date. The labels say what that means;
   - if the map file itself cannot be read, one label says to treat every entry in it as unreviewed and unverified;
   - "proposed by a dream <date>, not yet accepted", until review accepts it;
   - "review due since <date>", once the entry's `review` date has passed;
@@ -109,14 +102,17 @@ Around that core it ships:
   limit, which it saves to a file), it gives every map file's labels. A Grep whose path or glob names the folder, and a
   PowerShell command that names it, get the same labels. Reads by subagents, and the output of a command that
   does not name the folder, are not labelled: see Known issues.
-- **When it finishes a change**, Claude is told to name the recorded decisions it followed and where each came from:
+- **Before it follows an entry**, Claude is told, in `CLAUDE.md`, to check that the entry's source still says it, and to
+  follow the source if not. No hook checks this.
+- **When it finishes a change**, Claude is told, also there, to name the recorded decisions it followed and where each came from:
   - each one once per session;
   - never one whose status line says it no longer holds.
 - **`/second-brain:status`** reports:
   - how large the team memory is and when it last changed;
   - what waits for review;
   - uncommitted agent memory;
-  - stale entries: a review date passed, a quote no longer in its source, a source committed after the entry was
+  - stale entries: a review date passed, a quote no longer word for word in the file its source names (stretches of
+    three or more words), a source committed after the entry was
     verified, a replacement the map does not hold, or a repo path the entry names that no longer exists.
 - **`/second-brain:onboard`** checks Node and git, sizes the index, and says how many map files are not committed.
 
@@ -309,24 +305,24 @@ claude plugin install second-brain@second-brain --scope project
 
   A link from the map folder to a large folder slows every Bash command that names the map, since the hook walks
   what the link leads to.
-- **A committed entry's labels** ("unverified quote", "not found") come with a Bash command only when its output shows
+- **A committed entry's labels** (`status:`, "review due", "proposed") come with a Bash command only when its output shows
   the entry, and can be missing when the output is reshaped: shown in part (a line cut short or wrapped, `grep -o`,
   colour codes), in an encoded form (`cat -A` or `cat -v` of non-ASCII text or tabs, `od`, JSON escapes), with its
   `>` markers stripped or its spaces changed, or only through a line that other entries of its file share.
 - **Another repo's map entries printed through Bash get no label,** as a Read of them gets none. An entry there with
   the same line as one in this repo gets this repo's labels for it.
-- **A document cited only inside parentheses is not re-found.** For example, in `Style guide
-  (docs/style-guide.md), <date>` the entry is labelled "unverified quote", and its quote is not checked against the
-  file.
+- **`/second-brain:status` does not re-find a document cited only inside parentheses.** For example, with `Style guide
+  (docs/style-guide.md), <date>` the quote is not checked against the file. Write the path first:
+  `docs/style-guide.md (section 2), <date>`.
   - The parentheses rule keeps a file a person merely mentioned from being taken as the source.
-  - In scenario A1 (measured on 2.2.0), capture put the path first in 114 of 120 file-citing entries. The other 6, in one run,
-    lost their check.
+  - In scenario A1 (measured on 2.2.0), capture put the path first in 114 of 120 file-citing entries.
+- **A changed source is Claude's to notice.** No label says so any more. With the instruction, Claude followed the changed
+  source in 9 of 10 runs; without it, in 5 of 10 (V2-D37, item 5).
 - **Decisions are named once per session.** A later report in the same session does not repeat them, so it is
   not a full list on its own. After a compaction, "named earlier" rests on what the summary kept.
 - **Each read repeats its labels.** A Read carries the whole file's, and a Bash command those of the uncommitted
   entries and of the entries it printed. So until you commit the map, each such command lists its new entries.
-  Committed entries whose only label is "unverified quote" share one line of entry ranges; in the owner's map
-  that cut the labels by 82%. A line that a map file's only entry holds, such as its when line, labels that entry when another
+  A line that a map file's only entry holds, such as its when line, labels that entry when another
   file's output shows the same line.
 - **Before Claude Code 2.1.85,** which ignores the hook's `if` field, the Bash handler starts on every Bash command. It
   labels the map entries any command prints.
@@ -388,7 +384,14 @@ The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; e
 
 ## From 2.8.1
 
-Not yet released. **`/second-brain:tailor` and its trials are gone.** Ask Claude in your own words instead:
+Not yet released. **Run `/second-brain:setup` again, and commit what it changes.**
+
+**Two instructions moved into `CLAUDE.md`:** check an entry's source before following it, and name the decisions you
+followed. They replace the read labels "not found word for word", "cannot read" and "unverified quote", and the line
+session start sent. In 20 tasks on Sonnet 5.5, the `CLAUDE.md` lines did both jobs: right in 9 of 10 and 10 of 10, against
+5 and 0 without them (V2-D37, item 5). Setup adds them to your `CLAUDE.md`. Until you run it, session start sends them.
+
+**`/second-brain:tailor` and its trials are gone.** Ask Claude in your own words instead:
 - *To make* a skill, agent or path rule. It is live from the next session, unless you ask for a draft: the same file with
   `.draft` at the end, which Claude Code does not load and `/map-review` promotes.
 - *To judge one:* "Is our skill at `<path>` worth keeping?"
@@ -397,7 +400,7 @@ On ten requests, one run each on Sonnet 5.5, the skills plain Claude made were r
 it judged 9 right, at a median of 218k tokens. So tailor could not lead by the 2 its bar asked, and did not run on
 either ten (V2-D37, items 4a and 4b).
 
-- Run `/second-brain:setup` again: it updates `/map-review`, whose 2.8.1 text sends an untested draft to tailor. If you
+- Setup updates `/map-review`, whose 2.8.1 text sends an untested draft to tailor. If you
   changed that file, setup shows you the difference.
 - Nothing reads `.project-map/evals/`, `.project-map/.trial/` or `.project-map/drafts/` any more. Keep them or delete them.
 - Drafts you have still wait for `/map-review`, which no longer asks for a verdict.

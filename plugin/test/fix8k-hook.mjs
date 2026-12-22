@@ -121,14 +121,14 @@ if (posix) {
 // H5: a long quote of one repeated word against a large source is re-found in linear time
 await tryCheck('H5 repeated words', () => {
   const r = repoWith({ 'docs/big.txt': 'a '.repeat(780_000), [MAPF]: entry('big', `${'a '.repeat(1599)}b`, 'docs/big.txt, 2026-11-08') });
-  const x = hook(r, 'read', { tool_input: { file_path: path.join(r, MAPF) } }, { timeout: 30_000 });
-  check('H5 repeated words', x.ms < 5_000 && x.out.includes('not found word for word in docs/big.txt'), `${x.ms} ms${x.timedOut ? ', timed out' : ''}`);
+  const t0 = Date.now(), x = status(r), ms = Date.now() - t0;
+  check('H5 repeated words', ms < 5_000 && x.stdout.includes('not found word for word in docs/big.txt'), `${ms} ms; ${x.stdout}${x.stderr}`);
 });
 // the same quote, found only past the scan's budget: the linear search must find it, as the scan would
 await tryCheck('H5 found past the budget', () => {
   const r = repoWith({ 'docs/big.txt': `${'a '.repeat(780_000)}b\n`, [MAPF]: entry('big', `${'a '.repeat(1599)}b`, 'docs/big.txt, 2026-11-08') }, { [MAPF]: `\n${entry('pricing', 'Prices round half up to whole cents.')}` });
-  const x = hook(r, 'read', { tool_input: { file_path: path.join(r, MAPF) } }, { timeout: 30_000 });
-  check('H5 found past the budget', x.ms < 5_000 && x.out.includes('pricing: unreviewed') && !x.out.includes('not found word for word'), `${x.ms} ms${x.timedOut ? ', timed out' : ''}; ${x.out.slice(0, 200)}`);
+  const t0 = Date.now(), x = status(r), ms = Date.now() - t0;
+  check('H5 found past the budget', ms < 5_000 && x.stdout.includes('Current: 2.') && !x.stdout.includes('not found word for word'), `${ms} ms; ${x.stdout}${x.stderr}`);
 });
 
 // H6: a map file's name with a control character cannot add a line, in the labels or the fail-closed line. No file

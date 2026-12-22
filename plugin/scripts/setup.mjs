@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { git, inRepo, configDir, utf16, decode, instructed, INSTRUCTION } from './map.mjs';
+import { git, inRepo, configDir, utf16, decode, missing, leadOf } from './map.mjs';
 
 export const FILES = [
   ['CLAUDE.template.md', 'CLAUDE.md'],
@@ -67,9 +67,10 @@ export function setup(root, pluginRoot, wrote = []) {
   if (!['CLAUDE.md', '.claude/CLAUDE.md'].some((f) => read(f).includes(POINTER))) {
     const section = `${POINTER}${fs.readFileSync(path.join(pluginRoot, 'templates', 'CLAUDE.template.md'), 'utf8').split(POINTER)[1].trimEnd()}`;
     complete(instr, section, 'the team-memory section', `${instr} has no team-memory section. Proposed, at its end:`, true);
-  } else if (!instructed(root)) {
+  } else {
+    const lacks = missing(root), what = lacks.map(([n]) => n).join(', ');
     const f = ['CLAUDE.md', '.claude/CLAUDE.md'].find((x) => read(x).includes(POINTER));
-    complete(f, INSTRUCTION, 'the capture instruction', `${f} has no capture instruction. Proposed, at its end:`, true);
+    if (lacks.length) complete(f, leadOf(lacks), what, `${f} lacks ${what}. Proposed, at its end:`, true);
   }
   const updated = [], stuck = [];
   for (const [from, to, earlier = []] of FILES) {

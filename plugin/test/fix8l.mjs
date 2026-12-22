@@ -62,7 +62,7 @@ for (const [k, w] of Object.entries(WHEN)) await tryCheck(`2 when Claude starts 
 await tryCheck('3 the cap holds with the line', () => {
   const big = `${M.HEADER}\n${Array.from({ length: 400 }, (_, i) => `packages/package-${i}/: README.md`).join('\n')}\n`;
   const cut = M.startText(big);
-  check('3 the cap holds with the line', cut.text.length <= M.CAP && cut.text.endsWith(`\n${M.NAME}`) && cut.listed < 400 && cut.listed > 0
+  check('3 the cap holds with the line', cut.text.length <= M.CAP && cut.text.startsWith(M.leadOf(M.TEXTS)) && cut.listed < 400 && cut.listed > 0
     && cut.text.includes(`(${400 - cut.listed} more directories not listed`), `${cut.text.length} ${cut.listed}`);
 });
 

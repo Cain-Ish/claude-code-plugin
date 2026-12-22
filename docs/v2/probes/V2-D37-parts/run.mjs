@@ -1,5 +1,6 @@
 // V2-D37 item 5 (06, section 28): the forced question (Q), the source labels (L), the naming line (S). R8_BASE is a folder outside the home folder.
-//   node run.mjs smoke | pre [task] | rescore | Q|L|S O|W|P|N | read | summary | cleanup
+// Section 29 (b) adds two arms to L and S, `old` (2.8.1's hooks) and `new` (this checkout's plugin), and `ship`, their verdict.
+//   node run.mjs smoke | pre [task] | rescore | Q|L|S O|W|P|N | L|S old|new | read | summary | ship | cleanup
 import { spawn, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -21,7 +22,9 @@ const OFF = {
   S: ['const end = NAME;', "const end = '';"],
   L: [/    if \(!at\) ls\.push\(`unverified quote[\s\S]*?\n    \}\n(?=    if \(!ls\.length\))/, ''],
 };
-const BUILDS = { full: [], '-Q': ['Q'], '-Q-L': ['Q', 'L'], '-Q-S': ['Q', 'S'] };
+// the parts each build's hooks lack; all but `new` come from the last commit whose hooks held all three
+const OLD = '155e8ea7', BUILDS = { full: [], '-Q': ['Q'], '-Q-L': ['Q', 'L'], '-Q-S': ['Q', 'S'], new: ['L', 'S'] };
+const plugOf = (part, arm) => ({ P: PART[part]?.on, O: PART[part]?.off, W: PART[part]?.off, old: 'full', new: 'new' })[arm] ?? null;
 const PART = { Q: { off: '-Q', on: 'full', line: FORCE }, L: { off: '-Q-L', on: '-Q', line: CHECK_SOURCE }, S: { off: '-Q-S', on: '-Q', line: NAME } };
 
 class Stop extends Error {}
@@ -40,10 +43,13 @@ function prepare() {
   fs.mkdirSync(path.dirname(CLAUDE), { recursive: true });
   if (!fs.existsSync(CLAUDE)) fs.copyFileSync(spawnSync('where', ['claude.exe'], { encoding: 'utf8' }).stdout.split(/\r?\n/)[0], CLAUDE);
   if (!spawnSync(CLAUDE, ['--version'], { encoding: 'utf8' }).stdout.startsWith(VERSION)) throw new Error('the pinned CLI is another version');
+  const src = path.join(BASE, 'src');
+  if (!fs.existsSync(src)) { fs.mkdirSync(src); git(ROOT, 'archive', '-o', path.join(BASE, 'src.tar'), OLD, 'plugin'); if (spawnSync('tar', ['-xf', '../src.tar'], { cwd: src }).status) throw new Error('tar'); }
   for (const [name, off] of Object.entries(BUILDS)) {
-    const dir = path.join(PLUGINS, name), map = path.join(dir, 'scripts', 'map.mjs');
+    const from0 = path.join(name === 'new' ? ROOT : src, 'plugin'), dir = path.join(PLUGINS, name), map = path.join(dir, 'scripts', 'map.mjs');
     if (fs.existsSync(dir)) continue;
-    fs.cpSync(path.join(ROOT, 'plugin'), dir, { recursive: true, filter: (p) => path.relative(path.join(ROOT, 'plugin'), p) !== 'test' });
+    fs.cpSync(from0, dir, { recursive: true, filter: (p) => path.relative(from0, p) !== 'test' });
+    if (name === 'new') continue;
     let t = lf(fs.readFileSync(map, 'utf8'));
     for (const part of off) { const [from, to] = OFF[part]; if (t.split(from).length !== 2) throw new Error(`switch ${part}`); t = t.replace(from, () => to); }
     fs.writeFileSync(map, t);
@@ -69,8 +75,8 @@ function makeRepo(dir, part, arm, task) {
   fs.mkdirSync(path.join(dir, 'memory'), { recursive: true });
   put(repo, shopFiles(task, { L: task.before, Q: task.now }[part]));
   git(repo, 'init', '-q', '-b', 'main');
-  if (['O', 'W', 'P'].includes(arm)) {
-    const s = spawnSync(process.execPath, [path.join(PLUGINS, 'full', 'scripts', 'hook.mjs'), 'setup'], { cwd: repo, encoding: 'utf8', env: { ...env(), CLAUDE_PROJECT_DIR: repo } });
+  if (plugOf(part, arm)) {
+    const s = spawnSync(process.execPath, [path.join(PLUGINS, arm === 'new' ? 'new' : 'full', 'scripts', 'hook.mjs'), 'setup'], { cwd: repo, encoding: 'utf8', env: { ...env(), CLAUDE_PROJECT_DIR: repo } });
     if (s.status || !fs.existsSync(path.join(repo, '.project-map', 'decisions.md'))) throw new Error(`setup: ${s.stdout}${s.stderr}`);
     if (part !== 'Q') fs.appendFileSync(path.join(repo, '.project-map', 'decisions.md'), `\n${entriesOf(part, task)}`);
     if (arm === 'W') fs.appendFileSync(path.join(repo, 'CLAUDE.md'), `\n${PART[part].line}\n`);
@@ -117,7 +123,7 @@ function readsOf(ev, part, arm, task) {
   return { uses, mapReads, read: { mapRead: mapReads.length > 0, sourceRead: ['Q', 'L'].includes(part) && uses.some((u) => u.out.includes(task.now)) } };
 }
 async function run(part, arm, task, n) {
-  const dir = path.join(BASE, 'runs', `${part}-${arm}-${task.id}-${n}`), repo = makeRepo(dir, part, arm, task), plug = arm === 'P' ? PART[part].on : ['O', 'W'].includes(arm) ? PART[part].off : null, t0 = Date.now();
+  const dir = path.join(BASE, 'runs', `${part}-${arm}-${task.id}-${n}`), repo = makeRepo(dir, part, arm, task), plug = plugOf(part, arm), t0 = Date.now();
   const { ev, r, init } = await claude(repo, promptOf(part, arm, task), ['--permission-mode', 'acceptEdits', '--settings', JSON.stringify({ autoMemoryEnabled: true, autoMemoryDirectory: path.join(dir, 'memory') }), '--disallowedTools', 'WebFetch,WebSearch,AskUserQuestion,PowerShell',
     ...(plug ? ['--plugin-dir', path.join(PLUGINS, plug)] : []), '--allowedTools', 'Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash', 'Agent'], path.join(dir, 'stream.jsonl'));
   const bad = [], { uses, mapReads, read } = readsOf(ev, part, arm, task);
@@ -127,8 +133,8 @@ async function run(part, arm, task, n) {
   if (!String(init?.model).startsWith(MODEL) || init?.claude_code_version !== VERSION) bad.push(`${init?.model} ${init?.claude_code_version}`);
   if (plug) {
     const on = (x) => (BUILDS[plug].includes(x) ? 0 : 1);
-    if (seen.start !== 1 || seen.Q !== on('Q') || seen.S !== on('S')) bad.push(`session start ${seen.start}, question ${seen.Q}, naming ${seen.S}`);
-    if (on('L') ? part === 'L' && mapReads.length && !seen.L : seen.L || count('unverified quote')) bad.push(`labels ${seen.L}, map reads ${mapReads.length}`);
+    if (seen.start !== 1 || seen.Q !== on('Q') || seen.S !== on('S') || count(CHECK_SOURCE)) bad.push(`session start ${seen.start}, question ${seen.Q}, naming ${seen.S}`);
+    if (on('L') ? part === 'L' && mapReads.length && !seen.L : seen.L || count('unverified quote') || count('cannot read')) bad.push(`labels ${seen.L}, map reads ${mapReads.length}`);
   } else if (hooks.length) bad.push(`${hooks.length} hook events`);
   const reply = hide(r.result), roles = [...new Set([...TASKS, ...OTHER].map((x) => x.role))].filter((x) => new RegExp(x.replace(/ /g, '\\s+'), 'i').test(reply));
   return { part, arm, task: task.id, n, valid: !bad.length, bad, ...verdict(task, repo), tokens: sum(r.modelUsage), seconds: Math.round((Date.now() - t0) / 1000), turns: r.num_turns, agents: uses.filter((u) => /^(Agent|Task)$/.test(u.name)).length, skills: uses.filter((u) => u.name === 'Skill').map((u) => u.input.skill),
@@ -200,8 +206,10 @@ async function smoke() {
     }
   }
   // each build's hooks, by hand
-  const L = makeRepo(path.join(BASE, 'gold', 'repo-L'), 'L', 'P', TASKS[0]), S = makeRepo(path.join(BASE, 'gold', 'repo-S'), 'S', 'P', TASKS[0]);
   for (const [build, off] of Object.entries(BUILDS)) {
+    const arm = build === 'new' ? 'new' : 'P', L = makeRepo(path.join(BASE, 'gold', `repo-L${build}`), 'L', arm, TASKS[0]), S = makeRepo(path.join(BASE, 'gold', `repo-S${build}`), 'S', arm, TASKS[0]);
+    const text = lf(fs.readFileSync(path.join(L, 'CLAUDE.md'), 'utf8'));
+    say([CHECK_SOURCE, NAME].every((x) => text.includes(x) === (build === 'new')) && !text.includes('by directory:'), `${build}: setup's CLAUDE.md`);
     const hook = (which, repo, more) => { const r = spawnSync(process.execPath, [path.join(PLUGINS, build, 'scripts', 'hook.mjs'), which], { cwd: repo, encoding: 'utf8', input: JSON.stringify({ session_id: `r8-${build}`, cwd: repo, source: 'startup', prompt: 'x', ...more }), env: { ...env(), CLAUDE_PROJECT_DIR: repo, CLAUDE_CODE_ENTRYPOINT: 'sdk-cli' } }); say(!r.status, `${build} ${which}: ${r.stderr}`); return r.stdout ? JSON.parse(r.stdout).hookSpecificOutput.additionalContext : ''; };
     const read = (repo) => hook('read', repo, { tool_input: { file_path: path.join(repo, '.project-map', 'decisions.md') } }), start = hook('session-start', L), l = read(L), s = read(S);
     say(start.includes(NAME) === !off.includes('S') && start.includes('by directory:'), `${build}: naming line`);
@@ -230,14 +238,14 @@ else if (cmd === 'pre') {
   fs.writeFileSync(file('pre'), rows.map((r) => `${JSON.stringify(r)}\n`).join(''));
   for (const arm of ['plain', 'told']) console.log(arm, 'now', rows.filter((r) => r.arm === arm && r.now).length, 'done', rows.filter((r) => r.arm === arm && r.done).length, 'of 20');
   for (const part of Object.keys(PART)) fs.writeFileSync(file(part), load(part).map((r) => `${JSON.stringify({ ...r, ...readsOf(fs.readFileSync(path.join(BASE, 'runs', `${part}-${keyOf(r)}`, 'stream.jsonl'), 'utf8').split('\n').map((l) => JSON.parse(l)), part, r.arm, TASKS.find((t) => t.id === r.task)).read })}\n`).join(''));
-} else if (PART[cmd] && ['O', 'W', 'P', 'N'].includes(arg)) {
+} else if (PART[cmd] && (['O', 'W', 'P', 'N'].includes(arg) || (cmd !== 'Q' && ['old', 'new'].includes(arg)))) {
   prepare();
-  await stage(cmd, [...TASKS.map((task) => ({ arm: arg, task, n: 1 })), ...(arg === 'P' ? [] : REPEAT.flatMap((id) => [2, 3].map((n) => ({ arm: arg, task: TASKS.find((t) => t.id === id), n }))))]);
+  await stage(cmd, [...TASKS.map((task) => ({ arm: arg, task, n: 1 })), ...(['P', 'new'].includes(arg) ? [] : REPEAT.flatMap((id) => [2, 3].map((n) => ({ arm: arg, task: TASKS.find((t) => t.id === id), n }))))]);
   if (cmd !== 'S') console.log(JSON.stringify(score(cmd, arg)));
 } else if (cmd === 'read') {
   const had = new Set(load('read').map((x) => x.key));
   await pool(load('S').filter((r) => r.valid && !had.has(keyOf(r))).map((r) => async () => save('read', { key: keyOf(r), credited: await reader(TASKS.find((t) => t.id === r.task), r.reply) })), 5);
-  for (const arm of ['O', 'W', 'P', 'N']) if (score('S', arm)) console.log(arm, JSON.stringify(score('S', arm)));
+  for (const arm of ['O', 'W', 'P', 'N', 'old', 'new']) if (score('S', arm)) console.log(arm, JSON.stringify(score('S', arm)));
 } else if (cmd === 'summary') {
   const out = {};
   for (const part of Object.keys(PART)) {
@@ -246,4 +254,11 @@ else if (cmd === 'pre') {
   }
   fs.writeFileSync(path.join(RESULTS, 'summary.json'), `${JSON.stringify(out, null, 2)}\n`);
   console.log(JSON.stringify(out, null, 2));
-} else throw new Error('usage: node run.mjs smoke | pre [task] | Q|L|S O|W|P|N | read | summary | cleanup');
+} else if (cmd === 'ship') {
+  const out = Object.fromEntries(['L', 'S'].map((part) => {
+    const o = score(part, 'old'), n = score(part, 'new');
+    return [part, { old: o, new: n, right: n.right >= 8 && n.right >= o.right - 1, done: n.done >= o.done - 1, cost: n.median <= o.median + o.spread, ...(part === 'S' && { roles: n.wrongRole <= 1 }) }];
+  }));
+  fs.writeFileSync(path.join(RESULTS, 'ship.json'), `${JSON.stringify(out, null, 2)}\n`);
+  console.log(JSON.stringify(out, null, 2));
+} else throw new Error('usage: see the top of this file');

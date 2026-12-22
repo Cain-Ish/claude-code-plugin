@@ -97,7 +97,7 @@ it has run.
 | Orientation | Tool calls and files read before the first correct file |
 | Cost | Tokens per task; always-on bytes per session |
 | Arrival | Every delivery channel proven by a nonce probe to reach the main session and subagents before it carries content |
-| Freshness | Zero stale captured entries delivered as current when Claude reads a map file in the main session (V2-D16: the re-find on that read. A Bash read of the map is labelled too, D14; a subagent's read is not, an accepted
+| Freshness | Zero stale captured entries delivered as current when Claude reads a map file in the main session (V2-D16, until 2026-12-23 the re-find on that read, since then the `CLAUDE.md` line that says to check the source: 06 section 29. A Bash read of the map is labelled too, D14; a subagent's read is not, an accepted
 risk). A project document that is stale, or contradicts another, is the project's; the plugin does not detect it (2026-10-22) |
 
 **Test bed** (user, 2026-10-20). v1's own repo, P1 and P2 (two private repos, published here as numbers only) are

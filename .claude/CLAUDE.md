@@ -74,3 +74,7 @@ When a new entry replaces, narrows or ends an existing one, keep the old entry a
 
 Never write session ids, email addresses or absolute file paths into an entry. The map is plain files in this
 repository: your changes to it stay in the working tree and are reviewed with the commit, like any other change.
+
+Before you follow an entry of `.project-map/`, check that its source still says it; if not, follow the source.
+
+When you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.

@@ -16,5 +16,5 @@
  "plugin/test/fixture.mjs": 7,
  "plugin/test/pairbench.mjs": 6,
  "plugin/test/product.mjs": 2,
- "plugin/test/selftest.mjs": 233
+ "plugin/test/selftest.mjs": 223
 }
