@@ -10,7 +10,7 @@ history. One page by design (charter, definition of done item 3).
 
 A Claude Code plugin with 4 hook events, 4 skills, 1 command and 1 read-only plugin agent. It has no MCP server and
 makes no model call in a hook (V2-D18). Setup puts Anthropic's layout into the repo: `CLAUDE.md`, a path-scoped rule,
-a review skill, three project agents and the team memory in `.project-map/` (V2-D29). The repo's own documents and
+a review skill, a skill that checks a change, three project agents and the team memory in `.project-map/` (V2-D29). The repo's own documents and
 that memory stay the source of its knowledge.
 - Claude sees an index of them, is made to decide which bear on its task, and reads those itself (V2-D22).
 - What a session decides, and no document holds, Claude writes as versioned entries in topic files (V2-D13, D14,
@@ -25,7 +25,7 @@ Everything a person needs is readable and correctable with the plugin off (PM4).
 | Path | What | Who writes it | Decision |
 | --- | --- | --- | --- |
 | the repo's documents (`.md`, `.mdx`, `.markdown`, `.txt`, `.rst`) | the project's own rules and knowledge | the project's people | D15, D22 |
-| `CLAUDE.md`, `.claude/rules/project-map.md` (`paths: .project-map/**`), `.claude/skills/map-review/`, `.claude/agents/{decision-checker,codebase-guide,memory-curator}.md`, `.gitattributes` (`dreams.md merge=union`), `.project-map/{README,decisions,dreams}.md` | the layout. Each file is created with `wx` only when missing. An existing `CLAUDE.md` (or `.claude/CLAUDE.md`) or `.gitattributes` that lacks setup's section or line gets it appended when git shows the file committed and unchanged; otherwise setup shows the user the lines to add (4b). Nothing is committed | `/second-brain:setup` | D29 |
+| `CLAUDE.md`, `.claude/rules/project-map.md` (`paths: .project-map/**`), `.claude/skills/{map-review,check-decisions}/`, `.claude/agents/{decision-checker,codebase-guide,memory-curator}.md`, `.gitattributes` (`dreams.md merge=union`), `.project-map/{README,decisions,dreams}.md` | the layout. Each file is created with `wx` only when missing. An existing `CLAUDE.md` (or `.claude/CLAUDE.md`) or `.gitattributes` that lacks setup's section or line gets it appended when git shows the file committed and unchanged; otherwise setup shows the user the lines to add (4b). Nothing is committed | `/second-brain:setup` | D29 |
 | `.claude/agent-memory/<agent>/` | the project agents' notes (`memory: project`; needs Claude Code's auto memory on) | the agents | D21, D29 |
 | `.project-map/*.md` | topic files with `name` and `description` front matter, holding entries: a heading, the quote, `id`, `source` ending in a date, `when`, `verified`, and optionally `review`, `status` (naming the replacing `id`), and `proposed` (a dream's, until accepted; then `origin`). `README.md` explains the format, and `dreams.md` logs each dream. `captured.md` from 2.2.0 stays valid | Claude under the capture instruction; a dream's proposals; committed with the work | D11, D13, D14, D16, D28, D30 |
 | `.claude/rules/*.md.draft`, `.claude/skills/*/SKILL.md.draft`, `.claude/agents/*.md.draft`, and `<live file>.draft` beside a skill or agent a draft changes | rule, skill and agent drafts. Claude Code loads only names ending in `.md`, so a draft binds nothing until `/map-review` promotes it | the dream's finish step; `/second-brain:tailor` (`draft`) | D31, D34 |
@@ -50,8 +50,8 @@ is missing.
 | `PostToolUse` after a Read of a `.project-map/*.md` file | labels its entries. Uncommitted: "unreviewed, not yet committed". A source naming a repo file is re-found in it now: found, no label; not found, "not found word for word in <path>". Any other source: "unverified quote" (committed ones share one line of ranges). Also: "cannot read <path>"; `status: …`; "proposed by a dream <date>, not yet accepted"; "review due since <date>"; "replaced by <id>, which the map does not hold". A file that fails to parse gets one fail-closed label. Past the cap, labels are cut, and the last line says to treat every later entry as unreviewed | per read | Claude's context | D14, D16, D28, D30 |
 | `PostToolUse` and `PostToolUseFailure` on Bash and PowerShell, started by `if: Bash(*.project-map*)` and `if: PowerShell(*.project-map*)`; `PostToolUse` on Grep when its path or glob names `.project-map` | every uncommitted entry's labels, and the labels of committed entries the command's output shows | per command | Claude's context | D14 (06, 2o) |
 
-No `Write`, `Edit` or `Stop` hook: D20's write-time net is the `decision-checker` project agent, which Claude hands
-a decision check to. Not used: `PreToolUse` (D18), `SubagentStart` (subagents do not see the index), MCP.
+No `Write`, `Edit` or `Stop` hook: D20's write-time net is the `decision-checker` project agent, which
+`/check-decisions` hands the diff to. Not used: `PreToolUse` (D18), `SubagentStart` (subagents do not see the index), MCP.
 
 ## Skills, command and agents
 
@@ -67,6 +67,7 @@ may start each, and its first start by Claude asks the person for permission onc
 | `/second-brain:onboard` | checks that Node and git are present and reports the index, with a count of uncommitted map files | D15 |
 | `dream-analyzer` (plugin agent) | reads one digest and returns candidates, each resting on a typed or chosen line. Tools: Read, Grep, Glob | D31 |
 | `decision-checker`, `codebase-guide`, `memory-curator` (project agents, from setup) | check a change against the recorded decisions; keep navigation notes; flag due and duplicate entries. `memory: project`, no Bash. It also gives them Write and Edit with no path scope, so their limit to their memory folder is an instruction, not a guard | D20, D21, D29 |
+| `/check-decisions` (project skill, from setup) | hands the uncommitted diff to the `decision-checker` agent, in its own context | D20, D29, D37 |
 | `/map-review` (project skill, from setup) | walks the user through proposals, drafts and due entries, then the commit | D29, D31 |
 
 ## Budgets (PM8)

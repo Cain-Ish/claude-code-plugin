@@ -135,7 +135,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), '5118bf04851f', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '3be949b7bdd3', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -887,7 +887,7 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
 // 06, section 3, S5 (D29): setup on five repo shapes. Every file that existed keeps its sha256; every missing template
 // is created; a second run creates nothing and changes nothing
 {
-  const TEMPLATES = ['CLAUDE.md', '.claude/rules/project-map.md', '.claude/skills/map-review/SKILL.md', '.claude/agents/decision-checker.md',
+  const TEMPLATES = ['CLAUDE.md', '.claude/rules/project-map.md', '.claude/skills/map-review/SKILL.md', '.claude/skills/check-decisions/SKILL.md', '.claude/agents/decision-checker.md',
     '.claude/agents/codebase-guide.md', '.claude/agents/memory-curator.md', '.project-map/README.md', '.project-map/decisions.md'];
   const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
   const snapshot = (r) => { const m = new Map(); const w = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.name === '.git') continue; const p = path.join(d, e.name); if (e.isDirectory()) w(p); else m.set(path.relative(r, p).split(path.sep).join('/'), sha(p)); } }; w(r); return m; };
@@ -961,9 +961,10 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   // a changed template fails here until its old hash is listed in setup.mjs and its old text kept under test/earlier/
   // each file's earlier versions are the folders under test/earlier/ that hold it, oldest first (8d: map-review's 2.5.1)
   const versions = (from) => fs.readdirSync(path.join(PLUGIN, 'test', 'earlier')).filter((v) => fs.existsSync(path.join(PLUGIN, 'test', 'earlier', v, from))).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  const since = (v) => OLD.filter(([from]) => versions(from).includes(v));
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
-    'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': 'ea05440dba490fa0','claude/agents/decision-checker.md': 'f0eeade059f64cce',
+    'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': 'ea05440dba490fa0', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
     'claude/agents/codebase-guide.md': '26df656f4d0a6b34', 'claude/agents/memory-curator.md': '3f840cf3fd21dcb5', 'project-map/README.md': 'cbccf642101340f3',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
   const BASE = now('CLAUDE.template.md').replace(`\n${INSTRUCTION}\n`, '');
@@ -994,9 +995,11 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
     ...(process.platform === 'win32' ? [] : [{ name: 'link', pre: (r) => { w(r, 'real.md', '# Mine\n'); fs.symlinkSync('real.md', path.join(r, 'CLAUDE.md')); }, want: {}, says: youClaude('CLAUDE.md') }]),
     // 06, section 6 (D29 reopened): a committed, unchanged copy of an earlier release's template takes this version's,
     // in its own line ending; a copy changed in any way, or not committed, stays as it is and is listed as differing
-    ...['2.3.0', '2.4.0'].map((v) => ({ name: `old${v}`, pre: (r) => OLD.forEach(([from, to]) => w(r, to, old(v, from))), want: Object.fromEntries(OLD.map(([from, to]) => [to, now(from)])), says: [`Updated to this version's templates, as each was an earlier version's, unchanged (3): ${OLD.map(([, to]) => to).join(', ')}`, 'Kept as they were (0): nothing', 'Nothing is committed: review'], not: 'Differ from' })),
+    ...['2.3.0', '2.4.0'].map((v) => ({ name: `old${v}`, pre: (r) => since(v).forEach(([from, to]) => w(r, to, old(v, from))), want: Object.fromEntries(since(v).map(([from, to]) => [to, now(from)])), says: [`Updated to this version's templates, as each was an earlier version's, unchanged (3): ${since(v).map(([, to]) => to).join(', ')}`, 'Kept as they were (0): nothing', 'Nothing is committed: review'], not: 'Differ from' })),
     // 8d: map-review's 2.5.1 text, the only template that changed since 2.4.0, is replaced like the others
     { name: 'old2.5.1', pre: (r) => w(r, '.claude/skills/map-review/SKILL.md', old('2.5.1', 'claude/skills/map-review/SKILL.md')), want: { '.claude/skills/map-review/SKILL.md': now('claude/skills/map-review/SKILL.md') }, says: "unchanged (1): .claude/skills/map-review/SKILL.md" },
+    { name: 'old2.8.1', pre: (r) => w(r, '.claude/agents/decision-checker.md', old('2.8.1', 'claude/agents/decision-checker.md')), want: { '.claude/agents/decision-checker.md': now('claude/agents/decision-checker.md') }, says: ['unchanged (1): .claude/agents/decision-checker.md', '.claude/skills/check-decisions/SKILL.md'] },
+    { name: 'old2.8.1Edited', pre: (r) => w(r, '.claude/agents/decision-checker.md', `${old('2.8.1', 'claude/agents/decision-checker.md')}mine\n`), want: {}, says: 'changed in this repo (1): .claude/agents/decision-checker.md', not: 'Updated to' },
     { name: 'oldDirty', pre: (r) => w(r, RULE[1], `${old('2.3.0', RULE[0])}mine\n`), post: (r) => w(r, RULE[1], old('2.3.0', RULE[0])), want: {}, says: `Not updated, though each is an earlier version's template, since git does not show it committed and unchanged or it cannot be written (1): ${RULE[1]}.`, not: 'Updated to' },
     { name: 'oldCrlf', pre: (r) => w(r, RULE[1], old('2.3.0', RULE[0]).replace(/\n/g, '\r\n')), want: { [RULE[1]]: now(RULE[0]).replace(/\n/g, '\r\n') }, says: `unchanged (1): ${RULE[1]}` },
     { name: 'oldUnstaged', pre: (r) => w(r, RULE[1], old('2.3.0', RULE[0])), post: (r) => fs.appendFileSync(path.join(r, RULE[1]), 'mine\n'), want: {}, says: `changed in this repo (1): ${RULE[1]}`, not: 'Updated' },

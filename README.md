@@ -4,15 +4,15 @@ A Claude Code plugin that keeps the decisions your team makes with Claude where 
 teammate's, finds them. When someone states a rule in a session, or Claude reads a requirement in a document kept
 outside the repo, Claude records it as a short entry in `.project-map/`: plain Markdown with its source, its date and
 its status, which you review and commit like code. An entry that a later decision replaces is marked, not deleted.
-The `decision-checker` agent checks a change or a plan against the entries. Claude Code's own auto memory stays on
-one machine and is advisory; these entries are the team's, in git.
+`/check-decisions` checks your uncommitted change against the entries, and the `decision-checker` agent checks a plan.
+Claude Code's own auto memory stays on one machine and is advisory; these entries are the team's, in git.
 
-These are instructions Claude follows, not locks: no hook blocks a write. The plugin claims no saving in tokens or
-steps; on the measured task, it cost the same as Claude Code's own memory.
+These are instructions Claude follows, not locks: no hook blocks a write. Keeping decisions claims no saving in tokens
+or steps; on the measured task, it cost the same as Claude Code's own memory.
 
 Around that core it ships:
 - `/second-brain:setup`, which adds what the core needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`, a
-  review skill, three project agents with project memory, and `.project-map/`;
+  review skill, `/check-decisions`, three project agents with project memory, and `.project-map/`;
 - at every session start, an index of the repo's own documents and a catalog of `.project-map/`, and at the first
   prompt, an instruction to say which of those documents bear on the task and to read them before changing anything.
 
@@ -35,6 +35,8 @@ Around that core it ships:
   - `.claude/skills/map-review/`, which you run to promote tailor's drafts, settle entries due for review, and accept or
     reject entries marked `- proposed: dream`. Claude may also start it when proposals, drafts or due entries wait and
     you agree to review them.
+  - `.claude/skills/check-decisions/`: `/check-decisions` hands your uncommitted diff to the `decision-checker` agent.
+    Claude also runs it when you ask, in your own words, whether a change fits the team's decisions.
   - Three project agents with `memory: project`:
     - `decision-checker` checks a change or plan against the recorded decisions;
     - `codebase-guide` answers where-is and how-do-we questions;
@@ -144,6 +146,22 @@ The hooks call no model and use no network or MCP server. They run Node and star
 of its own, only from the line you type. Nothing leaves your machine except what your sessions send to Claude.
 
 ## What was measured, and what was not
+
+**`/check-decisions`** (not yet released) was measured against Claude Code's own `/code-review medium` on 46 small
+changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 (2026-12-22):
+
+| | Broken decisions found | Right on changes that break none | Median tokens | Median cost |
+| --- | --- | --- | --- | --- |
+| `/code-review medium` | 16 of 20 | 23 of 26 | 99k | $0.050 |
+| `/check-decisions` | 19 of 20 | 25 of 26 | 38k | $0.044 |
+
+- **It missed the bar set before the runs,** a lead of 4 on either count, by one run. It ships by the maintainer's choice.
+- `/code-review` also looks for ordinary bugs, which this does not. Most of the tokens saved are cached ones, which cost
+  little.
+- Asked in plain words on Opus 5.5, on one change, Claude ran it in 20 of 20. The main session works too then: about
+  125k tokens, against 40k for the typed command (one run).
+- Not measured: a large map or diff, or how well it finds breaks on Opus. It needs a repo with at least one
+  commit, and Claude Code started at the repo's root.
 
 **2.3.0** was measured step by step on Claude Code 2.1.305, mostly with Opus 5.5.
 - *Installed as a user installs it,* in a brand-new repo, 5 runs (the acceptance check):
@@ -272,7 +290,7 @@ claude plugin install second-brain@second-brain --scope project
   at once, expect each session start and map read to take a few tenths of a second.
 - *Context, always on:* 1,794 B (the capture instruction) and 304 B per session plus the index (2 to 6
   KB in the tested repos), and 227 B for each forced decision. Each read of a map file, through the Read tool or
-  Bash, adds that file's labels. The skills (setup, status, tailor, and the repo's map-review) and the onboard command each add
+  Bash, adds that file's labels. The skills (setup, status, tailor, and the repo's map-review and check-decisions) and the onboard command each add
   their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. Each of the three
   project agents adds its one-line description to Claude's list of agents.
 
@@ -404,7 +422,7 @@ claude plugin marketplace remove second-brain --scope project
 ```
 
 - For a `--scope local` install, use `--scope local` in both commands.
-- Your `.project-map/` files stay, and so does everything setup created (`CLAUDE.md`, the rule, the review skill, the
+- Your `.project-map/` files stay, and so does everything setup created (`CLAUDE.md`, the rule, the two skills, the
   agents). They are plain files: keep them, or delete them.
 - Claude Code deletes the plugin's data folder (what 2.7 kept there: see From 2.7) when you uninstall it from the last
   scope it is installed at (Claude Code's documentation; not tested here).

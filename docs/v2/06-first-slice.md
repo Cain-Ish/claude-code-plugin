@@ -12541,3 +12541,32 @@ F is 20 sessions. N is 10 makers and 20 uses, and may end it there. T is 30 more
 - **(c)** `/check-decisions` in the default permission mode, once: no prompt refused, and the agent gets the diff.
 - **(d)** The decision-checker and Gemini (agy) review the diff.
 - **Not here:** a release, its version and D18's bench. Those wait for the user's word.
+
+### 24: result (2026-12-22): the checks pass on the final text (product `3be949b7bdd3`)
+Built in this worktree, which no install reads. The runs are in [probes/V2-D37-ship](probes/V2-D37-ship/).
+- **A departure from item 1's "byte for byte",** in the skill only; the agent is as measured. In a repo's root the text
+  the agent gets is the same.
+  - *No `allowed-tools` line.* With it, Claude Code asks before the skill runs, and refuses it when nobody can answer.
+    Without it nothing is asked, since both commands only read.
+  - *New files are listed from the whole repo,* not the current folder, and the diff ignores a person's own diff tool and
+    colours (Gemini's review).
+- **(b) took four tries.** The first and third failed, though they were scored "10 of 10" by a script that
+  only looked for the call to the skill:
+
+  | Try | The skill's text | What really happened | File |
+  | --- | --- | --- | --- |
+  | 1 | as measured | refused in 19 of 20; Claude called the agent itself | `ask-1.jsonl` |
+  | 2 | no `allowed-tools` | ran in 20 of 20, before Gemini's review changed the commands | `ask-2.jsonl` |
+  | 3 | `--no-relative` added | the diff command needed approval, so the skill failed; Claude called the agent | `ask-3.jsonl` |
+  | 4, final | without `--no-relative` | **ran in 20 of 20,** new repo 10 of 10, earlier repo 10 of 10 | `ask.jsonl` |
+
+  The script now asks that the checker started with the diff, and that no Agent call started it. Try 2's rows were scored
+  before that change; the refusals field shows none. Tries 1 and 3 are failures by it.
+- **(c) passes:** `/check-decisions` in the default mode, nothing refused, 40k tokens.
+- **Two more states, seen once each** (`states.jsonl`): a change of new files only is judged. From a subfolder the agent
+  gets the whole change, but Claude Code refuses reads above that folder, and the agent says it could not check.
+- **(a):** the self-test, `claude plugin validate` and the comment baseline pass.
+- **(d):** the decision-checker and Gemini reviewed the diff. Not taken, now in #115: a repo with no commits (the skill
+  stops with git's error), a cap for a huge diff, a user's own skill of the same name, and B6's miss.
+- **Always-on bytes:** the skill's description adds 259 characters, the agent's 11.
+- **Not released.** The version stays 2.8.1.
