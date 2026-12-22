@@ -370,8 +370,8 @@ claude plugin install second-brain@second-brain --scope project
 ## From 2.7
 
 2.8.0 moved the capture instruction into `CLAUDE.md` and removed the dream (`/second-brain:dream`, its analyzer
-agent, the due line and the dream log). A comparison found the dream added nothing over capture alone (V2-D37, item 1). The plugin deletes nothing of yours. What 2.7 left is
-yours to keep or remove; each step is optional:
+agent, the due line and the dream log). A comparison found the dream added nothing over capture alone (V2-D37, item 1).
+The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; each step is optional:
 - `.project-map/dreams.md`, the dream's log: tailor and status still read it as a map file. Keep it, or delete it
   and commit. The `.project-map/dreams.md merge=union` line in `.gitattributes`: nothing reads it now.
 - Entries marked `- proposed: dream <date>` still wait, labelled, until `/map-review` settles them.
