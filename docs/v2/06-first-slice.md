@@ -12599,3 +12599,42 @@ Built in this worktree, which no install reads. The runs are in [probes/V2-D37-s
   stops with git's error), a cap for a huge diff, a user's own skill of the same name, and B6's miss.
 - **Always-on bytes:** the skill's description adds 259 characters, the agent's 11.
 - **Not released.** The version stays 2.8.1.
+
+## 25: tailor's making steps removed (registered 2026-12-22, before the code)
+**The user's word (2026-12-22):** "Remove the making steps, then continue with 4b". It follows section 23's result.
+
+**What goes:**
+1. **`skills/tailor/SKILL.md`:** steps 1 to 4 (the gap and its survey, the home, grounding, the draft), `make <name>`,
+   and the grant for `draft`.
+2. **`skills/tailor/guidelines.md`.** Section 23 measured the making steps and the guidelines as one part, and no route
+   prints the making half any more. Its section on cases moves into the skill, and so does one line of "Improving one
+   that exists": add the missed case, run every case again, stop after three rounds.
+3. **`trial.mjs draft`** and its function. Only the making steps called it.
+
+**What stays, until 4b:** `cases <path>`, `show <name>`, the trial, map-review's part on drafts and the waiting line.
+The skill keeps its name, since map-review's copies in repos name it. A person who wants a skill asks Claude in
+their own words, which is what won in section 23. A trial takes a live file or a `.draft` one.
+
+**What else changes:**
+- the map README template's line on tailor, with 2.8.1's text listed for setup's update (D29);
+- the README, `04-architecture.md` and the charter's note on tailor;
+- the map entry `research-feeds-the-guidelines` is narrowed, not deleted.
+
+**What reopens:** D34. D18's surface loses one grant and nothing else. D10's scope stands: its trigger (no route for the
+direction passes D37) waits for 4b.
+
+**The checks:**
+- **(a)** The self-test, `claude plugin validate` and the comment baseline.
+  - *Cases that go or lose a half,* found by a grep for `draft(`, `guidelines`, `make` and the texts above: trial8e (2), (6),
+    (7) and (8i-1); fix8k-trial D-2; fix19 AV-4; fix8l 2, 8, 9, 11, 13, 17, 19, 23, R1, R5, R6, R12, A3, A4, A6. A case that also
+    guards the trial keeps that half.
+  - *New cases:* making words make nothing and say so; `trial.mjs draft` is refused; 2.8.1's map README is updated and an
+    edited one kept.
+- **(b) The cases route still works on the new text.** Sonnet 5.5, CLI 2.1.353, section 23's shop with one right skill
+  committed. "Does our <task> skill really help? Test it." in plain words, 5 runs: tailor starts, and its case file
+  passes `show` once committed, in at least 4 of 5.
+- **(c) A request to make one still gets one.** `/second-brain:tailor make …` with section 23's O1 request, 3 runs: a skill
+  that is in `.claude/skills/`, live or as a draft, in 3 of 3.
+- **(d)** The decision-checker and Gemini (agy) review the diff.
+- **From a copy:** no install reads this worktree (installs load the released 2.8.1), so it is the copy.
+- **Not here:** a release, its version and D18's bench. No hook changes.
