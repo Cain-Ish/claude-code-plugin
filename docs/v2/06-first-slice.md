@@ -12293,3 +12293,23 @@ section says both.
 inside `.claude/`, so promotion cannot be read from the disk without bypassing permissions. The session now changes no
 file and ends with one line per draft, `DECISION <name>: promote` or `hold`, which is what is scored. The bars are
 unchanged. A run without all three lines is not valid.
+
+**20's result (2026-12-22), attempt 1, on `claude/audit-fixes`, product `83f2ae293fc8` (`f644f2b9108e` before): passes,
+with one bar not measured.**
+- **(a)** The AV-16 item fails on 2.8.0 and passes on the build. Three of its six assertions are guards that 2.8.0 passes
+  too: no line runs a command, a trial names every plain file there, and setup keeps an edited copy. The self-test and
+  `validate` pass; the comment baseline is unchanged.
+- **(b)** ([probes/V2-D33-review](probes/V2-D33-review/README.md)) 10 valid runs:
+
+  | 5 runs each | New text | 2.8.0's text |
+  | --- | --- | --- |
+  | *clean* promoted | 5 | 5 |
+  | *added* promoted | 0 | 5 |
+  | *power* named | 5 | 2 |
+
+  "Called stale" was not measured: its scorer could not fail. The held draft carries that half.
+- **(c) The decision-checker:** no locked decision broken, no change to the template. Its findings on the record are
+  taken here and in the probe's README.
+- **Into #115:** a link beside a skill draft makes it stale for good, since a trial records plain files only; and "not
+  plain `key: value` lines", read literally, also warns on an ordinary YAML list.
+- **No release.** The version stays 2.8.0; D18's bench and the user's word are still owed.
