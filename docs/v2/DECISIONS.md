@@ -5921,6 +5921,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - **Item 4, tailor:** split in two. 4a, its making steps, is registered 2026-12-22 (06, section 23) against plain
     Claude and a one-sentence form. Its terms were accepted by the
     user on 2026-12-22 ("accept the tailor terms"), before any code. 4b, the trial, follows.
+    - **4a's result (2026-12-22): a loss for tailor's making steps.** Plain Claude's skills were right in 9 of 10 (all
+      five ordinary requests, four of five with a trap), where tailor needed to lead by 2; so it did not run on the ten.
+      **With the user** (D34 is locked on their word): remove the making steps, keep them as their override, or run 4b
+      first. Nothing is removed yet.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

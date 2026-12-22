@@ -35,5 +35,23 @@
     "makerTokens": null,
     "makerUsd": null,
     "useTokens": 134409.5
+  },
+  "N": {
+    "sessions": 30,
+    "invalid": 0,
+    "task": 9,
+    "near": 10,
+    "right": 9,
+    "ordinary": 5,
+    "trap": 4,
+    "wrong": [
+      "T4.task: not sent once"
+    ],
+    "noSkill": [],
+    "notFiredOnTask": [],
+    "firedOnNear": [],
+    "makerTokens": 148682,
+    "makerUsd": 0.10498350000000001,
+    "useTokens": 107761
   }
 }

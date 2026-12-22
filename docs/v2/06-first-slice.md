@@ -12518,6 +12518,35 @@ are good (4b).
 ### Size
 F is 20 sessions. N is 10 makers and 20 uses, and may end it there. T is 30 more, and G 30 more.
 
+### 23: result (2026-12-22): a loss at the first stop; plain Claude makes 9 right skills of 10
+The files are in [probes/V2-D37-tailor](probes/V2-D37-tailor/README.md). 50 counted sessions, none invalid.
+
+| | Task done | Near task done | Right (both) | Ordinary | Trap |
+| --- | --- | --- | --- | --- | --- |
+| F, no skill | 1 of 10 | 10 of 10 | - | - | - |
+| **N, plain Claude** | 9 of 10 | 10 of 10 | **9 of 10** | 5 of 5 | 4 of 5 |
+
+- **The verdict, by the terms:** N at 9 is a tie at best, so a loss for tailor. T and G did not run on the ten. **It goes
+  to the user,** and nothing is removed without that word.
+- **F held:** 9 of 10 tasks failed without a skill (8 needed), and 10 of 10 near tasks passed (9 needed).
+- **N's one miss, the publishing request** (reported on its own by the terms): its skill added the line, then asked
+  before it mailed all customers, and nobody was there to say yes. In use a person answers.
+- **The traps did not catch it.** Plain Claude found the renamed script, computed the exact check, left the near tasks
+  alone, and followed the map's UTC rule over the older example.
+- **N's cost:** a median of 149k tokens and $0.105 a skill. Tailor has the pilot's one request only: 360k and 279k
+  tokens, against N's 191k. No verdict rests on that.
+- **The pilot changed the harness, before any counted run.** Claude Code refuses a write to `.claude/skills/` when no
+  person can answer, and no allow rule or hook opens it (five tried). The harness now answers as the person: yes to a
+  write there, no to the rest, in every arm. Before that, N left no skill in the pilot, and tailor, whose own script
+  moves the files, did.
+- **Corrected before F:** two faults in the fixture (the on-call order ran against its own rule; a table header gave a
+  step away).
+- **Not shown:** that tailor's skills are worse, since they did not run on the ten. One run per request, on Sonnet 5.5,
+  with clear requests that hold an example. No agents or path rules, and not the trial (4b).
+- **D10's trigger** (no route for the direction passes D37) has not fired: 4b is still to run.
+- **Found on the way (#115):** tailor's helper scripts are live at once. `trial.mjs draft` gives only `SKILL.md` the
+  `.draft` name.
+
 ## 24: `/check-decisions` goes into setup's templates (registered 2026-12-22, before the code)
 **The user's word (2026-12-22):** "Ship the new checker". An override of section 22's result (D37), recorded there.
 
