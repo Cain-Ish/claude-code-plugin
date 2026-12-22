@@ -12095,3 +12095,9 @@ The text below replaces the parts it names.
   - D16: not triggered, since the instruction's text is byte-identical;
   - D12, an accepted risk: where `CLAUDE.md` exists but is not loaded (`claudeMdExcludes`, or setting sources
     without `project`), the hook leaves the instruction out and capture is lost there.
+- **Section 18, attempts 2 and 3 (2026-12-22), on `build-18`:**
+  - **Attempt 2 failed** on the product hash: attempt 1's number was left in, though the code had changed since.
+    From then on, the hash is computed before each run.
+  - **Attempt 3 failed** on its new past-cap case alone, whose fixture never reached the cap.
+  - **Attempt 4 is the near miss rule 4 allows,** since the cause is known and lies in the test's fixture. Each new case
+    ran outside the self-test first.
