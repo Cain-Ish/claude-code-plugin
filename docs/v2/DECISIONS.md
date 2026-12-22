@@ -5902,7 +5902,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
         P2 made 11 Agent calls, M1 none (06, section 21). The other bars stand.
   - **Item 3, R-2:** registered 2026-12-22 (06, section 21; [probes/V2-D37-r2](probes/V2-D37-r2/README.md)): the
     `decision-checker` agent against native `/code-review`, with and without a `REVIEW.md` line, on 10 changes that
-    break a decision and 13 that do not. Its own terms wait for the user, before any code. From here on, tokens are
+    break a decision and 13 that do not. Its own terms were accepted by the user on 2026-12-22 ("Accept the terms"), before
+    any code. From here on, tokens are
     summed over `modelUsage`, not `usage`.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the

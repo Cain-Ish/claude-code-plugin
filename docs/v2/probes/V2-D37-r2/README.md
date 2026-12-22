@@ -4,7 +4,8 @@ Pre-registered 2026-12-22, before any harness code. **Amended once** the same da
 decision-checker's review and Gemini's (via agy); what changed is at the end.
 
 **The user's word (2026-12-22):** "start D37 item 3 and others". The terms marked **(proposed here)** go to the user
-before the pilot, as items 1 and 2 did. Rule 2 holds from the pilot on: a change after a counted run is a failed
+before the pilot, as items 1 and 2 did. **The user accepted them on 2026-12-22 ("Accept the terms"), before any code.**
+Rule 2 holds from the pilot on: a change after a counted run is a failed
 attempt.
 
 ## What is judged

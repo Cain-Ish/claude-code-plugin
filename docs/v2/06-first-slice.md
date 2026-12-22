@@ -12345,6 +12345,7 @@ with one bar not measured.**
      if it beats plain `/code-review` by the same bars.
   6. **Smaller:** plain Claude (Q) runs only after a win; the rule for a fixture that proves too hard; 3 replaced runs per
      arm.
+- **Accepted by the user, 2026-12-22:** "Accept the terms", before any code.
 - **What each result means:**
   - **D wins:** the checker stays, and D37 moves to item 4.
   - **A tie or a loss:** with the user; D20 reopens only on that word.
