@@ -214,7 +214,7 @@ claude plugin install second-brain@second-brain --scope project
 ```
 
 - `--scope project` writes `.claude/settings.json`, which your team shares once it is committed.
-- To pin a release, add its tag to the repo in the first command, such as `Cain-Ish/claude-code-plugin#v2.7.0`. From
+- To pin a release, add its tag to the repo in the first command, such as `Cain-Ish/claude-code-plugin#v2.8.0`. From
   `v2.6.1` on, a release tag holds only the plugin; an earlier tag holds the whole repo, its tests and notes included.
   Without a tag, `claude plugin marketplace update second-brain`, then `claude plugin update second-brain@second-brain`,
   bring the latest release.
@@ -263,8 +263,9 @@ claude plugin install second-brain@second-brain --scope project
 ## What it costs your machine
 
 - *Hook latency:* with 300 unseen transcripts on disk, on a 32-thread Windows machine at 8 sessions at once, every
-  hook added at most 83.6 ms in 2.6.1's reference bench (a Grep that names the map); the hook code is the same in
-  2.7.0, whose quiet-machine re-run is still due. CI holds session start, the prompt hook and the Read and Bash routes
+  hook added at most 83.6 ms in 2.6.1's reference bench (a Grep that names the map). On 2.8.0, with other
+  programs holding the CPU at 30 to 45%, every hook added at most 92.8 ms at 1 session and 120.9 ms at 8 at once; its
+  quiet-machine run is still due. CI holds session start, the prompt hook and the Read and Bash routes
   to 100 ms added p95 at 1 session, on every CI system. "Added" is the p95 over an empty Node process; each hook also
   pays Node's start. On a 3- or 4-core machine that runs many sessions
   at once, expect each session start and map read to take a few tenths of a second.

@@ -12134,3 +12134,19 @@ The text below replaces the parts it names.
   - D37 item 2 lacked the user's word and its application.
 
   D14 and D18 re-lock on the user's word on the bench, or on a rerun in the reference state.
+- **Section 18, the user's word on the bench (2026-12-22):** "Yes, release and check if everything has been implemented".
+  D14 and D18 re-lock; the quiet-machine bench stays owed (#115 item 35).
+
+### 2.8.0: the status check before the release (2026-12-22)
+- **In:** section 13 (v1's support dropped), section 14 (`AGENTS.md` import, the narrowed description), section 16 (the
+  dream removed) and section 18 (the capture instruction in `CLAUDE.md`). Each one's registered checks are recorded
+  above.
+- **Not in, still open:**
+  - **the fixes for the audit of 2.7.0** (branch `audit-2.7.0`, draft PR #125): registered and reviewed, but the branch
+    holds only documents, and no fix reached `plugin/`. Read again in 2.8.0's `trial.mjs`: AV-1 (a case file's text is
+    printed raw on `show`'s consent screen), AV-2 (`"Read, Bash"` passes as one tool) and AV-3 (no warning for
+    `Bash(**)`) are still there. 2.7.0 ships the same code. AV-8 and AV-19 went with the dream; the others were not
+    re-tested;
+  - D37's items 3 to 7, each of which needs the user to accept its terms;
+  - D38, deferred; D36, open; D18's quiet-machine bench;
+  - `04-architecture.md` carries a note on what 2.8.0 removed, and still needs its rewrite.
