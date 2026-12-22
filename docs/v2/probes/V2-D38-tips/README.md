@@ -350,3 +350,19 @@ No prompt matches its task's regex. The pilot checks this, too.
 - **Pilot:** 1 run per arm and task, not counted. It checks attempt 2's points, and also:
   - `package.json` does not name the generator;
   - T1's regex matches `npm run release`, and no prompt or other map text matches its task's regex.
+
+## Attempt 3 withdrawn (2026-12-22, before any code or run)
+The decision-checker's review of the registration above found that it names the wrong cause for T2, so it would
+measure nothing a third time by construction:
+- **Attempt 2's own data:** all 10 of A's T2 replies name `.project-map/ui.md` or the project map; 2 name
+  `package.json`. A reaches the generator decision by reading the map, as attempt 2's registration said. Setup's
+  `CLAUDE.md` says to read an area's topic file before changing it, and `ui.md`'s description sends a component
+  change there. Taking the generator out of `package.json` changes neither.
+- **The only fixture that would let T2 separate** puts the entry where a component change does not look. That design
+  favours B, and it measures reaching across files, not grounding.
+- **Also found:**
+  - "either result closes" is not a status rule 4 knows;
+  - the new T2 regex would count a bare mention of the script file as a hit;
+  - T1's change makes "no fewer than A" stricter for a B equal to A, without fixing the one-run problem it named.
+
+**So attempt 3 is withdrawn, and no attempt was run.** D38 is DEFERRED, with nothing shipped; see the ledger.

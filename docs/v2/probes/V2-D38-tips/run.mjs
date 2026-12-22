@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { build, done, MAP2 } from './fixture.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const BASE = path.resolve(process.env.D38_BASE || 'C:/Workplace/.d38');
+if (!process.env.D38_BASE) throw new Error('set D38_BASE to a folder outside the home folder');
+const BASE = path.resolve(process.env.D38_BASE);
 const RUN = path.join(BASE, 'repo');
 const MEMH = path.join(BASE, 'mem-history');
 const MEMR = path.join(BASE, 'mem-run');

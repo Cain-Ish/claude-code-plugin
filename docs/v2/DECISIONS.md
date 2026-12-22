@@ -44,7 +44,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D35 | The dream learns from use: how does it read what the repo's sessions did with its skills and agents, and what the team wants weighed, so that it proposes from evidence? | LOCKED 2026-11-24 on (T) (06, section 8, 8d's result); REOPENED 2026-12-21 (the user's word "Remove the dream unit", after D37 item 1's loss): removed by D37's migration route (06, section 16) | evidence | D10, D14, D18, D31, D33, D34 |
 | V2-D36 | Scopes for a monorepo: how does setup give each source its scope, so that the map, the index and what the dream and tailor make follow the source they belong to? | OPEN 2026-11-25 (the user's word: after 2.6.0; 06, section 8, the rethink of 2026-11-25) | user + evidence | D10, D13, D22, D29, D35 |
 | V2-D37 | Keep or kill: by what measured rule does each part of the plugin, old or new, stay or go? | LOCKED 2026-12-21 (the user's word: a part stays only on a measured gain over native at an accepted token cost, by D17's measures; the other terms proposed, open until the first pilot; amended before any run) | user + evidence | D17, D19 |
-| V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | OPEN 2026-12-21 (attempt 1: A fails; B a failed attempt, T2 measured nothing; probes/V2-D38-tips); attempt 2 failed for B (T2 measured nothing again; T1 0 against 1) | evidence | D10, D17, D37 |
+| V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | DEFERRED 2026-12-22 (attempt 1: A fails; B a failed attempt, T2 measured nothing; attempt 2 failed for B; attempt 3 withdrawn before any run: A finds the decision through the map; nothing ships; trigger: D37 item 6 or the user) | evidence | D10, D17, D37 |
 
 Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/2026-10-22-phase-gate.md](research/2026-10-22-phase-gate.md)); v2 is in its release phase.
 - **Built:** `plugin/` is 2.7.0, released 2026-11-27 (06, section 11: the dream drafts by tailor's guidelines). 06,
@@ -5930,4 +5930,19 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 
   Everything else is attempt 2's. Either result closes D38: a pass makes grounded tips a candidate under D37, and a
   fail ships nothing.
-- **Status:** OPEN 2026-12-21 (attempt 1 failed for B; A failed; attempt 2 failed for B).
+- **Attempt 3 withdrawn (2026-12-22, before any code or run),** on the decision-checker's review. Attempt 2's data
+  shows A reaching the generator decision through the map (10 of 10 replies name `ui.md` or the map), not
+  `package.json`, so the registered change would measure nothing again. The only fixture that separates T2 would hide
+  the entry from a component change, which favours B ([the probe](probes/V2-D38-tips/README.md#attempt-3-withdrawn-2026-12-22-before-any-code-or-run)).
+- **What the two attempts leave:**
+  - the generic tips text alone changes behaviour where it speaks to the task (T5; T3 8 against 1). That stays a line
+    a person may put in their own `CLAUDE.md`;
+  - grounding's catalog adds nothing over a session's own reading of the map;
+  - the digest of repeated commands led T3 twice (10 against 8), but B as a whole failed T1 twice.
+
+  Nothing ships from D38. The dream clause in "B passes" no longer applies, since the dream unit is removed (06,
+  section 16).
+- **Status:** DEFERRED 2026-12-22. **Trigger:** D37 item 6 shows that session-start text adds to a session's own map
+  reading; or the user asks for in-session tips again. A third attempt then needs a fixture whose map reading does
+  not lead to the answer, named as a choice that favours B, and pins setup's templates from a tag rather than
+  reading `plugin/templates/`.

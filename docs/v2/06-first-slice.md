@@ -12043,3 +12043,6 @@ forced question, the index, the labels and the cap.
 
 **The ledger notes:** D14 (the instruction lives in setup's `CLAUDE.md`; the hook sends it only where that file lacks
 it), D18 (session start's text depends on `CLAUDE.md`), and D37 item 2 (applied).
+- **D38 deferred (2026-12-22):** its attempt 3 was withdrawn before any run, and no D38 run is pending. So nothing
+  reads `plugin/templates/` any more, and the wait in sections 16 and 18 ends. If D38 reopens, its next attempt pins
+  the templates from a tag (the ledger's trigger).
