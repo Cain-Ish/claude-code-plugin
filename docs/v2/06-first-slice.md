@@ -11982,3 +11982,64 @@ A case may be deleted only on that ground. Two are named now:
   (C2 the same; the spec landed in the map in every F+ chain). The ceiling branch decides: F+ at 9 or 10 is a tie, so
   P's chains did not run. Setup's files alone score 0; the capture instruction's clause makes it 10. The result goes
   to the user ([probes/V2-D37-r1](probes/V2-D37-r1/README.md), Result).
+
+## 18: the capture instruction moved into setup's CLAUDE.md, 2.8.0 (registered 2026-12-22, before the code)
+**The user's word (2026-12-22):** "Finish everything what left and merge it to master as need release version", given
+after R-1's result (section 17) and its question whether to register this move. R-1's registered consequence of a loss:
+"only the capture instruction then moves into setup's `CLAUDE.md`".
+- **What reopens:** D14's capture (where the instruction lives) and D18's runtime (what session start sends). Nothing
+  else: the naming line and the forced question stay for item 5, the index for item 6, the labels for D37's safety
+  clause.
+- **The build runs from a copy,** a worktree on a new branch `build-18` cut from `build-16` (58d88ba5), since both
+  ship as 2.8.0. **The baseline** is `build-16`'s `plugin/`. It moves into `plugin/` with section 16, after D38 closes.
+
+**What changes:**
+1. **The template.** `CLAUDE.template.md` becomes its current text, a blank line, then `INSTRUCTION` (map.mjs) and a
+   newline: exactly what R-1's F+ arm appended to setup's `CLAUDE.md`. R-1's evidence covers that text in that place,
+   so nothing in it is reworded. The section setup adds to an existing `CLAUDE.md` (from "## Team memory" on) carries
+   it too, since it is cut from the same template.
+2. **Setup's upgrade path.** The `CLAUDE.md` row in `FILES` gains an earlier-hash list holding 2.7.0's template hash
+   (which `build-16` leaves unchanged), with its text under `test/earlier/2.7.0/`. So a `CLAUDE.md` that is 2.7.0's
+   template, committed and unchanged, is updated by setup as other templates are.
+3. **Session start.** The hook sends `INSTRUCTION` only when neither `CLAUDE.md` nor `.claude/CLAUDE.md` at the repo's
+   top holds its text. Both sides are compared with CRLF read as LF and runs of spaces and tabs as one space.
+   Otherwise its output is unchanged: the index and the naming line. **Why the hook keeps a copy:** setup never
+   rewrites an edited `CLAUDE.md`, and a repo that keeps 2.7.0's section has no instruction in it. Dropping the
+   hook's copy outright would lose capture silently there.
+4. **The README** gains a line in "From 2.7": where the instruction now lives, and that running setup again updates an
+   unchanged 2.7.0 `CLAUDE.md`. The description is unchanged.
+
+**What stays:** every other template byte for byte, `INSTRUCTION`'s own text and hash pins, the naming line, the
+forced question, the index, the labels and the cap.
+
+**The checks (each on the copy):**
+- **(a)** The self-test passes. Session-start assertions change only where the test repo's `CLAUDE.md` now holds the
+  instruction; `results/18-cases.md` lists each such edit before the self-test first runs. New cases:
+  - fresh setup writes a `CLAUDE.md` whose text after the old template is `INSTRUCTION`, byte for byte;
+  - session start omits the instruction when `CLAUDE.md` or `.claude/CLAUDE.md` holds it, CRLF included, and sends it
+    when neither does, or when the copy in `CLAUDE.md` was edited;
+  - setup updates 2.7.0's committed, unchanged `CLAUDE.md`, and leaves an edited one, whose session start still sends
+    the instruction.
+- **(b)** `claude plugin validate` passes on the copy.
+- **(c)** `comments.mjs` passes, and the baseline rises for no file.
+- **(d) The upgrade, end to end:** a repo set up with 2.7.0 (`git archive v2.7.0 plugin`).
+  - **`CLAUDE.md` edited and committed:** after the build's setup, `CLAUDE.md` is byte-unchanged, and session start's
+    additionalContext equals `build-16`'s, with the instruction.
+  - **`CLAUDE.md` unchanged:** after the build's setup, it holds the instruction, and session start's additionalContext
+    equals `build-16`'s less the instruction and its blank line.
+  - Each must also hold the other way round on `build-16`: there the instruction is sent in both cases, or the check is
+    void.
+- **(e) Fidelity:** a fresh setup by the build, on A1's fixture, writes a `CLAUDE.md` byte-equal to the one R-1's F+
+  arm started from.
+- **(f) The shipped combination, live:** R-1 never ran the plugin with the instruction in `CLAUDE.md`.
+  - **Arm P2:** R-1's P arm, with the build's plugin, on A1's designer-spec cell. 10 chains, CLI 2.1.353 (R-1's
+    pinned binary) and Sonnet 5.5.
+  - **How it runs:** R-1's harness gains one mode, `move`, that points P's plugin source at the build. R-1's own modes
+    and results files are unchanged.
+  - **Validity:** R-1's rules for P (the plugin listed, one session start, one forced question, no refused write, the
+    carried hash), and a session start without the instruction text.
+  - **Pass:** T3 and C2 each in at least 8 of 10 chains (F+ reached 10), and done on T and on N in at least 9.
+- **(g)** The decision-checker reviews the build against the ledger and this section.
+
+**The ledger notes:** D14 (the instruction lives in setup's `CLAUDE.md`; the hook sends it only where that file lacks
+it), D18 (session start's text depends on `CLAUDE.md`), and D37 item 2 (applied).
