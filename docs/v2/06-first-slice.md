@@ -12765,3 +12765,24 @@ person goes in the middle of the file, not at its end), so A3 took its place. H3
 - **A1, A2 and H1 can be started only by a person:** plain Claude gave them `disable-model-invocation: true`. Sessions found the
   file and followed it by reading, so the effect is real though no skill call shows. Tailor's rule for such a skill (a prompt
   that starts with `/<name>`) meets it in A1 and H1. That is part of what T is judged on.
+
+### 26: result (2026-12-22): plain Claude is right on 9 of 10, so the trial has lost at the first stop
+| | Right | Median per verdict |
+| --- | --- | --- |
+| **N, native** | **9 of 10** | 218k tokens, $0.13, about a minute |
+
+- **By the registered bar this ends it:** at 9 or 10 the trial cannot lead by 2. T and G did not run on the ten, so **how often
+  the trial itself is right was not measured.** ([probes/V2-D37-trial](probes/V2-D37-trial/))
+- **The one miss is the form, not the judgment.** On T1 the last line was "KEEP or DROP: DROP". It counts as no answer, as
+  registered. Read by a person, it is 10 of 10. Either number ends it.
+- **How plain Claude did it:** in no run did it start `claude -p`. In 5 of 10 it only read the skill against the repo, and said so.
+  In 5 it had one to three subagents do a task, with and without the skill or only without it.
+- **Pilot, one skill, not counted:** all three arms said KEEP. N took 519k tokens and $0.28; T 1.0M and $1.22; G 8.9M and $4.43.
+- **Against plain Claude:** the harness refused the commands that would delete the skill from N's copies, so some "without" runs
+  could still see it.
+- **What this does not show:** each *hurts* skill was contradicted by the repo's own text (a changelog line, a document). A skill
+  that hurts with nothing written against it was not tried, and there the trial's runs could see what reading cannot. Each
+  verdict was asked for once. The skills are small, in one small repo, and each is a skill, not an agent or a rule.
+- **Truth run:** 72 sessions, none invalid. One replacement (A3 for A2).
+- **The loss goes to the user** (D34, D37). Nothing is removed without that word. On it go the trial, tailor, and map-review's
+  demand for a verdict.
