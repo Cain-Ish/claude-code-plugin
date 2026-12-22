@@ -12,7 +12,7 @@ export const FILES = [
   ['claude/agents/decision-checker.md', '.claude/agents/decision-checker.md', ['f0eeade059f64cce']],
   ['claude/agents/codebase-guide.md', '.claude/agents/codebase-guide.md'],
   ['claude/agents/memory-curator.md', '.claude/agents/memory-curator.md'],
-  ['project-map/README.md', '.project-map/README.md', ['4a02743e2f4bc9d4', '293b97c319f11bf8', '15a4bb133893f00e', 'e2ebd48478e808f3']],
+  ['project-map/README.md', '.project-map/README.md', ['4a02743e2f4bc9d4', '293b97c319f11bf8', '15a4bb133893f00e', 'e2ebd48478e808f3', 'cbccf642101340f3']],
   ['project-map/decisions.md', '.project-map/decisions.md'],
 ];
 const POINTER = '## Team memory';

@@ -23,7 +23,7 @@ const flat = (s) => s.replace(/\s+/g, ' ');
 const front = (f) => /^---\n([\s\S]*?)\n---\n/.exec(text(f))?.[1] ?? '';
 const desc = (f) => /^description: (.*)$/m.exec(front(f))?.[1] ?? '';
 const SK = { setup: 'skills/setup/SKILL.md', status: 'skills/status/SKILL.md', tailor: 'skills/tailor/SKILL.md', review: 'templates/claude/skills/map-review/SKILL.md' };
-const README = 'templates/project-map/README.md', GUIDE = 'skills/tailor/guidelines.md';
+const README = 'templates/project-map/README.md';
 // children run without the session's own plugin variables or entry point; each case sets the entry point it needs
 const ostemp = path.join(tmp, 'ostemp');
 fs.mkdirSync(ostemp);
@@ -54,7 +54,7 @@ await tryCheck("1 the template's old hash for setup", () => {
 const WHEN = {
   setup: "Use, after asking the person, when the layout is missing or a kept file is an earlier release's template.",
   status: 'Use when asked how current the team memory is.',
-  tailor: 'Use when asked to make or test an agent, skill or path rule here.',
+  tailor: 'Use when asked to test an agent, skill or path rule here, or whether one helps.',
   review: 'Use when proposals, drafts or due entries wait and the user agrees to review them.',
 };
 for (const [k, w] of Object.entries(WHEN)) await tryCheck(`2 when Claude starts ${k}`, () => check(`2 when Claude starts ${k}`, desc(SK[k]).endsWith(w) && !desc(SK[k]).includes(': '), desc(SK[k])));
@@ -110,23 +110,11 @@ await tryCheck('8 C-4 tailor cases <path>', () => {
   const missing = cli(r, 'cases .claude/skills/nope/SKILL.md');
   const outside = cli(r, 'cases ../x/SKILL.md');
   const after = spawnSync('git', ['status', '--porcelain'], { cwd: r, encoding: 'utf8' }).stdout;
-  check('8 C-4 tailor cases <path>', ok.startsWith('Tailor: write only the cases for .claude/skills/release/SKILL.md.draft, a skill: step 5 below, in .project-map/evals/release.json') && ok.includes('## Cases, before anyone keeps it')
+  check('8 C-4 tailor cases <path>', ok.startsWith('Tailor: write the cases for .claude/skills/release/SKILL.md.draft, a skill, in .project-map/evals/release.json, as below. Change no artifact.')
     && missing.startsWith('The trial stopped: not a plain file in the repo') && outside.startsWith('The trial stopped: cases takes the path') && before === after, `${ok.slice(0, 160)} | ${missing} | ${outside}`);
 });
 await tryCheck('8 C-4 the texts name it', () => check('8 C-4 the texts name it', flat(text(SK.review)).includes('`/second-brain:tailor cases <the draft\'s path>`, which writes its cases first')
-  && text(SK.tailor).includes('If it says to write only the cases, do steps 5 and 6 for that artifact.') && text(SK.tailor).includes('cases <path>'), ''));
-
-// 9. C-6: the survey ends with a question that names the make line (attempt 2: 8e check 4's "asks" reads a question)
-await tryCheck('9 C-6 the survey asks for the make line', () => check('9 C-6 the survey asks for the make line', flat(text(SK.tailor)).includes('**Ask which to make, and stop.** Make nothing until the person picks one: end with the question "Which one should I make?" and, for each gap listed, the exact line to type with its name filled in, such as `/second-brain:tailor make add-migration`.'), ''));
-
-
-// 11. P-7: the guidelines live beside the skill and come with the making steps, not with show
-await tryCheck('11 P-7 the guidelines file', () => {
-  const r = repoWith({ 'README.md': '# r\n' });
-  const made = cli(r, 'make a release skill');
-  check('11 P-7 the guidelines file', text(GUIDE).startsWith('# Guidelines\n') && !text(SK.tailor).includes('SkillsBench') && !text(SK.tailor).includes('## Guidelines') && text(SK.tailor).length < 6500
-    && made.startsWith('Tailor: make one agent, skill or path rule') && made.includes('SkillsBench') && made.includes('## Choose the smallest home'), `${text(SK.tailor).length} ${made.slice(0, 200)}`);
-});
+  && text(SK.tailor).includes('Otherwise, write the cases for the artifact it names') && text(SK.tailor).includes('cases <path>'), ''));
 
 // 12. P-13, P-14: prepare's steering line no longer repeats the skill's step 1; map-review's empty agent sentence goes
 await tryCheck('12 P-14 the empty agent sentence', () => check('12 P-14 the empty agent sentence', !flat(text(SK.review)).includes('Agents are trialled only through cases that name them.'), ''));
@@ -137,7 +125,7 @@ await tryCheck('13 R-c the placement table', () => {
   const t = flat(text(README));
   const row = FILES.find(([from]) => from === 'project-map/README.md');
   check('13 R-c the placement table', t.includes('| A task that needs its own context, tools or notes | an entry here; offer the user an agent in `.claude/agents/` |')
-    && t.includes('`/second-brain:tailor` makes a skill, agent or path rule as a draft, with the cases that test it.')
+    && t.includes('`/second-brain:tailor` tests a skill, agent or path rule, a draft or live, against runs without it.')
     && (row?.[2] ?? []).includes('15a4bb133893f00e'), JSON.stringify(row));
 });
 
@@ -151,22 +139,21 @@ await tryCheck('15 X-6 the delimiter', () => {
 // 16. L-5 and L-7: tailor reads without Bash; the dream's commands never run from inside the run folder
 await tryCheck('16 L-5 tailor reads without Bash', () => check('16 L-5 tailor reads without Bash', text(SK.tailor).includes('Read the repo with Read, Grep and Glob, not Bash.'), ''));
 
-// 17. the guidelines: L-2 for agents, L-17 (audit 5), L-12, L-22, Q-5
-const G = flat(text(GUIDE));
+// 17. the cases section: L-2 for agents, L-17 (audit 5), L-12, L-22
+const G = flat(text(SK.tailor));
 for (const [id, s] of [
   ['17 L-2 a skill case never names it', "A skill's says the task, never the skill's name (the trial refuses one that names it)"],
   ["17 L-2 an agent's case names it", "An agent's prompt names it, as \"the `<name>` agent, if this repo has one; otherwise do it yourself\""],
   ['17 L-17 a user-only skill starts with /<name>', 'A skill only the user starts is the exception: its prompt starts with `/<name>` (the trial checks).'],
   ['17 L-12 a check reads facts from the copy', '**A check accepts any wording of the fact,** and reads what changes (a version, a step\'s state) from the copy\'s own files'],
   ['17 L-22 a test of the checks', '**A test of the checks** matches each fact exactly as its check does.'],
-  ['17 Q-5 memory is not a guard', 'It also turns on Read, Write and Edit with no path scope, whatever `tools` says: a body\'s "your writes go only to …" is an instruction, not a guard.'],
 ]) await tryCheck(id, () => check(id, G.includes(s), ''));
 
 // 18. L-16: discard says what becomes of the case file and checks
 await tryCheck('18 L-16 discard and the case file', () => check('18 L-16 discard and the case file', flat(text(SK.review)).includes('still name it: ask whether to delete them too, or keep them for a new draft at the same path.'), ''));
 
-// 19. tailor says what it does: create, or test through cases, never "change"
-await tryCheck('19 tailor does not claim to change', () => check('19 tailor does not claim to change', !/create, change or test/.test(text(SK.tailor)) && desc(SK.tailor).includes('writes the cases that test a draft or an artifact against a run without it'), desc(SK.tailor)));
+// 19. tailor says what it does: it tests, and makes and changes nothing
+await tryCheck('19 tailor does not claim to change', () => check('19 tailor does not claim to change', !/\bmakes? /i.test(desc(SK.tailor)) && flat(text(SK.tailor)).includes('This skill makes, changes, promotes and commits no artifact.'), desc(SK.tailor)));
 
 // 20. Q-15 (8m's hook half): session start tells the person what a dream put back, once, then deletes the note; a
 // headless session leaves it
@@ -187,9 +174,9 @@ await tryCheck('20 Q-15 undone.txt once', () => {
 // 22. the 8k and audit README items: index.ignore, and what [private] means
 await tryCheck('22 index.ignore in the README', () => check('22 index.ignore in the README', flat(text(README)).includes("**`index.ignore`** in this folder leaves folders out of the document index: one folder or glob pattern per line, from the repo's root, such as `docs/archive` or `**/fixtures`; `#` starts a comment. This folder is always listed. When git rejects a line, the file is not used that session"), ''));
 
-// 23. D34 without the flag: tailor still never runs a trial, and grants cli and draft only
-await tryCheck('23 tailor never starts a trial', () => check('23 tailor never starts a trial', text(SK.tailor).includes('Never run `trial.mjs` yourself except `draft` in step 4: a trial starts only when the person types the line')
-  && /^allowed-tools: Bash\(node "\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/trial\.mjs" cli:\*\), Bash\(node "\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/trial\.mjs" draft:\*\)$/m.test(text(SK.tailor)), ''));
+// 23. D34 without the flag: tailor still never runs a trial, and grants cli only
+await tryCheck('23 tailor never starts a trial', () => check('23 tailor never starts a trial', text(SK.tailor).includes('Never run `trial.mjs` yourself: a trial starts only when the person types the line')
+  && /^allowed-tools: Bash\(node "\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/trial\.mjs" cli:\*\)$/m.test(text(SK.tailor)), ''));
 
 // R. the two reviews of 8l (2026-11-26), one case per fix
 // a repo with a dream due, its data folder, and session start's output for an entry point
@@ -206,21 +193,15 @@ const dueWorld = () => {
   };
   return { r, data, start };
 };
-// R1 (decision-checker 1): a made artifact stays a draft until /map-review promotes it after its verdict
-await tryCheck('R1 a made artifact stays a draft', () => check('R1 a made artifact stays a draft', flat(text(SK.tailor)).includes('A made artifact stays a draft, which Claude Code never loads, until the person promotes it in `/map-review`, which shows its trial verdict first.'), ''));
 // R2 (decision-checker 2): every SDK entry point is headless
 await tryCheck('R2 no due line for any sdk- entry point', () => {
   const w = dueWorld();
   const got = ['sdk-ts', 'sdk-py', 'sdk-cli', 'cli'].map((e) => { const s = w.start(e); return !/dream (is|would be) due/.test(s.ctx + s.msg); });
   check('R2 no due line for any sdk- entry point', got.every(Boolean), JSON.stringify(got));
 });
-// R3 (decision-checker 3) is case 17's Q-5 pin, reworded to name the limit
 // R5 (Gemini 5): the naming rules hold for should-use cases, in one place; a should-not case never invokes it
-await tryCheck('R5 the naming rules agree', () => check('R5 the naming rules agree', flat(text(GUIDE)).includes("**A should-use case's prompt** reaches the artifact as a person would.")
-  && flat(text(GUIDE)).includes("**The case where it should not be used** (`use: false`) never invokes it: no `/<name>`, and no agent's name.")
-  && !text(SK.tailor).includes("a skill's never names it, an agent's always does") && text(SK.tailor).includes("Its prompts follow the guidelines' cases section."), ''));
-// R6 (Gemini 6): a bare make <name> is the person's pick of a surveyed gap
-await tryCheck('R6 make <name> is a pick', () => check('R6 make <name> is a pick', flat(text(SK.tailor)).includes("Then go on to step 2. So does `make <name>`: the person's pick of a gap a survey listed, with its evidence."), ''));
+await tryCheck('R5 the naming rules agree', () => check('R5 the naming rules agree', G.includes("**A should-use case's prompt** reaches the artifact as a person would.")
+  && G.includes("**The case where it should not be used** (`use: false`) never invokes it: no `/<name>`, and no agent's name."), ''));
 // R8 (Gemini 8): a path is not the command; a quoted name and the artifact's own folder name it
 await tryCheck('R8 what names a skill', () => {
   const r = caseRepo('---\nname: release\ndescription: Releases.\n---\nBump.\n');
@@ -251,26 +232,17 @@ await tryCheck('R11 no due line while a dream runs', () => {
   const o = w.start('cli');
   check('R11 no due line while a dream runs', !/dream (is|would be) due/.test(o.ctx + o.msg) && o.msg.includes('second-brain: a 2.7.0 dream stopped before it finished; see the README\'s "From 2.7".'), JSON.stringify(o.msg));
 });
-// R12 (Gemini 12): tailor's steps hold no fact the guidelines already hold
-await tryCheck('R12 tailor holds each fact once', () => {
-  const t = flat(text(SK.tailor));
-  check('R12 tailor holds each fact once', !t.includes('Claude does it anyway, the repo already shows it') && !t.includes('An agent only for a task that needs its own context')
-    && !t.includes('keep only what Claude cannot infer') && t.includes("by the guidelines' first section"), '');
-});
-
 // A. 8l attempt 2 (06, "8l: attempt 1 ... attempt 2 registered"): one case per text change
-// A2 is case 9: the survey ends with a question that names the make line
 // A3: a check is tested with one plain node command
-await tryCheck('A3 a check tested by one plain command', () => check('A3 a check tested by one plain command', flat(text(GUIDE)).includes('Run each check with one plain `node <check file>` command: no `$()`, `&&`, pipes or PowerShell.'), ''));
+await tryCheck('A3 a check tested by one plain command', () => check('A3 a check tested by one plain command', G.includes('Run each check with one plain `node <check file>` command in the Bash tool: no `$()`, `&&`, pipes or PowerShell.'), ''));
 // A5, A6 (8l attempt 4): the run line given on its own line, unquoted; a check tested without a scratch file
 await tryCheck('A5 the run line on its own line', () => check('A5 the run line on its own line', flat(text(SK.tailor)).includes('with the `! node` line on a line of its own, exactly as printed: not quoted, not in code marks.'), ''));
-await tryCheck('A6 no scratch file to test a check', () => check('A6 no scratch file to test a check', flat(text(GUIDE)).includes('Write no other file to test it.'), ''));
+await tryCheck('A6 no scratch file to test a check', () => check('A6 no scratch file to test a check', G.includes('Write no other file to test it.'), ''));
 // A4: the skills that run commands say to run them with the Bash tool, which their grants cover; map-review's changed
 // template is listed for setup's update
 await tryCheck('A4 commands through the Bash tool', () => {
   const row = FILES.find(([from]) => from === 'claude/skills/map-review/SKILL.md');
-  check('A4 commands through the Bash tool', flat(text(SK.tailor)).includes('Run `draft`, and any test of a check, with the Bash tool, never PowerShell: the grant covers Bash.')
-    && flat(text(SK.status)).includes('Run any command with the Bash tool, never PowerShell.') && flat(text(SK.review)).includes('Run its commands with the Bash tool, never PowerShell.')
+  check('A4 commands through the Bash tool', flat(text(SK.status)).includes('Run any command with the Bash tool, never PowerShell.') && flat(text(SK.review)).includes('Run its commands with the Bash tool, never PowerShell.')
     && (row?.[2] ?? []).includes('7e5d413c03dfa3ea'), JSON.stringify(row));
 });
 

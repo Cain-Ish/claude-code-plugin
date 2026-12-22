@@ -78,12 +78,11 @@ item('AV-4', () => {
   const agent = (fm, close = '---') => `---\n${fm}\n${close}\nDo it.\n`;
   const plain = 'name: helper\ndescription: Helps.\ntools: Read';
   const power = 'permissionMode: bypassPermissions';
-  const draft = (body) => { const r = repo({}); put(r, '.project-map/drafts/helper/agent.md', body); try { T.draft(r, 'helper', 'agent'); return ''; } catch (e) { return e.message; } };
   const warns = (body) => T.show(trial('.claude/agents/helper.md', body), 't').split('\n').filter((l) => l.startsWith('Warning: it sets ')).length;
   const tail = agent(`${plain}\n${power}`, '--- end'), inset = agent(`${plain}\n${power}`.replace(/^/gm, '  ')), cr = agent(`${plain}\rhooks: {}`);
   const memory = agent(`${plain}\nmemory: project`), comment = agent(`# a note\n${plain}`);
-  return { 'draft refuses text after the close': /cannot be read/.test(draft(tail)), 'draft refuses it with a later rule line': /cannot be read/.test(draft(`${tail}\n---\nmore\n`)), 'draft refuses an indented mapping': draft(inset) !== '', 'show warns on text after the close': warns(tail) > 0, 'show warns on an indented mapping': warns(inset) > 0,
-    'a comment does not hide the indent': warns(agent(`# a note\n${`${plain}\n${power}`.replace(/^/gm, '  ')}`)) > 0, 'show warns past a lone CR': warns(cr) > 0, 'no closing line counts': T.powersIn('agent', `---\n${plain}\n${power}\n`).length > 0, 'a plain agent is written': draft(memory) === '' && warns(memory) === 0, 'a comment first is written': draft(comment) === '' && warns(comment) === 0, 'YAML on the opening line counts': warns(`---\n--- { name: helper, ${power} }\n---\nDo it.\n`) > 0, 'a rule line first is no front matter': T.powersIn('skill', '----\nText.\n').length === 0, 'a BOM and a spaced fence are plain': T.powersIn('agent', `\uFEFF--- \n${plain}\n---\nDo it.\n`).length === 0, 'no front matter is no power': T.powersIn('skill', 'Just text.\n').length === 0 };
+  return { 'show warns on text after the close': warns(tail) > 0, 'show warns on an indented mapping': warns(inset) > 0,
+    'a comment does not hide the indent': warns(agent(`# a note\n${`${plain}\n${power}`.replace(/^/gm, '  ')}`)) > 0, 'show warns past a lone CR': warns(cr) > 0, 'no closing line counts': T.powersIn('agent', `---\n${plain}\n${power}\n`).length > 0, 'a plain agent has no warning': warns(memory) === 0, 'a comment first has no warning': warns(comment) === 0, 'YAML on the opening line counts': warns(`---\n--- { name: helper, ${power} }\n---\nDo it.\n`) > 0, 'a rule line first is no front matter': T.powersIn('skill', '----\nText.\n').length === 0, 'a BOM and a spaced fence are plain': T.powersIn('agent', `\uFEFF--- \n${plain}\n---\nDo it.\n`).length === 0, 'no front matter is no power': T.powersIn('skill', 'Just text.\n').length === 0 };
 });
 
 item('AV-10', () => {

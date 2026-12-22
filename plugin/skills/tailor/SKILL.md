@@ -1,8 +1,8 @@
 ---
 name: tailor
-description: Makes an agent, skill or path rule for this repo from a gap its sessions show, as a draft, and writes the cases that test a draft or an artifact against a run without it, judged by the repo's own check scripts. Use when asked to make or test an agent, skill or path rule here.
-allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/trial.mjs" cli:*), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/trial.mjs" draft:*)
-argument-hint: "[what to make] | make <name> | cases <path> | show <name>"
+description: Tests an agent, skill or path rule of this repo, a draft or live, against a run without it. It writes the cases, judged by the repo's own check scripts, and shows what the trial would run. Use when asked to test an agent, skill or path rule here, or whether one helps.
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/trial.mjs" cli:*)
+argument-hint: "cases <path> | show <name>"
 ---
 # Tailor
 
@@ -12,66 +12,43 @@ $ARGUMENTS
 SECOND_BRAIN_WORDS_q7Xk2Vw9
 ```
 
-The output above is the script's. If it shows a trial, or says the trial stopped, give it to the user as it is and
-stop, with the `! node` line on a line of its own, exactly as printed: not quoted, not in code marks. Never run `trial.mjs` yourself except `draft` in step 4: a trial starts only when the person types the line that
+The output above is the script's. If it shows a trial, or says the trial stopped or how one starts, give it to the user as it is and
+stop, with the `! node` line on a line of its own, exactly as printed: not quoted, not in code marks. Never run `trial.mjs` yourself: a trial starts only when the person types the line that
 begins with `! node`, which `show` printed, after reading it. Read the repo with Read, Grep and Glob, not Bash.
-Run `draft`, and any test of a check, with the Bash tool, never PowerShell: the grant covers Bash.
 
-If it says to write only the cases, do steps 5 and 6 for that artifact. Otherwise, this is a request to make one agent,
-skill or path rule: $ARGUMENTS
+Otherwise, write the cases for the artifact it names, or for the one under `.claude/` that the user means. This skill
+makes, changes, promotes and commits no artifact. If the user wants one made, make it as you would without this
+skill, write no cases, and tell them that it is live from the next session.
 
-A made artifact stays a draft, which Claude Code never loads, until the person promotes it in `/map-review`, which
-shows its trial verdict first. This skill promotes nothing and commits nothing. Follow the guidelines printed above.
+## The cases
 
-## Making
+Write `.project-map/evals/<name>.json`, where `<name>` is the skill's folder, or the agent's or rule's file name without `.md` or `.draft`:
+```
+{ "artifact": "<its path>", "runs": 3, "cases": [
+  { "id": "<a-slug>", "prompt": "<what a person would type>", "tools": ["Read", "Edit", "Skill"],
+    "check": ".project-map/evals/checks/<name>-<id>.mjs" }, …,
+  { "id": "<a-slug>", "prompt": "<a task where it should not be used>", "tools": ["Read", "Edit", "Skill"],
+    "use": false, "check": "…" } ] }
+```
+- **`runs`** is 3 to 5. A session has only the tools its case lists, so every case of a skill lists `Skill`, and every
+  case of an agent lists `Agent`. List `Bash` only when the task needs it.
+- **Three cases or more,** taken from real sessions or the user's own examples, one of them where it should not be used.
+- **A should-use case's prompt** reaches the artifact as a person would. A skill's says the task, never the skill's
+  name (the trial refuses one that names it), since a prompt that names it tests the name. A skill only the user
+  starts is the exception: its prompt starts with `/<name>` (the trial checks). An agent's prompt names it, as "the
+  `<name>` agent, if this repo has one; otherwise do it yourself": Claude hands a new agent a task only by its name,
+  and the run without it then does the task itself.
+- **The case where it should not be used** (`use: false`) never invokes it: no `/<name>`, and no agent's name.
+- **Each judged by a check script:** Node, run alone in the session's working folder, importing no file beside it. It
+  exits 0 or 1 on what was produced, a file or a value, never on the path taken, and never by a model.
+- **A check accepts any wording of the fact,** and reads what changes (a version, a step's state) from the copy's own
+  files, never from today's values: the trial copies the latest commit.
+- **A test of the checks** matches each fact exactly as its check does. Run each check with one plain
+  `node <check file>` command in the Bash tool: no `$()`, `&&`, pipes or PowerShell. Write no other file to test it.
+  A check for work still to be done exits 1 on the repo as it is: that is right, so never loosen it.
+- **For an artifact that has changed,** keep its cases and add the one it missed. A change that only makes these cases
+  pass is not a better artifact.
 
-1. **The gap.** Name what shows it:
-   - the user's typed words in this repo's sessions;
-   - a map entry;
-   - the user's request in this session.
-
-   A request counts only when it names a task the artifact will do, and at least one example or rule of how this repo
-   does it. Then go on to step 2. So does `make <name>`: the person's pick of a gap a survey listed, with its evidence.
-
-   **A request that names no task** ("make agents for this repo", "make skills here") asks for a survey. Make nothing
-   yet:
-   1. **Survey, read only.** What the code does: the README or `CLAUDE.md`, the layout, and the build, test and check
-      scripts. What the repo already holds: `.claude/` rules, skills and agents. The map's topic files, and the dream log
-      `.project-map/dreams.md`.
-   2. **List the gaps you found.** Each is a task the repo repeats, or a rule it keeps needing, with its evidence (a map
-      entry's id, a file, a script, a dream log line) and its smallest home by the guidelines' table, with why.
-   3. **Say what you will not make, and why,** by the guidelines' first section.
-   4. **Ask which to make, and stop.** Make nothing until the person picks one: end with the question "Which one
-      should I make?" and, for each gap listed, the exact line to type with its name filled in, such as
-      `/second-brain:tailor make add-migration`.
-
-   With no gap in the request, the code or the map, say what evidence you would need, and stop.
-2. **The home.** Pick the smallest home that holds it, by the guidelines' table, and check that nothing in the repo
-   already does it (`.claude/`, `CLAUDE.md`, `.project-map/`). For a `CLAUDE.md` line, a check or a hook, there is no
-   draft form: show the user the exact text and where it goes, write it only on their yes, and stop here.
-3. **Grounding,** as the guidelines say.
-4. **The draft.**
-   1. Write it in `.project-map/drafts/<name>/`:
-      - `SKILL.md` for a skill, with any script it calls beside it, named in it;
-      - `agent.md` for an agent, with `name`, `description` and `tools`;
-      - `rule.md` for a path rule.
-   2. Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/trial.mjs" draft <name> <skill|agent|rule>`. It moves the files into
-      `.claude/` as a draft, which Claude Code never loads, and refuses to overwrite anything. This skill grants that
-      one command, so run it even when other commands in this session wait for approval. The draft's path is
-      `.claude/skills/<name>/SKILL.md.draft`, `.claude/agents/<name>.md.draft` or `.claude/rules/<name>.md.draft`.
-5. **The cases.** Write `.project-map/evals/<name>.json`:
-   ```
-   { "artifact": "<the draft's path>", "runs": 3, "cases": [
-     { "id": "<a-slug>", "prompt": "<what a person would type>", "tools": ["Read", "Edit", "Skill"],
-       "check": ".project-map/evals/checks/<name>-<id>.mjs" }, …,
-     { "id": "<a-slug>", "prompt": "<a task where it should not be used>", "tools": ["Read", "Edit", "Skill"],
-       "use": false, "check": "…" } ] }
-   ```
-   - `runs` is 3 to 5. A session has only the tools its case lists, so every case of a skill lists `Skill`, and every
-     case of an agent lists `Agent`. List `Bash` only when the task needs it.
-   - Each check is a Node script that exits 0 when the work in its working folder meets the case, and 1 when it does
-     not. It reads what the session produced; it never asks a model. It runs alone, so it imports no file beside it.
-   - Its prompts follow the guidelines' cases section.
-6. **Tell the user:** the draft's path, the case file, and that a trial runs only from what the last commit holds.
-   Ask them to commit the case file and its checks, then type `/second-brain:tailor show <name>`, read what it will
-   run, and type the `! node …` line it prints, themselves. Stop here.
+Then tell the user the case file's path, and that a trial runs only from what the last commit holds, plus the draft if
+it is one. Ask them to commit the case file, its checks and a live artifact, then type `/second-brain:tailor show <name>`, read what
+it will run, and type the `! node …` line it prints, themselves. Stop here.

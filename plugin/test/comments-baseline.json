@@ -12,12 +12,12 @@
  "plugin/test/fix261.mjs": 29,
  "plugin/test/fix8k-hook.mjs": 43,
  "plugin/test/fix8k-trial.mjs": 37,
- "plugin/test/fix8l.mjs": 50,
+ "plugin/test/fix8l.mjs": 43,
  "plugin/test/fix8o.mjs": 17,
  "plugin/test/fixture.mjs": 7,
  "plugin/test/pairbench.mjs": 6,
  "plugin/test/product.mjs": 2,
  "plugin/test/selftest.mjs": 240,
  "plugin/test/trial-stub8e.mjs": 14,
- "plugin/test/trial8e.mjs": 71
+ "plugin/test/trial8e.mjs": 63
 }

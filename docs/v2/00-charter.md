@@ -211,6 +211,8 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
     - a made artifact starts from a gap and stays a draft;
     - a test runs it against a run without it, in a scratch copy;
     - `map-review` runs the test before promoting an agent or skill draft.
+  - **The making half is removed (2026-12-22, the user's word),** after D37 item 4a: plain Claude's skills were right in 9 of
+    10. `tailor` only tests (06, section 25), until item 4b.
   - **Improving from sessions is D35's question.**
 
   The non-goals stand:

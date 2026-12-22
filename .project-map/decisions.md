@@ -89,6 +89,7 @@ description: Working rules for this repo that are not v2's ledger decisions (tho
 - id: research-feeds-the-guidelines
 - source: the user, 2026-11-27
 - when: ["researching how agents or skills are made", "changing tailor's guidelines or the dream's drafts"]
+- status: narrowed 2026-12-22 by tailor-only-tests: the plugin holds no making guidelines; what research says about testing goes into tailor's cases section
 - verified: 2026-11-27 stated by the user
 
 ### what the installed plugin can rely on
@@ -115,3 +116,11 @@ description: Working rules for this repo that are not v2's ledger decisions (tho
 - source: docs/v2/DECISIONS.md (V2-D03, re-locked on 8n), 2026-11-26
 - when: ["releasing", "merging into main"]
 - verified: 2026-12-09 read in the ledger; the tool now runs from plugin/test/product.mjs with plugin/test/check1.mjs (06, section 12)
+
+### making agents and skills
+> Remove the making steps, then continue with 4b
+
+- id: tailor-only-tests
+- source: the user (on tailor, after D37 item 4a's result; the record is V2-D34 in docs/v2/DECISIONS.md), 2026-12-22
+- when: ["changing tailor", "asked to make an agent or skill with the plugin"]
+- verified: 2026-12-22 stated by the user

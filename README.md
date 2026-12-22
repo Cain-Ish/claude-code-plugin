@@ -32,7 +32,7 @@ Around that core it ships:
     The section ends with the capture instruction, so a teammate without the plugin keeps decisions too (V2-D37, item
     2); setup adds it to a file that has the section but not the instruction, on the same terms.
   - `.claude/rules/project-map.md`: the entry format. Its `paths:` load it only when Claude touches a map file.
-  - `.claude/skills/map-review/`, which you run to promote tailor's drafts, settle entries due for review, and accept or
+  - `.claude/skills/map-review/`, which you run to promote drafts, settle entries due for review, and accept or
     reject entries marked `- proposed: dream`. Claude may also start it when proposals, drafts or due entries wait and
     you agree to review them.
   - `.claude/skills/check-decisions/`: `/check-decisions` hands your uncommitted diff to the `decision-checker` agent.
@@ -112,21 +112,16 @@ Around that core it ships:
 - **When it finishes a change**, Claude is told to name the recorded decisions it followed and where each came from:
   - each one once per session;
   - never one whose status line says it no longer holds.
-- **`/second-brain:tailor`** runs when you invoke it, or when you ask Claude to make or test an agent, skill
-  or path rule here.
-  - With a request that names a task, such as `/second-brain:tailor make a skill for our pricing check: …`, it makes
-    one agent, skill or path rule for that gap as an inert draft, with a case file of three or more cases (one where it
-    should not be used) and a check script for each.
-  - With a request that names no task, such as "make agents for this repo", it surveys the repo first: what the code
-    does, what `.claude/` and the map already hold. It lists the gaps it found, each with its
-    evidence and the smallest home for it, says what it will not make, and asks which to make. It makes nothing until
-    you pick one.
-  - `/second-brain:tailor show <name>` prints what a trial would run: the cases, the draft's front matter and command
-    lines, the files beside it, each check script, and a line for you to type with `!`. Nothing runs until you type
-    that line, so a model cannot start a trial. It also names each power the draft sets (`permissionMode`,
+- **`/second-brain:tailor`** runs when you invoke it, or when you ask Claude to test an agent, skill or path rule here.
+  To make one, ask Claude in your own words: tailor no longer makes them (see From 2.8.1).
+  - `/second-brain:tailor cases <path>` writes the case file for a skill, agent or rule under `.claude/`, a `.draft` file or
+    a live one: three or more cases, one where it should not be used, and a check script for each.
+  - `/second-brain:tailor show <name>` prints what a trial would run: the cases, the artifact's front matter and command
+    lines, the files beside a draft, each check script, and a line for you to type with `!`. Nothing runs until you type
+    that line, so a model cannot start a trial. It also names each power it sets (`permissionMode`,
     `hooks`, `mcpServers`, a skill's `allowed-tools`, an agent's memory outside the repo) and what it lets the sessions
     do, as it does for a case that lists `Bash` or `PowerShell` with no pattern.
-  - The trial runs each case 3 to 5 times, with the draft and without it, each time in a copy of your last commit
+  - The trial runs each case 3 to 5 times, with the artifact and without it, each time in a copy of your last commit
     outside the repo, one headless `claude -p` session at a time, with only the case's tools and every hook off. Your
     check scripts decide each pass; no model judges. The verdict ("helps", "adds nothing", "hurts", "mixed", or "not
     judged" when a session failed) lands in `.project-map/.trial/<name>.json`, git-ignored. A case counts as better or
@@ -392,7 +387,7 @@ claude plugin install second-brain@second-brain --scope project
 2.8.0 moved the capture instruction into `CLAUDE.md` and removed the dream (`/second-brain:dream`, its analyzer
 agent, the due line and the dream log). A comparison found the dream added nothing over capture alone (V2-D37, item 1).
 The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; each step is optional:
-- `.project-map/dreams.md`, the dream's log: tailor and status still read it as a map file. Keep it, or delete it
+- `.project-map/dreams.md`, the dream's log: status still reads it as a map file. Keep it, or delete it
   and commit. The `.project-map/dreams.md merge=union` line in `.gitattributes`: nothing reads it now.
 - Entries marked `- proposed: dream <date>` still wait, labelled, until `/map-review` settles them.
 - A `.project-map/.dream-run/` folder is a dream's working folder. Most often the dream stopped before it finished;
@@ -413,6 +408,15 @@ The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; e
 - The plugin's data folder (`~/.claude/plugins/data/<plugin id>/repos/`) holds the dream's state. **Check
   `undone/` before you delete it:** `undone/<time>/` holds your own files that a dream put back, and
   `undone/<time>-stale/` the snapshot of a dream that did not finish, moved aside by the next one.
+
+## From 2.8.1
+
+Not yet released. `/second-brain:tailor` no longer makes agents, skills or path rules: its survey of the repo,
+`make <name>` and its drafts are gone. Ask Claude in your own words instead. What it makes is live from the next session, unless
+you ask for a draft: the same file with `.draft` at the end, which Claude Code does not load and `/map-review` promotes. On ten
+requests, one run each on Sonnet 5.5, the skills plain Claude made were right in 9, so tailor could not lead by the 2 its
+bar asked, and did not run on them (V2-D37, item 4a). Drafts you have still wait for `/map-review`. A folder under
+`.project-map/drafts/` is one tailor did not finish: keep it, or delete it.
 
 ## Uninstall
 

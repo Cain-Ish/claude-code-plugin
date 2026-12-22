@@ -149,7 +149,7 @@ await tryCheck('(2) show and the hash', () => {
     && out.includes('!`node scripts/price.mjs`') && out.includes('```!') && out.includes('.claude/skills/pricing/price.mjs') && out.includes('| process.exit(!process.env.STUB_LOG')
     && new RegExp(`^! node ".+/trial\\.mjs" run pricing ${hash}$`, 'm').test(out) && out.includes('case other (should not be used)')
     && !fs.existsSync(log) && !fs.existsSync(path.join(r, '.project-map', '.trial')) && /is not this case file and artifact/.test(wrong) && /starts only from the line/.test(viaSkill)
-    && !/started/.test(viaSkill) && /^Tailor: make one/.test(making) && !fs.existsSync(path.join(r, '100'))
+    && !/started/.test(viaSkill) && /^Tailor tests an agent, skill or path rule this repo has/.test(making) && making.includes('It makes none.') && /^The trial stopped: use: /.test(spawnSync(process.execPath, [path.join(PLUGIN, 'scripts', 'trial.mjs'), 'draft', 'pricing', 'skill'], { cwd: r, encoding: 'utf8' }).stdout) && !fs.existsSync(path.join(r, '100'))
     && helperEdited && helperEdited !== hash && draftEdited && draftEdited !== hash && /is not this case file and artifact/.test(stale) && newCommit && newCommit !== hash,
     `${out}\n---\n${wrong}\n---\n${viaSkill}\n---\n${making}\n--- ${[hash, helperEdited, draftEdited, newCommit].join(' ')}`);
 });
@@ -335,41 +335,13 @@ await tryCheck('(5) not judged, and no write through a link', async () => {
     && linkRefused && privateRefused, JSON.stringify({ v: v?.verdict, failed: v?.failed, outside: fs.readFileSync(outside, 'utf8'), after, inner: innerV?.verdict, innerFailed: innerV?.failed, linkRefused, privateRefused }));
 });
 
-// (6) the making steps' only write: refused through a link, without its front matter or with an empty field, under
-// another name, over a draft or a live file, with private data
-await tryCheck('(6) draft refusals', () => {
-  if (!need('(6) draft refusals')) return;
-  const { r, put } = repo(D, SKILL);
-  put('.claude/skills/live/SKILL.md', '---\nname: live\ndescription: Live.\n---\nLive.\n');
-  const stage = (name, file, text) => put(`.project-map/drafts/${name}/${file}`, text);
-  const tryDraft = (name, kind) => { try { return T.draft(r, name, kind).join(','); } catch (e) { return `refused: ${e.message}`; } };
-  stage('helper', 'agent.md', '---\nname: helper\ndescription: Helps.\n---\nHelp.\n');
-  stage('emptytools', 'agent.md', '---\nname: emptytools\ntools:\ndescription: Empty.\n---\nE.\n');
-  stage('other', 'agent.md', '---\nname: reviewer\ndescription: Reviews.\ntools: Read\n---\nR.\n');
-  stage('leaky', 'SKILL.md', '---\nname: leaky\ndescription: Leaks.\n---\nMail bob@example.com.\n');
-  stage('pricing', 'SKILL.md', SKILL);
-  stage('live', 'SKILL.md', '---\nname: live\ndescription: Live again.\n---\nAgain.\n');
-  stage('good', 'SKILL.md', '---\nname: good\ndescription: Good.\n---\nGood.\n');
-  stage('good', 'run.mjs', 'console.log(1);\n');
-  const outside = path.join(tmp, 'outside-stage');
-  fs.mkdirSync(outside, { recursive: true });
-  fs.writeFileSync(path.join(outside, 'SKILL.md'), '---\nname: linked\ndescription: Linked.\n---\nLinked.\n');
-  fs.symlinkSync(outside, path.join(r, '.project-map', 'drafts', 'linked'), 'junction');
-  const got = Object.fromEntries([['helper', 'agent'], ['emptytools', 'agent'], ['other', 'agent'], ['leaky', 'skill'], ['pricing', 'skill'], ['live', 'skill'], ['linked', 'skill'], ['good', 'skill']].map(([k, kind]) => [k, tryDraft(k, kind)]));
-  check('(6) draft refusals', /front matter needs tools/.test(got.helper) && /front matter needs tools/.test(got.emptytools) && /name must be other/.test(got.other) && /private data/.test(got.leaky) && /exists; nothing is overwritten/.test(got.pricing)
-    && /exists; nothing is overwritten/.test(got.live) && /not a link/.test(got.linked) && got.good === '.claude/skills/good/SKILL.md.draft,.claude/skills/good/run.mjs', JSON.stringify(got));
-});
-
 // (7) the texts: tailor passes the words by a quoted heredoc (8l: Claude may start it, and the delimiter is
 // improbable), and never runs a trial itself; map-review shows verdicts by blob ids, stale, not judged and untested, and offers removal on a yes
 await tryCheck('(7) texts', () => {
   const tl = fs.readFileSync(path.join(PLUGIN, 'skills', 'tailor', 'SKILL.md'), 'utf8');
   const mr = fs.readFileSync(path.join(PLUGIN, 'templates', 'claude', 'skills', 'map-review', 'SKILL.md'), 'utf8');
   check('(7) texts', tl.includes("```!\nnode \"${CLAUDE_PLUGIN_ROOT}/scripts/trial.mjs\" cli <<'SECOND_BRAIN_WORDS_q7Xk2Vw9'\n$ARGUMENTS\nSECOND_BRAIN_WORDS_q7Xk2Vw9\n```")
-    && !/!`[^`]*\$ARGUMENTS/.test(tl) && tl.includes('Never run `trial.mjs` yourself except `draft`')
-    // attempt 4 (the user's word): a request that names no task surveys the repo, lists gaps with evidence, and asks
-    && tl.includes('**A request that names no task**') && tl.includes('**Survey, read only.**') && tl.includes('**List the gaps you found.**')
-    && tl.includes('**Ask which to make, and stop.** Make nothing until the person picks one')
+    && !/!`[^`]*\$ARGUMENTS/.test(tl) && tl.includes('Never run `trial.mjs` yourself: a trial starts only when the person types the line')
     && mr.includes('.project-map/.trial/<name>.json') && mr.includes('`blobs`') && mr.includes('call it stale') && mr.includes('"Not judged"') && mr.includes('call the draft untested') && mr.includes('not stale') && mr.includes('Remove it only on'), 'a text is missing');
 });
 
@@ -380,25 +352,6 @@ const withEnv = async (env, f) => {
   try { return await f(); } finally { for (const [k, v] of Object.entries(saved)) if (v === undefined) delete process.env[k]; else process.env[k] = v; }
 };
 const stubEnv = (log, more = {}) => stand({ STUB_LOG: path.join(tmp, log), STUB_LIVE: '.claude/skills/pricing/SKILL.md', ...more });
-const tryDraft = (r, name, kind) => { try { return T.draft(r, name, kind).join(','); } catch (e) { return `refused: ${e.message}`; } };
-
-// (8i-1) X-1: the main file only by its exact name (skill.md would go live beside the draft on a system that ignores
-// case), and no file beside it named as the main file in any case or as a draft
-await tryCheck('(8i-1) X-1: skill.md or a draft beside it', () => {
-  if (!need('(8i-1) X-1: skill.md or a draft beside it')) return;
-  const { r, put } = repo(D, SKILL);
-  const stage = (name, file, text) => put(`.project-map/drafts/${name}/${file}`, text);
-  stage('lower', 'skill.md', '---\nname: lower\ndescription: Lower.\n---\nL.\n');
-  stage('beside', 'SKILL.md', '---\nname: beside\ndescription: Beside.\n---\nB.\n');
-  stage('beside', 'notes.md.DRAFT', 'x\n');
-  stage('twice', 'SKILL.md', '---\nname: twice\ndescription: Twice.\n---\nT.\n');
-  stage('twice', 'skill.md', 'x\n');
-  // on a system that keeps case, both files exist, and the second is refused by name
-  const sensitive = fs.readdirSync(path.join(r, '.project-map', 'drafts', 'twice')).length === 2;
-  const got = Object.fromEntries(['lower', 'beside', 'twice'].map((k) => [k, tryDraft(r, k, 'skill')]));
-  check('(8i-1) X-1: skill.md or a draft beside it', /by that exact name/.test(got.lower) && /may not be named notes\.md\.DRAFT/.test(got.beside) && (!sensitive || /may not be named skill\.md/.test(got.twice))
-    && !['lower', 'beside'].some((k) => fs.existsSync(path.join(r, '.claude', 'skills', k))), JSON.stringify({ got, sensitive }));
-});
 
 // (8i-2) P-1, C-3, K-2: the verdict's blob ids are of the text that ran and of the case file at the trial's commit,
 // though both are edited during the run
@@ -475,18 +428,6 @@ await tryCheck('(8i-6) K-3: a copy that cannot be removed', async () => {
   // the system lets the folder go a moment after the program has ended
   for (const f of v?.copiesLeft ?? []) for (let k = 0; k < 100; k++) { try { fs.rmSync(path.join(os.tmpdir(), f), { recursive: true, force: true }); break; } catch { await new Promise((ok) => setTimeout(ok, 100)); } }
   check('(8i-6) K-3: a copy that cannot be removed', v?.verdict === 'helps' && v.failed === 0 && v.copiesLeft?.length === 1 && /^second-brain-trial-/.test(v.copiesLeft[0]), JSON.stringify({ err, v }));
-});
-
-// (8i-7) K-4: draft reads a YAML block list, the form Claude Code's docs show, for paths and tools; an empty item is
-// still no value
-await tryCheck('(8i-7) K-4: YAML block lists', () => {
-  if (!need('(8i-7) K-4: YAML block lists')) return;
-  const { r, put } = repo(D, SKILL);
-  put('.project-map/drafts/src-rule/rule.md', '---\npaths:\n  - "src/**"\n  - "lib/**"\n---\nRule.\n');
-  put('.project-map/drafts/lister/agent.md', '---\nname: lister\ndescription: Lists.\ntools:\n  - Read\n  - Grep\n---\nList.\n');
-  put('.project-map/drafts/emptyitem/agent.md', '---\nname: emptyitem\ndescription: Empty.\ntools:\n  -\n---\nE.\n');
-  const got = { rule: tryDraft(r, 'src-rule', 'rule'), agent: tryDraft(r, 'lister', 'agent'), empty: tryDraft(r, 'emptyitem', 'agent') };
-  check('(8i-7) K-4: YAML block lists', got.rule === '.claude/rules/src-rule.md.draft' && got.agent === '.claude/agents/lister.md.draft' && /front matter needs tools/.test(got.empty), JSON.stringify(got));
 });
 
 // (8i-8) K-8: when claude cannot be started (here, no claude on the PATH), the verdict says why and names npm's

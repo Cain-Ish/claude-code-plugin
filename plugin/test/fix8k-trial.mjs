@@ -261,14 +261,13 @@ await tryCheck('X-3 no user token reaches a session', async () => {
   check('X-3 no user token reaches a session', Object.values(facts).every(Boolean), JSON.stringify(facts));
 });
 
-// D-2, the trial's share: the private-data filter's wider shapes (8a's) refuse a case file, a verdict and a draft.
+// D-2, the trial's share: the private-data filter's wider shapes (8a's) refuse a case file and a verdict.
 await tryCheck('D-2 the wider filter in the trial', () => {
-  const { r, put } = repo();
+  const { r } = repo();
   const shapes = ['sk_live_51HxYzAbCdEfGhIjKl', 'https://hooks.slack.com/services/T0/B0/x', 'postgres://admin:hunter2@10.0.0.5/app', 'Authorization: Bearer abcdef0123456789abcdef'];
   const valid = shapes.map((s) => { const x = spec(); x.cases[0].prompt = `Use ${s} here.`; return T.validate(r, x).some((e) => /private data/.test(e)); });
   const recorded = shapes.map((s, i) => { try { T.record(r, `leak${i}`, { note: s }); return false; } catch { return !fs.existsSync(path.join(r, '.project-map', '.trial', `leak${i}.json`)); } });
-  const drafted = shapes.map((s, i) => { put(`.project-map/drafts/leak${i}/SKILL.md`, `---\nname: leak${i}\ndescription: Leaks.\n---\nUse ${s}.\n`); try { T.draft(r, `leak${i}`, 'skill'); return false; } catch (e) { return /private data/.test(e.message); } });
-  check('D-2 the wider filter in the trial', [...valid, ...recorded, ...drafted].every(Boolean), JSON.stringify({ valid, recorded, drafted }));
+  check('D-2 the wider filter in the trial', [...valid, ...recorded].every(Boolean), JSON.stringify({ valid, recorded }));
 });
 
 await tryCheck('D-2 key shapes', () => {

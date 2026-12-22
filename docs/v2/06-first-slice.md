@@ -12608,7 +12608,7 @@ Built in this worktree, which no install reads. The runs are in [probes/V2-D37-s
    and the grant for `draft`.
 2. **`skills/tailor/guidelines.md`.** Section 23 measured the making steps and the guidelines as one part, and no route
    prints the making half any more. Its section on cases moves into the skill, and so does one line of "Improving one
-   that exists": add the missed case, run every case again, stop after three rounds.
+   that exists": keep the cases and add the missed one.
 3. **`trial.mjs draft`** and its function. Only the making steps called it.
 
 **What stays, until 4b:** `cases <path>`, `show <name>`, the trial, map-review's part on drafts and the waiting line.
@@ -12621,7 +12621,8 @@ their own words, which is what won in section 23. A trial takes a live file or a
 - the map entry `research-feeds-the-guidelines` is narrowed, not deleted.
 
 **What reopens:** D34. D18's surface loses one grant and nothing else. D10's scope stands: its trigger (no route for the
-direction passes D37) waits for 4b.
+direction passes D37) waits for 4b. **Corrected on review, before the final runs:** the survey was the direction's last
+shipped form, and the trial notices nothing. The trigger now hangs on D38 alone (D10's note, 2026-12-22).
 
 **The checks:**
 - **(a)** The self-test, `claude plugin validate` and the comment baseline.
@@ -12638,3 +12639,27 @@ direction passes D37) waits for 4b.
 - **(d)** The decision-checker and Gemini (agy) review the diff.
 - **From a copy:** no install reads this worktree (installs load the released 2.8.1), so it is the copy.
 - **Not here:** a release, its version and D18's bench. No hook changes.
+
+### 25: check (b), attempts 1 and 2; attempt 3 registered before it runs (2026-12-22)
+- **Attempt 1 passed, 4 of 5, on a text the two reviews then changed.** So it was run again on the changed text.
+- **Attempt 2 failed, 3 of 5.** In all three misses of the ten runs, Claude never started tailor: it judged the skill by
+  itself. In all seven others the case file passed `show`. So the route works, and the start is what misses.
+- **The change:** the description's last line ends "…here, or whether one helps", the words of the request. Nothing else.
+- **Attempt 3:** the same request, 10 runs, at least 8 right. (c) is run again too, 3 of 3. After it, no text changes.
+
+### 25: result (2026-12-22): the checks pass on the final text (product `1ef6850a059d`)
+- **(a)** The self-test, `claude plugin validate` and the comment baseline (630 lines to 615) pass. One more case went than
+  the list named: trial8e (8i-7), which only read `draft`'s front matter.
+- **(b) passes at attempt 3, 10 of 10,** and **(c) 3 of 3** ([probes/V2-D37-tailor-cut](probes/V2-D37-tailor-cut/);
+  `cases-1` and `-2` are the attempts before). A median of about 248k tokens to write the cases. In these runs Bash was
+  refused, so no session tried its check scripts.
+- **(d)** The decision-checker and Gemini (agy) reviewed the diff before attempt 2. Taken: when the skill stops, the case
+  file's name, a check that rightly exits 1, the draft in a trial, what upgraders read, D10's note. The final description
+  line was not reviewed again.
+- **A made skill is now live at once.** `/second-brain:tailor make …` used to leave a draft; plain Claude writes the live file,
+  and in the default mode Claude Code asks the person first. The skill says so to the user, and so does the README.
+- **`draft`'s refusals have no other home (#115):** private data in the artifact, an agent with no `tools`, a `skill.md` beside a
+  draft, a file already there. `show` and map-review still name the powers. Not fixed: 4b decides whether they stay.
+- **Dropped with the guidelines:** "Retiring it", which map-review holds.
+- **Size:** the skill's text is 3,982 B, from 5,404 and 6,578 of guidelines. Always-on: 8 characters less.
+- **Not released.** The version stays 2.8.1.

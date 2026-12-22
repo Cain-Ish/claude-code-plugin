@@ -115,7 +115,7 @@ export function casesFor(root, a) {
   if (!plainFile(path.join(root, a)) || !inRepo(root, path.join(root, a))) throw new Error(`not a plain file in the repo: ${a}`);
   const live = a.replace(/\.draft$/, '');
   const name = kindOf(live) === 'skill' ? live.split('/')[2] : path.posix.basename(live, '.md');
-  return `Tailor: write only the cases for ${a}, a ${kindOf(live)}: step 5 below, in ${MAP}/evals/${name}.json, then step 6. Make no draft, and change no artifact.`;
+  return `Tailor: write the cases for ${a}, a ${kindOf(live)}, in ${MAP}/evals/${name}.json, as below. Change no artifact.`;
 }
 
 function load(root, name) {
@@ -330,38 +330,6 @@ export async function exec(root, name, hash, token) {
   return out;
 }
 
-const HOME = { skill: (n) => [`.claude/skills/${n}/SKILL.md.draft`, 'SKILL.md'], agent: (n) => [`.claude/agents/${n}.md.draft`, 'agent.md'], rule: (n) => [`.claude/rules/${n}.md.draft`, 'rule.md'] };
-export function draft(root, name, kind) {
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(String(name))) throw new Error(`a name of lowercase letters, digits and dashes: ${name}`);
-  if (!HOME[kind]) throw new Error('the kind is skill, agent or rule');
-  const src = path.join(root, MAP, 'drafts', name);
-  if (!fs.lstatSync(src, { throwIfNoEntry: false })?.isDirectory() || !inRepo(root, src)) throw new Error(`no folder ${MAP}/drafts/${name} (a plain folder, not a link)`);
-  const [target, main] = HOME[kind](name);
-  const names = fs.readdirSync(src);
-  if (!names.includes(main) || !plainFile(path.join(src, main))) throw new Error(`no ${MAP}/drafts/${name}/${main}, by that exact name`);
-  const beside = kind === 'skill' ? names.filter((f) => f !== main) : [];
-  const odd = beside.find((f) => f.toLowerCase() === main.toLowerCase() || /\.draft$/i.test(f));
-  if (odd) throw new Error(`a file beside ${main} may not be named ${odd}`);
-  const text = fs.readFileSync(path.join(src, main), 'utf8');
-  const fm = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
-  for (const k of kind === 'rule' ? ['paths'] : kind === 'agent' ? ['name', 'description', 'tools'] : ['name', 'description']) if (!new RegExp(`^${k}:[ \\t]*(?:\\S|\\r?\\n[ \\t]*-[ \\t]+\\S)`, 'm').test(fm)) throw new Error(`the front matter needs ${k}`);
-  if (unread(text)) throw new Error('the front matter cannot be read as plain lines: start each key at the line\'s start, and close with a line that is only ---');
-  if (kind !== 'rule' && fm.match(/^name:[ \t]*["']?([^"'\r\n]+?)["']?[ \t]*$/m)?.[1] !== name) throw new Error(`the front matter's name must be ${name}`);
-  const files = [[path.join(src, main), target], ...beside.map((f) => [path.join(src, f), `.claude/skills/${name}/${f}`])];
-  for (const [from, to] of files) {
-    if (!plainFile(from)) throw new Error(`not a plain file: ${path.basename(from)}`);
-    if (PRIVATE.test(fs.readFileSync(from, 'utf8'))) throw new Error(`${path.basename(from)} holds private data`);
-    if (!inRepo(root, path.join(root, to))) throw new Error(`${to} resolves outside the repo`);
-    if (fs.existsSync(path.join(root, to)) || fs.existsSync(path.join(root, to.replace(/\.draft$/, '')))) throw new Error(`${to} or its live file exists; nothing is overwritten`);
-  }
-  for (const [from, to] of files) {
-    fs.mkdirSync(path.dirname(path.join(root, to)), { recursive: true });
-    fs.writeFileSync(path.join(root, to), fs.readFileSync(from), { flag: 'wx' });
-  }
-  fs.rmSync(src, { recursive: true, force: true });
-  return files.map(([, to]) => to);
-}
-
 if (path.basename(process.argv[1] ?? '') === 'trial.mjs') {
   const [cmd, ...rest] = process.argv.slice(2);
   const root = toplevel(process.cwd());
@@ -370,20 +338,18 @@ if (path.basename(process.argv[1] ?? '') === 'trial.mjs') {
       const words = process.stdin.isTTY ? '' : fs.readFileSync(0, 'utf8').trim();
       const m = /^show\s+(\S+)$/.exec(words);
       const c = /^cases\s+(\S+)$/.exec(words);
-      const guide = () => fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'tailor', 'guidelines.md'), 'utf8');
       if (m) console.log(show(root, m[1]));
       else if (/^run\b/.test(words)) console.log('A trial starts only from the line that /second-brain:tailor show <name> prints, typed by you with its ! at the start.');
-      else if (c) console.log(`${casesFor(root, c[1])}\n\n${guide()}`);
+      else if (c) console.log(casesFor(root, c[1]));
       else if (/^cases\b/.test(words)) console.log('Use: /second-brain:tailor cases <the path of a skill, agent or rule file under .claude/, a draft or live>');
-      else console.log(`Tailor: make one agent, skill or path rule for a gap this repo shows. Follow the steps below.\n\n${guide()}`);
+      else console.log('Tailor tests an agent, skill or path rule this repo has, a draft or live. It makes none. Use: /second-brain:tailor cases <its path> | show <name>');
     } else if (cmd === 'run') console.log(start(root, rest[0], rest[1]));
     else if (cmd === 'exec') {
       try { await exec(root, rest[0], rest[1], rest[2]); } catch (e) {
         if (e.message !== RUNNING && /^[\w.-]+$/.test(String(rest[0] ?? ''))) try { record(root, rest[0], { date: new Date().toISOString().slice(0, 10), verdict: 'not judged', stopped: true }); } catch {}
         throw e;
       }
-    } else if (cmd === 'draft') console.log(`Written, as drafts: ${draft(root, rest[0], rest[1]).join(', ')}`);
-    else throw new Error('use: trial.mjs cli (words on stdin) | run <name> <hash> | draft <name> <skill|agent|rule>');
+    } else throw new Error('use: trial.mjs cli (words on stdin) | run <name> <hash>');
   } catch (e) {
     console.log(`The trial stopped: ${inline(e.message)}`);
     process.exitCode = cmd === 'cli' ? 0 : 1;
