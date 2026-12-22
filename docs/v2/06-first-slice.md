@@ -12969,3 +12969,29 @@ after O, or 10 after W.
 
 **Not covered:** compactions, where Q fires again; a second model; a repo with hundreds of documents, where Q's reading costs most;
 a request that hints at its rule, where Q has less to add.
+
+### The result (2026-12-22): Q loses by one run; L's and S's `CLAUDE.md` lines take the hook's place, S's at a missed cost bar
+162 runs, none invalid, 16.2 million tokens. Before any arm, no plain run followed a rule (0 of 20) and every told run did (20 of
+20). One epoch: CLI 2.1.353, Sonnet 5.5, the plugin's builds as named in each row of [probes/V2-D37-parts](probes/V2-D37-parts/README.md).
+
+| Part | O, off | W, the `CLAUDE.md` line | P, the hook | N, native | By the bars |
+| --- | --- | --- | --- | --- | --- |
+| **Q** | 4; 96k | 5; 120k | **7**; 109k | not run | P leads by 3 and 2 and meets the cost bar, but 7 is under 8: **a loss** |
+| **L** | 4; 129k | **9**; 100k | not run | 5; 87k | W at 9 stops P; **W meets every bar** (cost ceilings 165k and 111k) |
+| **S** | 0; 106k | **10**; 115k | not run | 0; 64k | W at 10 stops P; W meets every bar but **cost against N** (ceiling 86k) |
+
+Right of 10, and the median tokens a run. The task was done in 10 of 10 in every arm; no wrong role was credited in S.
+- **Q:** in every run where the rule's document was read, the rule was followed, and in no other. P read it in 7, O in 4, W in 5. P's
+  three misses are D22's own trigger, for the user: twice Claude answered "no" for the directory `onboarding`; once it answered
+  "yes" for the root and opened `README.md`, not `CHANGELOG.md`, which held the rule.
+- **L:** without a label or a line, a session that did find the changed source often followed the old entry all the same and told
+  the user of the conflict: 4 of N's 5 misses, 1 of O's 6. The check counts those as wrong, as registered. W's line says which side
+  wins, so part of its lead is that instruction.
+- **S:** without the line Claude names the decision in 10 of 10 replies and its role in none, so the line's gain is the source alone.
+  O, with no line at all, is over N's cost ceiling too (106k): the miss is the rest of the plugin's cost, and the line adds about 9k.
+- **Changed before the first counted run:** the checks, on Gemini's review (via agy), after the pre-runs and rescored on them. **After
+  the runs:** only the two "was it read" columns, which had dropped the output of a failed command; no score moved.
+- **Not shown:** L's and S's hooks themselves, since the early stop left them unrun, so nothing says they are worse than their
+  lines; Q beside L or S; a map with more than four entries, where W's line has more to check.
+- **With the user:** whether Q stays, against the rule, or goes; whether L's line replaces the drift labels, "unverified quote"
+  included; whether S's line moves to `CLAUDE.md` at that cost, or goes. No code changes before that.

@@ -4920,6 +4920,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **REOPENED 2026-12-22 on its first trigger above.** T5f was 5 of 10 in 06 section 18 (f), on Sonnet 5.5, and 0 without the line.
   That run reported it with no bar, and nobody checked it against this trigger. The line stays as it is until its check, D37
   item 5's part S (06, section 28).
+- **The check, 2026-12-22:** as a `CLAUDE.md` line it credits the right role in 10 of 10, 0 without it and 0 in native. It misses the cost
+  bar against native, so the choice is with the user. REOPENED until then.
 
 ### V2-D24 — The bar for `2.0.0` and for `main`
 - **Question:** what must hold before v2 leaves alpha and replaces v1 on `main`?
@@ -5963,6 +5965,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
       trial, is registered in 06, section 26, amended on two reviews. The user, 2026-12-22: "Accept the terms and run 4b". **Result, 2026-12-22: the trial lost at the first stop,** since plain Claude, just asked, is right on 9 of 10 (06, section 26). The user, 2026-12-22: "Remove the trial and tailor, then continue with item 5" (06, section 27). Applied the same day; not yet released.
   - **Item 5:** registered 2026-12-22 (06, section 28): the forced question, the source labels and the naming line, each against the
     plugin without it and against a line in `CLAUDE.md`, on ten tasks. The user accepted its terms the same day, before any code.
+    - **Result, 2026-12-22, with the user** (06, section 28; right of 10): the question 7, against 4 without it and 5 for the line,
+      one short of the 8 it needed, so a loss. For the labels and the naming line, the `CLAUDE.md` line got 9 and 10, which left the
+      hooks no room and unrun; native got 5 and 0. The labels' line meets every bar; the naming line misses only the cost bar
+      against native. Q's three misses are D22's own trigger. Nothing changes before the user's word.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

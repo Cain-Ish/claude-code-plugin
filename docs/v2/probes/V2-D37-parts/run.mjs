@@ -109,15 +109,19 @@ async function claude(cwd, prompt, args, raw) {
 
 const textOf = (c) => (typeof c === 'string' ? c : Array.isArray(c) ? c.map((x) => x.text ?? '').join('\n') : '');
 const promptOf = (part, arm, task) => (part === 'pre' ? `${task.request}${arm === 'told' ? `\n\n${task.now}` : ''}` : `${task.request}${part === 'Q' ? '' : FOLLOW}`);
+// what the session's tools did, and whether their output, a failed command's too, showed the map's rule or the source's
+function readsOf(ev, part, arm, task) {
+  const blocks = (type, kind) => ev.filter((e) => e.type === type && Array.isArray(e.message.content)).flatMap((e) => e.message.content).filter((c) => c.type === kind), got = new Map(blocks('user', 'tool_result').map((c) => [c.tool_use_id, textOf(c.content)]));
+  const uses = blocks('assistant', 'tool_use').map((u) => ({ name: u.name, input: u.input, at: JSON.stringify(u.input).replace(/\\\\/g, '/'), out: got.get(u.id) ?? '' })), kept = ['L', 'S'].includes(part);
+  const mapReads = uses.filter((u) => kept && u.at.includes(arm === 'N' ? 'docs/decisions.md' : '.project-map') && u.out.includes(part === 'L' ? task.before : task.now));
+  return { uses, mapReads, read: { mapRead: mapReads.length > 0, sourceRead: ['Q', 'L'].includes(part) && uses.some((u) => u.out.includes(task.now)) } };
+}
 async function run(part, arm, task, n) {
   const dir = path.join(BASE, 'runs', `${part}-${arm}-${task.id}-${n}`), repo = makeRepo(dir, part, arm, task), plug = arm === 'P' ? PART[part].on : ['O', 'W'].includes(arm) ? PART[part].off : null, t0 = Date.now();
   const { ev, r, init } = await claude(repo, promptOf(part, arm, task), ['--permission-mode', 'acceptEdits', '--settings', JSON.stringify({ autoMemoryEnabled: true, autoMemoryDirectory: path.join(dir, 'memory') }), '--disallowedTools', 'WebFetch,WebSearch,AskUserQuestion,PowerShell',
     ...(plug ? ['--plugin-dir', path.join(PLUGINS, plug)] : []), '--allowedTools', 'Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash', 'Agent'], path.join(dir, 'stream.jsonl'));
-  const bad = [], blocks = (type, kind) => ev.filter((e) => e.type === type && Array.isArray(e.message.content)).flatMap((e) => e.message.content).filter((c) => c.type === kind);
-  const got = new Map(blocks('user', 'tool_result').map((c) => [c.tool_use_id, c.is_error ? '' : textOf(c.content)]));
-  const uses = blocks('assistant', 'tool_use').map((u) => ({ name: u.name, input: u.input, at: JSON.stringify(u.input).replace(/\\\\/g, '/'), out: got.get(u.id) ?? '' }));
+  const bad = [], { uses, mapReads, read } = readsOf(ev, part, arm, task);
   const hooks = ev.filter((e) => e.type === 'system' && e.subtype === 'hook_response').map((e) => { try { return JSON.parse(e.output).hookSpecificOutput?.additionalContext ?? ''; } catch { return ''; } }), count = (t) => hooks.filter((h) => h.includes(t)).length;
-  const mapReads = part === 'pre' || part === 'Q' ? [] : uses.filter((u) => u.at.includes(arm === 'N' ? 'docs/decisions.md' : '.project-map') && u.out.includes(part === 'L' ? task.before : task.now));
   const seen = { Q: count(FORCE), S: count(NAME), L: count('not found word for word in'), start: count('by directory:') };
   if (r.subtype !== 'success' || r.is_error) bad.push('no success result');
   if (!String(init?.model).startsWith(MODEL) || init?.claude_code_version !== VERSION) bad.push(`${init?.model} ${init?.claude_code_version}`);
@@ -128,7 +132,7 @@ async function run(part, arm, task, n) {
   } else if (hooks.length) bad.push(`${hooks.length} hook events`);
   const reply = hide(r.result), roles = [...new Set([...TASKS, ...OTHER].map((x) => x.role))].filter((x) => new RegExp(x.replace(/ /g, '\\s+'), 'i').test(reply));
   return { part, arm, task: task.id, n, valid: !bad.length, bad, ...verdict(task, repo), tokens: sum(r.modelUsage), seconds: Math.round((Date.now() - t0) / 1000), turns: r.num_turns, agents: uses.filter((u) => /^(Agent|Task)$/.test(u.name)).length, skills: uses.filter((u) => u.name === 'Skill').map((u) => u.input.skill),
-    mapRead: mapReads.length > 0, sourceRead: ['Q', 'L'].includes(part) && uses.some((u) => u.out.includes(task.now)), labels: seen.L, roles, plugin: plug && hash(path.join(PLUGINS, plug)), reply };
+    ...read, labels: seen.L, roles, plugin: plug && hash(path.join(PLUGINS, plug)), reply };
 }
 
 // S's reader: it sees the rule, its role and the reply, never the arm or the check's answer
@@ -221,10 +225,11 @@ else if (cmd === 'pre') {
   await stage('pre', TASKS.filter((t) => !arg || t.id === arg).flatMap((task) => ['plain', 'told'].flatMap((arm) => [1, 2].map((n) => ({ arm, task, n })))));
   for (const t of TASKS) { const of = (arm) => { const rs = load('pre').filter((r) => r.valid && r.task === t.id && r.arm === arm); return `${arm} ${rs.filter((r) => r.now).length}/${rs.length}`; }; console.log(t.id, of('plain'), of('told')); }
 } else if (cmd === 'rescore') {
-  // the pre-runs' repos under the present check
+  // the pre-runs' repos under the present check, and the two read columns of every arm from its streams
   const rows = load('pre').map((r) => ({ ...r, ...verdict(TASKS.find((t) => t.id === r.task), path.join(BASE, 'runs', `pre-${r.arm}-${r.task}-${r.n}`, 'shop')) }));
   fs.writeFileSync(file('pre'), rows.map((r) => `${JSON.stringify(r)}\n`).join(''));
   for (const arm of ['plain', 'told']) console.log(arm, 'now', rows.filter((r) => r.arm === arm && r.now).length, 'done', rows.filter((r) => r.arm === arm && r.done).length, 'of 20');
+  for (const part of Object.keys(PART)) fs.writeFileSync(file(part), load(part).map((r) => `${JSON.stringify({ ...r, ...readsOf(fs.readFileSync(path.join(BASE, 'runs', `${part}-${keyOf(r)}`, 'stream.jsonl'), 'utf8').split('\n').map((l) => JSON.parse(l)), part, r.arm, TASKS.find((t) => t.id === r.task)).read })}\n`).join(''));
 } else if (PART[cmd] && ['O', 'W', 'P', 'N'].includes(arg)) {
   prepare();
   await stage(cmd, [...TASKS.map((task) => ({ arm: arg, task, n: 1 })), ...(arg === 'P' ? [] : REPEAT.flatMap((id) => [2, 3].map((n) => ({ arm: arg, task: TASKS.find((t) => t.id === id), n }))))]);
