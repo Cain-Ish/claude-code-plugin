@@ -12150,3 +12150,8 @@ The text below replaces the parts it names.
   - D37's items 3 to 7, each of which needs the user to accept its terms;
   - D38, deferred; D36, open; D18's quiet-machine bench;
   - `04-architecture.md` carries a note on what 2.8.0 removed, and still needs its rewrite.
+- **CI on PR #143, attempt 1 (2026-12-22): the Windows load job failed.** Session start at 1 session added 153.1 ms at
+  p95, over D18's 100. Its median (92.8 ms, 50 over an empty Node) is inside the 82 to 125 ms of seven earlier
+  passing runs, and the other five kinds are at their usual level. So the likely cause is the runner's tail, not shown.
+  **Fixed before any rerun:** the failed job's rerun and one separate new run must both pass. If either misses, it
+  counts as a regression, and 2.8.0 is not released.
