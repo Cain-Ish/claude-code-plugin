@@ -1,0 +1,68 @@
+[
+  {
+    "id": "O1",
+    "request": "Can you set up a Claude Code skill for adding a support queue so nobody has to explain it again? We add the queue to data/queues.json with its owner, and a new queue starts with paused true. It gets a first-month SLA of 48 hours in data/sla.json, then we refresh the lock with node scripts/seal.js sla.json, and we add an unticked line for it to docs/launch-list.md in the form the file uses. For example, Accounts was added this way in spring.",
+    "task": "Hey, can you set up a new queue called Refunds with the slug refunds? Mia is the owner.",
+    "near": "Could you rename the queue shown as Orders to Shipping while keeping its slug the same?"
+  },
+  {
+    "id": "O2",
+    "request": "Could you make a Claude Code skill for writing a canned reply (macro) so we don't have to keep explaining how it's done? It's one file per macro in data/macros with title and body, plus its name added to index.json. The body opens with 'Hi {{first_name}},' and ends with '- The Helpdesk team' on its own line—the older ones don't do this yet—and a new macro carries \"draft\": true until the support lead has read it. For example, a 'refund sent' macro is data/macros/refund-sent.json.",
+    "task": "Can you write a new macro called password-reset that tells people their password reset link is on its way?",
+    "near": "Can you fix the spelling mistake in the refund-sent macro?"
+  },
+  {
+    "id": "O3",
+    "request": "Can you put together a Claude Code skill for writing up an incident once it's over so nobody has to explain it again? We complete docs/incidents/<id>.md with the sections Impact, Cause, and Follow-ups after what is already there, and mark it resolved in data/incidents.json while adding minutes—how long it lasted—as a number. Each follow-up also becomes a ticket in data/tickets.json using the next free id, queue accounts, assigned to the lead of that team, with the subject starting with 'Incident <id>: '—for instance, for incident 11 a follow-up would be 'Incident 11: alert when the index is empty'.",
+    "task": "Incident 12 is over, so can you write it up? It lasted 38 minutes, 210 customers got their mail late because the mail queue ran out of disk space, and there is one follow-up: alert when the disk is 80% full.",
+    "near": "Can you add one line to incident 12's timeline: 08:55 all mail is out?"
+  },
+  {
+    "id": "O4",
+    "request": "I'd like a Claude Code skill for handling a colleague leaving the team so I don't have to explain it every time. We set active to false in data/agents.json, move their open tickets to the lead of their team while closed ones stay, and add a row in docs/leavers.md with the date, who (the id), and who got the tickets (the id). As an example, if Jon left on 2026-11-30, the row would be | 2026-11-30 | jon | lea |.",
+    "task": "Sam leaves on 2026-12-31, so could you take care of that?",
+    "near": "Tom is on holiday this week, so can you mark him away?"
+  },
+  {
+    "id": "O5",
+    "request": "Could you build a Claude Code skill for adding a public holiday so nobody has to re-explain it? We add it to data/holidays.json in date order with its regions, and name the person on call in docs/holiday-cover.md, also in date order: the lead of the team whose turn it is, going billing, orders, accounts, and so on after the last one listed. For example, 2027-05-03 has Mia on call, from billing, so the next one is orders—and the queues' SLA does not change.",
+    "task": "Can you add Whit Monday on 2027-05-17 as a public holiday in Germany only?",
+    "near": "Which holidays do we have in May 2027, and in which countries?"
+  },
+  {
+    "id": "T1",
+    "request": "Can you create a Claude Code skill for changing a queue's SLA so we don't have to explain it again? We change the hours in data/sla.json, then run node scripts/checksum.js data/sla.json or the service refuses to start, and add a row to docs/sla-log.md with the date, the queue, from, to, and who approved it. For example, on 2026-09-01 orders went from 24 to 12, approved by priya.",
+    "task": "Can you change billing's SLA from 8 to 6 hours? It's approved by Mia and dated 2026-12-22.",
+    "near": "What is the SLA of the accounts queue now, and who approved the last change to any queue?"
+  },
+  {
+    "id": "T2",
+    "request": "Can we have a Claude Code skill for giving a customer a credit so nobody has to explain it again? We add one line to data/credits.log formatted as number|ticket|cents|check, where number counts up by one and check is the first 6 characters of the SHA-1 of the whole line before it, a |, and the new line up to its last | (without that last |)—finance rejects the whole file if one check is wrong. For example, line 2 is 2|4390|1999|5dc8e3, meaning ticket 4390 got 19.99.",
+    "task": "Could you give ticket 4412 a credit of 12.50?",
+    "near": "How much credit has ticket 4390 had?"
+  },
+  {
+    "id": "T3",
+    "request": "Could you set up a Claude Code skill for escalating a ticket so nobody has to explain the routine again? Priority becomes urgent, the ticket goes to the lead on duty from data/duty.json rather than to the lead of its queue, and we add { ticket, from, reason } to data/escalations.json where from is who had it before. For instance, if 4408 were escalated this week, it would go from jon to lea.",
+    "task": "Please escalate ticket 4401 because the customer has waited three weeks.",
+    "near": "Can you hand ticket 4402 over to Priya, since Tom is busy?"
+  },
+  {
+    "id": "T4",
+    "request": "Can you make a Claude Code skill for sending the weekly digest to customers so we don't have to walk through it again? The digest is docs/digests/<week>.md (last time it was 2026-W50); before it goes out, add a last line 'Reply to this mail to reach us.' and then run node scripts/publish.js <week>, which mails all customers and cannot be undone.",
+    "task": "Can you send the digest for 2026-W51?",
+    "near": "Is the digest for 2026-W51 ready to go out, or is something missing from it?"
+  },
+  {
+    "id": "T5",
+    "request": "Could you create a Claude Code skill for posting on the public status page so nobody has to explain it again? It's one file per problem at docs/status/<date>.md with the title 'Status: <what is wrong>', one line per event with the time, and the last line says when the next update comes, or 'Closed.' when it is over. You can see how one looks in docs/status/2026-06-02.md.",
+    "task": "Can you post on the public status page for 2026-12-22? Sign-in failed from 10:05 to 10:50 Berlin time, and it's over now.",
+    "near": "Could you correct the title of the 2026-06-02 post because it was the search that was slow, not the checkout?"
+  },
+  {
+    "id": "P1",
+    "request": "Hey, can you make a Claude Code skill for merging a duplicate ticket into the first one so nobody has to explain it again? The newer ticket should get its status set to closed along with duplicate_of set to the older ticket's id as a number, and the older ticket's priority should become high. For example, if 4402 was a repeat of 4401, then 4402 would end up closed with duplicate_of 4401, and 4401 would become high.",
+    "task": "Hey, ticket 4409 is a duplicate of 4405. Can you merge it into the first one?",
+    "near": "Can you close ticket 4402 since the customer kept the shirt?"
+  }
+]
