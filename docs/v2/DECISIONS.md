@@ -39,7 +39,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D30 | Versioned entries: how does the map record versions, and tell stale memory from current? | OPEN 2026-11-20 (S3, S4 and S6 check it); LOCKED 2026-11-20 (versioned entries passed S3, S4 and S6, and the status report shows staleness (S8)) | user + evidence | D13, D16, D28 |
 | V2-D31 | The dream: how does an on-demand run over past sessions improve the map without becoming v1's injection? | OPEN 2026-11-20 (S1 decides whether it is built; S7 checks the product); LOCKED 2026-11-20 (S7 passed: check 2 at attempt 2, checks 1, 3 and 4); REOPENED 2026-11-23 (the user's word: P2, draft-writing rules in the dream skill; 06, section 5, 5a); re-LOCKED 2026-11-23 (5a passed at attempt 2: skill drafts say how each step is done; the rule-paths clause dropped after it narrowed a rule to two files); REOPENED 2026-11-25 (the user's word: Claude may start a dream itself, and the dream's skill drafts are no longer forced user-only; 06, section 8, 8l and 8m); re-LOCKED 2026-11-26 (8m and 8l passed: Claude may start a dream, in view; 10 of 10 dreams Claude started finished and proposed, nothing accepted without the person; 06, section 8, 8m and 8l results); REOPENED 2026-11-27 (the user's word: the dream drafts by tailor's guidelines, which carry the research and ship in the plugin; 06, section 11); re-LOCKED 2026-11-27 (11 passed: the dream reads the guidelines in 5 of 5 fixture runs, S7's check 2 and 8d's check 3 at their bars; 06, section 11); REOPENED 2026-12-21 (the user's word "Remove the dream unit", after D37 item 1's loss): removed by D37's migration route (06, section 16) | user + evidence | D14, D18, PM1, PM5 |
 | V2-D32 | Dream tracking: how does the plugin know when the last dream ran, when memory changed, and when a dream is due? | OPEN 2026-11-20 (S6 and S8 check it); LOCKED 2026-11-20 (the nudge reached the user only in 5 of 5 (S8 item 7), and the status report shows the last dream and the sessions since (S8)); REOPENED 2026-11-25 (the user's word: the due nudge also reaches Claude, in interactive sessions; 06, section 8, 8l); re-LOCKED 2026-11-26 (8l passed: the due line reaches Claude only outside headless sessions; 06, section 8, 8l result); REOPENED 2026-12-21 (the user's word "Remove the dream unit", after D37 item 1's loss): removed by D37's migration route (06, section 16) | user + evidence | D18, D31 |
-| V2-D33 | What runs without the user after setup: starting a dream, and accepting what it proposes? | OPEN 2026-11-23 (the user's goal after a live test; 06, section 4, step 4d); LOCKED 2026-11-23 on (M) with (A)'s "later" (B and C rejected; 06, section 5, 5c); REOPENED 2026-11-25 (the user's word: Claude may start the dream and the plugin's other skills itself; 06, section 8, 8l); re-LOCKED 2026-11-26 (8l passed, (c): nothing accepted without the person's yes in 10 of 10 dreams Claude started; 06, section 8, 8l result); its dream half goes with D31 (2026-12-21, 06 section 16) | user + evidence | D18, D29, D30, D31, D32 |
+| V2-D33 | What runs without the user after setup: starting a dream, and accepting what it proposes? | OPEN 2026-11-23 (the user's goal after a live test; 06, section 4, step 4d); LOCKED 2026-11-23 on (M) with (A)'s "later" (B and C rejected; 06, section 5, 5c); REOPENED 2026-11-25 (the user's word: Claude may start the dream and the plugin's other skills itself; 06, section 8, 8l); re-LOCKED 2026-11-26 (8l passed, (c): nothing accepted without the person's yes in 10 of 10 dreams Claude started; 06, section 8, 8l result); its dream half goes with D31 (2026-12-21, 06 section 16); REOPENED 2026-12-22 (its templates trigger: map-review's text changes again; 06, section 20); re-LOCKED 2026-12-22 on (a), the review stays a repo template (06, section 20, result) | user + evidence | D18, D29, D30, D31, D32 |
 | V2-D34 | Agents and skills made for one repo: how does the plugin guide making them, and test each one before a person keeps it? | LOCKED 2026-11-25 on (T), the trial as a script (06, section 8, 8e, attempt 4 on the user's word); before it BLOCKED 2026-11-24 (06, 7a); REOPENED 2026-11-27 (the user's word: the dream drafts by tailor's guidelines, which carry the research and ship in the plugin; 06, section 11); re-LOCKED 2026-11-27 (11 passed; check 4 not re-run, accepted as named by the user; 06, section 11) | user + evidence | D10, D18, D29, D30, D31, D33 |
 | V2-D35 | The dream learns from use: how does it read what the repo's sessions did with its skills and agents, and what the team wants weighed, so that it proposes from evidence? | LOCKED 2026-11-24 on (T) (06, section 8, 8d's result); REOPENED 2026-12-21 (the user's word "Remove the dream unit", after D37 item 1's loss): removed by D37's migration route (06, section 16) | evidence | D10, D14, D18, D31, D33, D34 |
 | V2-D36 | Scopes for a monorepo: how does setup give each source its scope, so that the map, the index and what the dream and tailor make follow the source they belong to? | OPEN 2026-11-25 (the user's word: after 2.6.0; 06, section 8, the rethink of 2026-11-25) | user + evidence | D10, D13, D22, D29, D35 |
@@ -2518,7 +2518,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - *The templates* (AU-2, AU-3, AU-17: map-review). Metric: a review commits what the dream and the trial need, and
     promotes only what D10 allows. Kill: the review moves into the plugin as its own skill, so its text ships with each
     release and no hash list is kept; D33 placed it in the repo. **Keep** for 2.6.1. Trigger: a further change to
-    map-review's text after 2.6.1: then D33 reopens on moving it into the plugin.
+    map-review's text after 2.6.1: then D33 reopens on moving it into the plugin. *Fired 2026-12-22 (06, section 20);
+    D33 kept it in the repo. The trigger stands for the next change.*
   - *The source re-find* (AU-16). Metric: D16's, an entry whose quote left its file says so. Kill: every entry
     "unverified quote" (D16's option a). **Keep.** Trigger: a further fix to `sourcePath`'s reading of the source line:
     then the cited file gets a line of its own in the entry format instead of being parsed out of the source.
@@ -2534,6 +2535,19 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   control, 200 calls per kind: every hook kind within 100 ms, the largest a Grep that names the map at 8 concurrent
   (83.6 ms), 0 errors (`probes/V2-9-fixes/results/pairbench-reference.json`). A Bash read naming 8 topic files, over the
   budget on 2.6.0 (151.6 ms), adds 45.8 ms (AU-7). No trigger fired; D18 stays LOCKED.
+
+- **PM7 keep or kill, 2026-12-02, before 2.7.1's fixes** (06, 12a). The count of fix commits from 2026-11-02 to
+  2026-12-02: `trial.mjs` 5 (over the line for the first time), tailor's skill 1; `dream.mjs` 16, `map.mjs` 25,
+  `hook.mjs` 20 and `setup.mjs` 11 already have entries (2026-11-27). The audit of 2.7.0 also found six partial
+  fixes (X-3, AU-9, AU-1's warning, AU-2, Q-6, the private filter), each a regression in PM7's sense.
+  - *The trial's consent screen and its case check* (AV-1 to AV-4; X-3, AU-1, AU-9 before them). Metric: D34's "the
+    person sees what runs", and a trial session runs only the tools its case lists. Kill: no trial, so tailor's drafts
+    and the dream's go to review untested (D10 needs the test). **Keep.** The warnings were a denylist of shapes and
+    grew three times; 2.7.1 turns the tool check into an allowlist of shapes (one name, an optional pattern). Trigger:
+    a further fix to `show`'s warnings or `validate`'s tool check: then a case may list only tool names from a fixed
+    set, with no patterns.
+  - *Carried here 2026-12-22 from branch `audit-2.7.0`, for 06 section 19.* Its second entry, the dream's digest, went
+    with the dream (2.8.0), and its list of read triggers stays on that branch.
 
 - **Note 2026-12-21 (06, section 16, the dream removed, 2.8.0):** the surface becomes 4 hook events, 1 command, 3 skills
   (setup, status, tailor) and no plugin agent; session start does less work (no due check). No trigger fired; D18 stays
@@ -2556,6 +2570,13 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   **Re-LOCKED 2026-12-22 on the user's word:** "Yes, release and check if everything has been implemented",
   given on the question whether to release 2.8.0 on this loaded bench or free the CPU and rerun it. The budget is
   unchanged and is not shown met at 8 concurrent. The quiet-machine bench stays owed in #115 (item 35).
+- **The bench for 2.8.1 (2026-12-22;
+  [results](probes/V2-D33-review/results/pairbench-281-loaded.json)),** 2.8.0 the control, 200 calls per kind: outside
+  the reference state again (13 to 18% CPU at its start, 57 to 70% at its end). At 1 session every kind is within 100
+  ms (the largest, map Grep, 81.4 ms). At 8 concurrent, session start (144.7, control 147.7), map Bash (159.9, 161.3)
+  and map Grep (171.3, 166.3) are over for both builds. The build is at most 5 ms above 2.8.0 on any kind. It cannot
+  judge D18's budget at 8 concurrent. The user was told that a release needs the bench, ideally on a quiet machine, and
+  answered "Yes, merge it and release". No trigger fired; D18 stays LOCKED, and the quiet run stays owed.
 
 ### V2-D19 — Measurement at scale
 - **Question:** A1 (D17) runs on a 16-file fixture. How is value measured where the user's projects actually are: a
@@ -5355,6 +5376,9 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   team-memory section but not the instruction, when git shows it committed and unchanged, as it appends the section.
   The `CLAUDE.md` template grows from 17 to 48 lines, under Anthropic's 200. The guardrail is unchanged; no reopen
   trigger fired.
+- **Note 2026-12-22 (06, sections 19 and 20):** setup also refuses a repo that holds Claude's config folder, and stops
+  with one line on a file error. Map-review's 2.7.0 and 2.8.0 text joins the earlier list. The guardrail is unchanged;
+  no reopen trigger fired.
 
 ### V2-D30 — Versioned entries and staleness
 - **Question:** how does the map record an entry's versions, so that the plugin can say which memory is stale and
@@ -5574,6 +5598,16 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   the plugin's other skills, with each skill's first start by Claude asking the person for permission once. Status
   was started by Claude's own Skill call 3 of 3, the dream's prepare 3 of 3, and nothing was accepted without the
   person's yes in 10 of 10 dreams Claude started. (B) and (C) stay rejected. *Reopen if:* the triggers above.
+- **REOPENED 2026-12-22 by the templates' trigger** (D18's PM7 entry of 2026-11-27: a further change to map-review's
+  text after 2.6.1), on whether the review moves into the plugin. The user's word: "Yes, add both to /map-review". The
+  options, the choice (it stays a repo template) and the checks are in 06, section 20.
+- **Re-LOCKED 2026-12-22 on (a)** (06, section 20, result). The template can carry the checks: a draft with an untested
+  file was held in 5 of 5 runs, against 0 of 5 with 2.8.0's text.
+  - (b), moving it into the plugin, is rejected: it renames `/map-review`, and leaves each repo's committed copy to be
+    removed by hand. (a) is Claude's choice within the user's word, which names the skill, not its home.
+  - A teammate without the plugin can still settle proposals and due entries and discard drafts, but not promote one:
+    a trial's verdict stays on the machine that ran it.
+  - *Reopen if:* the earlier triggers; or map-review's text changes again, which brings (b) back.
 
 ### V2-D34 — Agents and skills made for one repo
 - **Note (2026-12-21; D10's re-lock):** tailor stays until D37 item 4; a loss goes to the user (locked on the user's word).

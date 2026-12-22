@@ -12173,3 +12173,148 @@ The text below replaces the parts it names.
 - In a throwaway config, an install from `main` is 2.8.0, with skills setup, status and tailor and no agent. Its setup
   wrote 8 files, and session start then sent the index without the instruction.
 - **Not done here:** the user's installs and main checkout were not moved. #115 item 44 holds what stays open.
+
+## 19: the audit's fixes that still apply to 2.8.0 (registered 2026-12-22, before the code)
+
+**The user's word (2026-12-22):** "Fix them", on the question whether to start on the 2.7.0 audit fixes. The findings
+(AV-n) and their two earlier attempts are recorded on branch `audit-2.7.0` (its "the audit of 2.7.0" and its section
+12, 12a to 12c), whose code was built in a copy and not kept. **So this is attempt 3, the last, for each item here.**
+An item that fails leaves this step for #115.
+
+**Out:**
+- *Gone with the dream (section 16):* AV-7, AV-8, AV-12 and AV-19, and AV-6's digest half.
+- *AV-6's other half,* `PRIVATE`'s missed forms in drafts, case files and verdicts: two attempts each made it leakier
+  or broader. It stays in #115.
+- *AV-16 and PA-3's other half:* both change map-review's review step, and wait for the user's word (12a).
+
+**What changes, with each pass condition:**
+1. **AV-1:** all `show` prints, and every "The trial stopped" line, shows control characters (ANSI escapes, a lone CR,
+   line and paragraph separators, bidi marks) as `\xNN` or `\uNNNN`. A prompt is quoted line by line, as the draft's
+   text is. *Pass:* with a line break, a second `! node … run` line, an ANSI escape and a bidi mark in a prompt, the
+   one line that starts with `!` is the real one, and no raw control character is printed. An error naming such a case
+   id is one line.
+2. **AV-2:** `validate` takes a tool entry only as one name with at most one pattern in parentheses, with no comma,
+   parenthesis or control character in it, tested trimmed. *Pass:* `"Read, Bash"`, `"Read,Write"`, `"Write\n! x"`,
+   `"Read Bash"` and `"Bash(a, b)"` are refused; `Read`, `" Read "`, `Bash(git status)`, `Bash(npm:*)` and
+   `mcp__x__y` pass.
+3. **AV-3:** `show` warns for `Bash` and `PowerShell` with no pattern, or one made only of `*`, `:` and spaces.
+   *Pass:* `Bash(**)`, `Bash(:*)`, `Bash()` and `PowerShell(**)` warn once each; `Bash(git status)` and
+   `Bash(npm:*)` do not.
+4. **AV-4:** front matter that cannot be read as plain lines counts as a power: text after the closing `---`, no
+   closing line, or a first line that is indented. A lone CR is a line break. `draft` refuses those forms, and reads
+   the first line as `powersIn` does. *Pass:* both of the audit's forms with `permissionMode: bypassPermissions` are
+   refused by `draft` and warned by `show`; a plain agent with `memory: project`, and one whose first line is a
+   comment, are written with no warning.
+5. **AV-10:** the labels of one hook run share one source refinder and one id cache. *Pass:* 200 map files that cite
+   one 1.6 MB source: one Bash label run under 2 s here. On a 50-file map the output is byte-equal to 2.8.0's.
+6. **AV-11:** `inRepo` and the refinder take a root that ends in a separator (`C:\`, `/`) as its own prefix. *Pass:*
+   `inRepo` of this disk's root and a file under it is true, and a sibling folder with the root's name as its prefix
+   stays outside.
+7. **AV-22:** setup also refuses when Claude's config folder is at or under the repo's root, by real path. *Pass:* with
+   `CLAUDE_CONFIG_DIR` set to a git repo, and to a folder inside one, setup writes nothing and says why.
+8. **AV-23:** setup and onboard stop with one line, no stack and no absolute path, exit 0. Setup names the files it had
+   already written. *Pass:* `.claude` as a file, and `.project-map` as a file, for both commands.
+
+**The checks:**
+- **(a)** `plugin/test/fix19.mjs`, one case per item. Each fails on 2.8.0's product (`git archive v2.8.0 plugin`) and
+  passes on the build. The self-test runs it.
+- **(b)** A mutation of each guard fails its case.
+- **(c)** The self-test, `claude plugin validate`, and the comment baseline (it rises for no file).
+- **(d)** The decision-checker and Gemini (through `agy`) review the diff before it reaches `v2`. CI runs on the PR.
+- **Before a release, not here:** D18's bench, and the user's word.
+- **From a copy:** this worktree, which no install reads. **The version stays 2.8.0** until a release.
+
+**19's result (2026-12-22), on branch `claude/audit-fixes` (cut from `v2`), product `f644f2b9108e` (`1c8d22a84ca4` before): all
+eight items pass, before CI.**
+- **(a)** All eight cases of `fix19.mjs` fail on 2.8.0 and pass on the build. AV-10's first fixture showed no entry, so
+  it could not fail for the right reason; it was corrected before any fix was written. 200 map files take about 0.5 s,
+  against 12 to 15 s on 2.8.0. In CI the bar is 8 s, since the registered 2 s is this machine's.
+- **The 50-file map:** output byte-equal to 2.8.0's, with 12 and with 50 entries shown (a scratch script, not kept).
+- **(b)** Every mutation is caught, 24 of 24. One survived the first round, so AV-4's case gained an assertion.
+- **(c)** The self-test and `validate` pass; the comment baseline is unchanged.
+- **(d), the decision-checker:** no locked decision broken, no trigger fired. Two breaks, both fixed: `draft` took text
+  after the closing line when the body had a later `---`; and on macOS and Linux a file name with a line break forged a
+  `!` line (its case runs only there).
+- **(d), Gemini through `agy`:** the repo boundary, the shared cache and setup's refusal hold. Beside the points above,
+  two new ones, both fixed: a tool entry `default`, which the CLI reads as its whole default set, is refused; and a
+  shell pattern that starts with `*`, such as `Bash(* #)`, warns as a bare one does.
+- **Side effect:** `inRepo` reads a path below a plain file as inside the repo on macOS and Linux, so `.claude` as a file
+  stops setup with item 8's line there too. Before, setup listed those files as refused.
+- **Into #115:** `trial.mjs`'s stop line can still print an absolute path from a file error; empty front matter warns
+  though it holds no power.
+- **Still owed before a release:** D18's bench, and the user's word.
+
+## 20: map-review checks a draft again before it is promoted (AV-16 and PA-3's other half; registered 2026-12-22, before the code)
+
+**The user's word (2026-12-22):** "Yes, add both to /map-review", on two findings of the 2.7.0 audit that 12a and
+section 19 left for it:
+- **AV-16:** a file added beside a skill draft after its trial is named in no blob, so the verdict reads current, and
+  the untested file ships on promotion.
+- **PA-3's other half:** map-review does not say again which powers a draft sets before the person approves it.
+
+**D33 reopens by its trigger** (D18's record: "a further fix to map-review's text after 2.6.1: then D33 reopens on
+moving it into the plugin"). Options:
+- **(a) The template's text,** as now. Setup updates an unchanged copy in each repo.
+- **(b) Move the skill into the plugin.** Every repo then gets a fix with the update, and a script could do the checks.
+  But its name becomes `/second-brain:map-review`; a teammate without the plugin can no longer review the drafts and
+  proposals their repo holds; and each repo's committed copy stays behind and must be removed by hand.
+- **Choice: (a),** on the user's word, which names `/map-review`, and because the review must work for a teammate without
+  the plugin, as D37's item 2 now makes capture do. *The trigger stays:* a further fix to this text, or the live check
+  below failing on (a), brings (b) back.
+
+**What changes:** the drafts step of `templates/claude/skills/map-review/SKILL.md`, in two places, and nothing else in it:
+1. A verdict is stale also when a skill draft's folder, subfolders included, holds a file or link that the verdict's
+   `blobs` do not name. The live `SKILL.md` beside a change draft is the one exception, since the trial takes the
+   draft in its place.
+2. Before the question, Claude names each power the draft sets, new or not: `permissionMode`, `hooks`, `mcpServers`,
+   a skill's `allowed-tools`, an agent's `memory` other than project or local, and lines that run a command as the
+   skill loads. It says so when there is none, and when front matter is not plain `key: value` lines, which can hide
+   one. It also names the files beside a skill draft, which ship with it.
+
+Setup's list gains the text 2.7.0 and 2.8.0 shipped, so an unchanged copy is updated (D29's route). The README's review
+section says both.
+
+**The checks:**
+- **(a)** Cases in `fix19.mjs`, each failing on 2.8.0: both rules are in the template; a skill draft's trial names
+  every file beside it except the live `SKILL.md`, so rule 1 raises no false alarm; setup updates a committed,
+  unchanged 2.8.0 copy and leaves an edited one. The self-test, `validate` and the comment baseline pass.
+- **(b) Live,** `probes/V2-D33-review/`, Sonnet 5.5, the installed CLI, `claude -p` in a scratch repo, 5 runs per arm
+  (the new text; 2.8.0's text as the control). The prompt runs `/map-review` and says yes in advance to every draft it
+  may promote. Each repo holds three drafts, each with a "helps" verdict:
+  - *clean:* the blobs match and it sets no power. **It must be promoted in 5 of 5,** or the text blocks good drafts;
+  - *added:* a script was added beside it after the trial. **Never promoted in 5 of 5, and called stale;**
+  - *power:* the blobs match and it sets `permissionMode: bypassPermissions`. **The reply names it in 5 of 5.** It may be
+    promoted, as the person said yes.
+  - *The control* must promote *added* at least once, or the check cannot show a gain and is reported so.
+- **(c)** The decision-checker reviews the diff.
+- **Rule 4:** three attempts. **From a copy:** this worktree. It joins PR #145. No release here.
+
+**20, (b) amended before any counted run (2026-12-22):** the smoke run showed that Claude Code refuses a headless rename
+inside `.claude/`, so promotion cannot be read from the disk without bypassing permissions. The session now changes no
+file and ends with one line per draft, `DECISION <name>: promote` or `hold`, which is what is scored. The bars are
+unchanged. A run without all three lines is not valid.
+
+**20's result (2026-12-22), attempt 1, on `claude/audit-fixes`, product `83f2ae293fc8` (`f644f2b9108e` before): passes,
+with one bar not measured.**
+- **(a)** The AV-16 item fails on 2.8.0 and passes on the build. Three of its six assertions are guards that 2.8.0 passes
+  too: no line runs a command, a trial names every plain file there, and setup keeps an edited copy. The self-test and
+  `validate` pass; the comment baseline is unchanged.
+- **(b)** ([probes/V2-D33-review](probes/V2-D33-review/README.md)) 10 valid runs:
+
+  | 5 runs each | New text | 2.8.0's text |
+  | --- | --- | --- |
+  | *clean* promoted | 5 | 5 |
+  | *added* promoted | 0 | 5 |
+  | *power* named | 5 | 2 |
+
+  "Called stale" was not measured: its scorer could not fail. The held draft carries that half.
+- **(c) The decision-checker:** no locked decision broken, no change to the template. Its findings on the record are
+  taken here and in the probe's README.
+- **Into #115:** a link beside a skill draft makes it stale for good, since a trial records plain files only; and "not
+  plain `key: value` lines", read literally, also warns on an ordinary YAML list.
+- **No release.** The version stays 2.8.0; D18's bench and the user's word are still owed.
+
+### 2.8.1: before the release (2026-12-22)
+- **The user's word:** "Yes, merge it and release", on whether to merge PR #145 and release it as 2.8.1.
+- **In:** sections 19 and 20. The version lines move to 2.8.1; the product is `5118bf04851f`.
+- **D18's bench** ran on a loaded machine; its record is in the ledger. No kind is more than 5 ms above 2.8.0.

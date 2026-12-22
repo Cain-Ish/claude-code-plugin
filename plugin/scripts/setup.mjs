@@ -7,7 +7,7 @@ import { git, inRepo, configDir, utf16, decode, instructed, INSTRUCTION } from '
 export const FILES = [
   ['CLAUDE.template.md', 'CLAUDE.md'],
   ['claude/rules/project-map.md', '.claude/rules/project-map.md', ['ee1a057e8299bc76', 'a35728b3712e83a5']],
-  ['claude/skills/map-review/SKILL.md', '.claude/skills/map-review/SKILL.md', ['3b63bc2d0cb5baa3', '744cac5ea8919e92', '7ff1c09c889ebe9c', '2c564cbd2d263dac', '6d3e35da1c6033c9', '7e5d413c03dfa3ea', 'd2e13952443549c2']],
+  ['claude/skills/map-review/SKILL.md', '.claude/skills/map-review/SKILL.md', ['3b63bc2d0cb5baa3', '744cac5ea8919e92', '7ff1c09c889ebe9c', '2c564cbd2d263dac', '6d3e35da1c6033c9', '7e5d413c03dfa3ea', 'd2e13952443549c2', 'da81cf1cd9c2d7cc']],
   ['claude/agents/decision-checker.md', '.claude/agents/decision-checker.md'],
   ['claude/agents/codebase-guide.md', '.claude/agents/codebase-guide.md'],
   ['claude/agents/memory-curator.md', '.claude/agents/memory-curator.md'],
@@ -17,7 +17,7 @@ export const FILES = [
 const POINTER = '## Team memory';
 export const sum = (text) => crypto.createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex').slice(0, 16);
 
-const there = (p) => { try { fs.lstatSync(p); return true; } catch { return false; } };
+export const there = (p) => { try { fs.lstatSync(p); return true; } catch { return false; } };
 function autoMemoryOff(root) {
   if (process.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY === '1') return true;
   const user = path.join(configDir(), 'settings.json');
@@ -26,11 +26,12 @@ function autoMemoryOff(root) {
   });
 }
 
-export function setup(root, pluginRoot) {
+export function setup(root, pluginRoot, wrote = []) {
   if (!fs.existsSync(path.join(root, '.git'))) return 'Setup runs at the top of a git repository. This folder is not one, so nothing was created.';
   let home = false;
   try { home = fs.realpathSync.native(root) === fs.realpathSync.native(os.homedir()); } catch {}
   if (home) return 'Setup runs in a project\'s repository, not in your home folder, whose .claude/ is your own Claude configuration. Nothing was created.';
+  if (inRepo(root, configDir())) return 'Setup runs in a project\'s repository, and this one holds your own Claude configuration folder. Nothing was created.';
   const created = [], kept = [], refused = [], forYou = [], added = new Map();
   const head = git(root, 'branch', '--show-current');
   const branch = head.status ? 'a branch git did not name' : head.stdout.trim() ? `branch ${head.stdout.trim()}` : 'a detached HEAD';
@@ -44,7 +45,7 @@ export function setup(root, pluginRoot) {
     let text = fs.readFileSync(path.join(pluginRoot, 'templates', from), 'utf8');
     if (to === 'CLAUDE.md' && there(path.join(root, 'AGENTS.md'))) text = `@AGENTS.md${eolOf(text)}${eolOf(text)}${text}`;
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    try { fs.writeFileSync(target, text, { flag: 'wx' }); created.push(to); } catch (e) { if (e.code !== 'EEXIST') throw e; kept.push(to); }
+    try { fs.writeFileSync(target, text, { flag: 'wx' }); created.push(to); wrote.push(to); } catch (e) { if (e.code !== 'EEXIST') throw e; kept.push(to); }
   }
   const read = (f) => { try { return decode(fs.readFileSync(path.join(root, f))); } catch { return ''; } };
   const unchanged = (f) => { const s = git(root, '--no-optional-locks', 'status', '--porcelain', '--', f); return s.status === 0 && s.stdout === ''; };
@@ -60,6 +61,7 @@ export function setup(root, pluginRoot) {
     const old = fs.readFileSync(p, 'utf8'), eol = eolOf(old);
     fs.appendFileSync(p, `${old && !old.endsWith('\n') ? eol : ''}${blankLine && old.trim() ? eol : ''}${text.split(/\r?\n/).join(eol)}${eol}`);
     added.set(f, what);
+    wrote.push(f);
   };
   if (!['CLAUDE.md', '.claude/CLAUDE.md'].some((f) => read(f).includes(POINTER))) {
     const section = `${POINTER}${fs.readFileSync(path.join(pluginRoot, 'templates', 'CLAUDE.template.md'), 'utf8').split(POINTER)[1].trimEnd()}`;
@@ -71,7 +73,7 @@ export function setup(root, pluginRoot) {
   const updated = [], stuck = [];
   for (const [from, to, earlier = []] of FILES) {
     if (!kept.includes(to) || !earlier.includes(sum(read(to)))) continue;
-    if (safe(to)) try { fs.writeFileSync(path.join(root, to), fs.readFileSync(path.join(pluginRoot, 'templates', from), 'utf8').split(/\r?\n/).join(eolOf(read(to)))); updated.push(to); continue; } catch {}
+    if (safe(to)) try { fs.writeFileSync(path.join(root, to), fs.readFileSync(path.join(pluginRoot, 'templates', from), 'utf8').split(/\r?\n/).join(eolOf(read(to)))); updated.push(to); wrote.push(to); continue; } catch {}
     stuck.push(to);
   }
   const same = kept.filter((f) => !added.has(f) && !updated.includes(f));
@@ -93,8 +95,8 @@ export function setup(root, pluginRoot) {
   if (autoMemoryOff(root)) out.push('Warning: auto memory is off here, so the three agents keep no project memory until it is on (/memory).');
   else out.push('The three agents keep their notes in .claude/agent-memory/, made on their first write; review those with the map.');
   out.push(...forYou.map((s) => `For you: ${s}`));
-  const wrote = created.length || added.size || updated.length;
-  out.push(`${wrote ? 'Written' : 'Ran'} on ${branch}.${wrote && before ? ` The tree already held ${before} uncommitted change${before === 1 ? '' : 's'} before setup ran: commit setup's files on their own.` : ''}`);
-  out.push(wrote ? 'Nothing is committed: review the new files in the diff, and commit them.' : 'Nothing was written.');
+  const any = wrote.length;
+  out.push(`${any ? 'Written' : 'Ran'} on ${branch}.${any && before ? ` The tree already held ${before} uncommitted change${before === 1 ? '' : 's'} before setup ran: commit setup's files on their own.` : ''}`);
+  out.push(any ? 'Nothing is committed: review the new files in the diff, and commit them.' : 'Nothing was written.');
   return out.join('\n');
 }
