@@ -12173,3 +12173,53 @@ The text below replaces the parts it names.
 - In a throwaway config, an install from `main` is 2.8.0, with skills setup, status and tailor and no agent. Its setup
   wrote 8 files, and session start then sent the index without the instruction.
 - **Not done here:** the user's installs and main checkout were not moved. #115 item 44 holds what stays open.
+
+## 19: the audit's fixes that still apply to 2.8.0 (registered 2026-12-22, before the code)
+
+**The user's word (2026-12-22):** "Fix them", on the question whether to start on the 2.7.0 audit fixes. The findings
+(AV-n) and their two earlier attempts are recorded on branch `audit-2.7.0` (its "the audit of 2.7.0" and its section
+12, 12a to 12c), whose code was built in a copy and not kept. **So this is attempt 3, the last, for each item here.**
+An item that fails leaves this step for #115.
+
+**Out:**
+- *Gone with the dream (section 16):* AV-7, AV-8, AV-12 and AV-19, and AV-6's digest half.
+- *AV-6's other half,* `PRIVATE`'s missed forms in drafts, case files and verdicts: two attempts each made it leakier
+  or broader. It stays in #115.
+- *AV-16 and PA-3's other half:* both change map-review's review step, and wait for the user's word (12a).
+
+**What changes, with each pass condition:**
+1. **AV-1:** all `show` prints, and every "The trial stopped" line, shows control characters (ANSI escapes, a lone CR,
+   line and paragraph separators, bidi marks) as `\xNN` or `\uNNNN`. A prompt is quoted line by line, as the draft's
+   text is. *Pass:* with a line break, a second `! node … run` line, an ANSI escape and a bidi mark in a prompt, the
+   one line that starts with `!` is the real one, and no raw control character is printed. An error naming such a case
+   id is one line.
+2. **AV-2:** `validate` takes a tool entry only as one name with at most one pattern in parentheses, with no comma,
+   parenthesis or control character in it, tested trimmed. *Pass:* `"Read, Bash"`, `"Read,Write"`, `"Write\n! x"`,
+   `"Read Bash"` and `"Bash(a, b)"` are refused; `Read`, `" Read "`, `Bash(git status)`, `Bash(npm:*)` and
+   `mcp__x__y` pass.
+3. **AV-3:** `show` warns for `Bash` and `PowerShell` with no pattern, or one made only of `*`, `:` and spaces.
+   *Pass:* `Bash(**)`, `Bash(:*)`, `Bash()` and `PowerShell(**)` warn once each; `Bash(git status)` and
+   `Bash(npm:*)` do not.
+4. **AV-4:** front matter that cannot be read as plain lines counts as a power: text after the closing `---`, no
+   closing line, or a first line that is indented. A lone CR is a line break. `draft` refuses those forms, and reads
+   the first line as `powersIn` does. *Pass:* both of the audit's forms with `permissionMode: bypassPermissions` are
+   refused by `draft` and warned by `show`; a plain agent with `memory: project`, and one whose first line is a
+   comment, are written with no warning.
+5. **AV-10:** the labels of one hook run share one source refinder and one id cache. *Pass:* 200 map files that cite
+   one 1.6 MB source: one Bash label run under 2 s here. On a 50-file map the output is byte-equal to 2.8.0's.
+6. **AV-11:** `inRepo` and the refinder take a root that ends in a separator (`C:\`, `/`) as its own prefix. *Pass:*
+   `inRepo` of this disk's root and a file under it is true, and a sibling folder with the root's name as its prefix
+   stays outside.
+7. **AV-22:** setup also refuses when Claude's config folder is at or under the repo's root, by real path. *Pass:* with
+   `CLAUDE_CONFIG_DIR` set to a git repo, and to a folder inside one, setup writes nothing and says why.
+8. **AV-23:** setup and onboard stop with one line, no stack and no absolute path, exit 0. Setup names the files it had
+   already written. *Pass:* `.claude` as a file, and `.project-map` as a file, for both commands.
+
+**The checks:**
+- **(a)** `plugin/test/fix19.mjs`, one case per item. Each fails on 2.8.0's product (`git archive v2.8.0 plugin`) and
+  passes on the build. The self-test runs it.
+- **(b)** A mutation of each guard fails its case.
+- **(c)** The self-test, `claude plugin validate`, and the comment baseline (it rises for no file).
+- **(d)** The decision-checker and Gemini (through `agy`) review the diff before it reaches `v2`. CI runs on the PR.
+- **Before a release, not here:** D18's bench, and the user's word.
+- **From a copy:** this worktree, which no install reads. **The version stays 2.8.0** until a release.

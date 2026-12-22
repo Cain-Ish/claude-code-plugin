@@ -2535,6 +2535,19 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   (83.6 ms), 0 errors (`probes/V2-9-fixes/results/pairbench-reference.json`). A Bash read naming 8 topic files, over the
   budget on 2.6.0 (151.6 ms), adds 45.8 ms (AU-7). No trigger fired; D18 stays LOCKED.
 
+- **PM7 keep or kill, 2026-12-02, before 2.7.1's fixes** (06, 12a). The count of fix commits from 2026-11-02 to
+  2026-12-02: `trial.mjs` 5 (over the line for the first time), tailor's skill 1; `dream.mjs` 16, `map.mjs` 25,
+  `hook.mjs` 20 and `setup.mjs` 11 already have entries (2026-11-27). The audit of 2.7.0 also found six partial
+  fixes (X-3, AU-9, AU-1's warning, AU-2, Q-6, the private filter), each a regression in PM7's sense.
+  - *The trial's consent screen and its case check* (AV-1 to AV-4; X-3, AU-1, AU-9 before them). Metric: D34's "the
+    person sees what runs", and a trial session runs only the tools its case lists. Kill: no trial, so tailor's drafts
+    and the dream's go to review untested (D10 needs the test). **Keep.** The warnings were a denylist of shapes and
+    grew three times; 2.7.1 turns the tool check into an allowlist of shapes (one name, an optional pattern). Trigger:
+    a further fix to `show`'s warnings or `validate`'s tool check: then a case may list only tool names from a fixed
+    set, with no patterns.
+  - *Carried here 2026-12-22 from branch `audit-2.7.0`, for 06 section 19.* Its second entry, the dream's digest, went
+    with the dream (2.8.0), and its list of read triggers stays on that branch.
+
 - **Note 2026-12-21 (06, section 16, the dream removed, 2.8.0):** the surface becomes 4 hook events, 1 command, 3 skills
   (setup, status, tailor) and no plugin agent; session start does less work (no due check). No trigger fired; D18 stays
   LOCKED. It took effect in `plugin/` with 2.8.0.
