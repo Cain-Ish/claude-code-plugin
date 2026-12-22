@@ -13048,3 +13048,20 @@ quote" and now has none. No check changed. Fixed in the build: setup wrote a tex
 memory" heading; `benchmap.mjs` counted a label that no longer exists, so it could not fail; `status` had no case for a quote its source
 file no longer holds; the README gave native's scores as "without the lines". Gemini's one finding is older and stays, in #115: setup
 repeats its "For you" line for a `CLAUDE.md` that is a link out of the repo.
+
+**Result, 2026-12-23: all three checks pass, on the first attempt.**
+- **(a)** The self-test (product hash `5f1bff18a2e6`), `claude plugin validate` and the comment baseline (452, from 462) pass on
+  Windows; CI has not run on these commits. The scripts lose 45 lines and gain 28.
+- **(b)** 48 runs, 0 invalid ([rows and verdict](probes/V2-D37-parts/results/ship.json)); right of 10, median tokens:
+
+| | old: 2.8.1's hooks | new: the lines in `CLAUDE.md` | bar on tokens |
+| --- | --- | --- | --- |
+| L, a changed source | 8 (146k) | 10 (140k) | 203k: met |
+| S, crediting the role | 10 (126k) | 10 (138k) | 205k: met |
+
+  The task was done in all 40 first runs, no role was wrong, and no hook of new sent either sentence. L's old misses are **list** and
+  **mask**, which followed the old entry although the label came. S's median is 9% above old's, inside the bar.
+- **(c)** The decision-checker and Gemini (agy) reviewed the diff; their findings are above. The fixes after them had the self-test, not a
+  second review.
+- **Limits:** one model (Sonnet 5.5), one made-up shop, one run per task; the bars allow a wide spread. The hook's fallback, for a
+  `CLAUDE.md` without the texts, is tested by the self-test, not live. D18's bench is owed at the release.
