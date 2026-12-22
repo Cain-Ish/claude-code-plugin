@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { git, inRepo, configDir, utf16, decode } from './map.mjs';
+import { git, inRepo, configDir, utf16, decode, instructed, INSTRUCTION } from './map.mjs';
 
 export const FILES = [
   ['CLAUDE.template.md', 'CLAUDE.md'],
@@ -11,10 +11,8 @@ export const FILES = [
   ['claude/agents/decision-checker.md', '.claude/agents/decision-checker.md'],
   ['claude/agents/codebase-guide.md', '.claude/agents/codebase-guide.md'],
   ['claude/agents/memory-curator.md', '.claude/agents/memory-curator.md'],
-  ['project-map/README.md', '.project-map/README.md', ['4a02743e2f4bc9d4', '293b97c319f11bf8', '15a4bb133893f00e']],
+  ['project-map/README.md', '.project-map/README.md', ['4a02743e2f4bc9d4', '293b97c319f11bf8', '15a4bb133893f00e', 'e2ebd48478e808f3']],
   ['project-map/decisions.md', '.project-map/decisions.md'],
-  ['project-map/dreams.md', '.project-map/dreams.md'],
-  ['gitattributes.txt', '.gitattributes'],
 ];
 const POINTER = '## Team memory';
 export const sum = (text) => crypto.createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex').slice(0, 16);
@@ -66,9 +64,9 @@ export function setup(root, pluginRoot) {
   if (!['CLAUDE.md', '.claude/CLAUDE.md'].some((f) => read(f).includes(POINTER))) {
     const section = `${POINTER}${fs.readFileSync(path.join(pluginRoot, 'templates', 'CLAUDE.template.md'), 'utf8').split(POINTER)[1].trimEnd()}`;
     complete(instr, section, 'the team-memory section', `${instr} has no team-memory section. Proposed, at its end:`, true);
-  }
-  if (kept.includes('.gitattributes') && !/^\.project-map\/dreams\.md\s+merge=union\s*$/m.test(read('.gitattributes'))) {
-    complete('.gitattributes', '.project-map/dreams.md merge=union', "the dream log's merge line", ".gitattributes lacks the dream log's merge line. Proposed, as its own line:", false);
+  } else if (!instructed(root)) {
+    const f = ['CLAUDE.md', '.claude/CLAUDE.md'].find((x) => read(x).includes(POINTER));
+    complete(f, INSTRUCTION, 'the capture instruction', `${f} has no capture instruction. Proposed, at its end:`, true);
   }
   const updated = [], stuck = [];
   for (const [from, to, earlier = []] of FILES) {

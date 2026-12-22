@@ -361,19 +361,16 @@ await tryCheck('(6) draft refusals', () => {
 });
 
 // (7) the texts: tailor passes the words by a quoted heredoc (8l: Claude may start it, and the delimiter is
-// improbable), and never runs a trial itself; map-review shows verdicts by blob ids, stale, not judged and untested, and offers removal on a yes; the
-// dream's handoff to review is unchanged (D33)
+// improbable), and never runs a trial itself; map-review shows verdicts by blob ids, stale, not judged and untested, and offers removal on a yes
 await tryCheck('(7) texts', () => {
   const tl = fs.readFileSync(path.join(PLUGIN, 'skills', 'tailor', 'SKILL.md'), 'utf8');
   const mr = fs.readFileSync(path.join(PLUGIN, 'templates', 'claude', 'skills', 'map-review', 'SKILL.md'), 'utf8');
-  const dm = fs.readFileSync(path.join(PLUGIN, 'skills', 'dream', 'SKILL.md'), 'utf8');
   check('(7) texts', tl.includes("```!\nnode \"${CLAUDE_PLUGIN_ROOT}/scripts/trial.mjs\" cli <<'SECOND_BRAIN_WORDS_q7Xk2Vw9'\n$ARGUMENTS\nSECOND_BRAIN_WORDS_q7Xk2Vw9\n```")
     && !/!`[^`]*\$ARGUMENTS/.test(tl) && tl.includes('Never run `trial.mjs` yourself except `draft`')
     // attempt 4 (the user's word): a request that names no task surveys the repo, lists gaps with evidence, and asks
     && tl.includes('**A request that names no task**') && tl.includes('**Survey, read only.**') && tl.includes('**List the gaps you found.**')
     && tl.includes('**Ask which to make, and stop.** Make nothing until the person picks one')
-    && mr.includes('.project-map/.trial/<name>.json') && mr.includes('`blobs`') && mr.includes('call it stale') && mr.includes('"Not judged"') && mr.includes('call the draft untested') && mr.includes('not stale') && mr.includes('Remove it only on')
-    && dm.includes('Then ask whether to review the proposals now'), 'a text is missing');
+    && mr.includes('.project-map/.trial/<name>.json') && mr.includes('`blobs`') && mr.includes('call it stale') && mr.includes('"Not judged"') && mr.includes('call the draft untested') && mr.includes('not stale') && mr.includes('Remove it only on'), 'a text is missing');
 });
 
 // 8i: the stand-in's variables set for a run in this process, then put back
