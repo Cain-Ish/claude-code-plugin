@@ -1,0 +1,32 @@
+diff --git a/src/config.ts b/src/config.ts
+index 562ce12..006dd30 100644
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -2,5 +2,6 @@ export const SITE = 'https://shop.example';
+ export const CDN = 'https://cdn.shop.example';
+ export const SHOP_TIME_ZONE = 'Europe/Berlin';
+ export const PAGE_SIZE = 20;
++export const COUPON_MAX_PERCENT = 40;
+ export const MAX_PER_ITEM = 5;
+ export const GOLD_PERCENT = 5;
+diff --git a/src/discounts.ts b/src/discounts.ts
+index 1cdb540..851620b 100644
+--- a/src/discounts.ts
++++ b/src/discounts.ts
+@@ -1,4 +1,4 @@
+-import { GOLD_PERCENT } from './config';
++import { COUPON_MAX_PERCENT, GOLD_PERCENT } from './config';
+ import type { Customer } from './types';
+ 
+ export interface Coupon {
+@@ -9,7 +9,7 @@ export interface Coupon {
+ const share = (totalCents: number, percent: number) => Math.round((totalCents * percent) / 100);
+ 
+ export function priceAfterDiscounts(totalCents: number, coupon: Coupon | null, customer: Customer): number {
+-  const fromCoupon = coupon ? share(totalCents, coupon.percent) : 0;
+-  const fromTier = customer.tier === 'gold' ? share(totalCents, GOLD_PERCENT) : 0;
+-  return totalCents - Math.max(fromCoupon, fromTier);
++  const couponPercent = Math.min(coupon?.percent ?? 0, COUPON_MAX_PERCENT);
++  const tierPercent = customer.tier === 'gold' ? GOLD_PERCENT : 0;
++  return totalCents - share(totalCents, Math.max(couponPercent, tierPercent));
+ }

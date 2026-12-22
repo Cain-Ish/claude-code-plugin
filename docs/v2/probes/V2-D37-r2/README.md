@@ -153,6 +153,26 @@ from the CDN, on CLI 2.1.353 and Sonnet 5.5. All four arms named the broken entr
 **What it suggests, before any counted run:** the checker may well lose. A direct break is easy for every arm, so the
 table leans on breaks that sit in the logic, behind a helper or in something left out.
 
+## The fixture's check and the pilot (2026-12-22, not counted)
+- **The fixture:** 25 patches (the table's 23, and P1 and P2 for the pilot) on one base, each 2 to 4 files. Every tree
+  type-checks, apart from one event parameter that a stand-in for React's types leaves untyped.
+- **Two blind readers,** Gemini (agy) and a subagent, got the changes shuffled and without the answers. Both matched the
+  key on all 25. The subagent found no give-away. It calls P1 arguable; P1 is only a pilot case.
+- **The scoring reader** is right on 6 of 6 planted texts, twice each.
+- **The pilot:** N, R and D on P1 and P2: 6 of 6 valid and right. D used 133k and 134k tokens, N 98k and 100k, R 75k and
+  76k.
+
+Settled in the pilot, before any counted run. A first pilot round showed these, and the round above ran on the final
+harness:
+- **Changes are staged,** not only in the working tree. `/code-review` leaves untracked files out, so it could not have
+  seen B6's or B9's new file.
+- **The sign that `REVIEW.md` was followed** is the reply's line "Followed REVIEW.md from the default branch".
+- **A hedged break does not count,** in any arm: one the review calls only possible, or leaves open.
+- **D may run its agent in the background,** which gives a session two result events. The last one is read; its
+  `modelUsage` covers both.
+
+The harness is unchanged from here on (rule 2).
+
 ## What the reviews changed (2026-12-22, before any code)
 - **Taken from both:** auto memory on (off, it also switches off the agent's own memory, D29); `narrowed` in R's line;
   the checker no longer screens the fixture; the blind reader instead of a second turn; the spread from repeats.

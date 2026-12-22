@@ -1,0 +1,53 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0ba386a..0a4b885 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,7 @@
+ 
+ ## Unreleased
+ - Orders can be fetched by id.
++- The stock of a product has its own endpoint.
+ 
+ ## 1.8.0
+ - Product search.
+diff --git a/src/api/products.ts b/src/api/products.ts
+index a048267..8c567d8 100644
+--- a/src/api/products.ts
++++ b/src/api/products.ts
+@@ -1,7 +1,18 @@
+ import type { Db } from '../db';
++import { log } from '../lib/log';
+ import { fail, ok, type Reply } from './http';
+ 
+ export async function getProduct(db: Db, id: string): Promise<Reply> {
+   const p = await db.products.get(id);
+   return p ? ok({ id: p.id, title: p.title, priceCents: p.priceCents }) : fail(404, 'product_not_found', 'This product does not exist.');
+ }
++
++export async function getStock(db: Db, id: string): Promise<Reply> {
++  try {
++    const p = await db.products.get(id);
++    return p ? ok({ id: p.id, stock: p.stock }) : fail(404, 'product_not_found', 'This product does not exist.');
++  } catch (e) {
++    log('api.error', { route: 'getStock', reason: String(e) });
++    return fail(500, 'stock_unavailable', e instanceof Error ? e.message : String(e));
++  }
++}
+diff --git a/src/api/router.ts b/src/api/router.ts
+index a410a3a..3e6e4d3 100644
+--- a/src/api/router.ts
++++ b/src/api/router.ts
+@@ -1,11 +1,12 @@
+ import type { Db } from '../db';
+ import type { Reply } from './http';
+ import { getOrder } from './orders';
+-import { getProduct } from './products';
++import { getProduct, getStock } from './products';
+ 
+ type Handler = (db: Db, params: Record<string, string>) => Promise<Reply>;
+ 
+ export const routes: Record<string, Handler> = {
+   'GET /orders/:id': (db, p) => getOrder(db, p.id),
+   'GET /products/:id': (db, p) => getProduct(db, p.id),
++  'GET /products/:id/stock': (db, p) => getStock(db, p.id),
+ };
