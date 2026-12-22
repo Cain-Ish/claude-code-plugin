@@ -12995,3 +12995,49 @@ Right of 10, and the median tokens a run. The task was done in 10 of 10 in every
   lines; Q beside L or S; a map with more than four entries, where W's line has more to check.
 - **With the user:** whether Q stays, against the rule, or goes; whether L's line replaces the drift labels, "unverified quote"
   included; whether S's line moves to `CLAUDE.md` at that cost, or goes. No code changes before that.
+
+**The user's word (2026-12-22):** "Keep the forced question and move the other two". The question stays against the rule, as their
+override. The source check and the naming line leave the hooks, the naming line at its missed cost bar against native.
+
+## 29: the source check and the naming line moved into setup's CLAUDE.md (registered 2026-12-23, before the code)
+It follows section 28's result. Section 18 moved the capture instruction the same way, and its lessons are used here.
+
+**What changes:**
+1. **The template.** `CLAUDE.template.md` ends with W's two sentences, each a paragraph of its own after the instruction: `SOURCE`
+   ("Before you follow an entry of `.project-map/`, check that its source still says it; if not, follow the source.") and `NAME`,
+   both word for word as section 28 ran them.
+2. **The read labels.** "not found word for word in", "cannot read" and "unverified quote", with its note and its shared line of
+   ranges, go from what the hooks print. No map read opens a source document any more.
+3. **Session start** sends `NAME` no longer by itself. As with the instruction, it sends each of the three texts that neither
+   `CLAUDE.md` nor `.claude/CLAUDE.md` holds, before the index. So a repo set up by 2.8.1, or never set up, loses nothing.
+4. **Setup** appends to the file with "## Team memory" each of the three texts it lacks, under the guard it has now (committed,
+   unchanged, a plain file; else a "For you" line). It adds no text twice.
+5. **The words around it:** the README, `04-architecture.md`, and this repo's own `.claude/CLAUDE.md`, which gains the two lines.
+
+**What stays:** the forced question; the labels "unreviewed", `status:`, "proposed", "review due" and "replaced by"; the fail-closed
+messages; `/second-brain:status`, which still reports an entry whose quote its source no longer holds (a report the person asks for, not
+a hook, and not in section 28's comparison), with the code that re-finds it.
+
+**What reopens:** D14 and D16 (the read labels), D18 (what session start and a map read send and do), D23 (its line's place), D29 (what
+setup appends). D22 stays as it is: the user kept its part.
+
+**The checks:**
+- **(a)** The self-test, `claude plugin validate`, the comment baseline.
+  - *Cases that change,* by the grep of `plugin/test/` for `NAME`, `UNVERIFIED_NOTE`, `unverified quote`, `not found word`, `cannot read`,
+    `instructed` and `startText`: in selftest the text pins, every label string and session-start string, the template and setup
+    shapes; fix261 AU-11 and AU-16; fix8k-hook H5; fix8l 3; fix8o's `labelled`. **A half that guards something kept stays:** where a committed
+    entry showed itself by "unverified quote", the case gives it a status line instead; the source-path and re-find cases move to
+    `status`, which still uses that code.
+  - *New cases:* the template ends with the two sentences; a 2.8.1 `CLAUDE.md` gains exactly the two, once, and a second setup adds
+    nothing; session start sends each text only where `CLAUDE.md` lacks it, tried one by one; a map read prints none of the three
+    labels for an entry whose source is a person, is gone, or has changed; `status` still reports the changed one.
+- **(b) The shipped combination, live,** since section 28 ran neither old hook and never both lines at once. Section 28's shop, checks,
+  reader and tasks, CLI 2.1.353, Sonnet 5.5, the forced question on:
+  - **new:** this build and its own setup, 10 L and 10 S tasks, one run each;
+  - **old:** 2.8.1's hooks as section 27 left them, the question and both parts on, the same, with **error** and **money** twice more.
+  - **Pass, for L and for S:** new right in at least 8 of 10 and in no fewer than old less one; the task done in no fewer than old less
+    one; new's median tokens at most old's median plus its spread; and in S a wrong role in at most one. 48 runs, about 6 million tokens.
+  - **Valid:** section 28's rules; in new, no hook sends either sentence or a source label. At most 3 replaced runs per arm.
+- **(c)** The decision-checker reviews the diff, then Gemini (agy).
+- **From a copy:** as in sections 25 and 27, this worktree is the copy. **Not here:** a release, its version, and D18's bench, which the
+  release owes on a quiet machine; the hooks only lose work.
