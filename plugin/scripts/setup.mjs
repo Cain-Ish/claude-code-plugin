@@ -17,7 +17,7 @@ export const FILES = [
 const POINTER = '## Team memory';
 export const sum = (text) => crypto.createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex').slice(0, 16);
 
-const there = (p) => { try { fs.lstatSync(p); return true; } catch { return false; } };
+export const there = (p) => { try { fs.lstatSync(p); return true; } catch { return false; } };
 function autoMemoryOff(root) {
   if (process.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY === '1') return true;
   const user = path.join(configDir(), 'settings.json');
@@ -31,7 +31,7 @@ export function setup(root, pluginRoot, wrote = []) {
   let home = false;
   try { home = fs.realpathSync.native(root) === fs.realpathSync.native(os.homedir()); } catch {}
   if (home) return 'Setup runs in a project\'s repository, not in your home folder, whose .claude/ is your own Claude configuration. Nothing was created.';
-  try { if (inRepo(root, fs.realpathSync.native(configDir()))) return 'Setup runs in a project\'s repository, and this one holds your own Claude configuration folder. Nothing was created.'; } catch {}
+  if (inRepo(root, configDir())) return 'Setup runs in a project\'s repository, and this one holds your own Claude configuration folder. Nothing was created.';
   const created = [], kept = [], refused = [], forYou = [], added = new Map();
   const head = git(root, 'branch', '--show-current');
   const branch = head.status ? 'a branch git did not name' : head.stdout.trim() ? `branch ${head.stdout.trim()}` : 'a detached HEAD';

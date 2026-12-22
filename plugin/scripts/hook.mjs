@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { MAP, CAP, git, index, openEpoch, takeForce, labels, headTexts, rel, toplevel, startText, instructed, INSTRUCTION, under, waiting, dreamLeft, safeName, stateDir, refinder, lstat } from './map.mjs';
-import { setup } from './setup.mjs';
+import { MAP, CAP, git, index, openEpoch, takeForce, labels, headTexts, rel, toplevel, startText, instructed, INSTRUCTION, under, waiting, dreamLeft, safeName, stateDir, refinder } from './map.mjs';
+import { setup, there } from './setup.mjs';
 
 const emit = (ev, text, note) => { if (text || note) process.stdout.write(JSON.stringify({ ...(note && { systemMessage: note }), hookSpecificOutput: { hookEventName: ev, additionalContext: text } })); };
 const which = process.argv[2];
@@ -15,7 +15,7 @@ const input = old || ['onboard', 'setup'].includes(which) ? {} : JSON.parse(read
 const root = toplevel(process.env.CLAUDE_PROJECT_DIR ?? input.cwd ?? process.cwd());
 const stopped = (what, e, wrote = []) => {
   let at = e.path ?? root;
-  while (!lstat(at) && path.dirname(at) !== at) at = path.dirname(at);
+  while (!there(at) && path.dirname(at) !== at) at = path.dirname(at);
   const p = rel(root, at);
   const why = !p || p.startsWith('..') || path.isAbsolute(p) ? e.code ?? 'an unexpected error' : ['EEXIST', 'ENOTDIR'].includes(e.code) ? `${safeName(p)} is not a folder` : `${e.code} at ${safeName(p)}`;
   console.log(`second-brain ${what} stopped: ${why}.${what === 'setup' ? ` Already written: ${wrote.join(', ') || 'nothing'}.` : ''}`);

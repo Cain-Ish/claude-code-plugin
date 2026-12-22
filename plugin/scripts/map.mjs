@@ -90,7 +90,7 @@ export function toplevel(dir) {
   }
 }
 const within = (base, real) => real === base || real.startsWith(base.endsWith(path.sep) ? base : base + path.sep);
-export const lstat = (p) => { try { return fs.lstatSync(p, { throwIfNoEntry: false }); } catch (e) { if (e.code !== 'ENOTDIR') throw e; } };
+const lstat = (p) => { try { return fs.lstatSync(p, { throwIfNoEntry: false }); } catch (e) { if (e.code !== 'ENOTDIR') throw e; } };
 export function inRepo(root, p) {
   try {
     let q = path.resolve(p);

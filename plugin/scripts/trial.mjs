@@ -8,7 +8,7 @@ import { MAP, toplevel, inRepo, configDir, exe, gitDir } from './map.mjs';
 export const PRIVATE = /[\w.+-]+@(?!\d+x\.(?:png|jpe?g|gif|webp|svg|avif)\b)[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?![\w-]|\.[\w-]|:[\w~.-]*\/)|(?<![a-z0-9])[a-z]:[\\/]|\\\\[\w.$-]+\\|(?:^|[\s([{`'"=:;,<>*_~|]|\/\/)\/(?:users\/[\w.+$-]|home\/[\w.+$-]+(?:\/|(?=["'`\\\r\n]|$))|(?:root|var|tmp|mnt|private|volumes)\/)|(?:^|[\s([{`'"=:;,<>*_~|]|\/\/)\/(?:cygdrive\/)?[a-z]\/(?:users|home)\/|(?<![a-z0-9])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![a-z0-9])|(?<![a-z0-9])(?:[sr]k[-_][a-z0-9_-]{10,}|sg\.[a-z0-9_-]{16,}\.[a-z0-9_-]{16,}|hf_[a-z0-9]{30,}|gh[pousr]_[a-z0-9]{10,}|github_pat_[a-z0-9_]{10,}|(?:akia|asia)[0-9a-z]{12,}|xox[abpr]-[a-z0-9-]{10,}|glpat-[a-z0-9_-]{15,}|npm_[a-z0-9]{30,}|aiza[0-9a-z_-]{30,}|eyj[a-z0-9_-]{10,}\.[a-z0-9_-]{10,})|(?<![a-z0-9])session_[a-z0-9]{20,}(?![a-z0-9])|begin [a-z0-9 ]*private key|hooks\.slack\.com\/services\/|:\/\/[^\s/:@]*:[^\s/@]+@|bearer\s+[a-z0-9._~+/=-]{16,}|\[private\]/i;
 const front = (t) => /^﻿?---\n([\s\S]*?)\n---\n/.exec(t);
 const plain = (t) => `${t.replace(/\r\n?/g, '\n').replace(/^---[ \t]+$/gm, '---')}\n`;
-const unread = (t) => { const fm = front(plain(t)); return fm ? /^[ \t]/.test(fm[1].split('\n').find((l) => /^\s*[^\s#]/.test(l)) ?? '') : /^\s*---/.test(t); };
+const unread = (t) => { const fm = front(plain(t)); return fm ? /^---/m.test(fm[1]) || /^[ \t]/.test(fm[1].split('\n').find((l) => /^\s*[^\s#]/.test(l)) ?? '') : /^\s*---/.test(t); };
 const entry = (fm, k) => { let on = false; return (fm?.[1] ?? '').split('\n').filter((l) => (on = /^([ \t#-]|$)/.test(l) ? on : new RegExp(`^${k}[ \\t]*:`).test(l))).join('\n'); };
 const POWERS = ['permissionMode', 'hooks', 'mcpServers'];
 const odd = (fm) => !(fm?.[1] ?? '').split('\n').every((l) => /^([ \t#-]|$)|^[\w-]+[ \t]*:/.test(l));
@@ -41,8 +41,9 @@ export const DEFAULT_TOOLS = ['Read', 'Write', 'Edit', 'Glob', 'Grep'];
 const NEEDS = { skill: ['Skill'], agent: ['Agent', 'Task'], rule: [] };
 const kindOf = (a) => (a.startsWith('.claude/skills/') ? 'skill' : a.startsWith('.claude/agents/') ? 'agent' : 'rule');
 const TOOL = /^\w[\w-]*(?:\([^(),\x00-\x1f\x7f]*\))?$/;
-const CONTROL = /[\x00-\x08\x0b-\x1f\x7f-\x9f\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g;
-const visible = (t) => t.replace(CONTROL, (c) => { const h = c.charCodeAt(0).toString(16); return h.length > 2 ? `\\u${h.padStart(4, '0')}` : `\\x${h.padStart(2, '0')}`; });
+const CONTROL = /[\x00-\x08\x0b-\x1f\x7f-\x9f\u061c\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g;
+const visible = (t) => t.replace(CONTROL, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+const inline = (t) => visible(t).replaceAll('\n', '\\u000a');
 const plainFile = (p) => { try { return fs.lstatSync(p).isFile(); } catch { return false; } };
 const runsOk = (n) => Number.isInteger(n) && n >= 3 && n <= 5;
 
@@ -156,9 +157,9 @@ export function show(root, name, self = fileURLToPath(import.meta.url)) {
     ...(info.kind === 'rule' ? [] : powersIn(info.kind, info.text).map((k) => `Warning: it sets ${POWER[k]}. "with" runs that way, and promoting it keeps it.`)),
     bangs.length ? `Its command lines:\n${bangs.map((l) => `  ${l.trim()}`).join('\n')}` : 'It runs no command lines.',
     `Its whole text, which "with" runs:\n${quote(info.text)}`,
-    ...(info.extras.length ? [`Files beside it, which "with" adds: ${info.extras.map((e) => e.rel).join(', ')}`, ...info.extras.map((e) => (e.body.includes(0) ? `The file ${e.rel} is binary (${e.body.length} bytes), so it is not shown.` : `The file ${e.rel}:\n${quote(e.body.toString('utf8'))}`))] : []),
-    ...spec.cases.map((c) => `- case ${c.id} (${c.use === false ? 'should not be used' : 'should be used'}), ${runs(c)} run(s) per arm\n  prompt:\n${quote(c.prompt)}\n  tools: ${(c.tools ?? DEFAULT_TOOLS).join(', ')}${[...new Set((c.tools ?? []).map((t) => /^(Bash|PowerShell)(?:\([\s*:]*\))?$/.exec(t.trim())?.[1]).filter(Boolean))].map((s) => `\n  ${s} with no pattern: its sessions may run any command as you, outside the copy too.`).join('')}\n  check: ${c.check}`),
-    ...Object.entries(checks).map(([k, t]) => `The check script ${k}, which runs with node on each session's work:\n${quote(t)}`),
+    ...(info.extras.length ? [`Files beside it, which "with" adds: ${info.extras.map((e) => inline(e.rel)).join(', ')}`, ...info.extras.map((e) => (e.body.includes(0) ? `The file ${inline(e.rel)} is binary (${e.body.length} bytes), so it is not shown.` : `The file ${inline(e.rel)}:\n${quote(e.body.toString('utf8'))}`))] : []),
+    ...spec.cases.map((c) => `- case ${c.id} (${c.use === false ? 'should not be used' : 'should be used'}), ${runs(c)} run(s) per arm\n  prompt:\n${quote(c.prompt)}\n  tools: ${(c.tools ?? DEFAULT_TOOLS).join(', ')}${[...new Set((c.tools ?? []).map((t) => /^(Bash|PowerShell)(?:\([\s*:]*\))?$/.exec(t.trim())?.[1]).filter(Boolean))].map((s) => `\n  ${s} with no pattern: its sessions may run any command as you, outside the copy too.`).join('')}\n  check: ${inline(c.check)}`),
+    ...Object.entries(checks).map(([k, t]) => `The check script ${inline(k)}, which runs with node on each session's work:\n${quote(t)}`),
     'To run it, type this line yourself; the ! runs it in your shell, so no model starts it:',
     `! node "${self.split(path.sep).join('/')}" run ${name} ${hash}`].join('\n'));
 }
@@ -384,7 +385,7 @@ if (path.basename(process.argv[1] ?? '') === 'trial.mjs') {
     } else if (cmd === 'draft') console.log(`Written, as drafts: ${draft(root, rest[0], rest[1]).join(', ')}`);
     else throw new Error('use: trial.mjs cli (words on stdin) | run <name> <hash> | draft <name> <skill|agent|rule>');
   } catch (e) {
-    console.log(`The trial stopped: ${visible(e.message).replaceAll('\n', '\\x0a')}`);
+    console.log(`The trial stopped: ${inline(e.message)}`);
     process.exitCode = cmd === 'cli' ? 0 : 1;
   }
 }
