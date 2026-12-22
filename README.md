@@ -237,7 +237,8 @@ claude plugin install second-brain@second-brain --scope project
   - each proposed entry: accept it (its `- proposed:` line becomes `- origin: dream <date>`, with a `- verified:`
     line), or reject it;
   - each draft rule, skill or agent: its trial verdict first (stale when the draft, its cases, its check scripts or
-    the files beside it changed since; untested when there is none). Only a draft with a current verdict is offered
+    the files beside it changed, or a file was added there, since; untested when there is none), then the powers it sets,
+    such as `permissionMode` or `hooks`, and the files that ship with it. Only a draft with a current verdict is offered
     for promotion, by dropping `.draft`; an untested or stale one gets the line that tests it. Or delete it. A draft
     beside a file of the same name is a change to that file, shown as a diff; promoting it replaces the file;
   - a live skill, agent or rule whose own trial says "adds nothing" or "hurts": an offer to remove it, done only on

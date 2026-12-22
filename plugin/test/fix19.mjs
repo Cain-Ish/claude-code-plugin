@@ -129,5 +129,24 @@ item('AV-23', () => {
   return facts;
 });
 
+const MR = '.claude/skills/map-review/SKILL.md';
+item('AV-16', () => {
+  const text = fs.readFileSync(path.join(PLUGIN, 'templates', 'claude', 'skills', 'map-review', 'SKILL.md'), 'utf8');
+  const says = (s) => text.replace(/\s+/g, ' ').includes(s);
+  const old = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'earlier', '2.7.0', 'claude', 'skills', 'map-review', 'SKILL.md'), 'utf8');
+  const D = `${LIVE}.draft`, dir = path.dirname(LIVE);
+  const r = repo({ [LIVE]: SKILL, [CHECK]: '', [MR]: old });
+  for (const f of ['price.mjs', 'refs/table.md']) put(r, `${dir}/${f}`, 'x\n');
+  put(r, D, SKILL);
+  const named = [D, ...T.describe(r, 'HEAD', D).extras.map((e) => e.rel)].sort();
+  const there = fs.readdirSync(path.join(r, dir), { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(r, path.join(e.parentPath, e.name)).split(path.sep).join('/')).filter((f) => f !== LIVE).sort();
+  const edited = repo({ [MR]: `${old}mine\n` });
+  hook(r, 'setup'); hook(edited, 'setup');
+  return { 'an added file makes it stale': says("Call it stale too when a skill draft's folder, subfolders included, holds a file or link its `blobs` do not name, other than the live `SKILL.md`"),
+    'the powers are named before the question': says('Its powers, before the question: name each one it sets, new or not, and what it allows:') && ['permissionMode', 'hooks', 'mcpServers', 'allowed-tools', 'memory'].every((k) => says(`\`${k}\``)),
+    'no line of it runs a command': !/!`|^\s*```!/m.test(text), 'a trial names every file there': there.length === 3 && JSON.stringify(named) === JSON.stringify(there),
+    'setup updates an unchanged copy': fs.readFileSync(path.join(r, MR), 'utf8') === text && text !== old, 'setup keeps an edited one': fs.readFileSync(path.join(edited, MR), 'utf8') === `${old}mine\n` };
+});
+
 fs.rmSync(tmp, { recursive: true, force: true });
 process.exitCode = failed;

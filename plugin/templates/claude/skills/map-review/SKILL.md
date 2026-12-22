@@ -20,8 +20,15 @@ commands with the Bash tool, never PowerShell.
      the file (`git diff --no-index <file> <file>.draft`).
    - Its trial, before the question: read `.project-map/.trial/<name>.json` for the case file whose `artifact` is
      this draft. Say its verdict and counts. If it has no `blobs`, or `git hash-object <file>` of a file its `blobs`
-     names no longer equals the id there, call it stale. "Not judged" means a session failed or the case that should
-     not use it failed anyway: say so. With no verdict, call the draft untested.
+     names no longer equals the id there, call it stale. Call it stale too when a skill draft's folder, subfolders
+     included, holds a file or link its `blobs` do not name, other than the live `SKILL.md`: list the folder to check.
+     "Not judged" means a session failed or the case that should not use it failed anyway: say so. With no verdict,
+     call the draft untested.
+   - Its powers, before the question: name each one it sets, new or not, and what it allows: `permissionMode`,
+     `hooks`, `mcpServers`, a skill's `allowed-tools`, an agent's `memory` other than project or local, and any line
+     that runs a command as the skill loads (an exclamation mark before a backtick or after a code fence). If it sets
+     none, say so. If its front matter is not plain `key: value` lines, say that this can hide one. Name the files
+     beside a skill draft too: they ship with it.
    - A draft that is untested, stale or not judged is not offered for promotion: each is tested against a run without
      it before anyone keeps it. Offer only the line that tests it: `/second-brain:tailor show <name>`, or, with no
      case file `.project-map/evals/<name>.json`, `/second-brain:tailor cases <the draft's path>`, which writes its

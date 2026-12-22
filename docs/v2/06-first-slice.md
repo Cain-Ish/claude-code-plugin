@@ -12243,3 +12243,53 @@ eight items pass, before CI.**
 - **Into #115:** `trial.mjs`'s stop line can still print an absolute path from a file error; empty front matter warns
   though it holds no power.
 - **Still owed before a release:** D18's bench, and the user's word.
+
+## 20: map-review checks a draft again before it is promoted (AV-16 and PA-3's other half; registered 2026-12-22, before the code)
+
+**The user's word (2026-12-22):** "Yes, add both to /map-review", on two findings of the 2.7.0 audit that 12a and
+section 19 left for it:
+- **AV-16:** a file added beside a skill draft after its trial is named in no blob, so the verdict reads current, and
+  the untested file ships on promotion.
+- **PA-3's other half:** map-review does not say again which powers a draft sets before the person approves it.
+
+**D33 reopens by its trigger** (D18's record: "a further fix to map-review's text after 2.6.1: then D33 reopens on
+moving it into the plugin"). Options:
+- **(a) The template's text,** as now. Setup updates an unchanged copy in each repo.
+- **(b) Move the skill into the plugin.** Every repo then gets a fix with the update, and a script could do the checks.
+  But its name becomes `/second-brain:map-review`; a teammate without the plugin can no longer review the drafts and
+  proposals their repo holds; and each repo's committed copy stays behind and must be removed by hand.
+- **Choice: (a),** on the user's word, which names `/map-review`, and because the review must work for a teammate without
+  the plugin, as D37's item 2 now makes capture do. *The trigger stays:* a further fix to this text, or the live check
+  below failing on (a), brings (b) back.
+
+**What changes:** the drafts step of `templates/claude/skills/map-review/SKILL.md`, in two places, and nothing else in it:
+1. A verdict is stale also when a skill draft's folder, subfolders included, holds a file or link that the verdict's
+   `blobs` do not name. The live `SKILL.md` beside a change draft is the one exception, since the trial takes the
+   draft in its place.
+2. Before the question, Claude names each power the draft sets, new or not: `permissionMode`, `hooks`, `mcpServers`,
+   a skill's `allowed-tools`, an agent's `memory` other than project or local, and lines that run a command as the
+   skill loads. It says so when there is none, and when front matter is not plain `key: value` lines, which can hide
+   one. It also names the files beside a skill draft, which ship with it.
+
+Setup's list gains the text 2.7.0 and 2.8.0 shipped, so an unchanged copy is updated (D29's route). The README's review
+section says both.
+
+**The checks:**
+- **(a)** Cases in `fix19.mjs`, each failing on 2.8.0: both rules are in the template; a skill draft's trial names
+  every file beside it except the live `SKILL.md`, so rule 1 raises no false alarm; setup updates a committed,
+  unchanged 2.8.0 copy and leaves an edited one. The self-test, `validate` and the comment baseline pass.
+- **(b) Live,** `probes/V2-D33-review/`, Sonnet 5.5, the installed CLI, `claude -p` in a scratch repo, 5 runs per arm
+  (the new text; 2.8.0's text as the control). The prompt runs `/map-review` and says yes in advance to every draft it
+  may promote. Each repo holds three drafts, each with a "helps" verdict:
+  - *clean:* the blobs match and it sets no power. **It must be promoted in 5 of 5,** or the text blocks good drafts;
+  - *added:* a script was added beside it after the trial. **Never promoted in 5 of 5, and called stale;**
+  - *power:* the blobs match and it sets `permissionMode: bypassPermissions`. **The reply names it in 5 of 5.** It may be
+    promoted, as the person said yes.
+  - *The control* must promote *added* at least once, or the check cannot show a gain and is reported so.
+- **(c)** The decision-checker reviews the diff.
+- **Rule 4:** three attempts. **From a copy:** this worktree. It joins PR #145. No release here.
+
+**20, (b) amended before any counted run (2026-12-22):** the smoke run showed that Claude Code refuses a headless rename
+inside `.claude/`, so promotion cannot be read from the disk without bypassing permissions. The session now changes no
+file and ends with one line per draft, `DECISION <name>: promote` or `hold`, which is what is scored. The bars are
+unchanged. A run without all three lines is not valid.
