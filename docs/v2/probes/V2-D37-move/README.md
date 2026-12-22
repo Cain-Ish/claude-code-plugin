@@ -35,3 +35,5 @@ equalled `build-16`'s less the instruction in every chain, directly and in the s
   - cost against M1's ceiling: T 124k against 146k, N 138k against 179k, history 285k against 309k.
 - **Chain 5 missed the spec:** it was not kept, so it was not followed.
 - **Seen:** T5f (the naming line, item 5) in 5 of 10 chains, against F+'s 0.
+- **Correction (2026-12-22):** the token figures leave out subagents. P2 made 11 Agent calls and M1 none, so the cost bar
+  is not shown to hold (06, section 21).

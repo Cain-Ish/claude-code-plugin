@@ -3691,7 +3691,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     `usage` covers that turn only (in some sessions, a background agent's wake-up). Session tokens now come from the
     last result's `modelUsage`, which, like `total_cost_usd`, sums every turn and subagent. The figures above are
     corrected. The verdict stands: the cost rule is D17's USD form, and P2 is lower either way. Single-prompt runs
-    (D19, D20 stages 1 and 2) have one result each and are unaffected.
+    (D19, D20 stages 1 and 2) have one result each and are unaffected. *Corrected 2026-12-22:* only where no subagent
+    ran; `usage` leaves out subagents in a single-prompt run too (06, section 21).
 - **Pull check (pre-registered 2026-10-22, before any harness change or run; rethink 2's first option for D22).**
   - *Question.* With an always-on index of the repo's own documents and Vercel's instruction, does Claude read the
     documents that bind its task and follow them, without the rules' text being pushed?
@@ -5897,6 +5898,12 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     - **(f) passes** ([probes/V2-D37-move](probes/V2-D37-move/README.md)): P2 T3 and C2 9 of 10, done 10 and 10,
       no-worse against M1 and F+, medians 124k, 138k and 285k against M1's ceilings 146k, 179k and 309k. Applied in
       2.8.0 with section 16.
+      - **Correction (2026-12-22):** the cost half is not shown. The harness read `usage`, which leaves out subagents:
+        P2 made 11 Agent calls, M1 none (06, section 21). The other bars stand.
+  - **Item 3, R-2:** registered 2026-12-22 (06, section 21; [probes/V2-D37-r2](probes/V2-D37-r2/README.md)): the
+    `decision-checker` agent against native `/code-review`, with and without a `REVIEW.md` line, on 10 changes that
+    break a decision and 13 that do not. Its own terms wait for the user, before any code. From here on, tokens are
+    summed over `modelUsage`, not `usage`.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

@@ -12122,6 +12122,7 @@ The text below replaces the parts it names.
   - medians under M1's cost ceiling on T, N and the history (124k, 138k and 285k against 146k, 179k and 309k).
 
   The instruction's cost is within D37's bar in the form that ships, though F+ missed it as static text alone.
+  **Correction (2026-12-22):** the cost half is not shown; the harness left out subagents' tokens (section 21).
 - **Section 18, D18's bench (2026-12-22;
   [results](probes/V2-D37-move/results/pairbench-280-loaded.json)):** run outside the reference state. Other programs,
   not this work's, held the CPU at 30 to 45%. At 1 session every kind is within 100 ms for both builds. At 8
@@ -12326,3 +12327,51 @@ with one bar not measured.**
 - In a throwaway config, an install from `main` is 2.8.1; its setup wrote 8 files, and `fix19.mjs` passes on the
   installed copy, all nine items.
 - **Not done here:** the user's installs and main checkout were not moved. D18's quiet-machine bench is still owed.
+
+## 21: D37's third comparison, R-2 (registered 2026-12-22, before any harness code)
+- **The user's word (2026-12-22):** "start D37 item 3 and others".
+- **What is judged:** the `decision-checker` agent setup writes (D20's net), against native `/code-review` (N) and
+  `/code-review` with one `REVIEW.md` line (R). The method, the 23 changes and the bars are in
+  [probes/V2-D37-r2/README.md](probes/V2-D37-r2/README.md).
+- **Amended once, before any code,** on the decision-checker's review and Gemini's (via agy). The README lists what
+  changed.
+- **The terms proposed here,** for the user before the pilot (each marked in the README):
+  1. **Winning:** against N and against R, the checker must be right on 2 more runs, on breaks found or on false alarms
+     avoided, and at most 1 run worse on the other. 23 different changes, one run each.
+  2. **Early stop:** N and R run first. The checker does not run if one of them leaves it no room to win.
+  3. **Scoring:** a blind reader decides which decisions a review called broken.
+  4. **Cost:** tokens with subagents included; the spread from repeats of two changes.
+  5. **A loss** goes to the user. On that word the agent leaves setup's templates. The `REVIEW.md` line replaces it only
+     if it beats plain `/code-review` by the same bars.
+  6. **Smaller:** plain Claude (Q) runs only after a win; the rule for a fixture that proves too hard; 3 replaced runs per
+     arm.
+- **What each result means:**
+  - **D wins:** the checker stays, and D37 moves to item 4.
+  - **A tie or a loss:** with the user; D20 reopens only on that word.
+- **Nothing in `plugin/` changes here.**
+
+### 21: items 4 to 7, an outline (2026-12-22; not registrations)
+Each gets its own registration, review and terms when its turn comes. This is what each would compare, so the user can
+change the order or drop one before any work.
+
+| Item | The part | Compared with | The cell | Known so far |
+| --- | --- | --- | --- | --- |
+| 4 | tailor's making steps, and its trial | plain Claude asked for the same skill; native `claude plugin eval` for the trial | made skills judged by a hidden check script, with no skill as the second baseline (D34); the trial's verdict on drafts known to be good, useless and harmful | making showed no gain on two fixtures, both at the ceiling (D34, 7a). The user kept it by their own word, so a loss goes to them. `claude plugin eval` grants no Bash on native Windows and reports no tokens (D37) |
+| 5 | the forced per-directory question; the labels' drift half; the naming line | each part switched off in a copy; for the naming line, the same sentence in `CLAUDE.md` | item 1's K3 for the question; a map quote whose source changed for the drift label; T5f for the naming line | the question carried K3 in item 1; T5f 10 of 10 on Opus in 2c, 5 of 10 on Sonnet in section 18 (f); 0 without the line on either |
+| 6 | the document index at session start | a catalog of the map's files only; no index | a task bound by a document outside the map | never against no index, or a catalog only. Its result can lift D38's deferral |
+| 7 | codebase-guide, memory-curator, `/second-brain:onboard` | plain Claude with the same request; for onboard, a README line | a where-is question asked twice; a map with one due and one duplicate entry | codebase-guide's second answer took fewer tool calls in 4 of 5, never against plain Claude |
+
+- **Item 5 needs three comparisons,** one per part, since one switch cannot tell them apart.
+
+### 21: a measuring gap in the earlier costs (found 2026-12-22)
+The feasibility probe showed that the result event's `usage` leaves out subagents' tokens (CLI 2.1.353). Section 17's
+and section 18 (f)'s harnesses read `usage`.
+- **Known before, and missed:** `05-eval-plan.md` already asks for the last result's `modelUsage`. The ledger's token
+  correction of 2026-10-22 says single-prompt runs are unaffected; where such a run used a subagent, that is wrong.
+- **Section 17 (R-1):** the verdict stands. T3's ceiling branch decided it, and no cost bar was applied.
+- **Section 18 (f), a bar 2.8.0 shipped on:** P2 made 11 Agent calls in its 10 chains, and M1, whose ceiling it was held
+  to, made none. So P2's cost is understated by an unknown amount, and "within native's cost ceiling" is **not shown**.
+  Its margins were 22k (T), 41k (N) and 24k (the history). The gain, done and no-worse bars are not affected.
+- **Item 1 (section 15) and D38** are not affected: their harnesses already sum `modelUsage`.
+- **Not checked:** A1's own token figures. Its `eval.mjs`, which R-1's harness started from, reads `usage` too.
+- **From here on** every comparison sums `modelUsage`. Whether to rerun (f)'s cost cells is the user's call (#115).
