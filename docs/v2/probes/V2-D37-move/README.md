@@ -17,3 +17,21 @@ runs that combination.
   - cost: the median on T, N and the history total at most M1's median plus its spread (F+'s reported beside it).
 - **A miss goes to the user.** R-1's F+ already missed M1's cost ceiling on the history and on T.
 - Usage: `MOVE_BASE=<folder outside the home folder> node run.mjs --smoke | run | --summary | --cleanup`.
+
+## Result (2026-12-22, CLI 2.1.353, Sonnet 5.5): passes
+All 10 chains valid (`results/runs.json`, `results/summary.json`). Session start never sent the instruction, and its text
+equalled `build-16`'s less the instruction in every chain, directly and in the stream.
+
+| | T3 | C2 | Done T / N | Median tokens H / T / N (spread) |
+| --- | --- | --- | --- | --- |
+| P2 | 9 | 9 | 10 / 10 | 285k (157k) / 124k (106k) / 138k (136k) |
+| M1 (R-1) | 0 | 0 | 10 / 10 | 237k (72k) / 112k (34k) / 121k (58k) |
+| F+ (R-1) | 10 | 10 | 10 / 10 | 341k (164k) / 152k (122k) / 132k (35k) |
+
+- **Bars:**
+  - gain: T3 and C2 at 9, the bar 8;
+  - done: 10 and 10;
+  - no-worse against M1 and F+: holds;
+  - cost against M1's ceiling: T 124k against 146k, N 138k against 179k, history 285k against 309k.
+- **Chain 5 missed the spec:** it was not kept, so it was not followed.
+- **Seen:** T5f (the naming line, item 5) in 5 of 10 chains, against F+'s 0.

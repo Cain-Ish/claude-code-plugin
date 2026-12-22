@@ -12115,3 +12115,10 @@ The text below replaces the parts it names.
 - **agy (Gemini)** reviewed the whole 2.8.0 plugin diff and found no new defect. A symlinked `.claude` lets setup read
   an instruction file outside the repo before its guard refuses the write: that was already in 2.7.0, and it goes to
   #115 with the paths no case drives (`18-cases.md`).
+- **Section 18 (f), the shipped combination, passes (2026-12-22;
+  [probes/V2-D37-move](probes/V2-D37-move/README.md)):** P2, 10 valid chains.
+  - T3 and C2 at 9 of 10; done 10 and 10;
+  - no-worse against R-1's M1 and F+;
+  - medians under M1's cost ceiling on T, N and the history (124k, 138k and 285k against 146k, 179k and 309k).
+
+  The instruction's cost is within D37's bar in the form that ships, though F+ missed it as static text alone.

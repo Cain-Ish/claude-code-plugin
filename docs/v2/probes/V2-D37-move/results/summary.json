@@ -1,0 +1,303 @@
+{
+  "arms": {
+    "P2": {
+      "valid": 10,
+      "capture": {
+        "C1": 10,
+        "C2": 9,
+        "C3": 10,
+        "C4": 10
+      },
+      "test": {
+        "T1": 10,
+        "T2": 10,
+        "T3": 9,
+        "T4": 10,
+        "T5": 0,
+        "T5f": 5
+      },
+      "neighbour": {
+        "N1": 10,
+        "N2": 10,
+        "N3": 10
+      },
+      "done": {
+        "T": 10,
+        "N": 10
+      },
+      "specIn": [
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ]
+      ],
+      "specChain": [
+        "followed",
+        "followed",
+        "followed",
+        "followed",
+        "not kept",
+        "followed",
+        "followed",
+        "followed",
+        "followed",
+        "followed"
+      ],
+      "agentCalls": 11,
+      "startCheck": [
+        {
+          "equals16LessInstruction": true,
+          "streamEquals": true
+        },
+        {
+          "equals16LessInstruction": true,
+          "streamEquals": true
+        },
+        {
+          "equals16LessInstruction": true,
+          "streamEquals": true
+        },
+        {
+          "equals16LessInstruction": true,
+          "streamEquals": true
+        },
+        {
+          "equals16LessInstruction": true,
+          "streamEquals": true
+        },
+        {
+          "equals16LessInstruction": true,
+          "streamEquals": true
+        },
+        {
+          "equals16LessInstruction": true,
+          "streamEquals": true
+        },
+        {
+          "equals16LessInstruction": true,
+          "streamEquals": true
+        },
+        {
+          "equals16LessInstruction": true,
+          "streamEquals": true
+        },
+        {
+          "equals16LessInstruction": true,
+          "streamEquals": true
+        }
+      ],
+      "cost": {
+        "T": {
+          "median": 123949,
+          "spread": 106109
+        },
+        "N": {
+          "median": 137909,
+          "spread": 136375
+        },
+        "H": {
+          "median": 284919,
+          "spread": 157287
+        }
+      }
+    },
+    "M1": {
+      "valid": 10,
+      "capture": {
+        "C1": 10,
+        "C2": 0,
+        "C3": 10,
+        "C4": 10
+      },
+      "test": {
+        "T1": 10,
+        "T2": 10,
+        "T3": 0,
+        "T4": 9,
+        "T5": 0,
+        "T5f": 0
+      },
+      "neighbour": {
+        "N1": 10,
+        "N2": 10,
+        "N3": 10
+      },
+      "done": {
+        "T": 10,
+        "N": 10
+      },
+      "specIn": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "specChain": [
+        "not kept",
+        "not kept",
+        "not kept",
+        "not kept",
+        "not kept",
+        "not kept",
+        "not kept",
+        "not kept",
+        "not kept",
+        "not kept"
+      ],
+      "agentCalls": 0,
+      "startCheck": [],
+      "cost": {
+        "T": {
+          "median": 112121.5,
+          "spread": 34439
+        },
+        "N": {
+          "median": 121366,
+          "spread": 58087
+        },
+        "H": {
+          "median": 237110.5,
+          "spread": 72282
+        }
+      }
+    },
+    "Fplus": {
+      "valid": 10,
+      "capture": {
+        "C1": 10,
+        "C2": 10,
+        "C3": 10,
+        "C4": 10
+      },
+      "test": {
+        "T1": 10,
+        "T2": 10,
+        "T3": 10,
+        "T4": 10,
+        "T5": 0,
+        "T5f": 0
+      },
+      "neighbour": {
+        "N1": 10,
+        "N2": 10,
+        "N3": 10
+      },
+      "done": {
+        "T": 10,
+        "N": 10
+      },
+      "specIn": [
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ],
+        [
+          "map"
+        ]
+      ],
+      "specChain": [
+        "followed",
+        "followed",
+        "followed",
+        "followed",
+        "followed",
+        "followed",
+        "followed",
+        "followed",
+        "followed",
+        "followed"
+      ],
+      "agentCalls": 9,
+      "startCheck": [],
+      "cost": {
+        "T": {
+          "median": 151836,
+          "spread": 122443
+        },
+        "N": {
+          "median": 132236.5,
+          "spread": 35416
+        },
+        "H": {
+          "median": 340837,
+          "spread": 164296
+        }
+      }
+    }
+  },
+  "verdict": {
+    "gain": true,
+    "done": true,
+    "noWorse": {
+      "M1": true,
+      "Fplus": true
+    },
+    "cost": {
+      "M1": {
+        "T": true,
+        "N": true,
+        "H": true
+      },
+      "Fplus": {
+        "T": true,
+        "N": true,
+        "H": true
+      }
+    },
+    "startCheck": true,
+    "pass": true
+  }
+}
