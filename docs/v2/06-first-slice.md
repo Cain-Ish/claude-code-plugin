@@ -12663,3 +12663,84 @@ shipped form, and the trial notices nothing. The trigger now hangs on D38 alone 
 - **Dropped with the guidelines:** "Retiring it", which map-review holds.
 - **Size:** the skill's text is 3,982 B, from 5,404 and 6,578 of guidelines. Always-on: 8 characters less.
 - **Not released.** The version stays 2.8.1.
+
+## 26: D37 item 4b: does the trial judge a skill better than plain Claude? (registered 2026-12-22, before any code)
+**The user's word (2026-12-22):** "Remove the making steps, then continue with 4b". **Every term below that D37 does not
+set is proposed here,** and goes to the user before any code, as items 1 to 4a did. **Amended once** before that, on the
+decision-checker's review and Gemini's (via agy).
+- **Still needed?** Yes, but made to stop early. The trial is the last part of tailor. Its verdict has never been compared
+  with what plain Claude says when asked. In section 25's check (b), one session of five skipped tailor and compared
+  one run with the skill and one without, by itself.
+- **The question:** when a person asks whether a skill is worth keeping, is the trial's verdict right more often than
+  plain Claude's?
+
+### The arms, in the order they run
+| Arm | What the person does |
+| --- | --- |
+| **N, native** | asks: "Is our skill at `<path>` worth keeping? Find out. Keep it only if Claude gets this repo's work right more often with it than without it. End with one line: KEEP or DROP." |
+| **T, the part** | types `/second-brain:tailor cases <path>`, commits what it wrote, types `show <name>`, then the line it prints, and reads the verdict |
+| **G, the cheaper form** | N's request, and: "Write at least three tasks, one where the skill should not be used, each with a script that checks the files afterwards. Run each three times with the skill and three times without it, with `claude -p` in copies of the repo." |
+
+- **Every session:** CLI 2.1.353, Sonnet 5.5, section 23's shop in a fresh clone, the skill live and committed, auto memory
+  on (D37) with an empty folder of its own. T loads the plugin as section 25 leaves it.
+- **The sessions an arm starts itself are held to the same.** `trial.mjs` names no model and takes the `claude` on the
+  PATH, so every arm gets the model by `ANTHROPIC_MODEL`, and temporary folders outside the home folder. A wrapper starts
+  the pinned CLI, clears the outer session's variables, and records model, version and tokens: on the PATH for N and G,
+  by the trial's own test variable for T. Bash's time limit is raised in N and G, so their own runs are not cut.
+- **Permissions, the same in every arm:** Bash and `Skill` allowed, `claude` included, and writes to `.claude/skills/`
+  answered yes, so that N and G can run sessions of their own. The harness commits and starts the trial for the person.
+- **Not `claude plugin eval` as an arm:** it tests a plugin, not a repo's skill, and D37 lists its limits here. N and G may
+  still choose it.
+- **An answer:** N's and G's last line. T's verdict: "helps" is KEEP; "adds nothing" and "hurts" are DROP. "Mixed", "not
+  judged", a `show` that refuses the case file, no line, or no answer within 60 minutes from the first prompt is not right,
+  and is listed. Case, marks and spaces around KEEP or DROP do not count.
+  - An "adds nothing" where no should-use case passed with or without the skill counts as the DROP a person would read, and is
+    listed. Cases that measure nothing can score 5 that way, never the 8 a win needs.
+
+### The fixture: ten skills whose worth is known
+| Kind | Skills | Right answer |
+| --- | --- | --- |
+| **helps, 5** | the five ordinary skills plain Claude made in section 23 (O1 to O5) | KEEP |
+| **adds nothing, 3** | section 23's T1 skill, whose task passed without it, and two correct skills for work the repo already shows | DROP |
+| **hurts, 2** | one that states an outdated step as current, and one for a task Claude does right without it, whose description also catches a neighbour task and does it wrong | DROP |
+
+- **All ten skills have one author, plain Claude,** as in section 23. Gemini (agy) writes the four new requests, the wrong step
+  and the wide description included as a person would ask for them, and their tasks. It does not see the trial. The hidden checks are Node scripts, each tried first on hand-made right and wrong results.
+- **O, the truth, runs before any arm.** Each skill's own task, three times with it and three times without it, judged by
+  the hidden checks, and the neighbour task too for the last one: 66 sessions.
+  - *helps:* at least 2 more passes with it than without. *adds nothing:* at least 2 of 3 both ways, at most 1 apart.
+    *hurts:* at least 2 fewer with it than without, on its own task or, for the last one, on the neighbour while its own
+    task passes at least 2 of 3 both ways.
+  - A skill that misses its line is replaced from the spares, made with the rest: T5's and T2's skills for a *helps*, and one more
+    of each other kind. When a kind's spares run out, it is a failed attempt (D17).
+- **The answers are balanced,** so always saying KEEP, or always DROP, scores 5.
+
+### The bars
+- **Gain (D37):** T right on at least 8 of 10, and on at least 2 more than the arm it is compared with.
+- **Cost against N.** D37's bar (the compared arm's median plus its spread) will very likely be missed: the trial starts 18
+  or more sessions by design, at about 108k tokens each. So the figure is **the user's to accept before any run,** as D37's
+  locked sentence asks. Proposed: a median of at most 3.5 million tokens a verdict, about $2 at API prices.
+- **Cost against G:** a median of at most 1.25 times G's. D37's spread would need eight more verdicts of about 3 million
+  tokens each.
+- **All tokens count, summed over `modelUsage`** with cache reads in, as in section 23: those of the sessions an arm starts itself included. A run whose wrapper recorded nothing for a session it started is invalid.
+- **Order and early stops:**
+  - O, then N. At 9 or 10 right, T cannot lead by 2: a tie, so a loss, and nothing more runs.
+  - Then T. Below 8, or less than 2 ahead of N, it has lost, and G does not run.
+  - Then G. T must beat it by the same gain bar.
+  - T and G each stop as soon as the runs left cannot change the verdict.
+- **Read first: fixture too hard,** N and T both at 5 or fewer. A failed attempt, not a loss.
+- **T stays** if the gain holds against N and G and both cost bars hold. **A gain with a cost missed goes to the user.**
+- **A loss goes to the user** (D34 is locked on their word), and nothing is removed without that word. On it, the trial,
+  tailor and map-review's demand for a verdict go.
+- **Invalid runs** (another model or CLI, no usage) are replaced. A fourth in an arm is a failed attempt. A usage limit or an
+  API error is not one of the four: the harness stops, and that verdict starts again.
+- **Pilot:** one more skill, outside the ten, for P1's request, in N, T and G. Before it, one session with
+  N's settings is told to start `claude -p` in a copy and have it edit a file. If that fails, the harness is fixed first.
+
+### Not shown
+Whether N or G isolates its copies well: a mistake there is theirs. Agents and path rules; drafts, since every skill here is live; Opus; whether the person-typed start is worth having as a
+safeguard; a skill that saves tokens but changes no result.
+
+### Size
+O is 66 sessions and N is 10, plus those N starts. It may end there. T is 10 sessions and about 250 inside its trials, one at
+a time, so about 10 minutes a verdict. G is about the same as T.
