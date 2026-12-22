@@ -12544,8 +12544,8 @@ The files are in [probes/V2-D37-tailor](probes/V2-D37-tailor/README.md). 50 coun
 - **Not shown:** that tailor's skills are worse, since they did not run on the ten. One run per request, on Sonnet 5.5,
   with clear requests that hold an example. No agents or path rules, and not the trial (4b).
 - **D10's trigger** (no route for the direction passes D37) has not fired: 4b is still to run.
-- **Found on the way (#115):** tailor's helper scripts are live at once. `trial.mjs draft` gives only `SKILL.md` the
-  `.draft` name.
+- **Found on the way (#115):** `trial.mjs draft` gives only `SKILL.md` the `.draft` name, so a draft's helper scripts sit in
+  `.claude/skills/` under their real names. Nothing calls them until the skill is promoted. Minor.
 
 ## 24: `/check-decisions` goes into setup's templates (registered 2026-12-22, before the code)
 **The user's word (2026-12-22):** "Ship the new checker". An override of section 22's result (D37), recorded there.
