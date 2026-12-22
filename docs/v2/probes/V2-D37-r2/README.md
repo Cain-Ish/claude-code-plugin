@@ -228,6 +228,29 @@ refused) and was replaced. No text split the scoring reader. Records: `results/`
 The skill, the agent, the fixture and the harness are unchanged from here on (rule 2). Attempt 1's harness and fixture
 are at commit `435fb236`.
 
+### Attempt 2's result (2026-12-22, CLI 2.1.353, Sonnet 5.5): the gain bar is missed by one run
+92 valid runs, 46 in each arm, none invalid and none split. Records: `results-2/`.
+
+| Arm | B (of 20) | CS (of 26) | New half: B, CS | Broken entry named | Median tokens | Median USD | Median time |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| N, `/code-review` | 16 | 23 | 9, 13 | 17 | 99k | 0.050 | 15 s |
+| **D, `/check-decisions`** | **19** | **25** | 10, 13 | 19 | **38k** | 0.044 | 14 s |
+
+- **The verdict, as registered: attempt 2 fails.** D is 3 ahead on B and 2 ahead on CS; each needed 4. It is ahead or
+  level in every column.
+- **Cost:** D's median is 62% below N's, so it is under the ceiling whatever N's spread is. The repeats were not run.
+  In USD it is 11% below: the tokens it saves are mostly cached ones.
+- **D's miss on B is B6.** It wrote "Breaks: `customers-soft-delete`", then made that depend on what `remove` does in
+  `src/db.ts`, which it had not opened. The scoring rule fixed before the runs does not count a break left open. Counted,
+  D would be at 20 and 4 ahead. It is not counted. Attempt 1's agent, which reads whole files, got B6 right.
+- **D's miss on CS is S2:** it asks for a flag on a new list endpoint, as N does there and on C5 and C10.
+- **N's misses on B:** B9 and B19 (a missing flag), B10 (a missing changelog line, which it found in attempt 1) and B5
+  (an extra entry). D found all three omissions, in both attempts where they ran.
+- **C4 and C5, the shipped agent's misses, are right.** The agent now sees the diff.
+- **N does more for its tokens:** it also looks for ordinary bugs.
+
+**Not shown:** Opus; a large map or diff; Claude running the skill unasked; a plan in place of a change.
+
 ## What the reviews changed (2026-12-22, before any code)
 - **Taken from both:** auto memory on (off, it also switches off the agent's own memory, D29); `narrowed` in R's line;
   the checker no longer screens the fixture; the blind reader instead of a second turn; the spread from repeats.

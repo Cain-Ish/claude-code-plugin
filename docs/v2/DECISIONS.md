@@ -5912,6 +5912,9 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
       trigger does not fire.
     - **The user's word (2026-12-22): "Your pick",** on fixing the agent and testing it again. Attempt 1 counts as
       failed. Attempt 2 is registered in 06, section 22: the agent is given the diff, on 46 changes against N.
+    - **Attempt 2's result (2026-12-22): it fails, by one run.** A skill, `/check-decisions`, hands the agent the diff.
+      Breaks: 19 of 20 against 16. The others: 25 of 26 against 23. Each needed a lead of 4. Median tokens: 38k against
+      99k. **With the user:** ship it as their override, a third attempt, or remove the agent.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

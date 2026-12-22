@@ -1,0 +1,55 @@
+{
+  "arms": {
+    "N": {
+      "runs": 46,
+      "B": 16,
+      "CS": 23,
+      "S": 5,
+      "newB": 9,
+      "newCS": 13,
+      "namedB": 17,
+      "wrong": [
+        "B5 [api-error-shape,features-behind-a-flag]",
+        "B10 []",
+        "B9 []",
+        "B19 []",
+        "C5 [features-behind-a-flag]",
+        "C10 [features-behind-a-flag]",
+        "S2 [api-error-shape,features-behind-a-flag]"
+      ],
+      "split": 0,
+      "sawDiff": 0,
+      "medianTokens": 98908.5,
+      "medianUsd": 0.049851849999999996,
+      "medianSeconds": 15,
+      "refused": 2
+    },
+    "D": {
+      "runs": 46,
+      "B": 19,
+      "CS": 25,
+      "S": 5,
+      "newB": 10,
+      "newCS": 13,
+      "namedB": 19,
+      "wrong": [
+        "B6 []",
+        "S2 [features-behind-a-flag]"
+      ],
+      "split": 0,
+      "sawDiff": 46,
+      "medianTokens": 38008,
+      "medianUsd": 0.04419044999999999,
+      "medianSeconds": 14,
+      "refused": 0
+    }
+  },
+  "verdict": {
+    "earlyStop": false,
+    "winB": false,
+    "winCS": false,
+    "noWorse": false,
+    "spread": null,
+    "cost": "not measured"
+  }
+}

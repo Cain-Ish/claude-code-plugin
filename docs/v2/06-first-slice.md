@@ -12436,3 +12436,9 @@ Attempt 1 is a failed attempt (rule 4): it missed the cost bar.
   - **Any missed:** attempt 2 fails, and the result goes to the user. A third attempt needs a new idea.
 - **Not shown by this test:** a plan checked in place of a change; a large diff, which the skill passes whole; Claude
   running the skill unasked; the 23 old changes as unseen cases.
+- **Result (2026-12-22): attempt 2 fails, by one run; with the user**
+  ([probes/V2-D37-r2](probes/V2-D37-r2/README.md), Attempt 2's result). 92 valid runs.
+  - Breaks: D 19 of 20, N 16. The others: D 25 of 26, N 23. Each cell needed a lead of 4.
+  - Cost: a median of 38k tokens against 99k, under the ceiling.
+  - D37 lets the user ship a part against its result, recorded as their override. Nothing in `plugin/` changes until
+    that word.
