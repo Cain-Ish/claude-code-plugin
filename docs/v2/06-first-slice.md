@@ -12842,6 +12842,10 @@ README; `04-architecture.md`; the charter's note; the map's entries on tailor; t
 **The user's word (2026-12-22):** "Remove the trial and tailor, then continue with item 5". **Every term below that D37 does not
 set is proposed here,** and goes to the user before any code, as items 1 to 4b did. **Amended once** before that, on the
 decision-checker's review and Gemini's (via agy).
+**Accepted by the user, 2026-12-22:** "Yes", to the eight terms, before any code. Made exact with it, before the first run: the
+tasks are called, in the table's order, date, money, error, list, lookup, rename, limit, mask, test and event; the two that repeat
+for the spread, drawn at random, are **error** and **money**, for all three parts; S's reader is Sonnet 5.5 with no tools, given the rule,
+its role and the reply only. The harness is `probes/V2-D37-parts/`.
 - **Three parts, three comparisons,** since one switch cannot tell them apart (section 21's outline):
 
 | Part | What it is | What it is for | Owner |

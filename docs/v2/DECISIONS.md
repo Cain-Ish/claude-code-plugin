@@ -5962,7 +5962,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     - **The user's word (2026-12-22): "Remove the making steps, then continue with 4b".** Built as 06, section 25. 4b, the
       trial, is registered in 06, section 26, amended on two reviews. The user, 2026-12-22: "Accept the terms and run 4b". **Result, 2026-12-22: the trial lost at the first stop,** since plain Claude, just asked, is right on 9 of 10 (06, section 26). The user, 2026-12-22: "Remove the trial and tailor, then continue with item 5" (06, section 27). Applied the same day; not yet released.
   - **Item 5:** registered 2026-12-22 (06, section 28): the forced question, the source labels and the naming line, each against the
-    plugin without it and against a line in `CLAUDE.md`, on ten tasks. Its own terms wait for the user, before any code.
+    plugin without it and against a line in `CLAUDE.md`, on ten tasks. The user accepted its terms the same day, before any code.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.
