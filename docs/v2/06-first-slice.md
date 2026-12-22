@@ -12318,3 +12318,11 @@ with one bar not measured.**
 - **The user's word:** "Yes, merge it and release", on whether to merge PR #145 and release it as 2.8.1.
 - **In:** sections 19 and 20. The version lines move to 2.8.1; the product is `5118bf04851f`.
 - **D18's bench** ran on a loaded machine; its record is in the ledger. No kind is more than 5 ms above 2.8.0.
+
+### 2.8.1: the release (2026-12-22): released
+- CI on `7067b367`: all seven jobs passed on Windows, macOS and Linux. PR #145 merged into `v2`, its tree equal to the
+  tested one. PR #146: `validate` and GitGuardian passed, merged into `main` (`a5a21f1c`).
+- The tag `v2.8.1` on that merge commit; check 1 passes on its archive (24 files). GitHub release `v2.8.1`.
+- In a throwaway config, an install from `main` is 2.8.1; its setup wrote 8 files, and `fix19.mjs` passes on the
+  installed copy, all nine items.
+- **Not done here:** the user's installs and main checkout were not moved. D18's quiet-machine bench is still owed.
