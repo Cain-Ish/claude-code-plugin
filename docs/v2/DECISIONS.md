@@ -5914,9 +5914,12 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
       failed. Attempt 2 is registered in 06, section 22: the agent is given the diff, on 46 changes against N.
     - **Attempt 2's result (2026-12-22): it fails, by one run.** A skill, `/check-decisions`, hands the agent the diff.
       Breaks: 19 of 20 against 16. The others: 25 of 26 against 23. Each needed a lead of 4. Median tokens: 38k against
-      99k. **With the user:** ship it as their override, a third attempt, or remove the agent.
+      99k. It went to the user: ship it as their override, a third attempt, or remove the agent.
+    - **The user's override (2026-12-22): "Ship the new checker".** It ships against its result, which stands beside it:
+      3 and 2 ahead where the bar asks 4. The build step is 06, section 24. D20 stays LOCKED: its net is this checker.
   - **Item 4, tailor:** split in two. 4a, its making steps, is registered 2026-12-22 (06, section 23) against plain
-    Claude and a one-sentence form. Its terms wait for the user, and no code is written. 4b, the trial, follows.
+    Claude and a one-sentence form. Its terms were accepted by the
+    user on 2026-12-22 ("accept the tailor terms"), before any code. 4b, the trial, follows.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

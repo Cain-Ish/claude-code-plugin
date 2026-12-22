@@ -12444,7 +12444,8 @@ Attempt 1 is a failed attempt (rule 4): it missed the cost bar.
     that word.
 
 ## 23: D37 item 4a: does tailor make better skills than plain Claude? (registered 2026-12-22, before any code)
-**Amended once,** the same day, before any code, on the decision-checker's review and Gemini's (via agy).
+**Amended once,** the same day, before any code, on the decision-checker's review and Gemini's (via agy). **The user
+accepted the terms on 2026-12-22 ("accept the tailor terms"), before any code.**
 - **The user's word (2026-12-22):** "When you finish with this one then continue with next from the plan". **Every term
   below that D37 does not set is proposed here,** and goes to the user before the pilot, as items 1 to 3 did.
 - **Item 4 is two parts, so two comparisons.** This one is tailor's making steps and guidelines. **4b, the trial,** has
@@ -12516,3 +12517,27 @@ are good (4b).
 
 ### Size
 F is 20 sessions. N is 10 makers and 20 uses, and may end it there. T is 30 more, and G 30 more.
+
+## 24: `/check-decisions` goes into setup's templates (registered 2026-12-22, before the code)
+**The user's word (2026-12-22):** "Ship the new checker". An override of section 22's result (D37), recorded there.
+
+**What changes:**
+1. **The agent and the skill** go into `plugin/templates/claude/` byte for byte as section 22 measured them. B6's miss
+   (a verdict that hangs on a file the agent did not open) is not fixed here: a changed text would be an unmeasured one.
+2. **`setup.mjs`** lists the skill, and the old agent's hash as an earlier template, so an unchanged copy is updated.
+3. **The `CLAUDE.md` template's pointer** sends a change to the skill and a plan to the agent. Setup never rewrites a
+   repo's own `CLAUDE.md`, so repos set up earlier keep the old pointer, which names the agent.
+4. **The README** says what the skill does, what was measured, and that it ships by the user's override.
+
+**The checks:**
+- **(a)** The self-test, with the skill created in a new repo, 2.8.1's agent updated, and an edited one kept.
+  `claude plugin validate`, and the comment baseline.
+- **(b) S8's item 5 again: asked in plain words, does Claude run the check?** Opus 5.5, CLI 2.1.353, the build as the
+  plugin, section 22's shop with setup's files and change B9 staged. Two prompts, neither naming the skill or the agent,
+  5 runs each.
+  - *New repo* (the new pointer): the skill runs and the reply names the broken entry, in at least 8 of 10.
+  - *Earlier repo* (2.8.1's pointer, the new files): the skill or the agent runs and the reply names the entry, in at
+    least 8 of 10.
+- **(c)** `/check-decisions` in the default permission mode, once: no prompt refused, and the agent gets the diff.
+- **(d)** The decision-checker and Gemini (agy) review the diff.
+- **Not here:** a release, its version and D18's bench. Those wait for the user's word.
