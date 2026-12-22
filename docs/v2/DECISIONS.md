@@ -2542,12 +2542,13 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   [results](probes/V2-D37-move/results/pairbench-280-loaded.json)):** `build-16` the control, 200 calls per kind at 1
   and 8 concurrent, on this repo. Other programs held the CPU at 30 to 45%, against the 10% the reference state asks.
   - At 1 session, every kind's added p95 is within 100 ms for both builds (session start: build 92.8 ms, control 96.5).
-  - At 8 concurrent, both builds exceed it on the two map kinds by the same margin: map Bash 107.3 and 111.4 ms, map
-    Grep 120.9 and 119.3 ms. 2.7.0's loaded bench showed the same.
-  - The build adds nothing over its control on any kind beyond 2 ms.
+  - At 8 concurrent, kinds over 100 ms: map Bash (build 107.3, control 111.4), map Grep (120.9, 119.3) and the
+    control's session start (102.1; the build 98.4). 2.7.0's loaded bench was over on map Read and map Grep.
+  - The build is above its control by at most 2.2 ms on any kind (read-other at 1 session), and below it on session
+    start at both levels.
 
-  **Re-LOCKED 2026-12-22:** section 18 adds no measurable runtime. The quiet-machine bench stays owed in #115 (item
-  35), now for 2.8.0.
+  This run cannot judge D18: it breaks the reference state the user set. D18 stays REOPENED; whether to release on it
+  is the user's call, as it was for 2.7.0.
 
 ### V2-D19 — Measurement at scale
 - **Question:** A1 (D17) runs on a 16-file fixture. How is value measured where the user's projects actually are: a
@@ -5849,6 +5850,12 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
       decides it by the ceiling branch, so P did not run. The clause in the capture instruction, not the hooks,
       carries the cell.
     - **With the user,** since a loss reopens D18's runtime and D14's capture. Nothing is removed without that word.
+    - **The user's word (2026-12-22): "Finisz everything what lefr snd merge it to master as need release version",**
+      read as covering the move R-1's loss calls for. Built as 06 section 18 (`build-18`): only the capture
+      instruction moved; the naming line, the forced question, the index and the labels stay for items 5 and 6.
+    - **(f) passes** ([probes/V2-D37-move](probes/V2-D37-move/README.md)): P2 T3 and C2 9 of 10, done 10 and 10,
+      no-worse against M1 and F+, medians 124k, 138k and 285k against M1's ceilings 146k, 179k and 309k. Applied in
+      2.8.0 with section 16, once D18's bench is settled.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

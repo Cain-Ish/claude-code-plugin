@@ -12122,3 +12122,15 @@ The text below replaces the parts it names.
   - medians under M1's cost ceiling on T, N and the history (124k, 138k and 285k against 146k, 179k and 309k).
 
   The instruction's cost is within D37's bar in the form that ships, though F+ missed it as static text alone.
+- **Section 18, D18's bench (2026-12-22;
+  [results](probes/V2-D37-move/results/pairbench-280-loaded.json)):** run outside the reference state. Other programs,
+  not this work's, held the CPU at 30 to 45%. At 1 session every kind is within 100 ms for both builds. At 8
+  concurrent, map Bash, map Grep and the control's session start are over. The build is at most 2.2 ms above
+  `build-16` on any kind. So the run cannot judge D18, which stays REOPENED; releasing on it is the user's call.
+- **Section 18, check (g)'s second review (2026-12-22):** product code unchanged and sound. `check.mjs` is fixed. It
+  found three problems in the ledger, now fixed:
+  - D18 was marked re-locked before its bench was valid;
+  - the bench text left out the control's session start at 8 concurrent;
+  - D37 item 2 lacked the user's word and its application.
+
+  D14 and D18 re-lock on the user's word on the bench, or on a rerun in the reference state.
