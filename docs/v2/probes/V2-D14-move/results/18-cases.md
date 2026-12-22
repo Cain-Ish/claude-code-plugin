@@ -32,3 +32,10 @@ Attempt 3 passed every case up to the new past-cap case, which failed on its own
 20 characters stay under the 10,000-character cap, so nothing was cut. The fixture now uses `fix8l.mjs`'s 400
 `packages/package-<n>/` lines. Each new case was run outside the self-test before attempt 4 (cut at 235 directories
 with the instruction, 289 without).
+
+## Added on check (g)'s review (2026-12-22)
+- **Unchanged, checked by grep:** the setup cases whose expected text holds the section: `SECTION` and `TPL` are cut
+  from the template, so their expectations now carry the instruction with no change to the case (`claudeMd`, the
+  `dotClaudeOnly`, `both` and `crlf` cases, and the AGENTS cases).
+- **Paths no case drives** (to #115, not added after attempt 4 passed): `instructed()`'s size cap, inside-the-repo
+  check and UTF-16 decode; `onboard`'s lead (reverting it to `startText(idx)` passes every case).
