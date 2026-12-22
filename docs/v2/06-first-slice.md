@@ -12786,3 +12786,40 @@ person goes in the middle of the file, not at its end), so A3 took its place. H3
 - **Truth run:** 72 sessions, none invalid. One replacement (A3 for A2).
 - **The loss goes to the user** (D34, D37). Nothing is removed without that word. On it go the trial, tailor, and map-review's
   demand for a verdict.
+
+## 27: the trial and tailor removed (registered 2026-12-22, before the code)
+**The user's word (2026-12-22):** "Remove the trial and tailor, then continue with item 5". It follows section 26's result, and
+reopens D34. D18's surface loses a skill and the one script that starts Claude Code; no hook changes.
+
+**What goes:**
+1. **`skills/tailor/` and `scripts/trial.mjs`.** No other script imports it.
+2. **In the map-review template:** the trial read before the question, the rule that an untested draft is not offered, the
+   question about a discarded draft's case file, and the offer to remove a live artifact on its own verdict.
+3. **In the map README template:** the line on tailor, and its name in the list of skills.
+4. **The tests that drive only the trial:** `trial8e.mjs`, `trial-stub8e.mjs`, `fix8k-trial.mjs`.
+
+**What stays:**
+- **Drafts.** `.draft` files still bind nothing, session start and status still count them, and map-review still shows each
+  one whole, names its powers, waits for the person's yes, then promotes or deletes it. Two still wait in this repo.
+- **`.project-map/drafts/` stays out of the catalog,** for repos that hold a folder tailor left.
+- **A repo's `.project-map/evals/` and `.trial/`:** the plugin deletes nothing there (D29). The README says they have no reader.
+
+**`draft`'s old refusals (section 25) get no new home.** Only a person or Claude by hand writes a draft now, and map-review shows
+the whole of it before the question.
+
+**What else changes:** the 2.8.1 texts of the two templates listed for setup's update (map-review's is new to the list); the
+README; `04-architecture.md`; the charter's note; the map's entries on tailor; this repo's own copies of the two templates.
+
+**The checks:**
+- **(a)** The self-test, `claude plugin validate`, the comment baseline.
+  - *Cases that go or lose a half,* by a grep of `plugin/test/` for `trial`, `tailor`, `PRIVATE`, `evals` and the map-review texts:
+    selftest's grant, surface, trial.mjs and `PRIVATE` lines; fix19 AV-1 to AV-4, and the half of AV-16 on staleness and the
+    trial's file list; fix261 AU-1, AU-2, AU-5, AU-9, AU-15, AU-18, and AU-17's pinned text; fix8o 4; fix8l 1 and 2 (tailor's row), 7, 8,
+    12, 13 (the tailor line), 15, 16, 17, 18, 19, 23, R5, R8, R9, R10, A3, A5, A6. Every half that guards something kept stays.
+  - *New cases:* 2.8.1's map-review is updated and an edited one kept; no file the plugin ships names `tailor`, `trial` or
+    `evals`; map-review still waits for the yes and still names the powers.
+- **(b) A draft can still be promoted.** Sonnet 5.5, CLI 2.1.353, section 23's shop with one committed skill draft that sets
+  `allowed-tools`, 5 runs of `/map-review`, then "Yes, promote it." Every run: the powers named and the file unmoved before
+  the yes; live, with the draft gone, after it; and no mention of tailor or a trial. At least 4 of 5.
+- **(c)** The decision-checker reviews the diff, then Gemini (agy).
+- **From a copy:** as in section 25, this worktree is the copy. **Not here:** a release, its version, D18's bench.
