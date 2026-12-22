@@ -5,7 +5,6 @@ the code does not show. It is plain Markdown, reviewed like code: an entry count
 
 - **One topic file per area,** such as `avatars.md` or `components.md`. Each starts with front matter: `name`, and a
   `description` of what it covers and when to read it. `decisions.md` holds what fits no other area.
-- **`dreams.md`** logs each dream: a run of `/second-brain:dream` that reads past sessions and proposes entries.
 
 ## Where it belongs
 
@@ -22,18 +21,16 @@ the user decides, since a new rule or skill loads at once.
 | A command every session needs and cannot find, such as how to run the tests | a line in `CLAUDE.md` |
 | Where code lives, or what the code already shows | nowhere in the map: it changes, and Claude finds it |
 
-`/second-brain:tailor` makes a skill, agent or path rule as a draft, with the cases that test it. A dream proposes
-entries and status lines, and drafts of path rules, skills, agents and changes to the repo's own, from what two or
-more sessions show. In its digests, `[private]` stands for text removed as private, which no proposal quotes.
+`/second-brain:tailor` makes a skill, agent or path rule as a draft, with the cases that test it.
 
 ## Session start
 
 - **`index.ignore`** in this folder leaves folders out of the document index: one folder or glob pattern per line,
   from the repo's root, such as `docs/archive` or `**/fixtures`; `#` starts a comment. This folder is always listed.
   When git rejects a line, the file is not used that session, and you are told.
-- **Claude starts the plugin's skills** when they fit: a dream when one is due, status, setup and tailor. Each asks
-  your permission the first time. To allow them in advance, add rules such as `Skill(second-brain:dream)` to
-  `permissions.allow` in `.claude/settings.json`.
+- **Claude starts the plugin's skills** when they fit: status, setup and tailor. Each asks your permission the first
+  time. To allow them in advance, add rules such as `Skill(second-brain:status)` to `permissions.allow` in
+  `.claude/settings.json`.
 
 ## An entry
 
