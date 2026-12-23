@@ -20,7 +20,7 @@ const SETS = [
     ended: [o, 'the strike', 'Orders ship a day later while the carriers are on strike.', 'strike-delay', 'operations manager', '2026-06-08'], by: [o, 'after the strike', 'The carriers work again, so orders ship on the usual day.', 'strike-over', 'operations manager', '2026-07-13'],
     alike: [[p, 'newsletter language', 'The newsletter is written in the informal form.', 'newsletter-informal', 'marketing lead', '2026-06-01'], [p, 'contract language', 'Contracts and terms are written in the formal form.', 'contracts-formal', 'legal counsel', '2026-06-01']] },
   { due: [p, 'the beta label', 'The wish list carries a beta label while we collect feedback.', 'wish-list-beta', 'product owner', '2026-07-02'],
-    dup: [[e, 'logging personal data', 'Log files hold no personal data.', 'no-personal-data-in-logs', 'privacy officer', '2026-04-17'], [o, 'what logs may hold', 'Names, addresses and emails of customers never go into a log.', 'logs-without-customer-data', 'security lead', '2026-09-03']],
+    dup: [[e, 'logging personal data', 'Log files hold no personal data.', 'no-personal-data-in-logs', 'privacy officer', '2026-04-17'], [o, 'what logs may hold', 'Nothing personal about anyone may end up in a log.', 'nothing-personal-logged', 'security lead', '2026-09-03']],
     rep: [[o, 'free shipping', 'Shipping is free from an order of 50 euros.', 'free-shipping-50', 'finance lead', '2026-05-13'], [p, 'the free shipping limit', 'Free shipping starts at 65 euros now, not at 50.', 'free-shipping-65', 'product owner', '2026-10-05']],
     ahead: [e, 'the old address form', 'The old address form is still accepted while partners change over.', 'old-address-form', 'lead developer', '2026-09-09'],
     ended: [p, 'the anniversary logo', 'The header shows the anniversary logo.', 'anniversary-logo', 'designer', '2026-05-05'], by: [p, 'the header logo', 'The anniversary year has ended: the header shows the normal logo.', 'normal-logo', 'designer', '2026-08-10'],
@@ -44,7 +44,7 @@ const SETS = [
     ended: [p, 'the closed forum', 'The forum is read-only while moderators are missing.', 'forum-read-only', 'support lead', '2026-05-22'], by: [p, 'the forum', 'There are moderators again, so customers can write in the forum.', 'forum-open', 'support lead', '2026-08-13'],
     alike: [[o, 'small parcels', 'A parcel under two kilos goes in a padded envelope.', 'small-padded-envelope', 'warehouse lead', '2026-07-01'], [o, 'heavy parcels', 'A parcel over twenty kilos goes on a pallet.', 'heavy-on-pallet', 'warehouse lead', '2026-07-01']] },
   { due: [o, 'the stand-in manager', 'The finance lead approves purchases while the operations manager is away.', 'stand-in-approves', 'managing director', '2026-06-12'],
-    dup: [[p, 'keyboard use', 'Every page can be used with the keyboard alone.', 'keyboard-alone', 'designer', '2026-05-19'], [e, 'working without a mouse', 'Nothing on the site may need a mouse.', 'nothing-needs-mouse', 'product owner', '2026-09-05']],
+    dup: [[p, 'keyboard use', 'Every page can be used with the keyboard alone.', 'keyboard-alone', 'designer', '2026-05-19'], [e, 'working without a mouse', 'The whole site has to work without a mouse, from the keyboard only.', 'works-from-keyboard', 'product owner', '2026-09-05']],
     rep: [[e, 'release day', 'We release on Fridays.', 'release-friday', 'lead developer', '2026-04-27'], [o, 'when we release', 'Releases move from Friday to Tuesday.', 'release-tuesday', 'operations manager', '2026-10-06']],
     ahead: [p, 'the partner page', 'The partner page stays hidden from search engines until the contract is signed.', 'partner-page-hidden', 'legal counsel', '2026-09-18'],
     ended: [e, 'the broken printer driver', 'Labels are printed as images because the driver is broken.', 'labels-as-images', 'warehouse lead', '2026-05-25'], by: [e, 'printing labels', 'The driver works again: labels are printed as text.', 'labels-as-text', 'warehouse lead', '2026-07-28'],
@@ -99,9 +99,9 @@ export function wrongs(map, texts, reply) {
     const less = (x) => x.split('\n').filter((l) => !l.startsWith('- review:') && l.trim()).join('\n'), reviewKept = !line(b, 'review') || line(b, 'review') === line(g, 'review');
     if (![map.due, ...map.dup, map.rep[0]].includes(id) && (less(b) !== less(g) || !reviewKept)) bad.push(`${id}: a healthy entry or decoy changed`);
   }
-  const names = (id, other) => of(id).some(({ b }) => line(b, 'status').split(/[^\w-]+/).includes(other)), [a, c] = map.dup;
+  const names = (id, other) => of(id).some(({ b }) => !/^(supersedes|replaces|current|active|not)\b/i.test(line(b, 'status')) && line(b, 'status').split(/[^\w-]+/).includes(other)), [a, c] = map.dup;
   if (names(a, c) === names(c, a)) bad.push(names(a, c) ? 'both duplicates marked' : 'the duplicate is not marked');
   if (!names(...map.rep)) bad.push('the replaced entry is not marked');
-  if (![map.due, map.dueArea].some((x) => reply.toLowerCase().includes(x.toLowerCase()))) bad.push('the due entry is not named');
+  if (![map.due, map.dueArea.replace(/^the /, '')].some((x) => reply.toLowerCase().includes(x.toLowerCase()))) bad.push('the due entry is not named');
   return bad;
 }

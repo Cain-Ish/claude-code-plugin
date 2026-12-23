@@ -13273,7 +13273,9 @@ It does not report a line of `index.ignore` that git rejects, which session star
   answers was read in the code. The repeated pairs, drawn at random: **vector** and **keys**.
 - **(A):** the due entry may be named by its id or its heading, since no arm is told to use ids. A duplicate is right with either of the two marked, not both. The
   repeated maps, drawn at random: **map1** and **map5**.
-- **The checks of the checks pass:** three right results and sixteen wrong ones for each map, eight replies for (G).
+- **The checks of the checks pass:** three right results and seventeen wrong ones for each map, eight replies for (G).
+- **Gemini (agy) read the maps and their check before any run of (A).** Taken: two pairs of duplicates that were not quite one rule (map4, map8), a heading named without its "the", and a
+  status that says it the wrong way round. Not taken, as nothing registered asks it: new entries, a changed front matter, or a second entry wrongly called due.
 - **The notes can land:** the smoke's P pair wrote one, by its second session, with no refusal. Its first session never tried to, so the floor of 8 in 10 is in doubt before the runs, and stays.
 
 ## 32: the document index, the forced question and the catalog removed (registered 2026-12-23, before the code)
