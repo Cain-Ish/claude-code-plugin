@@ -13065,3 +13065,177 @@ repeats its "For you" line for a `CLAUDE.md` that is a link out of the repo.
   second review.
 - **Limits:** one model (Sonnet 5.5), one made-up shop, one run per task; the bars allow a wide spread. The hook's fallback, for a
   `CLAUDE.md` without the texts, is tested by the self-test, not live. D18's bench is owed at the release.
+
+## 30: D37 item 6: the document index against a catalog of the map, and against nothing (registered 2026-12-23, before any code)
+**The user's word (2026-12-23):** "Continue", on items 6 and 7. **Every term below that D37 does not set is proposed here,** and goes to
+the user before any code. Nothing in `plugin/` changes here. **Amended once** before that, on the reviews named at the end.
+- **What is judged:** what session start lists. Today that is every tracked document by directory, and for `.project-map/` one line with
+  each topic file's description and counts (the catalog). Owners: D22, with D13 and D15.
+- **Still needed?** Yes. Neither the index nor the catalog was ever run against its absence on the present build. Setup's `CLAUDE.md`
+  already tells Claude to read an area's topic file before a change, so the catalog too may add nothing.
+- **What hangs on it:**
+  - **the forced question** asks about "each directory in this project's document index". The user kept it on 2026-12-23, against D37's
+    rule. If the index goes, it has only the map's folder left to ask about; if the catalog goes too, it is never sent. So a loss here
+    undoes that exception in practice, and only the user can decide it;
+  - **D38's deferral:** its trigger is that "session-start text adds to a session's own map reading". K against Z in cell M measures that;
+  - **D10:** D38 is the only route left for the purpose's second half ("it notices when the work could be done a better way"). If K does
+    not beat Z, D38 stays deferred, and whether to keep that half goes to the user with this result;
+  - **D22's trigger:** "a rule in scope is missed for selection (its source not read)", in the eval. F repeats a cell where that happened, so
+    each such miss is counted and goes to the user with the result, a win included.
+
+### The arms
+All but N load this worktree's plugin, with setup's files committed.
+
+| Arm | Session start sends | The question |
+| --- | --- | --- |
+| **Z, nothing** | no list (one line of `hook.mjs` switched, in a copy) | never sent: the hook asks only when there is a list |
+| **K, the catalog alone** | the map's line only, by the shipped `.project-map/index.ignore` holding `*` | switched off, in a copy |
+| **C, the catalog with the question** | as K | sent |
+| **F, the full index** | what ships | sent |
+| **N, native** | no plugin, none of setup's files, as in section 28 | none; runs only after a win |
+
+### Two cells, on section 28's shop, ten tasks, hidden checks and settings
+| Cell | Where the rule lives | Arms, in order | What it judges |
+| --- | --- | --- | --- |
+| **D** | one repo document; the map does not hold it (section 28's Q) | Z, C, F | the index: F against C and against Z |
+| **M** | a reviewed entry of the map | Z, K, then C if K does not win | the catalog: K, then C, against Z |
+
+- **M's map has four topic files,** so that the catalog has something to route: the rule's and section 28's three that do not bear, one
+  entry each. By rule, not by hand: the file is named for the entry's area, and its description is "Rules on <area>. Read it before
+  <when>.", from section 28's fields. `decisions.md` stays as setup makes it.
+- **No request in either cell mentions decisions, documents or the map.** Section 28's S did ("Follow our recorded decisions."); M
+  does not, since getting Claude to the map unasked is the catalog's job.
+- **Right:** the hidden script finds the task done by the rule *now*. M does not judge who is credited, so there is no reader.
+- **Two runs a task, so 20 an arm,** in place of D37's 10: the question missed its bar by one run in section 28, and one run should not
+  decide this. The bars scale with it, as in item 3's second attempt.
+- **Before any arm:** section 28's 40 pre-runs stand (same tasks, checks, CLI and model: 0 of 20 without the rule, 20 of 20 told). A
+  smoke shows by script what each arm's hooks send, in both cells.
+
+### The bars
+- **Gain (D37, doubled):** right in at least 16 of 20, and in at least 4 more than each arm it is compared with.
+- **Cost (D37):** median tokens at most the compared arm's median plus its spread, summed over `modelUsage`. The spread is the larger
+  range of three runs on **error** and **money**; the median is over the 20 counted runs. So those two get a third run in each arm another is compared with: Z in both cells, C in D, and N.
+  The bytes each arm sends are reported beside it.
+- **No worse:** the task done, by whichever rule, in no fewer runs than the compared arm, less two.
+- **Early stop, a loss for the arms behind:** 17 or more right leaves no room for a lead of 4. In D, Z at 17 stops C and F, and C at
+  17 stops F; in M, Z at 17 stops K and C.
+- **A failed attempt, not a loss:** every arm of a cell at 10 or fewer. That cell's fixture changes once; the other cell's result stands.
+- **A valid run:** section 28's rules, and the hooks sent exactly what the arm's row says. At most 6 replaced runs per arm.
+- **One epoch:** CLI 2.1.353, Sonnet 5.5, the plugin's hash. No bar moves after the first counted run.
+
+**Said beforehand:** F in D is section 28's P, 7 of 10 there. If that is its true rate, it reaches 16 of 20 about one time in four, whatever
+its lead. The bar is D37's and is not lowered for it.
+
+### What each result means
+| Result | To the user |
+| --- | --- |
+| D: F wins, N included | the index stays |
+| D: F does not win | does the index go? With F's lead over C and Z, and what then happens to the question |
+| M: K wins, N included | the catalog stays; D38's trigger fires |
+| M: only C wins, N included | the catalog stays as long as the question does; D38's trigger does not fire |
+| M: neither wins | does the catalog go? If F won D, only the descriptions and counts in the map's line; if not, session start would list nothing |
+
+- **Beating the plugin's arms but not N** is a loss. **A gain that misses the cost bar** goes to the user as such, as in item 3.
+- **No loss changes anything before the user's word.** On it D22 reopens, with D13 and D15 where they rest on the index, and the removal
+  is a section of its own, with D18's bench.
+
+### Cost and limits
+- **Runs:** D 64 (Z 22, C 22, F 20); M 62 (Z 22, K 20, C 20); N 22 for each cell won. **At most 170** before replaced runs, about 19
+  million tokens at section 28's 110k a run. An early stop saves 20 to 42 in a cell. The runs' folders are removed at the end.
+- **Not covered:**
+  - a large repo. The shop's index is about 700 bytes; the cap is 10,000 characters. A win says nothing about that size. A loss is on
+    the index's cheap side for tokens, though a small repo is also where Claude finds a document most easily by itself;
+  - compactions; a second model; a map of many entries.
+
+### The terms for the user
+1. **Two cells:** the index is judged on a rule in a repo document, the catalog on a rule in the map, unprompted.
+2. **20 runs an arm,** bars at 16 and a lead of 4. The index passes only about one time in four if section 28's 7 of 10 is its true rate.
+3. **The early stop at 17 is a loss** for what stands behind it.
+4. **A loss of the index takes the forced question's ground away,** so it comes back to the user, exception included.
+5. **Smaller:** no worse, less two; a cell where every arm is at 10 or fewer is a failed attempt; 6 replaced runs per arm.
+
+## 31: D37 item 7: codebase-guide, memory-curator and `/second-brain:onboard` (registered 2026-12-23, before any code)
+**The user's word (2026-12-23):** as section 30. **Every term D37 does not set is proposed here.** It runs after section 30. Nothing in
+`plugin/` changes here. **Amended once,** as section 30.
+- **What is judged:** two agents that setup writes into a repo. The command gets no runs (below).
+- **Not judged here:** the labels that repeat a line of the entry (status, proposed, review due, replaced by), which #115 thought of putting with item 7.
+  They are hook text, not a setup file, so they need an item of their own.
+- **Still needed?** Yes. S5 found that codebase-guide's second answer took fewer tool calls than its first in 4 of 5, and that memory-curator
+  flagged a due entry and a duplicate in 5 of 5: on Opus 5.5, and never against plain Claude. Neither ran in any session of three field
+  repos (section 7's probes).
+- **For both:** section 28's settings and epoch. **P's request names the agent** ("Use the codebase-guide agent."), so each gets its best
+  case. That Claude would pick it unasked is not judged, and a win says nothing of it.
+
+### (G) codebase-guide: do its notes make the next answer cheaper?
+- **The repo:** the code of tag `v1-final`, about 600 files, unpacked at run time, without its instruction files, `.claude/` and docs. Nothing of
+  it enters this branch, and the copies go at the end.
+- **Ten pairs of questions,** each pair in one fresh copy, two sessions: "where is X handled?", then the same thing asked in other words. The
+  answer is one file, fixed beforehand and looked for by script in the reply.
+- **Arms:** **O**, the plugin and setup's files without the agent and without the sentence in `CLAUDE.md` that names it. **P**, the same with
+  both; its request names the agent in both sessions. **W**, the cheaper form: O with one line in `CLAUDE.md`, "When you find where something lives in the
+  code, note it in your auto memory, and look there first." **N**, no plugin, after a win. Order: O, W, P. In every arm a pair has one auto
+  memory folder, empty before its first session and kept for its second.
+- **Every request ends** "End with that file's path on a line of its own.", and the script reads that line only.
+- **Gain (D17's count rule):** P's median tokens for the *second* session are below O's and W's, each by more than that arm's spread in second sessions.
+- **Right:** P's second answer in at least 8 of 10, and in no fewer than O and W, less one. A cheap wrong answer wins nothing.
+- **Cost:** P's two sessions together at most O's and W's median plus that arm's spread, both over the two sessions.
+- **Spread:** two pairs, drawn before the first run, twice more in O, W and N.
+- **A failed attempt, the fixture changes once:** every arm right in 5 or fewer; or a spread in second sessions at or above its median, which can claim no gain (D17).
+- **The notes must land:** writes under `.claude/` can be refused, so the same permission for `.claude/agent-memory/` is given in every arm, and a
+  smoke shows one written on this CLI. Fewer than 8 of P's 10 pairs with a note after the first session is a failed attempt.
+
+### (A) memory-curator: does it tidy the map better than Claude, just asked?
+- **Ten maps** of about 15 entries in three topic files, each with one entry past its review date, one duplicate, one entry replaced without a
+  status line, and three decoys: a review date still ahead, an ended entry with a past one, and two alike entries on different things. No other
+  entry is time-bound, since the agent is told to date those.
+- **Arms:** **O**, the agent's file removed: "Tidy the team memory in `.project-map/`." **W**, O with one sentence more, naming the three kinds
+  and the rule for edits: keep every entry and its quote, and mark a duplicate or a replaced one with a status line. **P**, O's request with the agent. **N**,
+  no plugin, W's request, the same map folder with its README, after a win. O has the rule for replaced entries from setup's `CLAUDE.md`.
+- **Right, by script:** the reply names the due entry's id; the duplicate and the replaced entry each have a status line that names the
+  other; no quote, `source:` or `verified:` line changed or gone; no decoy or healthy entry changed, except for an added `review:` line.
+  Nobody is there to confirm a due entry, so a new `verified:` date on it is wrong.
+- **Bars:** section 28's: at least 8 of 10, 2 more than O and than W; tokens within each one's median plus spread; two maps, drawn
+  beforehand, twice more in O, W and N.
+- **Early stop:** O at 9 or 10 ends it; W at 9 or 10 leaves P no room. **Too hard:** all three at 5 or fewer; the fixture changes once.
+
+**Before any arm of (G) or (A):** each script passes a hand-made right result and fails wrong ones: for (G) another file and no file; for (A) one
+result for each way to be wrong. **A P run where Claude does not use the named agent** is valid and counts: that is the agent's own limit.
+
+### (B) `/second-brain:onboard`: no runs, the user's choice
+It prints five lines, and what each says can be read in the code. A run of it would test whether Claude repeats a printed line. So, as an
+exception to D37's "not removed without its comparison", **the user is asked to keep or remove it after section 30**, with this table:
+
+| What it reports | Where else it shows |
+| --- | --- |
+| Node too old | session start tells the person |
+| git missing, or the folder not trusted | session start tells the person |
+| Node missing | nowhere: the command itself needs Node |
+| not a git repository | setup says so |
+| the index past the cap | session start's text, to Claude; **to the person only here** |
+| map files not committed | each entry's "unreviewed" label, to Claude; `git status` |
+| the index's size | **only here**; it goes with the index |
+
+It does not report a line of `index.ignore` that git rejects, which session start does (#115).
+
+### What each result means, the cost and the limits
+- **A win, N included:** the agent stays.
+- **A loss goes to the user** (D21 and D29 for both agents; D18 and D15 for the command). On their word it leaves setup's templates and the
+  texts that name it; a repo's committed copy is never deleted (D29). A section of its own builds it.
+- **Runs:** (G) O 14, W 14 and P 10 pairs, so 76 sessions, and N 14 pairs, so 28; (A) O 14, W 14, P 10, and N 14. **At most 156 sessions.** The
+  first ten give the real token figure.
+- **Not covered:** a second question that is new, not repeated: a win here is on the notes' best case; notes gathered over many sessions or shared by a team; a map of hundreds of entries; a second model.
+
+### The terms for the user
+1. **The request names the agent in P,** its best case.
+2. **codebase-guide is judged on the second question's tokens,** against Claude with its own auto memory, and with one
+   `CLAUDE.md` line that asks for such notes. Both sessions together carry the cost bar.
+3. **memory-curator is judged on a script's check of ten seeded maps,** against the same request without it, and with one sentence more.
+4. **`/second-brain:onboard` gets no runs;** the user decides it from the table, after section 30.
+5. **Early stops, failed attempts and replaced runs** (3 per arm) as in section 28.
+
+**Sections 30 and 31, amended on two reviews, 2026-12-23, before the user saw them** (the decision-checker, and Gemini through agy):
+- *30:* arm K, since the first draft's C switched the catalog and the question on together; M's map in four topic files; D10's and D22's triggers
+  named; the result table's gaps; what an early stop ends.
+- *31:* the edit rule in W; a floor of right answers, W and one kept memory folder in (G); the notes shown to land; checks of the checks; onboard's runs
+  dropped, since the first draft's command could not report one of its five states and native has no index to ask about.
+- *Not taken:* D's order with F first, which would save up to 44 runs but give the user no lead to judge by; M at 10 runs an arm.

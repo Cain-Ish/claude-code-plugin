@@ -5989,6 +5989,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
       one short of the 8 it needed, so a loss. For the labels and the naming line, the `CLAUDE.md` line got 9 and 10, which left the
       hooks no room and unrun; native got 5 and 0. The labels' line meets every bar; the naming line misses only the cost bar
       against native. Q's three misses are D22's own trigger. Nothing changes before the user's word.
+  - **Items 6 and 7:** registered 2026-12-23 (06, sections 30 and 31), before any code; their terms are open until the user accepts them.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.
