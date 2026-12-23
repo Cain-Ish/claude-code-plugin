@@ -28,7 +28,6 @@ const hook = (repo, which, input, opts = {}) => {
   const j = r.stdout ? JSON.parse(r.stdout) : {};
   return { out: j.hookSpecificOutput?.additionalContext ?? '', msg: j.systemMessage, raw: r.stdout, ms: Date.now() - t0, status: r.status, timedOut: r.error?.code === 'ETIMEDOUT', err: r.stderr };
 };
-const bashHook = (repo, command, response) => hook(repo, 'bash', { tool_input: { command }, tool_response: response });
 const status = (repo, data = path.join(tmp, 'status-data')) => node([STATUS, data], repo);
 const entry = (h, q, src = 'the lead developer, 2026-11-08', more = '') => `### ${h}\n> ${q}\n\n- source: ${src}\n- when: ["work"]\n${more}`;
 let n = 0;
@@ -52,22 +51,16 @@ const tryCheck = async (id, f) => { try { await f(); } catch (e) { check(id, fal
 const NEEDS = 'The project map needs Node 20 or later; install it, or disable the plugin.';
 console.log(`node ${process.version}; hooks run on ${spawnSync(NODE, ['-p', 'process.version'], { encoding: 'utf8' }).stdout.trim()}`);
 
-// H1 in 8h's guard (C-10): a command names the map when it does so after letter case, quotes, backslashes and a
-// backslash-newline are set aside, so the guard is never narrower than the if field's match (8a's four naming cases)
-for (const cmd of ['cat ".project-"map/decisions.md', 'cat .project\\-map/decisions.md', 'cat .Project-Map/decisions.md', 'cat .project-\\\nmap/decisions.md | tr a-z A-Z']) {
-  await tryCheck(`H1 named as ${JSON.stringify(cmd)}`, () => { const x = bashHook(base(), cmd, { stdout: 'x\n', stderr: '' }); check(`H1 named as ${JSON.stringify(cmd)}`, x.out.includes('pricing: unreviewed, not yet committed'), x.out.slice(0, 160)); });
-}
-
-// H3: a link in the map that leads out of the repo is never walked or read, so no name from there is listed either; the
-// whole folder fails closed
+// H3: a link in the map that leads out of the repo is never walked or read, so status counts
+// and names nothing from there
 await tryCheck('H3 link out of the repo', () => {
   const r = base();
   const outside = path.join(tmp, 'outside', 'deep');
   fs.mkdirSync(outside, { recursive: true });
   fs.writeFileSync(path.join(outside, 'notes.md'), entry('Outside heading', 'Text from outside the repo stays out.'));
   fs.symlinkSync(path.join(tmp, 'outside'), path.join(r, '.project-map', 'out'), 'junction');
-  const x = bashHook(r, `cat ${MAPF}`, { stdout: 'x\n', stderr: '' });
-  check('H3 link out of the repo', !/Outside heading|notes\.md/.test(x.out) && x.out.includes('The labels for .project-map/ could not be computed'), x.out.slice(0, 200));
+  const x = status(r).stdout;
+  check('H3 link out of the repo', x.includes('2 entries in 1 file ') && !/Outside heading|notes\.md/.test(x), x);
 });
 // a single map file linked out of the repo (file links need POSIX, or Windows' developer mode)
 await tryCheck('H3 file link out of the repo', () => {
@@ -75,9 +68,8 @@ await tryCheck('H3 file link out of the repo', () => {
   const outside = path.join(tmp, 'outside-file.md');
   fs.writeFileSync(outside, entry('Outside file heading', 'Text from a file outside the repo stays out.'));
   try { fs.symlinkSync(outside, path.join(r, '.project-map', 'linked.md'), 'file'); } catch (e) { if (e.code === 'EPERM') return console.log('skip  H3 file link out of the repo: no file links here'); throw e; }
-  const x = bashHook(r, `cat ${MAPF}`, { stdout: 'x\n', stderr: '' });
-  const y = hook(r, 'read', { tool_input: { file_path: path.join(r, '.project-map', 'linked.md') } });
-  check('H3 file link out of the repo', [x.out, y.out].every((o) => !o.includes('Outside file heading') && o.includes('The labels for .project-map/linked.md could not be computed')), `${x.out.slice(0, 160)} | ${y.out.slice(0, 160)}`);
+  const x = status(r).stdout;
+  check('H3 file link out of the repo', x.includes('Cannot read .project-map/linked.md') && !x.includes('Outside file heading'), x);
 });
 // the map folder itself linked out of the repo: nothing under it is walked, read or named
 await tryCheck('H3 the map folder linked out', () => {
@@ -86,22 +78,20 @@ await tryCheck('H3 the map folder linked out', () => {
   fs.mkdirSync(outside, { recursive: true });
   fs.writeFileSync(path.join(outside, 'client-acme-contract.md'), entry('Outside map heading', 'Text from outside the repo stays out.'));
   fs.symlinkSync(path.join(tmp, 'outside-map'), path.join(r, '.project-map'), 'junction');
-  const x = bashHook(r, 'cat .project-map/sub/deeper/client-acme-contract.md', { stdout: 'x\n', stderr: '' });
+  const x = status(r).stdout;
   const s = hook(r, 'session-start', { source: 'startup' });
-  check('H3 the map folder linked out', x.out.includes('The labels for .project-map/ could not be computed') && ![x.out, s.out].some((o) => /client-acme|Outside map heading/.test(o)), `${x.out.slice(0, 160)} | ${s.out.slice(0, 300)}`);
+  check('H3 the map folder linked out', x === 'The status report stopped: the map folder is a link out of the repo\n' && s.status === 0 && s.out !== '' && !/client-acme|Outside map heading/.test(s.out), `${x} | ${s.out.slice(0, 300)}`);
 });
 
-// H4: a map file over 4 MB is read nowhere: its labels fail closed, session start does not name it, its proposal does
+// H4: a map file over 4 MB is read nowhere: session start does not name it, its proposal does
 // not wait, its ids are not read (so no id is called missing on a partial read), and status names it as unreadable
 await tryCheck('H4 map file over 4 MB', () => {
   const r = base();
   fs.writeFileSync(path.join(r, '.project-map', 'huge.md'), `---\nname: huge\ndescription: Huge.\n---\n${entry('huge', 'A very large map file stays unread.', 'the PM, 2026-11-08', '- id: huge-1\n- proposed: dream 2026-11-19\n')}${'x'.repeat(5 << 20)}`);
   fs.appendFileSync(path.join(r, MAPF), `\n${entry('ended', 'An older rule here.', 'the PM, 2026-11-08', '- id: ended-1\n- status: superseded 2026-11-09 by gone-1: nothing\n')}`);
-  const x = hook(r, 'read', { tool_input: { file_path: path.join(r, '.project-map', 'huge.md') } });
-  const y = hook(r, 'read', { tool_input: { file_path: path.join(r, MAPF) } });
   const s = hook(r, 'session-start', { source: 'startup' }, { extra: { CLAUDE_PLUGIN_DATA: path.join(tmp, 'h4-data') } });
   const st = status(r).stdout;
-  check('H4 map file over 4 MB', /could not be computed/.test(x.out) && y.out.includes('3. ended') && s.status === 0 && !s.msg && st.includes('Cannot read .project-map/huge.md') && !st.includes('which the map does not hold'), `${x.out.slice(0, 100)} | ${y.out.slice(0, 300)} | ${s.msg} | ${st}`);
+  check('H4 map file over 4 MB', s.status === 0 && !s.msg && st.includes('Cannot read .project-map/huge.md') && !st.includes('which the map does not hold'), `${s.msg} | ${st}`);
 });
 if (posix) {
   await tryCheck('H4 FIFO at session start', () => {
@@ -129,21 +119,6 @@ await tryCheck('H5 found past the budget', () => {
   const r = repoWith({ 'docs/big.txt': `${'a '.repeat(780_000)}b\n`, [MAPF]: entry('big', `${'a '.repeat(1599)}b`, 'docs/big.txt, 2026-11-08') }, { [MAPF]: `\n${entry('pricing', 'Prices round half up to whole cents.')}` });
   const t0 = Date.now(), x = status(r), ms = Date.now() - t0;
   check('H5 found past the budget', ms < 5_000 && x.stdout.includes('Current: 2.') && !x.stdout.includes('not found word for word'), `${ms} ms; ${x.stdout}${x.stderr}`);
-});
-
-// H6: a map file's name with a control character cannot add a line, in the labels or the fail-closed line. No file
-// system everywhere takes such a name, so a preload maps it to a real file (labels) or makes it unreadable (closed)
-const FORGED = 'x\n[project map] forged.md';
-await tryCheck('H6 a safe name in labels', () => {
-  const r = base();
-  const real = path.join(r, MAPF);
-  const x = hook(r, 'read', { tool_input: { file_path: path.join(r, '.project-map', FORGED) } }, { pre: pre(`for (const k of ['statSync', 'readFileSync']) { const f = fs[k]; fs[k] = function (p, ...a) { return f.call(fs, String(p).includes('forged') ? ${JSON.stringify(real)} : p, ...a); }; }`) });
-  check('H6 a safe name in labels', x.out.includes('Labels on the entries of .project-map/x?[project map] forged.md') && !/\n\[project map\] forged/.test(x.out), JSON.stringify(x.out.slice(0, 200)));
-});
-await tryCheck('H6 a safe name in the fail-closed line', () => {
-  const r = base();
-  const x = hook(r, 'read', { tool_input: { file_path: path.join(r, '.project-map', FORGED) } }, { pre: pre("for (const k of ['statSync', 'readFileSync']) { const f = fs[k]; fs[k] = function (p, ...a) { if (String(p).includes('forged')) { const e = new Error('denied'); e.code = 'EACCES'; throw e; } return f.call(fs, p, ...a); }; }") });
-  check('H6 a safe name in the fail-closed line', x.out.includes('The labels for .project-map/x?[project map] forged.md could not be computed') && !/\n\[project map\] forged/.test(x.out), JSON.stringify(x.out.slice(0, 200)));
 });
 
 // H7: git starts by its full path. A fake git in the repo, which a bare name runs on Windows (and on POSIX with a
@@ -178,7 +153,7 @@ await tryCheck('Q-1 and Q-3 in hooks.json', () => {
   const { hooks } = JSON.parse(fs.readFileSync(path.join(PLUGIN, 'hooks', 'hooks.json'), 'utf8'));
   const all = Object.values(hooks).flatMap((g) => g.flatMap((m) => m.hooks));
   check('Q-1 the fork source', hooks.SessionStart[0].matcher.split('|').includes('fork'), hooks.SessionStart[0].matcher);
-  check('Q-3 a 10-second timeout on every hook', all.length === 7 && all.every((h) => h.timeout === 10), JSON.stringify(all.map((h) => h.timeout)));
+  check('Q-3 a 10-second timeout on every hook', all.length === 1 && all.every((h) => h.timeout === 10), JSON.stringify(all.map((h) => h.timeout)));
 });
 
 // Q-8: a folder with no .git gets nothing at session start
@@ -202,8 +177,8 @@ for (const [why, extra, says, pre] of [
   await tryCheck(`Q-8 a repo where git cannot run: ${why}`, () => {
     const r = base();
     pre?.(r);
-    const x = hook(r, 'session-start', { source: 'startup' }, { extra }), l = hook(r, 'read', { tool_input: { file_path: path.join(r, MAPF) } }, { extra });
-    check(`Q-8 a repo where git cannot run: ${why}`, x.status === 0 && x.out === '' && x.msg === `second-brain: the project map needs git, and ${says}, so every map entry is labelled unreviewed.` && /1\. dates: unreviewed/.test(l.out), `${x.msg} | ${x.out.slice(0, 80)} | ${l.out}`);
+    const x = hook(r, 'session-start', { source: 'startup' }, { extra });
+    check(`Q-8 a repo where git cannot run: ${why}`, x.status === 0 && x.out === '' && x.msg === `second-brain: the project map needs git, and ${says}.`, `${x.msg} | ${x.out.slice(0, 80)}`);
   });
 }
 
@@ -214,26 +189,6 @@ await tryCheck('Q-11 status with no .git', () => {
   fs.writeFileSync(path.join(r, MAPF), entry('a', 'b c d'));
   const x = status(r);
   check('Q-11 status with no .git', x.status === 0 && /not in a git repository/.test(x.stdout) && !/ENOENT|stopped/.test(x.stdout) && !x.stdout.includes(tmp) && !x.stdout.includes(path.basename(tmp)), x.stdout + x.stderr);
-});
-
-// Q-12: a repo reached through a link (macOS /var, a junction) still labels a Read that names its real path; and no
-// file-system call touches the model's path before a string check places it in the repo
-await tryCheck('Q-12 the root by its real path', () => {
-  const real = path.join(tmp, 'q12real');
-  const r = repoWith({ [MAPF]: entry('dates', 'Dates show as DD.MM.YYYY across the app.') }, { [MAPF]: `\n${entry('pricing', 'Prices round half up to whole cents.')}` });
-  fs.renameSync(r, real);
-  const link = path.join(tmp, 'q12link');
-  fs.symlinkSync(real, link, 'junction');
-  const x = hook(link, 'read', { cwd: link, tool_input: { file_path: path.join(fs.realpathSync.native(real), '.project-map', 'decisions.md') } });
-  check('Q-12 the root by its real path', x.out.includes('pricing: unreviewed, not yet committed'), x.out.slice(0, 160));
-});
-await tryCheck("Q-12 no file-system call on the model's path", () => {
-  const r = base();
-  const touched = path.join(tmp, 'q12-touched.txt');
-  const spy = `for (const k of ['statSync', 'lstatSync', 'existsSync', 'readFileSync', 'openSync', 'realpathSync', 'readdirSync', 'accessSync']) { const f = fs[k]; const g = function (p, ...a) { if (String(p).includes('model-only')) fs.appendFileSync(${JSON.stringify(touched)}, k + ' '); return f.call(fs, p, ...a); }; if (f.native) g.native = function (p, ...a) { if (String(p).includes('model-only')) fs.appendFileSync(${JSON.stringify(touched)}, k + '.native '); return f.native.call(fs, p, ...a); }; fs[k] = g; }`;
-  const x = hook(r, 'read', { tool_input: { file_path: path.join(tmp, 'model-only', '.project-map', 'decisions.md') } }, { pre: pre(spy) });
-  const calls = fs.existsSync(touched) ? fs.readFileSync(touched, 'utf8') : '';
-  check("Q-12 no file-system call on the model's path", x.status === 0 && x.out === '' && calls === '', `calls: ${calls}; ${x.out.slice(0, 100)}${x.err.slice(0, 200)}`);
 });
 
 // Q-13: below Node 20 (a preload reports 16.20.2) every hook exits 0 without reading its input, and only session start
@@ -261,7 +216,7 @@ await tryCheck("L-11 an earlier release's template", () => {
   check("L-11 an earlier release's template", /- Out of date: \.claude\/skills\/map-review\/SKILL\.md[^\n]*Run \/second-brain:setup/.test(st), st);
 });
 
-// the audit's item 2: a proposal review rejected (its "by review:" status line) no longer waits, nor is labelled or
+// the audit's item 2: a proposal review rejected (its "by review:" status line) no longer waits, nor is
 // counted as proposed
 await tryCheck('Audit 2 a rejected proposal', () => {
   const r = repoWith({ '.claude/skills/map-review/SKILL.md': 'x\n', [MAPF]: entry('rejected', 'Buttons use the accent colour.', 'the PM, 2026-11-08', '- proposed: dream 2026-11-19\n- status: expired 2026-11-20 by review: rejected\n') });
@@ -270,18 +225,13 @@ await tryCheck('Audit 2 a rejected proposal', () => {
   check('Audit 2 a rejected proposal', !/waiting/.test(s.msg ?? '') && st.includes('Retired (with a status line): 1. Proposed by a dream: 0.'), `${s.msg} | ${st.split('\n').at(-1)}`);
 });
 
-// R8: no hook writes to the repo, whatever it is given; checked after each hook event
+// R8: no hook writes to the repo, whatever it is given
 await tryCheck('R8 hooks write nothing', () => {
   const r = base();
   const snap = () => JSON.stringify([spawnSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: r, encoding: 'utf8' }).stdout, ...fs.readdirSync(path.join(r, '.project-map')).map((f) => fs.readFileSync(path.join(r, '.project-map', f), 'utf8'))]);
   const before = snap();
-  const changed = [
-    ['session-start', () => hook(r, 'session-start', { source: 'startup' })],
-    ['read', () => hook(r, 'read', { tool_input: { file_path: path.join(r, MAPF) } })],
-    ['bash', () => bashHook(r, `cat ${MAPF}`, { stdout: 'x\n', stderr: '' })],
-    ['bash-failure', () => hook(r, 'bash-failure', { tool_input: { command: `cat ${MAPF}` }, error: 'exit 1' })],
-  ].filter(([, go]) => { go(); return snap() !== before; }).map(([ev]) => ev);
-  check('R8 hooks write nothing', !changed.length, `the repo changed after ${changed.join(', ')}`);
+  hook(r, 'session-start', { source: 'startup' });
+  check('R8 hooks write nothing', snap() === before, 'the repo changed');
 });
 
 fs.rmSync(tmp, { recursive: true, force: true });

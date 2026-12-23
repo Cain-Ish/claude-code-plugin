@@ -96,8 +96,7 @@ it has run.
 | Orientation | Tool calls and files read before the first correct file |
 | Cost | Tokens per task; always-on bytes per session |
 | Arrival | Every delivery channel proven by a nonce probe to reach the main session and subagents before it carries content |
-| Freshness | Zero stale captured entries delivered as current when Claude reads a map file in the main session (V2-D16, until 2026-12-23 the re-find on that read, since then the `CLAUDE.md` line that says to check the source: 06 section 29. A Bash read of the map is labelled too, D14; a subagent's read is not, an accepted
-risk). A project document that is stale, or contradicts another, is the project's; the plugin does not detect it (2026-10-22) |
+| Freshness | Zero stale captured entries delivered as current when Claude reads a map file in the main session (V2-D16, until 2026-12-23 the re-find on that read, since then the `CLAUDE.md` line that says to check the source: 06 section 29). A project document that is stale, or contradicts another, is the project's; the plugin does not detect it (2026-10-22) |
 
 **Test bed** (user, 2026-10-20). v1's own repo, P1 and P2 (two private repos, published here as numbers only) are
 tested as one combined example, each from a scratch clone. They hold three shapes of existing knowledge: no
@@ -112,7 +111,7 @@ Java, PHP, Python and the rest are not in it.
 - Runs on Windows (Git Bash), macOS and Linux.
 - No heavy native dependencies.
 - Untrusted text (transcripts, web pages, tool output) is data, never instructions, and does not enter the map
-  without review.
+  without review. *Since 2026-12-23 (V2-D14): the commit is that review. Nothing marks an entry before it, and Claude may already follow one: 4 of 10 from a pasted page (06, section 37).*
 - A guarantee stated in prose names the test or check that enforces it, or is marked as direction. In the concept
   phase, where no code exists yet, the rule is: every claim cites its source (doc, research note) or probe.
 - Tests must not disable the thing they test.

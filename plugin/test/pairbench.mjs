@@ -5,25 +5,14 @@
 // The candidate gets the plugin data folder (the nudge's work); the control, 2.2.0, ignores it.
 import os from 'node:os';
 import path from 'node:path';
-import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 
 const [repo, ctl, cand, calls = '200'] = process.argv.slice(2).map((a, i) => (i < 3 ? path.resolve(a) : a));
 const N = Number(calls);
 const TDIR = process.env.BENCH_TRANSCRIPTS;
 const envOf = (data) => ({ ...process.env, CLAUDE_PROJECT_DIR: repo, ...(data ? { CLAUDE_PLUGIN_DATA: data } : {}) });
-const doc = path.join(repo, fs.readdirSync(repo).find((f) => /\.md$/i.test(f)) ?? 'README.md');
-let tail20 = '';
-try { tail20 = `${fs.readFileSync(path.join(repo, '.project-map', 'captured.md'), 'utf8').replace(/\n$/, '').split('\n').slice(-20).join('\n')}\n`; } catch {}
 const KINDS = {
   'session-start': (i) => ['session-start', { session_id: `pb-${i}`, source: 'startup', ...(TDIR ? { transcript_path: path.join(TDIR, `pb-${i}.jsonl`) } : {}) }],
-  'read-other': () => ['read', { tool_input: { file_path: doc } }],
-  'read-map': () => ['read', { tool_input: { file_path: path.join(repo, '.project-map', 'captured.md') } }],
-  'bash-map': () => ['bash', { tool_input: { command: 'tail -20 .project-map/captured.md' }, tool_response: { stdout: tail20, stderr: '', interrupted: false, isImage: false } }],
-  'bash-other': () => ['bash', { tool_input: { command: 'echo $HOME' }, tool_response: { stdout: `${os.homedir()}\n`, stderr: '', interrupted: false, isImage: false } }],
-  // 06, 8o: every Grep starts the hook (no if filter); one that names the map by its path, and one that does not
-  'grep-map': () => ['bash', { tool_name: 'Grep', tool_input: { pattern: 'status', path: '.project-map' }, tool_response: { mode: 'content', content: tail20 } }],
-  'grep-other': () => ['bash', { tool_name: 'Grep', tool_input: { pattern: 'status', path: 'src' }, tool_response: { mode: 'files_with_matches', filenames: [] } }],
 };
 const time = (args, input, env) => new Promise((resolve) => {
   const t = performance.now();

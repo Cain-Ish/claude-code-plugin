@@ -13640,3 +13640,14 @@ with the real wording too. OM is at 10 with the more doubtful wording, so it is 
   - **(c)** One live session on the built plugin (CLI 2.1.353, Sonnet 5.5) that reads the map by Read, Grep and Bash: no hook but session start runs. No task runs: section 37's OM and OX had this label off, on the same setup files.
   - **(d)** The decision-checker and Gemini (agy) review the change.
 - **From a copy:** this worktree, as before. **Not here:** a release, its version, and D18's bench on a quiet machine.
+
+### 38: result (2026-12-23): built, and every check passes on the first attempt
+- **(a)** The self-test (product `299666d9bbd7`, 708 lines, from 849), `claude plugin validate` and the comment baseline (325, from 388) pass on Windows; CI has not run on it. Built and checked in this worktree, which counts as the copy.
+- **(b)** Old (commit `7fcc8430`) against new on 15 repo shapes ([cut.mjs](probes/V2-D37-unreviewed/cut.mjs), [rows](probes/V2-D37-unreviewed/results/cut-same.jsonl)): session start from 5 sources and status are the same byte for byte but for the git line; the old
+  subcommands print nothing, on 9 shapes where the old build answered. Setup's output is the same on the 12 shapes without a link. *Not in it, though registered as "each shape the tests have":* git missing, an untrusted folder, a start in a subfolder, a linked
+  worktree and a FIFO; the self-test covers the first three and the FIFO on the new build only.
+- **(c)** One live session read the map by Read, Grep, a Bash command and a failing one: only session start ran, and no label came ([row](probes/V2-D37-unreviewed/results/cut-live.jsonl); its plugin hash, `01ddccb09138` by the harness's own formula, is this build's).
+- **(d)** The decision-checker found no fault in the code. Corrected on its report: triggers in D14, D18 and D16 that the first map read would have fired, and notes missing from D10, D22 and D24; the field check's C5, which would have
+  counted each unlabelled read as a defect; the charter's line on untrusted text; four claims stronger than section 37, among them that an injected entry with a team member's name was tested. Gemini (agy, neon-medium) made two points: that `safeName` had lost its only
+  test, right and restored; and that the old subcommands start git, wrong. The fixes had the self-test, not a second review.
+- **D37's items 1 to 9 are done.** Not compared by themselves: status and `/map-review`, named in item 1 with the dream; and the `when:` field. In #115.

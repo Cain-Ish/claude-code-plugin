@@ -2,19 +2,19 @@
 
 **Status:** written for 2.3.0; the plugin is now 2.8.1, released 2026-12-22. **2.8.0 removed the dream
 and its analyzer, and moved the capture instruction into setup's `CLAUDE.md`; where this page still describes them,
-06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, the agents codebase-guide and memory-curator with section 34, and the labels that repeat an entry's lines with section 36 (none released)** (06, sections 8 to 36; [DECISIONS.md](DECISIONS.md): D10
+06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, the agents codebase-guide and memory-curator with section 34, the labels that repeat an entry's lines with section 36, and the "unreviewed" label with every hook but session start with section 38 (none released)** (06, sections 8 to 38; [DECISIONS.md](DECISIONS.md): D10
 re-locked on the built surface, D18 re-locked on the release bench). Rewritten for the redesign onto Anthropic's layout (06, section 3; D29-D32). The 2.2.0 page is in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
 
-A Claude Code plugin with 3 hook events and 2 skills. It has no MCP server and
+A Claude Code plugin with 1 hook event and 2 skills. It has no MCP server and
 makes no model call in a hook (V2-D18). Setup puts Anthropic's layout into the repo: `CLAUDE.md`, a path-scoped rule,
 a review skill, a skill that checks a change, the project agent it runs, and the team memory in `.project-map/` (V2-D29). The repo's own documents and
 that memory stay the source of its knowledge.
 - `CLAUDE.md` sends Claude to the map before a change. It finds the repo's other documents by its own search: no list of them is sent (V2-D22).
 - What a session decides, and no document holds, Claude writes as versioned entries in topic files (V2-D13, D14,
-  D30). Uncommitted entries are labelled until a commit reviews them.
+  D30). A commit is their review; nothing marks an uncommitted one.
 - A dream, run on demand, reads this repo's past sessions and proposes what the memory missed (V2-D31). Nothing it
   proposes binds until the user accepts it and commits it.
 
@@ -35,19 +35,17 @@ Everything a person needs is readable and correctable with the plugin off (PM4).
 
 ## Hooks
 
-Node 20, exec form. Each hook takes the git toplevel as the repo's root. At most 100 ms of added p95 at 1 session on
+Node 20. The hook takes the git toplevel as the repo's root. At most 100 ms of added p95 at 1 session on
 every CI machine, and at 8 concurrent on the reference machine in its reference state: a CPU sample of at most 10%
-before each run, and empty Node at most 100 ms p95 (V2-D18). `SessionStart` runs in shell form once and says when Node
+before each run, and empty Node at most 100 ms p95 (V2-D18). It runs in shell form, and says when Node
 is missing.
 
 | Event | What it does | Bytes | Reaches (D12) | Decision |
 | --- | --- | --- | --- | --- |
 | `SessionStart`: `startup`, `clear`, `resume`, `compact`, `fork` | each of three texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds (the capture instruction, the source check, the naming line: setup writes them there). Outside headless sessions, with no dream running, one line saying a dream is due (D32, D33) | up to 2.2 KB of texts the file lacks; 0 after setup | Claude's context | D13, D14, D22, D23, D30 |
 | the same, `startup` and `clear` only | for the user, in `systemMessage`: what waits for review (proposals, drafts); a dream that is due (10 or more new sessions; 7 days with 3 or more; sessions Claude Code's cleanup deletes within 5 days); a dream that did not finish | 0 in Claude's context (Claude's own due line is in the row above) | the user only | D32 |
-| `PostToolUse` after a Read of a `.project-map/*.md` file | labels its entries. Uncommitted: "unreviewed, not yet committed". A committed entry gets none. A file that fails to parse gets one fail-closed label. Past the cap, labels are cut, and the last line says to treat every later entry as unreviewed | per read | Claude's context | D14, D16 |
-| `PostToolUse` and `PostToolUseFailure` on Bash and PowerShell, started by `if: Bash(*.project-map*)` and `if: PowerShell(*.project-map*)`; `PostToolUse` on Grep when its path or glob names `.project-map` | every uncommitted entry's label, whatever the output | per command | Claude's context | D14 (06, 2o) |
 
-No `Write`, `Edit` or `Stop` hook: D20's write-time net is the `decision-checker` project agent, which
+No `Read`, `Bash`, `Write`, `Edit` or `Stop` hook: D20's write-time net is the `decision-checker` project agent, which
 `/check-decisions` hands the diff to. Not used: `PreToolUse` (D18), `SubagentStart` (D12), `UserPromptSubmit` (D22), MCP.
 
 ## Skills and agents
@@ -69,23 +67,22 @@ may start each, and its first start by Claude asks the person for permission onc
 
 - Always on, per session: 1,794 B of instruction, 110 B of source check and 304 B of naming, in `CLAUDE.md`.
 - Hooks: added p95 at most 100 ms (V2-D18). 2.3.0's release bench: at most 62.7 ms at 8 concurrent (06, S8).
-- Surface: 3 hook events, 2 skills, 0 commands, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
+- Surface: 1 hook event, 2 skills, 0 commands, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
   (`claude plugin details`); its hook bench is due at the release (D18).
 
 ## Known weaknesses, each with its trigger
 
 - **A rule that only a repo document holds** is often missed: followed in 3 of 20 with nothing listed, against 12 of 20 with the index
   and the question (06, section 30). The user removed both, knowing this. A rule in the map was followed in 20 of 20.
-- **Letter case** in the map folder is folded as the repo's config file says, ASCII only (06, 2h). A value set only in
-  a global, system, included or worktree config is not read.
-- **Unlabelled reads.** Reads of the map by subagents, project agents included, arrive
-  unlabelled (D12). So does a map file met by a Grep, Bash or PowerShell call that does not name `.project-map` (a repo-wide search), or by a script. These are accepted risks.
+- **An uncommitted entry carries no mark** (06, sections 37 and 38). An entry from a pasted page was followed in 4 of 10 tasks, and Claude said that it was
+  not committed in 9. An injected entry that names a team member reads as that person's own, which was followed in 10 of 10. The
+  user removed the label knowing this. Unmeasured: Opus, a repo outside git, a new topic file.
 - **Capture may copy repo rules** into the map. D14's accepted risk, watched by its noise trigger.
 - **A changed source.** No label says that an entry's source no longer holds its quote; a `CLAUDE.md` line asks Claude to
   check, and `/second-brain:status` reports it (06, section 29). A D16 trigger if field sessions follow old entries.
 - **A replaced entry.** No label repeats its status line, so an output that cuts that line off shows the entry as if it held
   (06, sections 35 and 36). Not seen in 14 sessions; a map too long for one output is unmeasured.
-- **Stale documents.** A stale document that contradicts a binding rule is not flagged. Only map entries are labelled.
+- **Stale documents.** A stale document that contradicts a binding rule is not flagged.
 - **Small machines with many sessions.** On a 4-core runner at 8 concurrent, session start and a map read added 143
   to 260 ms p95 in 2.0.0's alpha builds (D18's two-part budget, by the user's choice).
 - **Claude Code's rule folder is left to Claude Code** (06, 2k). After a compaction, an edit made without a new Read

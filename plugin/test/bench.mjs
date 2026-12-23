@@ -1,6 +1,5 @@
 // The skeleton's load bench (06, step 2a; D18's bar): each hook against an empty Node process, paired in one pool so
 // both see the same load, at 1 and 8 concurrent. Prints counts only.   node plugin/test/bench.mjs <repo> [calls]
-import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -13,17 +12,8 @@ const N = Number(calls);
 // dream-due nudge's work into session start (benchprep.mjs in probes/V2-D30-entries makes both)
 const TDIR = process.env.BENCH_TRANSCRIPTS;
 const env = { ...process.env, CLAUDE_PROJECT_DIR: repo, ...(process.env.BENCH_DATA ? { CLAUDE_PLUGIN_DATA: process.env.BENCH_DATA } : {}) };
-const doc = path.join(repo, (fs.readdirSync(repo).find((f) => /\.md$/i.test(f)) ?? 'README.md'));
-let tail20 = '';
-try { tail20 = `${fs.readFileSync(path.join(repo, '.project-map', 'captured.md'), 'utf8').replace(/\n$/, '').split('\n').slice(-20).join('\n')}\n`; } catch {}
 const KINDS = {
   'session-start': (i) => ['session-start', { session_id: `bench-${i}`, source: 'startup', ...(TDIR ? { transcript_path: path.join(TDIR, `bench-${i}.jsonl`) } : {}) }],
-  'read-other': () => ['read', { tool_input: { file_path: doc } }],
-  'read-map': () => ['read', { tool_input: { file_path: path.join(repo, '.project-map', 'captured.md') } }],
-  // 2j: a map read through Bash, and a command naming no map file, as a spawn by the if field's fallback would run.
-  // 2n: each with the output the command prints, which 2n's handler reads (earlier builds ignore it)
-  'bash-map': () => ['bash', { tool_input: { command: 'tail -20 .project-map/captured.md' }, tool_response: { stdout: tail20, stderr: '', interrupted: false, isImage: false } }],
-  'bash-other': () => ['bash', { tool_input: { command: 'echo $HOME' }, tool_response: { stdout: `${os.homedir()}\n`, stderr: '', interrupted: false, isImage: false } }],
 };
 
 const time = (args, input) => new Promise((resolve) => {

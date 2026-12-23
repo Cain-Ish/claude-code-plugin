@@ -33,17 +33,6 @@ const repo = (files) => {
 const run = (r, args, input = '', more = {}) => spawnSync(process.execPath, args, { cwd: r, input, encoding: 'utf8', timeout: 60_000, env: { ...env, CLAUDE_CONFIG_DIR: path.join(tmp, 'cfg'), CLAUDE_PROJECT_DIR: r, ...more } });
 const hook = (r, arg, input = {}, more) => run(r, [HOOK, arg], JSON.stringify({ cwd: r, session_id: 'fix19', ...input }), more);
 
-item('AV-10', () => {
-  const r = repo({ 'docs/spec.md': 'Every price is stored in cents.\n' });
-  fs.mkdirSync(path.join(r, '.project-map'), { recursive: true });
-  for (let i = 0; i < 200; i++) fs.writeFileSync(path.join(r, '.project-map', `t${i}.md`), `### e${i}\n> Every price is stored in euros.\n\n- id: e-${i}\n- source: docs/spec.md, 2026-11-01\n- status: superseded 2026-11-02 by gone-${i}: nothing\n`);
-  const t = performance.now();
-  const out = hook(r, 'bash', { tool_name: 'Bash', tool_input: { command: 'cat .project-map/*.md' }, tool_response: { stdout: '' } }).stdout;
-  const ms = performance.now() - t;
-  console.log(`      AV-10: ${Math.round(ms)} ms for 200 map files`);
-  return { 'in time': ms < (process.env.CI ? 8000 : 2000), 'it answers for all 200': out.includes('The labels for the 200 map files') };
-});
-
 item('AV-11', () => {
   const root = path.parse(tmp).root;
   const a = path.join(tmp, 'ab'), b = path.join(tmp, 'abc');

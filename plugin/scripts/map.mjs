@@ -50,8 +50,6 @@ export const NAME = 'When you finish, name each of this project\'s recorded deci
   + 'map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not '
   + 'follow, one whose status line says it no longer holds, or a source the record does not give.';
 
-export const UNREVIEWED = 'unreviewed, not yet committed';
-
 const DOC = /\.(md|mdx|markdown|txt|rst)$/i;
 const bins = new Map();
 export const exe = (name) => {
@@ -92,22 +90,10 @@ export function inRepo(root, p) {
   } catch { return false; }
 }
 
-export const under = (root, d, seen) => {
+const under = (root, d) => {
   if (d === MAP && !inRepo(root, path.join(root, MAP))) throw new Error('the map folder is a link out of the repo');
-  return walk(root, d, seen);
+  return fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? under(root, `${d}/${e.name}`) : e.isFile() || e.isSymbolicLink() ? [`${d}/${e.name}`] : []));
 };
-const walk = (root, d, seen) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => {
-  const p = `${d}/${e.name}`;
-  if (!seen) return e.isDirectory() ? under(root, p) : e.isFile() || e.isSymbolicLink() ? [p] : [];
-  const st = e.isSymbolicLink() ? fs.statSync(path.join(root, p), { throwIfNoEntry: false }) : e;
-  if (!st) { fs.lstatSync(path.join(root, p)); return []; }
-  if (e.isSymbolicLink() && !inRepo(root, path.join(root, p))) { if (st.isDirectory()) throw new Error('a link out of the repo'); return [p]; }
-  if (!st.isDirectory()) return st.isFile() ? [p] : [];
-  const real = fs.realpathSync(path.join(root, p));
-  if (seen.has(real)) return [];
-  seen.add(real);
-  return under(root, p, seen);
-});
 export const mapMd = (root) => under(root, MAP).filter((p) => p.endsWith('.md') && !p.includes('/.dream-run/') && !p.startsWith(`${MAP}/drafts/`));
 export const mapIdsOf = (root) => { try { return new Set(mapMd(root).flatMap((f) => { const b = readMapFile(root, f); if (!b) throw new Error('unreadable'); return idsIn(decode(b)); })); } catch { return null; } };
 
@@ -118,20 +104,6 @@ export function gitDir(root) {
   return dir;
 }
 export const repoKey = (root) => crypto.createHash('sha256').update(fs.realpathSync.native(gitDir(root))).digest('hex').slice(0, 16);
-
-function ignoreCase(root) {
-  try {
-    const dir = gitDir(root);
-    let core = false, on = false;
-    for (let line of fs.readFileSync(path.join(dir, 'config'), 'utf8').split(/\r?\n/)) {
-      const s = /^\s*\[([^\]]*)\](.*)$/.exec(line);
-      if (s) [core, line] = [s[1].trim().toLowerCase() === 'core', s[2]];
-      const kv = /^\s*ignorecase\s*(?:=\s*("?)([^"#;]*)\1)?\s*(?:[#;].*)?$/i.exec(line);
-      if (core && kv) on = kv[2] === undefined || /^(true|yes|on|[+-]?0*[1-9]\d*)$/i.test(kv[2].trim());
-    }
-    return on;
-  } catch { return false; }
-}
 
 export const gitWhy = (r) => (r.error ? 'git was not found on PATH' : /safe\.directory/.test(r.stderr ?? '') ? "git does not trust this folder (another user owns it; see git's safe.directory)" : "git could not read this repository");
 export const localDate = (now = new Date()) => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -156,7 +128,6 @@ export function dreamLeft(root, data) {
   if (!fs.existsSync(f)) return '';
   return 'second-brain: a 2.7.0 dream stopped before it finished; see the README\'s "From 2.7".';
 }
-export const CAP = 10_000;
 const same = (s) => s.replace(/\s+/g, ' ');
 export const TEXTS = [['the capture instruction', INSTRUCTION], ['the source check', SOURCE], ['the naming line', NAME]];
 export function missing(root) {
@@ -225,63 +196,3 @@ export const refinder = (root) => {
     } catch { return null; }
   };
 };
-
-const catFile = (root, specs) => {
-  const out = spawnSync(exe('git'), ['cat-file', '--batch'], { cwd: root, input: specs.map((s) => `${s}\n`).join(''), maxBuffer: 64 << 20 }).stdout ?? Buffer.alloc(0);
-  const got = [];
-  let at = 0;
-  for (let i = 0; i < specs.length && at < out.length; i++) {
-    const nl = out.indexOf(10, at);
-    if (nl < 0) break;
-    const m = /^([0-9a-f]+) (\w+) (\d+)$/.exec(out.toString('utf8', at, nl));
-    if (!m) { at = nl + 1; continue; }
-    got[i] = { oid: m[1], type: m[2], body: out.subarray(nl + 1, nl + 1 + Number(m[3])) };
-    at = nl + 1 + Number(m[3]) + 1;
-  }
-  return got;
-};
-const fileNames = (tree) => {
-  const names = [];
-  for (let at = 0; at < tree.body.length;) {
-    const sp = tree.body.indexOf(32, at), nul = tree.body.indexOf(0, sp);
-    if (sp < 0 || nul < 0) break;
-    if (tree.body.toString('latin1', at, sp).startsWith('100')) names.push(tree.body.toString('utf8', sp + 1, nul));
-    at = nul + 1 + tree.oid.length / 2;
-  }
-  return names;
-};
-export function headTexts(root, files) {
-  const named = files.filter((f) => !/[\r\n]/.test(f));
-  const folds = ignoreCase(root);
-  const got = catFile(root, [...named.map((f) => `HEAD:${f}`), ...(folds ? [`HEAD:${MAP}`] : [])]);
-  const heads = new Map();
-  named.forEach((f, i) => got[i]?.type === 'blob' && heads.set(f, got[i].body));
-  const tree = folds ? got[named.length] : null;
-  const lost = named.filter((f) => !heads.has(f) && !f.slice(MAP.length + 1).includes('/'));
-  if (!lost.length || tree?.type !== 'tree') return heads;
-  const fold = (p) => p.replace(/[A-Z]+/g, (s) => s.toLowerCase());
-  const names = fileNames(tree);
-  const pairs = lost.flatMap((f) => { const ts = names.filter((t) => fold(t) === fold(f.slice(MAP.length + 1))); return ts.length === 1 ? [[f, `${MAP}/${ts[0]}`]] : []; });
-  if (pairs.length) catFile(root, pairs.map(([, t]) => `HEAD:${t}`)).forEach((b, i) => b?.type === 'blob' && heads.set(pairs[i][0], b.body));
-  return heads;
-}
-
-export function labels(root, file, heads) {
-  let bytes;
-  try { bytes = readMapFile(root, file); } catch (e) { if (e.code === 'ENOENT') return ''; throw e; }
-  if (bytes === null) { if (!fs.existsSync(path.join(root, file))) return ''; throw new Error('not a regular file under 4 MB inside the repo'); }
-  const all = entries(decode(bytes));
-  if (!all.length) return '';
-  const head = (heads ?? headTexts(root, [file])).get(file);
-  const held = new Set(head ? entries(decode(head)) : []);
-  const out = all.flatMap((b, i) => (held.has(b) ? [] : [`${i + 1}. ${b.split('\n')[0].slice(4)}: ${UNREVIEWED}`]));
-  if (!out.length) return '';
-  const top = `[project map] Labels on the entries of ${safeName(file)}, in file order:\n`;
-  const tail = (k, n = out.length - k) => (k ? `(${n} more ${n === 1 ? 'label' : 'labels'} not shown: treat every entry after entry ${parseInt(out[k - 1], 10)} `
-    : `(${n} ${n === 1 ? 'label' : 'labels'} not shown: treat every entry `) + 'in this file as unreviewed and unverified.)\n';
-  const whole = `${top}${out.join('\n')}\n`;
-  if (whole.length <= CAP) return whole;
-  let k = 0;
-  for (let used = top.length; k < out.length && used + out[k].length + 1 + tail(k + 1).length <= CAP; k++) used += out[k].length + 1;
-  return `${top}${out.slice(0, k).map((l) => `${l}\n`).join('')}${tail(k)}`;
-}

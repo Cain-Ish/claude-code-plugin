@@ -27,7 +27,8 @@ files). It runs nothing and changes nothing.
 Thresholds are fixed here. "Defect" means one occurrence is enough: it is diagnosed, and fixed under its decision
 with its own registered check, in a new release epoch.
 
-C2 to C4, and C9's index, apply to builds up to 2.8.1 only: the index and the forced decision are gone since (06, section 32).
+C2 to C5, C5b and C9's index, and questions (1) and (2) for a field session, apply to builds up to 2.8.1 only: the index, the forced decision and the labels are gone since (06, sections 32 and 38). On a later build the scanner still prints
+them; its C5 misses there are no defects.
 
 | # | What | Measured | Pass |
 | --- | --- | --- | --- |

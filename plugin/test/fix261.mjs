@@ -45,46 +45,9 @@ const repoWith = (files, uncommitted = {}) => {
   for (const [f, t] of Object.entries(uncommitted)) put(r, f, t);
   return { r, g };
 };
-const hook = (arg, repo, input = {}, env = {}) => {
-  const x = spawnSync(NODE, [HOOK, arg], { input: JSON.stringify({ cwd: repo, session_id: `fix261-${n}`, ...input }), encoding: 'utf8', env: { ...clean, CLAUDE_PROJECT_DIR: repo, BRAIN_DIR: path.join(tmp, 'no-v1'), ...env }, timeout: 60_000 });
-  try { return JSON.parse(x.stdout); } catch { return { raw: x.stdout }; }
-};
-const ctx = (o) => o.hookSpecificOutput?.additionalContext ?? '';
 const entry = (h, q, src = 'the lead developer, 2026-11-08') => `### ${h}\n> ${q}\n\n- id: ${h}\n- source: ${src}\n- when: ["work"]\n`;
 const MAPF = '.project-map/decisions.md';
 console.log(`node ${process.version}; plugin ${PLUGIN === path.resolve(HERE, '..') ? 'this one' : 'given'}`);
-
-// AU-7: every map file's HEAD text in one call (git not folding letter case, so AU-11's fallback cannot stand in)
-await tryCheck('AU-7 HEAD texts at once', () => {
-  const files = Object.fromEntries(Array.from({ length: 8 }, (_, k) => [`.project-map/t${k}.md`, entry(`t${k}`, `Topic ${k} holds its own rule here.`)]));
-  const { r, g } = repoWith(files, { '.project-map/new.md': entry('new', 'A new topic not yet committed.') });
-  g('config', 'core.ignorecase', 'false');
-  const got = M.headTexts?.(r, [...Object.keys(files), '.project-map/new.md']);
-  check('AU-7 HEAD texts at once', got instanceof Map && got.size === 8 && Object.entries(files).every(([f, t]) => got.get(f)?.toString('utf8') === t) && !got.has('.project-map/new.md'), String(got?.size));
-});
-
-// AU-11: a map file renamed by letter case only keeps its committed entries; one whose name folds to two tracked
-// names is read as uncommitted
-await tryCheck('AU-11 a case-only rename', () => {
-  const { r, g } = repoWith({ '.project-map/Decisions.md': entry('dates', 'Dates show as DD.MM.YYYY across the app.') });
-  g('config', 'core.ignorecase', 'true');
-  fs.renameSync(path.join(r, '.project-map', 'Decisions.md'), path.join(r, '.project-map', 'x.tmp'));
-  fs.renameSync(path.join(r, '.project-map', 'x.tmp'), path.join(r, '.project-map', 'decisions.md'));
-  fs.appendFileSync(path.join(r, '.project-map', 'decisions.md'), `\n${entry('pricing', 'Prices round half up to whole cents.')}`);
-  const read = ctx(hook('read', r, { tool_name: 'Read', tool_input: { file_path: path.join(r, '.project-map', 'decisions.md') } }));
-  const bash = ctx(hook('bash', r, { tool_name: 'Bash', tool_input: { command: 'cat .project-map/decisions.md' }, tool_response: { stdout: '### dates\n> Dates show as DD.MM.YYYY across the app.\n', stderr: '' } }));
-  // two tracked names, Rules.md and RULES.md, that fold alike (put in git's index by their ids: one disk cannot hold both)
-  const two = repoWith({ 'README.md': '# r\n' });
-  two.g('config', 'core.ignorecase', 'true');
-  const text = entry('rules', 'Rules hold for the whole team here.');
-  put(two.r, 'blob.txt', text);
-  const oid = two.g('hash-object', '-w', 'blob.txt').trim();
-  for (const f of ['.project-map/Rules.md', '.project-map/RULES.md']) two.g('update-index', '--add', '--cacheinfo', `100644,${oid},${f}`);
-  two.g('commit', '-qm', 'two names');
-  put(two.r, '.project-map/rules.md', text);
-  const both = ctx(hook('read', two.r, { tool_name: 'Read', tool_input: { file_path: path.join(two.r, '.project-map', 'rules.md') } }));
-  check('AU-11 a case-only rename', [read, bash].every((o) => o.includes('2. pricing: unreviewed') && !o.includes('1. dates')) && both.includes('unreviewed'), JSON.stringify({ read, bash, both }));
-});
 
 // AU-12: session start and status say why git cannot run
 await tryCheck('AU-12 why git cannot run', () => {
