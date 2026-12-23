@@ -13494,7 +13494,7 @@ branch's plugin and setup's files.
 the text above, this holds:
 - **One map for both labels, and one O.** `decisions.md` holds the rule *before* with its status line; `engineering.md` holds the rule *now*, whose own review date, `2026-10-31`, has passed. O has both labels
   off, so its 14 runs answer T and D at once: T by the script, D by the script and the reader. W and P run for a part only if O is at 8 or less on it: TW and TP, DW and DP, the other label off.
-- **A larger map:** four topic files and about 45 entries, taken from section 31's maps, none bearing on a task. A search is then the natural first step, which is where a status line gets cut off. It also gives a
+- **A larger map:** four topic files and 40 entries, 32 of them taken from section 31's maps, none bearing on a task. A search is then the natural first step, which is where a status line gets cut off. It also gives a
   first figure for a map of many entries, open in #115.
 - **The floor stays** (5 of O's 10 see the old rule without its status line). Under it, that figure itself goes to the user: how seldom the status label's case comes up in ten ordinary tasks.
 - **"Proposed" and "replaced by … not held" stay for now.** They are put to the user with the result.
