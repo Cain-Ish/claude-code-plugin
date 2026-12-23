@@ -21,7 +21,7 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
 
 - **`/second-brain:setup`** creates what is missing and never commits. It also updates a file that is an earlier
   version's template, committed and unchanged, so nothing of yours is in it; a file you changed is kept, and Claude
-  offers to add the template's new lines. It sets up:
+  offers to add the template's new lines (not for `CLAUDE.md` or a topic file). It sets up:
   - `CLAUDE.md`, under 200 lines, pointing to the team memory. If you already have one (`CLAUDE.md` or
     `.claude/CLAUDE.md`), it adds a short section at its end when git shows that file committed and unchanged, and
     otherwise gives you the section to add. If the repo has only an `AGENTS.md`, the `CLAUDE.md` it creates starts
@@ -50,11 +50,13 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   notes.
 - **At session start**, and again after `/clear`, a resume, a fork or a compaction, Claude gets
   each of the three instructions setup writes that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: nothing, once
-  setup has run. It is not shown a list of the repo's documents: see From 2.8.1.
+  they are there. It is not shown a list of the repo's documents: see From 2.8.1.
 
   At session start and after `/clear`, not after a resume or a compaction, you see these lines when they apply:
   - *waiting for review:* drafts, and entries marked `- proposed: dream`;
   - two lines that only 2.7.0's leftovers can cause: see From 2.7.
+
+  When git cannot run in the repo, a line says so at every start.
 
   Claude's first start of each of the plugin's skills asks your permission; to allow them in advance, add rules such
   as `Skill(second-brain:status)` to your settings.
@@ -86,6 +88,7 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   - how large the team memory is and when it last changed;
   - what waits for review;
   - uncommitted agent memory;
+  - map files it cannot read, and files that are an earlier version's template;
   - stale entries: a review date passed, a quote no longer word for word in the file its source names (stretches of
     three or more words), a source committed after the entry was
     verified, a replacement the map does not hold, or a repo path the entry names that no longer exists.
@@ -165,7 +168,7 @@ Claude Code. No hook error. Subagents never saw the index: 42 of 96 wrote files.
 
 ## Requirements
 
-- Claude Code: the evals ran on 2.1.305, and live checks on Windows on 2.1.305 to 2.1.332.
+- Claude Code: the evals ran on 2.1.305, and live checks on Windows on 2.1.305 to 2.1.353.
 - Node 20 or later.
 - git. The map is kept per git repo. If git cannot run in one, session start tells you.
 - On Windows, Git Bash: the session-start hook runs through bash, as Claude Code itself needs on Windows.
@@ -213,10 +216,12 @@ claude plugin install second-brain@second-brain --scope project
 
 ## What it writes
 
-- *Setup* writes the files listed under What it does, only the missing ones, and commits nothing. It also rewrites a
+- *Setup* writes the files listed under What it does, only the missing ones, and commits nothing. It adds its section to a
+  `CLAUDE.md` you have, on the terms given there. It also rewrites a
   kept file that is an earlier version's template, committed and unchanged.
 - *At run time:*
-  - `.project-map/*.md` in your repo, written by Claude under the capture instruction.
+  - `.project-map/*.md` in your repo, written by Claude under the capture instruction;
+  - `.claude/agent-memory/decision-checker/`, the agent's own notes.
 - *Installing and uninstalling* change `.claude/settings.json` (or `settings.local.json`) and Claude Code's plugin
   cache.
 
@@ -226,13 +231,13 @@ claude plugin install second-brain@second-brain --scope project
   145 ms (2.8.1) at 8 at once, each time with other programs on the CPU; the quiet-machine run is still due. CI holds it
   to 100 ms added p95 at 1 session, on every CI system. "Added" is the p95 over an empty Node process; the hook also
   pays Node's start. On a 3- or 4-core machine that runs many sessions at once, expect a session start to take a few tenths of a second.
-- *Context, always on:* about 2.2 KB of instructions in `CLAUDE.md` per session. The skills (setup, status, and the repo's map-review and check-decisions) each add
+- *Context, always on:* about 2.8 KB in `CLAUDE.md` per session. The skills (setup, status, and the repo's map-review and check-decisions) each add
   their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. The
   project agent adds its one-line description to Claude's list of agents.
 
 ## Known issues
 
-- **Without Node,** session start says so once, and does nothing else. Install Node 20 or later, or disable the plugin.
+- **Without Node,** session start says so each time, and does nothing else. Install Node 20 or later, or disable the plugin.
 - **An entry not yet committed carries no mark.** Text that Claude captured from a page or a document, and that names a team
   member as its source, reads like that person's decision, and Claude will probably follow it, until you review it. That is drawn from the runs above, not tested by itself. They ran on Sonnet 5.5 only, in git repos, with an entry added to a
   tracked file; not on Opus, outside git, with a new topic file, or on a request that does not mention the recorded decisions.
@@ -291,7 +296,14 @@ The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; e
 
 ## From 2.8.1
 
-2.9.0 removed the parts that showed no gain when compared with doing without them. **Run `/second-brain:setup` again, and commit what it changes.**
+2.9.0 adds `/check-decisions` and removes most parts that showed no gain when compared with doing without them. **Run `/second-brain:setup` again, and commit what it changes.**
+
+**`/check-decisions` is new:** it hands your uncommitted diff to the `decision-checker` agent (what was measured: above). Setup adds the skill, and updates the
+agent if you have not changed it. It does not rewrite your `CLAUDE.md`, whose Team memory section still sends a change straight to the agent. That works, but to have Claude use the skill, replace the sentence that starts "To check a change" there with:
+
+> To check a change against these decisions, run the `check-decisions` skill; hand a plan to the `decision-checker`
+> agent. Do so even after you have read the map yourself: the checker also reads `.claude/rules/`, and it keeps notes
+> on what earlier checks missed.
 
 **Two instructions moved into `CLAUDE.md`:** check an entry's source before following it, and name the decisions you
 followed. They replace the labels "not found word for word", "cannot read" and "unverified quote" that a read of the map carried, and the line
@@ -316,7 +328,7 @@ document holds. A `.project-map/index.ignore` file has no reader now; delete it.
 - *The labels that repeated an entry's own lines:* `status: …`, "review due since", "proposed by a dream" and "replaced by …, which the map does not hold". With the first two
   off, Sonnet 5.5 followed the current rule in 10 of 10 tasks, and said each time that the rule's review date had passed
   (V2-D37, item 8). The other two went without a test. `/second-brain:status` still
-  lists passed review dates and missing replacements by entry, and counts the replaced and the proposed.
+  lists passed review dates and missing replacements by entry, and counts the other replaced and proposed ones.
 
 **The agents `codebase-guide` and `memory-curator` are gone from setup.** On Sonnet 5.5 (V2-D37, item 7):
 - *`memory-curator`:* with setup's files but without the agent, Claude tidied 10 of 10 maps rightly when the request said in one sentence
@@ -328,7 +340,7 @@ The copies in your repo keep working, and setup deletes no file. To drop them, d
 `.claude/agents/memory-curator.md` and their folders in `.claude/agent-memory/`, and take the sentence that names `codebase-guide` out of your
 `CLAUDE.md`.
 
-**`/second-brain:onboard` is gone.** Session start tells you when Node or git is missing, and `/second-brain:status` counts the map's uncommitted changes.
+**`/second-brain:onboard` is gone,** without a comparison: what it did is done elsewhere. Session start tells you when Node or git is missing, and `/second-brain:status` counts the map's uncommitted changes.
 
 **`/second-brain:tailor` and its trials are gone.** Ask Claude in your own words instead:
 - *To make* a skill, agent or path rule. It is live from the next session, unless you ask for a draft: the same file with

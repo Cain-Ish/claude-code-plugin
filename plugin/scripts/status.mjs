@@ -8,11 +8,11 @@ const pathsIn = (b) => [...new Set([...b.matchAll(/(?<![\w.:/@-])(?:\.\/)?\.?[\w
   .map((m) => m[0].replace(/^\.\/|\.+$/g, '')))].filter((p) => /\/$|\.[a-z]\w*$/i.test(p) && !p.split('/').includes('..'));
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-export function status(root, data) {
-  if (!fs.existsSync(path.join(root, MAP))) return `This repo has no team memory (${MAP}/). Run /second-brain:setup to create it.`;
+export function status(root) {
   if (!fs.existsSync(path.join(root, '.git'))) return `This folder is not in a git repository, and the team memory (${MAP}/) is kept per repository. Run /second-brain:status inside one.`;
   const probe = git(root, 'rev-parse', '--git-dir');
   if (probe.status !== 0) return `The team memory needs git, and ${gitWhy(probe)}, so there is nothing to report here.`;
+  if (!fs.existsSync(path.join(root, MAP))) return `This repo has no team memory (${MAP}/). Run /second-brain:setup to create it.`;
   const today = localDate();
   const files = mapMd(root);
   const unread = [];
@@ -70,8 +70,6 @@ export function status(root, data) {
 }
 
 if (path.basename(process.argv[1] ?? '') === 'status.mjs') {
-  const data = process.argv[2];
   const root = toplevel(process.env.CLAUDE_PROJECT_DIR ?? process.cwd());
-  if (!data) { console.log('usage: node status.mjs <the plugin data folder>; run it as /second-brain:status'); process.exitCode = 1; }
-  else { try { console.log(status(root, data)); } catch (e) { console.log(`The status report stopped: ${e.message}`); } }
+  try { console.log(status(root)); } catch (e) { console.log(`The status report stopped: ${e.message}`); }
 }

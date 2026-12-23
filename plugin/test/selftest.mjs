@@ -114,7 +114,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), 'c80223a7cf79', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), 'e15cc358ee14', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -197,7 +197,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), LEAD);
 }
 {
   const text = `${entry('first', 'A rule.', '2026-10-27')}\n${entry('second', 'Another rule.', '2026-10-27')}`;
-  const total = () => Number(/Team memory: (\d+) entries/.exec(status(repo, tmp))[1]);
+  const total = () => Number(/Team memory: (\d+) entries/.exec(status(repo))[1]);
   const before = total();
   put('.project-map/bom.md', `\ufeff${text}`);
   assert.equal(total(), before + 2);
@@ -355,7 +355,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const since = (v) => OLD.filter(([from]) => versions(from).includes(v));
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
-    'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': 'f60b8c8cc671097a', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
+    'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': '44da29e3f4ac6375', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
     'project-map/README.md': '9e06afcbd6df7b90',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
   const BASE = now('CLAUDE.template.md').replace(`\n${LEAD}\n`, '');
@@ -614,12 +614,12 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
     e('url', 'Each decision gets its own record.', [], 'https://github.com/o/r/blob/main/docs/adr/001.md'),
     e('proposal', 'Buttons use the accent colour.', ['status: done 2026-11-19 by present: shipped', 'proposed: dream 2026-11-19']),
   ].join('\n'));
-  const s = status(r, path.join(tmp, 'n12-data'));
+  const s = status(r);
   assert.match(s, /Retired \(with a status line\): 1\. Proposed by a dream: 1\. Current: 4\./, s);
   // the audit (4k, A4): a report that stops exits 0, so a failed ! line cannot abort the skill
   const nogit = path.join(tmp, 'n12-nogit');
   w('../n12-nogit/.project-map/a.md', '# a\n');
-  const st = spawnSync('node', [path.join(PLUGIN, 'scripts', 'status.mjs'), path.join(tmp, 'n12-data')], { encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: nogit } });
+  const st = spawnSync('node', [path.join(PLUGIN, 'scripts', 'status.mjs')], { encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: nogit } });
   // 8k (Q-11): with no .git it says so plainly, with no raw error and no absolute path
   assert.ok(st.status === 0 && st.stdout.startsWith('This folder is not in a git repository') && !st.stdout.includes(tmp), st.stdout + st.stderr);
   assert.match(s, /Stale: 4 entries to verify/, s);
@@ -633,13 +633,18 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
 {
   const r = path.join(tmp, 's8');
   const data = path.join(tmp, 's8-data');
-  assert.match(status(path.join(tmp, 's8-none'), data), /no team memory .*Run \/second-brain:setup/);
+  assert.match(status(path.join(tmp, 's8-none')), /^This folder is not in a git repository/);
+  fs.mkdirSync(path.join(tmp, 's8-none', '.git'), { recursive: true });
+  assert.match(status(path.join(tmp, 's8-none')), /^The team memory needs git/);
+  fs.rmSync(path.join(tmp, 's8-none'), { recursive: true });
+  spawnSync('git', ['init', '-q', path.join(tmp, 's8-none')]);
+  assert.match(status(path.join(tmp, 's8-none')), /no team memory .*Run \/second-brain:setup/);
   // /code-review: right after setup the team memory holds no entry (the README's example is not one)
   const fresh = path.join(tmp, 's8-fresh');
   fs.mkdirSync(fresh, { recursive: true });
   spawnSync('git', ['init', '-q'], { cwd: fresh });
   assert.equal(spawnSync('node', [HOOK, 'setup'], { cwd: fresh, encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: fresh } }).status, 0);
-  assert.match(status(fresh, data), /Team memory: 0 entries in 2 files under \.project-map\//);
+  assert.match(status(fresh), /Team memory: 0 entries in 2 files under \.project-map\//);
   // /code-review: a linked subfolder (.claude/skills to a folder outside the repo) takes no write from setup
   const linkedSetup = path.join(tmp, 's8-linked');
   const awaySkills = path.join(tmp, 's8-away-skills');
@@ -692,7 +697,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const later = new Date(Date.now() + 5000);
   fs.utimesSync(path.join(r, 'docs', 'guide.md'), later, later);
   const indexBefore = fs.statSync(path.join(r, '.git', 'index')).mtimeMs;
-  const s = status(r, data);
+  const s = status(r);
   assert.equal(fs.statSync(path.join(r, '.git', 'index')).mtimeMs, indexBefore, 'the report leaves .git/index alone');
   assert.match(s, /Team memory: 7 entries in 1 file under \.project-map\/; last committed 2026-11-10; 1 uncommitted change\./, s);
   assert.ok(!/Dreams:|dream is due/.test(s), s);

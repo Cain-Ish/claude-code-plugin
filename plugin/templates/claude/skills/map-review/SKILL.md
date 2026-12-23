@@ -37,8 +37,8 @@ commands with the Bash tool, never PowerShell.
    yes, keep both entries and their quotes, and add to the duplicate, or to the replaced one, the line
    `- status: superseded <today> by <the other's id>: <what still holds>`.
 5. Show `git diff --stat`. Tell the user that committing is the review: an entry counts as reviewed once it is
-   committed. Offer to commit only the files this review changed, and `.project-map/dreams.md` when it holds a dream's
-   log line not yet committed (the next dream waits for that commit), so other work on the branch stays as it is:
+   committed. Offer to commit only the files this review changed, and `.project-map/dreams.md` when it holds a line
+   not yet committed, so other work on the branch stays as it is:
    `git add <those files> && git commit -m "Review the team memory" -- <those files>`. Before it, show any change in
    those files that this review did not make (`git diff HEAD -- <those files>`), and commit a file that holds one
    only on the user's yes.
