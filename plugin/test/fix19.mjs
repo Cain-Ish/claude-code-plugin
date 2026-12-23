@@ -61,19 +61,5 @@ item('AV-23', () => {
   return facts;
 });
 
-const MR = '.claude/skills/map-review/SKILL.md';
-item('AV-16', () => {
-  const text = fs.readFileSync(path.join(PLUGIN, 'templates', 'claude', 'skills', 'map-review', 'SKILL.md'), 'utf8');
-  const says = (s) => text.replace(/\s+/g, ' ').includes(s);
-  const old = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'earlier', '2.7.0', 'claude', 'skills', 'map-review', 'SKILL.md'), 'utf8');
-  const r = repo({ [MR]: old });
-  const edited = repo({ [MR]: `${old}mine\n` });
-  hook(r, 'setup'); hook(edited, 'setup');
-  return { 'the whole draft and its whole folder are shown': says('Show its whole text, not a summary.') && says("Name every other file and link in a skill draft's folder too, subfolders included"),
-    'the powers are named before the question': says('Its powers, before the question: name each one it sets, new or not, and what it allows:') && ['permissionMode', 'hooks', 'mcpServers', 'allowed-tools', 'memory'].every((k) => says(`\`${k}\``)),
-    'no line of it runs a command': !/!`|^\s*```!/m.test(text),
-    'setup updates an unchanged copy': fs.readFileSync(path.join(r, MR), 'utf8') === text && text !== old, 'setup keeps an edited one': fs.readFileSync(path.join(edited, MR), 'utf8') === `${old}mine\n` };
-});
-
 fs.rmSync(tmp, { recursive: true, force: true });
 process.exitCode = failed;

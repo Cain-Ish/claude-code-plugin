@@ -6,8 +6,7 @@ import { git, inRepo, configDir, utf16, decode, missing, leadOf, TEXTS } from '.
 
 export const FILES = [
   ['CLAUDE.template.md', 'CLAUDE.md'],
-  ['claude/rules/project-map.md', '.claude/rules/project-map.md', ['ee1a057e8299bc76', 'a35728b3712e83a5']],
-  ['claude/skills/map-review/SKILL.md', '.claude/skills/map-review/SKILL.md', ['3b63bc2d0cb5baa3', '744cac5ea8919e92', '7ff1c09c889ebe9c', '2c564cbd2d263dac', '6d3e35da1c6033c9', '7e5d413c03dfa3ea', 'd2e13952443549c2', 'da81cf1cd9c2d7cc', 'ea05440dba490fa0', '44da29e3f4ac6375']],
+  ['claude/rules/project-map.md', '.claude/rules/project-map.md', ['ee1a057e8299bc76', 'a35728b3712e83a5', '4bbeddbff188310c']],
   ['claude/skills/check-decisions/SKILL.md', '.claude/skills/check-decisions/SKILL.md'],
   ['claude/agents/decision-checker.md', '.claude/agents/decision-checker.md', ['f0eeade059f64cce']],
   ['project-map/README.md', '.project-map/README.md', ['4a02743e2f4bc9d4', '293b97c319f11bf8', '15a4bb133893f00e', 'e2ebd48478e808f3', 'cbccf642101340f3', '9e06afcbd6df7b90']],

@@ -111,9 +111,8 @@ export function waiting(root) {
   const d = drafts(root).length;
   if (!proposed && !d) return '';
   const parts = [proposed ? `${proposed} proposed ${proposed === 1 ? 'entry' : 'entries'}` : '', d ? `${d} draft${d === 1 ? '' : 's'}` : ''].filter(Boolean);
-  return `second-brain: waiting for review: ${parts.join(' and ')}. ${reviewStep(root)}.`;
+  return `second-brain: waiting for review: ${parts.join(' and ')}. Ask Claude to review the team memory.`;
 }
-export const reviewStep = (root) => (fs.existsSync(path.join(root, '.claude', 'skills', 'map-review', 'SKILL.md')) ? 'Run /map-review' : 'Run /second-brain:setup, which adds /map-review, then /map-review');
 export function dreamLeft(root, data) {
   const f = path.join(stateDir(root, data), 'dream.lock');
   if (!fs.existsSync(f)) return '';

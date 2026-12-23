@@ -10,7 +10,7 @@ Claude Code's own auto memory stays on one machine and is advisory; these entrie
 These are instructions Claude follows, not locks: no hook blocks a write. Keeping decisions claims no saving in tokens
 or steps; on the measured task, it cost the same as Claude Code's own memory.
 
-`/second-brain:setup` adds what this needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`, a review skill,
+`/second-brain:setup` adds what this needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`,
 `/check-decisions` with the project agent it runs, and `.project-map/`.
 
 **Status:** `2.9.0` is the latest release; From 2.8.1 says what it removed and what to do. Work goes on in branch `v2`.
@@ -33,15 +33,12 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
     and name the decisions followed. So a teammate without the plugin gets them too (V2-D37, items 2 and 5). Setup adds
     each one that a file with the section lacks, on the same terms.
   - `.claude/rules/project-map.md`: the entry format. Its `paths:` load it only when Claude touches a map file.
-  - `.claude/skills/map-review/`, which you run to promote drafts, settle entries due for review, mark duplicates and
-    replaced entries, and accept or reject entries marked `- proposed: dream`. Claude may also start it when you ask to
-    tidy the team memory, or when something waits and you agree to review it.
   - `.claude/skills/check-decisions/`: `/check-decisions` hands your uncommitted diff to the `decision-checker` agent.
     Claude also runs it when you ask, in your own words, whether a change fits the team's decisions.
   - `.claude/agents/decision-checker.md`, a project agent with `memory: project`, which checks a change or plan against
     the recorded decisions.
   - `.project-map/README.md` and a first topic file `decisions.md`. The README's table "Where it belongs" tells Claude the home of each
-    kind of knowledge. A rule a tool can enforce, a repeated procedure, or a rule for certain paths still becomes an
+    kind of knowledge, and its section "Reviewing the map" tells Claude how to review it. A rule a tool can enforce, a repeated procedure, or a rule for certain paths still becomes an
     entry, and Claude also offers you a check, a skill or a path rule. It never makes one live by itself.
 
   It warns when Claude Code's auto memory is off, since the agent's memory then does nothing. Its report names the
@@ -192,11 +189,12 @@ claude plugin install second-brain@second-brain --scope project
 - If you leave `.project-map/` out of your commits, its entries stay in your working tree only. No
   other clone or teammate sees them.
 - Edit or delete entries as you like.
-- **Run `/map-review`** to settle what waits. It walks you through:
+- **Ask Claude to review the team memory** now and then, and when session start says that something waits. The map README's section "Reviewing the map" tells
+  it what to look for, and to change nothing before your answer:
   - each proposed entry: accept it (its `- proposed:` line becomes `- origin: dream <date>`, with a `- verified:`
     line), or reject it;
-  - each draft rule, skill or agent: the whole of it, the powers it sets, such as `permissionMode` or `hooks`, and the
-    files that ship with it. Promote it, by dropping `.draft`, or delete it. A draft beside a file of the same name is a change to that file, shown as a diff; promoting it replaces the file;
+  - each draft rule, skill or agent: the whole of it, and the powers it sets, such as `permissionMode` or `hooks`. Claude also names the other files in a skill draft's folder,
+    which ship with it, and a file of the same name that it would replace. Promote it, by dropping `.draft`, or delete it;
   - each entry that is due or stale: its review date passed, its quote is no longer word for word in the file its source names, that file was committed after
     the entry was verified, the replacement it names is not in the map, or a repo path it names is gone. Claude checks this by reading, or with a script it writes;
   - each entry that says the same as another, or that a later one replaced without a status line. On your yes, it gets a
@@ -223,7 +221,7 @@ claude plugin install second-brain@second-brain --scope project
   (2.8.1: 75 and 116). On a busier one it added up to 86 and 156 ms. CI holds it
   to 100 ms added p95 at 1 session, on every CI system. "Added" is the p95 over an empty Node process; the hook also
   pays Node's start. On a 3- or 4-core machine that runs many sessions at once, expect a session start to take a few tenths of a second.
-- *Context, always on:* about 2.8 KB in `CLAUDE.md` per session. The skills (setup, and the repo's map-review and check-decisions) each add
+- *Context, always on:* about 2.8 KB in `CLAUDE.md` per session. The skills (setup, and the repo's check-decisions) each add
   their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. The
   project agent adds its one-line description to Claude's list of agents.
 
@@ -256,7 +254,7 @@ agent, the due line and the dream log). A comparison found the dream added nothi
 The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; each step is optional:
 - `.project-map/dreams.md`, the dream's log. Keep it, or delete it
   and commit. The `.project-map/dreams.md merge=union` line in `.gitattributes`: nothing reads it now.
-- Entries marked `- proposed: dream <date>` still wait until `/map-review` settles them. Session start
+- Entries marked `- proposed: dream <date>` still wait until a review settles them. Session start
   tells you how many wait.
 - A `.project-map/.dream-run/` folder is a dream's working folder. Most often the dream stopped before it finished;
   on Windows a finished dream can also leave it, when a program held it open. Before you delete it:
@@ -310,12 +308,12 @@ document holds. A `.project-map/index.ignore` file has no reader now; delete it.
   6 and 7 of 10 with it.
 - *The labels that repeated an entry's own lines:* `status: …`, "review due since", "proposed by a dream" and "replaced by …, which the map does not hold". With the first two
   off, Sonnet 5.5 followed the current rule in 10 of 10 tasks, and said each time that the rule's review date had passed
-  (V2-D37, item 8). The other two went without a test. `/map-review` finds
+  (V2-D37, item 8). The other two went without a test. A review of the map finds
   passed review dates, missing replacements and proposed entries.
 
 **The agents `codebase-guide` and `memory-curator` are gone from setup.** On Sonnet 5.5 (V2-D37, item 7):
 - *`memory-curator`:* with setup's files but without the agent, Claude tidied 10 of 10 maps rightly when the request said in one sentence
-  what to look for. That left the agent no room to win, so it was not run. The sentence is now a list of `/map-review`, which asks you before it marks anything.
+  what to look for. That left the agent no room to win, so it was not run. The sentence is now part of the map README, and Claude asks you before it marks anything.
 - *`codebase-guide`:* its notes were to make the second where-is question cheaper. It took a note in 4 of 10 pairs, too
   few for a fair test by our own rule, and no gain showed: a median of 105k tokens for the second answer, against 96k without it.
 
@@ -327,30 +325,36 @@ The copies in your repo keep working, and setup deletes no file. To drop them, d
 
 **`/second-brain:tailor` and its trials are gone.** Ask Claude in your own words instead:
 - *To make* a skill, agent or path rule. It is live from the next session, unless you ask for a draft: the same file with
-  `.draft` at the end, which Claude Code does not load and `/map-review` promotes.
+  `.draft` at the end, which Claude Code does not load until a review promotes it.
 - *To judge one:* "Is our skill at `<path>` worth keeping?"
 
 On ten requests, one run each on Sonnet 5.5, the skills plain Claude made were right in 9. Asked about ten skills of known worth,
 it judged 9 right, at a median of 218k tokens. So tailor could not lead by the 2 its bar asked, and did not run on
 either ten (V2-D37, items 4a and 4b).
 
-- Setup updates the files that are 2.8.1's templates, unchanged. One is `/map-review`, whose 2.8.1 text sends an untested draft to tailor. If you
-  changed that file, setup shows you the difference.
+- Setup updates the files that are 2.8.1's templates, unchanged. It no longer touches `/map-review` (see From 2.9.0), whose 2.8.1 text sends an untested draft to tailor. Delete that skill.
 - Nothing reads `.project-map/evals/`, `.project-map/.trial/` or `.project-map/drafts/` any more. Keep them or delete them.
-- Drafts you have still wait for `/map-review`, which no longer asks for a verdict.
+- Drafts you have still wait for a review, which asks for no verdict.
 
 ## From 2.9.0
 
 **`/second-brain:status` is gone.** On ten made-up maps of 14 entries (Sonnet 5.5; V2-D37, item 10), it and Claude without it both named the stale entries
 rightly in 10 of 10, when the request spelled out the five reasons. It used 76k tokens against 97k, short of the lead its bar asked for, at about the same price and in
 the same time: in 9 of 10 sessions Claude read the map again to check the report. A short question without the reasons, and larger maps, were not tested. What you can do instead:
-- *stale entries:* `/map-review` now looks for them itself, by the five reasons listed above. **Run `/second-brain:setup` again** to get that text; an
-  edited copy is kept, and setup shows you the difference;
+- *stale entries:* ask Claude to review the team memory (next paragraph);
 - *what waits for review:* session start says it;
 - *files that are an earlier version's template:* setup updates them;
 - *uncommitted agent memory:* `git status`.
 
 If your settings allow `Skill(second-brain:status)`, delete that rule: nothing reads it now.
+
+**Setup no longer adds `/map-review`.** A section of `.project-map/README.md`, a third of its length, takes its place. On ten made-up maps of 15 entries (Sonnet 5.5; V2-D37, item 11),
+Claude with the section was right in 10 of 10, with the skill in 8, and one of its two misses was a miswritten heading; both used about the same tokens. Claude Code without the plugin and setup's files
+was right in 0 of 10: it was not told the map's rules, but still found most of the problems and asked before any edit. The request asked for the whole list at once; the skill's walk through
+one item at a time, and its longer steps on drafts, went without a test.
+- **Run `/second-brain:setup` again** to get the section. A README that you edited is kept, and setup shows you what it lacks.
+- Then delete the skill, which setup leaves alone: `git rm -r .claude/skills/map-review`. If you keep it, Claude may start it instead of using the section, and it is not updated any more: 2.9.0's text
+  still speaks of the status report.
 
 ## Uninstall
 
@@ -360,7 +364,7 @@ claude plugin marketplace remove second-brain --scope project
 ```
 
 - For a `--scope local` install, use `--scope local` in both commands.
-- Your `.project-map/` files stay, and so does everything setup created (`CLAUDE.md`, the rule, the two skills, the
+- Your `.project-map/` files stay, and so does everything setup created (`CLAUDE.md`, the rule, the skill, the
   agent). They are plain files: keep them, or delete them.
 - Claude Code deletes the plugin's data folder (what 2.7 kept there: see From 2.7) when you uninstall it from the last
   scope it is installed at (Claude Code's documentation; not tested here).

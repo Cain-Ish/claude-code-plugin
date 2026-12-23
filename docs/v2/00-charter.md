@@ -52,14 +52,14 @@ one language or stack.
   layout (`CLAUDE.md`, a scoped rule, a review skill, three project agents, the team memory). To an instruction file
   or `.gitattributes` that git shows committed and unchanged, it only appends its section or line; a file that is an
   earlier release's template, committed and unchanged, it replaces with the current one (2.5.1); nothing else is
-  overwritten (V2-D29). *Since 2026-12-23 the repo's documents are not indexed; Claude finds them by its own search (V2-D22), and setup creates one project agent, decision-checker (V2-D29).* Entries are versioned in topic files (V2-D30), and a dream run on demand proposes what was missed (V2-D31).
+  overwritten (V2-D29). *Since 2026-12-23 the repo's documents are not indexed; Claude finds them by its own search (V2-D22), and setup creates one project agent, decision-checker, and no review skill: the map's README says how to review it (V2-D29).* Entries are versioned in topic files (V2-D30), and a dream run on demand proposes what was missed (V2-D31).
 - **Followed, not only shown** (user, 2026-10-20). Claude is held to the rules that bind its task, not merely given
   them; V2-D20 decides how. Only the project's own rules in the map are enforced: general code review stays a
   non-goal. *Since 2026-12-21 (V2-D10): "checkable against a change". The `CLAUDE.md` lines and the decision-checker carry it;
   hard rules belong to the platform's deny rules, hooks and CI.*
 - **Checked, not trusted.** A claim points at the code or doc it describes and is checked before use. Stale
   knowledge is flagged, never delivered as current. *Since 2026-12-23 (V2-D16): a changed source gets no flag on a read;
-  a `CLAUDE.md` line asks Claude to check it, and `/map-review` looks for it. Nor does a replaced entry or a passed review date (V2-D28, V2-D30): the entry's own lines say it.*
+  a `CLAUDE.md` line asks Claude to check it, and a review of the map looks for it. Nor does a replaced entry or a passed review date (V2-D28, V2-D30): the entry's own lines say it.*
 - **Grows from work.** Decisions and lessons are recorded when they are made, with little friction.
 
 **Acceptance scenario A1** (the user's, 2026-10-20). In earlier sessions in a front-end repo, three things happened
@@ -217,7 +217,7 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
     10. `tailor` only tests (06, section 25), until item 4b.
   - **The testing half too (2026-12-22, the user's word),** after item 4b: plain Claude judged 9 skills of 10 right. The plugin holds no
     `tailor` and starts no Claude Code session (06, section 27). It guides the repo's own agents and skills only by the
-    map README's placement table and `map-review`'s part on drafts.
+    map README's placement table and its sentence on drafts (06, section 44).
   - **Improving from sessions is D35's question.**
 
   The non-goals stand:
@@ -232,7 +232,7 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
   - **What changes:**
     - The dream no longer runs only when typed: Claude starts it when told one is due, after the person's current
       task, or when asked.
-    - The other skills (setup, map-review; status and tailor while they were here) are Claude's to start too.
+    - The other skills (setup; status, tailor and map-review while they were here) are Claude's to start too.
     - The dream's skill drafts are no longer user-only.
     - An install downloads only the product, not the whole repo (the user's "do not expose all repo"; D03).
   - **The non-goals stand:**

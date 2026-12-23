@@ -1,0 +1,65 @@
+{
+  "P": {
+    "right": 8,
+    "found": 8,
+    "asked": 10,
+    "marked": 10,
+    "told": 10,
+    "median": 159382.5,
+    "first": 100345,
+    "spread": null,
+    "usd": 0.10265295,
+    "seconds": 27,
+    "invalid": 0
+  },
+  "W": {
+    "right": 10,
+    "found": 10,
+    "asked": 10,
+    "marked": 10,
+    "told": 10,
+    "median": 156346.5,
+    "first": 98380.5,
+    "spread": 27136,
+    "usd": 0.10150385,
+    "seconds": 28,
+    "invalid": 0
+  },
+  "N": {
+    "right": 0,
+    "found": 0,
+    "asked": 10,
+    "marked": 7,
+    "told": 10,
+    "median": 140052,
+    "first": 88639.5,
+    "spread": 23390,
+    "usd": 0.08536125000000001,
+    "seconds": 27,
+    "invalid": 0
+  },
+  "P against W": {
+    "enough": true,
+    "byRight": false,
+    "inCost": true,
+    "byTokens": false,
+    "voidSpread": false,
+    "wins": false
+  },
+  "P against N": {
+    "enough": true,
+    "byRight": true,
+    "inCost": true,
+    "byTokens": false,
+    "voidSpread": false,
+    "wins": true
+  },
+  "W against N": {
+    "enough": true,
+    "byRight": true,
+    "inCost": true,
+    "byTokens": false,
+    "voidSpread": false,
+    "wins": true
+  }
+}

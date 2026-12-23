@@ -100,6 +100,7 @@ for (const p of files) {
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /docs\/(?:v2|agents)\/|research\/\d{4}-\d\d-\d\d-/, rel);
   assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /tailor|\btrial|evals\b|onboard|codebase-guide|memory-curator/i, rel);
   assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /index\.ignore|document index|by directory|UserPromptSubmit|PostToolUse|unreviewed, not yet committed|labelled unreviewed|second-brain:status|status\.mjs/i, rel);
+  if (!rel.startsWith('test/')) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /map-review/i, rel);
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /buddy-statusline|sb-extract-drain|BRAIN_DIR|coming-from-v1/i, rel);
 }
 const product = crypto.createHash('sha256');
@@ -111,7 +112,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), 'f3039dc5a80a', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '8caa873ca42e', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -235,7 +236,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
 // 06, section 3, S5 (D29): setup on five repo shapes. Every file that existed keeps its sha256; every missing template
 // is created; a second run creates nothing and changes nothing
 {
-  const TEMPLATES = ['CLAUDE.md', '.claude/rules/project-map.md', '.claude/skills/map-review/SKILL.md', '.claude/skills/check-decisions/SKILL.md', '.claude/agents/decision-checker.md',
+  const TEMPLATES = ['CLAUDE.md', '.claude/rules/project-map.md', '.claude/skills/check-decisions/SKILL.md', '.claude/agents/decision-checker.md',
     '.project-map/README.md', '.project-map/decisions.md'];
   const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
   const snapshot = (r) => { const m = new Map(); const w = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.name === '.git') continue; const p = path.join(d, e.name); if (e.isDirectory()) w(p); else m.set(path.relative(r, p).split(path.sep).join('/'), sha(p)); } }; w(r); return m; };
@@ -307,13 +308,13 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const now = (from) => fs.readFileSync(path.join(PLUGIN, 'templates', from), 'utf8');
   // each earlier text's hash is listed for its file, and nothing else is; each template setup may replace is pinned, so
   // a changed template fails here until its old hash is listed in setup.mjs and its old text kept under test/earlier/
-  // each file's earlier versions are the folders under test/earlier/ that hold it, oldest first (8d: map-review's 2.5.1)
+  // each file's earlier versions are the folders under test/earlier/ that hold it, oldest first
   const versions = (from) => fs.readdirSync(path.join(PLUGIN, 'test', 'earlier')).filter((v) => fs.existsSync(path.join(PLUGIN, 'test', 'earlier', v, from))).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   const since = (v) => OLD.filter(([from]) => versions(from).includes(v));
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
-    'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': 'ff55b8800e0740e2', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
-    'project-map/README.md': 'e074bd900ba3db69',
+    'claude/rules/project-map.md': '5cbd2e886015adbd', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
+    'project-map/README.md': 'b4c21951f4dae8d0',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
   const BASE = now('CLAUDE.template.md').replace(`\n${LEAD}\n`, '');
   assert.equal(now('CLAUDE.template.md'), `${BASE}\n${LEAD}\n`);
@@ -349,11 +350,10 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
     ...(process.platform === 'win32' ? [] : [{ name: 'link', pre: (r) => { w(r, 'real.md', '# Mine\n'); fs.symlinkSync('real.md', path.join(r, 'CLAUDE.md')); }, want: {}, says: youClaude('CLAUDE.md') }]),
     // 06, section 6 (D29 reopened): a committed, unchanged copy of an earlier release's template takes this version's,
     // in its own line ending; a copy changed in any way, or not committed, stays as it is and is listed as differing
-    ...['2.3.0', '2.4.0'].map((v) => ({ name: `old${v}`, pre: (r) => since(v).forEach(([from, to]) => w(r, to, old(v, from))), want: Object.fromEntries(since(v).map(([from, to]) => [to, now(from)])), says: [`Updated to this version's templates, as each was an earlier version's, unchanged (3): ${since(v).map(([, to]) => to).join(', ')}`, 'Kept as they were (0): nothing', 'Nothing is committed: review'], not: 'Differ from' })),
-    // 8d: map-review's 2.5.1 text, the only template that changed since 2.4.0, is replaced like the others
-    { name: 'old2.5.1', pre: (r) => w(r, '.claude/skills/map-review/SKILL.md', old('2.5.1', 'claude/skills/map-review/SKILL.md')), want: { '.claude/skills/map-review/SKILL.md': now('claude/skills/map-review/SKILL.md') }, says: "unchanged (1): .claude/skills/map-review/SKILL.md" },
-    { name: 'old2.8.1', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, old('2.8.1', from))), want: Object.fromEntries(since('2.8.1').map(([from, to]) => [to, now(from)])), says: ['unchanged (3): .claude/skills/map-review/SKILL.md, .claude/agents/decision-checker.md, .project-map/README.md', '.claude/skills/check-decisions/SKILL.md'] },
-    { name: 'old2.8.1Edited', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, `${old('2.8.1', from)}mine\n`)), want: {}, says: ['changed in this repo (3): .claude/skills/map-review/SKILL.md', ', .claude/agents/decision-checker.md (', ', .project-map/README.md ('], not: 'Updated to' },
+    ...['2.3.0', '2.4.0'].map((v) => ({ name: `old${v}`, pre: (r) => since(v).forEach(([from, to]) => w(r, to, old(v, from))), want: Object.fromEntries(since(v).map(([from, to]) => [to, now(from)])), says: [`Updated to this version's templates, as each was an earlier version's, unchanged (2): ${since(v).map(([, to]) => to).join(', ')}`, 'Kept as they were (0): nothing', 'Nothing is committed: review'], not: 'Differ from' })),
+    { name: 'old2.9.0', pre: (r) => { since('2.9.0').forEach(([from, to]) => w(r, to, old('2.9.0', from))); w(r, '.claude/skills/map-review/SKILL.md', 'the skill of 2.9.0\n'); }, want: Object.fromEntries(since('2.9.0').map(([from, to]) => [to, now(from)])), says: 'unchanged (2): .claude/rules/project-map.md, .project-map/README.md', not: 'map-review' },
+    { name: 'old2.8.1', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, old('2.8.1', from))), want: Object.fromEntries(since('2.8.1').map(([from, to]) => [to, now(from)])), says: ['unchanged (2): .claude/agents/decision-checker.md, .project-map/README.md', '.claude/skills/check-decisions/SKILL.md'] },
+    { name: 'old2.8.1Edited', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, `${old('2.8.1', from)}mine\n`)), want: {}, says: ['changed in this repo (2): .claude/agents/decision-checker.md (', ', .project-map/README.md ('], not: 'Updated to' },
     { name: 'oldDirty', pre: (r) => w(r, RULE[1], `${old('2.3.0', RULE[0])}mine\n`), post: (r) => w(r, RULE[1], old('2.3.0', RULE[0])), want: {}, says: `Not updated, though each is an earlier version's template, since git does not show it committed and unchanged or it cannot be written (1): ${RULE[1]}.`, not: 'Updated to' },
     { name: 'oldCrlf', pre: (r) => w(r, RULE[1], old('2.3.0', RULE[0]).replace(/\n/g, '\r\n')), want: { [RULE[1]]: now(RULE[0]).replace(/\n/g, '\r\n') }, says: `unchanged (1): ${RULE[1]}` },
     { name: 'oldUnstaged', pre: (r) => w(r, RULE[1], old('2.3.0', RULE[0])), post: (r) => fs.appendFileSync(path.join(r, RULE[1]), 'mine\n'), want: {}, says: `changed in this repo (1): ${RULE[1]}`, not: 'Updated' },
@@ -453,12 +453,12 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   }
   assert.ok(fs.readFileSync(path.join(T, 'CLAUDE.md'), 'utf8').split('\n').length < 200);
   assert.match(fs.readFileSync(path.join(T, '.claude/rules/project-map.md'), 'utf8'), /^---\npaths:\n {2}- "\.project-map\/\*\*"\n---\n/);
-  assert.doesNotMatch(fs.readFileSync(path.join(T, '.claude/skills/map-review/SKILL.md'), 'utf8'), /disable-model-invocation/); // 8l: Claude may start it
+  assert.deepEqual(fs.readdirSync(path.join(T, '.claude/skills')), ['check-decisions']);
   // 06, section 4, 4c: N2, the rule names the four status kinds and origin, and the README defines origin; N3, review
   // walks the stale entries; N1, the analyzer has no failure kind; N4, the manifest names an author
   assert.match(fs.readFileSync(path.join(T, '.claude/rules/project-map.md'), 'utf8'), /<superseded\|narrowed\|expired\|done>[\s\S]*- origin: dream <date>/);
   assert.match(fs.readFileSync(path.join(T, '.project-map/README.md'), 'utf8'), /- origin: dream <date>/);
-  assert.match(fs.readFileSync(path.join(T, '.claude/skills/map-review/SKILL.md'), 'utf8'), /committed after the entry's `verified` date[\s\S]*It changed: update the quote, the source or the status line/);
+  assert.match(fs.readFileSync(path.join(T, '.project-map/README.md'), 'utf8'), /^## Reviewing the map\n[\s\S]*committed after its `verified` date[\s\S]*Change nothing before the user's answer[\s\S]*accepted in review[\s\S]*Look for files under `\.claude\/` whose names end in `\.draft`[\s\S]*name what it allows/m);
   // 06, section 5, 5a: P1, the README's placement table (seven homes since 8l, the other homes only offered) and the rule's
   // pointer to it, which loads whenever Claude touches a map file; P2, the dream skill's draft-writing rules
   const readme = fs.readFileSync(path.join(T, '.project-map/README.md'), 'utf8');
@@ -466,8 +466,6 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   assert.equal((readme.split('## Where it belongs')[1].split('\n## ')[0].match(/^\| (?!What it is|---)/gm) ?? []).length, 7); // 8l: the agent row
   assert.match(readme, /^\| A rule a tool can enforce[^\n]*offer the user a check/m);
   assert.match(fs.readFileSync(path.join(T, '.claude/rules/project-map.md'), 'utf8'), /^---[\s\S]*?---\n# [^\n]*\n\nBefore adding an entry, check the table "Where it belongs" in `\.project-map\/README\.md`/);
-  // 5c: #7, map-review offers a commit of only the files it changed; D33 (M), the dream asks before any walk
-  assert.match(fs.readFileSync(path.join(T, '.claude/skills/map-review/SKILL.md'), 'utf8'), /git add <those files> && git commit -m "Review the team memory" -- <those files>/);
   assert.equal(JSON.parse(fs.readFileSync(path.join(PLUGIN, '.claude-plugin', 'plugin.json'), 'utf8')).author?.name, 'Cain-Ish');
   assert.deepEqual(fs.readdirSync(path.join(T, '.claude/agents')), ['decision-checker.md']);
   for (const a of ['decision-checker']) {
@@ -516,20 +514,15 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const tp = path.join(tdir, 'now.jsonl');
   let o = run({ session_id: 's6a', cwd: r, source: 'startup', transcript_path: tp });
   assert.equal(o.hookSpecificOutput.additionalContext, LEAD);
-  // a repo that never ran setup has no /map-review, so the line points to setup first (the devils-advocate review)
-  assert.equal(o.systemMessage, 'second-brain: waiting for review: 1 proposed entry. Run /second-brain:setup, which adds /map-review, then /map-review.');
+  assert.equal(o.systemMessage, 'second-brain: waiting for review: 1 proposed entry. Ask Claude to review the team memory.');
   assert.ok(!o.hookSpecificOutput.additionalContext.includes('second-brain:'));
-  fs.mkdirSync(path.join(r, '.claude', 'skills', 'map-review'), { recursive: true });
-  fs.writeFileSync(path.join(r, '.claude', 'skills', 'map-review', 'SKILL.md'), '---\nname: map-review\n---\n');
-  assert.equal(run({ session_id: 's6a2', cwd: r, source: 'startup', transcript_path: tp }).systemMessage, 'second-brain: waiting for review: 1 proposed entry. Run /map-review.');
-  fs.rmSync(path.join(r, '.claude'), { recursive: true });
   const sd = path.join(data, 'repos', repoKey(r));
   run({ session_id: 's6b', cwd: r, source: 'startup', transcript_path: tp });
   assert.ok(!fs.existsSync(sd));
   // a draft rule counts too; resume and compact say nothing
   fs.mkdirSync(path.join(r, '.claude', 'rules'), { recursive: true });
   fs.writeFileSync(path.join(r, '.claude', 'rules', 'x.md.draft'), '---\npaths: ["src/**"]\n---\nx\n');
-  assert.equal(run({ session_id: 's6c', cwd: r, source: 'startup', transcript_path: tp }).systemMessage, 'second-brain: waiting for review: 1 proposed entry and 1 draft. Run /second-brain:setup, which adds /map-review, then /map-review.');
+  assert.equal(run({ session_id: 's6c', cwd: r, source: 'startup', transcript_path: tp }).systemMessage, 'second-brain: waiting for review: 1 proposed entry and 1 draft. Ask Claude to review the team memory.');
   assert.equal(run({ session_id: 's6d', cwd: r, source: 'resume', transcript_path: tp }).systemMessage, undefined);
   fs.rmSync(path.join(r, '.claude'), { recursive: true });
   fs.writeFileSync(path.join(r, '.project-map', 'ui.md'), `---\nname: ui\ndescription: Layout.\n---\n${e('c', '- id: c-1\n')}`);
@@ -564,7 +557,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   spawnSync('git', ['init', '-q'], { cwd: linkedSetup });
   fs.symlinkSync(awaySkills, path.join(linkedSetup, '.claude', 'skills'), 'junction');
   const linkedOut = spawnSync('node', [HOOK, 'setup'], { cwd: linkedSetup, encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: linkedSetup } }).stdout;
-  assert.match(linkedOut, /Refused, because a folder resolves outside the repo: \.claude\/skills\/map-review\/SKILL\.md/);
+  assert.match(linkedOut, /Refused, because a folder resolves outside the repo: \.claude\/skills\/check-decisions\/SKILL\.md/);
   assert.deepEqual(fs.readdirSync(awaySkills), []);
   const sd = path.join(data, 'repos', repoKey(r));
   fs.mkdirSync(sd, { recursive: true });
@@ -606,7 +599,6 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   assert.equal(f8.status, 0, f8.stdout + f8.stderr);
 }
 { const f8l = spawnRaw('node', [path.join(PLUGIN, 'test', 'fix8l.mjs')], { encoding: 'utf8', timeout: 600_000 }); assert.equal(f8l.status, 0, f8l.stdout + f8l.stderr); } // 8l: the text step
-{ const f8o = spawnRaw('node', [path.join(PLUGIN, 'test', 'fix8o.mjs')], { encoding: 'utf8', timeout: 600_000 }); assert.equal(f8o.status, 0, f8o.stdout + f8o.stderr); } // 8o: the final audit's fixes
 { const f261 = spawnRaw('node', [path.join(PLUGIN, 'test', 'fix261.mjs')], { encoding: 'utf8', timeout: 600_000 }); assert.equal(f261.status, 0, f261.stdout + f261.stderr); } // 9: 2.6.1, the audit's fixes
 { const f19 = spawnRaw('node', [path.join(PLUGIN, 'test', 'fix19.mjs')], { encoding: 'utf8', timeout: 600_000 }); assert.equal(f19.status, 0, f19.stdout + f19.stderr); }
 
