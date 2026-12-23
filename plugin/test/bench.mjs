@@ -18,7 +18,6 @@ let tail20 = '';
 try { tail20 = `${fs.readFileSync(path.join(repo, '.project-map', 'captured.md'), 'utf8').replace(/\n$/, '').split('\n').slice(-20).join('\n')}\n`; } catch {}
 const KINDS = {
   'session-start': (i) => ['session-start', { session_id: `bench-${i}`, source: 'startup', ...(TDIR ? { transcript_path: path.join(TDIR, `bench-${i}.jsonl`) } : {}) }],
-  prompt: () => ['prompt', { session_id: 'bench-none' }],
   'read-other': () => ['read', { tool_input: { file_path: doc } }],
   'read-map': () => ['read', { tool_input: { file_path: path.join(repo, '.project-map', 'captured.md') } }],
   // 2j: a map read through Bash, and a command naming no map file, as a spawn by the if field's fallback would run.
@@ -64,7 +63,6 @@ for (const c of (process.env.BENCH_CONCURRENCY ?? '1,8').split(',').map(Number))
       emptyP95: +p(empty, 0.95).toFixed(1), addedP95: +(p(ms, 0.95) - p(empty, 0.95)).toFixed(1) };
   }
 }
-for (const f of fs.readdirSync(os.tmpdir())) if (/^project-map-bench-\d+\.pending$/.test(f)) fs.rmSync(path.join(os.tmpdir(), f), { force: true });
 console.log(JSON.stringify(result, null, 1));
 // D18's bar (PM3): no failed call, and added p95 at most 100 ms at the gated level. D18's two-part budget (2026-10-27):
 // 8 concurrent on the reference machine before a release (the default), 1 session in CI (BENCH_GATE=1)

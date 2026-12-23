@@ -9,14 +9,12 @@ import { spawnSync as spawnRaw } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { status } from '../scripts/status.mjs';
 import { FILES, sum, setup } from '../scripts/setup.mjs';
-import { INSTRUCTION, HEADER, FORCE, SOURCE, NAME, TEXTS, leadOf, UNREVIEWED, CAP, index, labels, startText, gitDir, repoKey, dreamLeft, sourcePath, refinder } from '../scripts/map.mjs';
+import { INSTRUCTION, SOURCE, NAME, TEXTS, leadOf, UNREVIEWED, CAP, labels, gitDir, repoKey, dreamLeft, sourcePath, refinder } from '../scripts/map.mjs';
 
 const PLUGIN = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOOK = path.join(PLUGIN, 'scripts', 'hook.mjs');
-// 8a (F-1), in 8k: the session-start markers in the system's temporary folder before this run, so it removes only those
-// it made
-const markers = () => fs.readdirSync(os.tmpdir()).filter((f) => /^project-map-.*\.pending$/.test(f));
-const markersBefore = new Set(markers());
+// 06, section 32: no hook leaves a session marker in the system's temporary folder any more
+const markers = () => fs.readdirSync(os.tmpdir()).filter((f) => f.startsWith(`project-map-selftest-${process.pid}`));
 
 // 06, section 4, 4a (N5, a macOS hang in 2 of 62 CI runs): every call gets a timeout, and its error names the self-test
 // lines that made it. With SELFTEST_TRACE=<file>, each call is logged there first with a synchronous write, so a call
@@ -38,8 +36,6 @@ const spawnSync = (cmd, args = [], opts = {}) => {
 assert.equal(crypto.createHash('sha256').update(INSTRUCTION).digest('hex').slice(0, 12), '105cdd6d3d4a');
 assert.equal(Buffer.byteLength(INSTRUCTION), 1794);
 assert.ok(INSTRUCTION.includes('a document from outside this repository that states'));
-assert.equal(Buffer.byteLength(FORCE), 227);
-assert.equal(HEADER, "IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. This project's documents, by directory:");
 assert.equal(UNREVIEWED, 'unreviewed, not yet committed');
 // V2-D23's line, as the ledger froze it; 06, 2s added (d) and D28's (N)
 assert.equal(NAME, "When you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.");
@@ -54,9 +50,9 @@ assert.equal(leadOf(TEXTS), LEAD);
 const lines = (d) => fs.readdirSync(path.join(PLUGIN, d), { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? lines(path.join(d, e.name)) : fs.readFileSync(path.join(PLUGIN, d, e.name), 'utf8').split('\n').length), 0);
 console.log(`product lines: ${['scripts', 'hooks', 'commands', 'skills', 'templates', '.claude-plugin'].reduce((n, d) => n + lines(d), 0)}`);
 
-// the surfaces (06, section 3's budget): 4 hook events, 1 command, 2 skills, no plugin agent, and the templates setup
+// the surfaces (06, section 3's budget): 3 hook events, 1 command, 2 skills, no plugin agent, and the templates setup
 // writes; PM6: each names the outcome it serves
-const OUTCOME = { SessionStart: 'Capture; Consistency', UserPromptSubmit: 'Consistency', PostToolUse: 'Freshness; trust', PostToolUseFailure: 'Freshness; trust', 'onboard.md': 'Onboarding' };
+const OUTCOME = { SessionStart: 'Capture; Consistency', PostToolUse: 'Freshness; trust', PostToolUseFailure: 'Freshness; trust', 'onboard.md': 'Onboarding' };
 const { hooks } = JSON.parse(fs.readFileSync(path.join(PLUGIN, 'hooks', 'hooks.json'), 'utf8'));
 assert.deepEqual([...Object.keys(hooks), ...fs.readdirSync(path.join(PLUGIN, 'commands'))], Object.keys(OUTCOME));
 const OUTCOME_S = {
@@ -109,6 +105,7 @@ for (const p of files) {
   const rel = path.relative(PLUGIN, p).split(path.sep).join('/');
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /docs\/(?:v2|agents)\/|research\/\d{4}-\d\d-\d\d-/, rel);
   assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /tailor|\btrial|evals\b/i, rel);
+  assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /index\.ignore|document index|by directory|UserPromptSubmit/i, rel);
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /buddy-statusline|sb-extract-drain|BRAIN_DIR|coming-from-v1/i, rel);
 }
 const product = crypto.createHash('sha256');
@@ -120,7 +117,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), '5f1bff18a2e6', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '71de5275b549', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -143,13 +140,9 @@ put('.project-map/captured.md', `${entry('components', 'Each component keeps its
 // its when and status lines are its own: 2n attempt 2 lets a line that a file's only entry holds show it (a case below)
 put('.project-map/new.md', entry('x', 'y', '2026-10-25').replace('["components"]', '["x"]').replace(KEPT, 'done 2026-10-26'));
 
-// directories in git's path order, as D22's inventory.mjs gave them
-assert.equal(index(repo), `${HEADER}\n.project-map/: captured.md, new.md\n./: README.md\ndocs/: Guide.RST, style.md\n`);
-// the untracked map files come from the folder (D16's re-lock of 2026-10-26), so one that .gitignore excludes is listed
 put('.gitignore', '.project-map/private.md\n');
 put('.project-map/private.md', entry('y', 'z', '2026-10-26'));
-assert.equal(index(repo), `${HEADER}\n.project-map/: captured.md, new.md, private.md\n./: README.md\ndocs/: Guide.RST, style.md\n`);
-// and its entries are labelled like any uncommitted one (the release review, 2026-10-27)
+// an entry in a file .gitignore excludes is labelled like any uncommitted one (the release review, 2026-10-27)
 assert.equal(labels(repo, '.project-map/private.md'), `[project map] Labels on the entries of .project-map/private.md, in file order:\n1. y: ${UNREVIEWED}; ${ST}\n`);
 fs.rmSync(path.join(repo, '.gitignore'));
 fs.rmSync(path.join(repo, '.project-map', 'private.md'));
@@ -220,11 +213,8 @@ const hook = (which, input, dir = repo) => {
   return r.stdout ? JSON.parse(r.stdout).hookSpecificOutput.additionalContext : '';
 };
 const sid = `selftest-${process.pid}`;
-assert.equal(hook('session-start', { session_id: sid, source: 'startup' }), `${LEAD}\n\n${index(repo)}`);
-assert.equal(hook('prompt', { session_id: sid }), FORCE);
-assert.equal(hook('prompt', { session_id: sid }), '');
-hook('session-start', { session_id: sid, source: 'compact' });
-assert.equal(hook('prompt', { session_id: sid }), FORCE);
+// 06, section 32: session start lists no document and no map file, whatever the repo holds
+for (const source of ['startup', 'clear', 'resume', 'compact', 'fork']) assert.equal(hook('session-start', { session_id: sid, source }), LEAD, source);
 assert.equal(hook('read', { tool_input: { file_path: path.join(repo, 'docs', 'style.md') } }), '');
 assert.equal(hook('read', { tool_input: { file_path: path.join(repo, '.project-map', 'captured.md') } }), labels(repo, '.project-map/captured.md'));
 // 2n: a Bash command gets the labels of the map entries its output shows, whatever its form. Each case runs its
@@ -417,22 +407,12 @@ assert.equal(hook('bash', { tool_input: { command: 'tail -5 .project-map/capture
   fs.rmSync(path.join(repo, '.project-map', 'ws.md'));
   fs.rmSync(path.join(repo, '.project-map', 'u16.md'));
 }
-// 2i, L1: the force waits for a prompt a person typed; a turn nobody typed (the wrappers as transcripts record them)
-// gets nothing and leaves the epoch's marker
-['Another Claude session sent a message:\n<cross-session-message from="x">hi</cross-session-message>', '<task-notification>\n<task-id>b1</task-id>',
-  '<cross-session-message from="x">hi</cross-session-message>', '  <agent-message from="x">done</agent-message>'].forEach((prompt, i) => {
-  hook('session-start', { session_id: `${sid}-machine-${i}` });
-  assert.equal(hook('prompt', { session_id: `${sid}-machine-${i}`, prompt }), '', prompt);
-  assert.equal(hook('prompt', { session_id: `${sid}-machine-${i}`, prompt: 'create a UserAvatar component' }), FORCE);
-});
-hook('session-start', { session_id: `${sid}-typed` });
-assert.equal(hook('prompt', { session_id: `${sid}-typed`, prompt: 'why does the <task-notification> parser fail?' }), FORCE);
-
 // the release review's fixes (06, 2g attempt 3; D18 reopened 2026-10-27)
 // I1: a session started in a subdirectory takes the git toplevel as its root
 const docs = path.join(repo, 'docs');
-assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), `${LEAD}\n\n${index(repo)}`);
-hook('prompt', { session_id: `${sid}-sub` }, docs);
+fs.writeFileSync(path.join(repo, 'CLAUDE.md'), `${LEAD}\n`);
+assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), '');
+fs.rmSync(path.join(repo, 'CLAUDE.md'));
 assert.equal(hook('read', { tool_input: { file_path: path.join(repo, '.project-map', 'captured.md') } }, docs), labels(repo, '.project-map/captured.md'));
 // I4: a cited source that cannot be read is told apart from one that lacks the quote; a map file that fails is labelled as a whole
 {
@@ -501,57 +481,17 @@ if (process.platform === 'linux') {
   fs.rmSync(odd);
   fs.rmSync(path.join(repo, 'notes'), { recursive: true });
 }
-// I9: a missing TEMP costs only the forced decision
+// I9: a missing TEMP costs nothing
 {
   const gone = path.join(tmp, 'no-such-temp');
   const r = spawnSync('node', [HOOK, 'session-start'], { input: JSON.stringify({ cwd: repo, session_id: `${sid}-t` }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: repo, TEMP: gone, TMP: gone, TMPDIR: gone } });
   assert.equal(r.status, 0, r.stderr);
-  assert.equal(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, `${LEAD}\n\n${index(repo)}`);
+  assert.equal(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, LEAD);
 }
 // I13: a byte-order mark does not hide the first entry
 put('.project-map/bom.md', `﻿${entry('first', 'A rule.', '2026-10-27')}`);
 assert.ok(labels(repo, '.project-map/bom.md').startsWith(`[project map] Labels on the entries of .project-map/bom.md, in file order:\n1. first: ${UNREVIEWED}`));
 fs.rmSync(path.join(repo, '.project-map', 'bom.md'));
-// I11 and 06's 2h: a tracked map file renamed only in letter case is folded as the repo's core.ignorecase says (K2),
-// ASCII letters only, as git compares (K3), and in a linked worktree too, whose .git is a file. The setting is made
-// both ways on every system, so this checks the mechanism, not the file system. Each listing must also be git's own,
-// from the two calls the index made before D16's re-lock.
-{
-  const cs = path.join(tmp, 'case');
-  const g = (cwd, ...a) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd }).status, 0);
-  const ls = (cwd, ...a) => spawnSync('git', ['ls-files', '-z', ...a], { cwd, encoding: 'utf8' }).stdout.split('\0').filter(Boolean);
-  const gits = (d) => `${HEADER}\n.project-map/: ${[...ls(d, '--cached'), ...ls(d, '--others', '--exclude-standard', '--', '.project-map')].map((p) => p.slice(13)).join(', ')}\n`;
-  fs.mkdirSync(path.join(cs, '.project-map'), { recursive: true });
-  for (const f of ['captured.md', 'Ärger.md']) fs.writeFileSync(path.join(cs, '.project-map', f), entry('a', 'b', '2026-10-27'));
-  g(cs, 'init', '-q');
-  g(cs, 'add', '-A');
-  g(cs, 'commit', '-q', '-m', 'init');
-  g(cs, 'worktree', 'add', '-q', path.join(tmp, 'case-wt'));
-  for (const d of [cs, path.join(tmp, 'case-wt')]) {
-    fs.renameSync(path.join(d, '.project-map', 'captured.md'), path.join(d, '.project-map', 'Captured.md'));
-    fs.renameSync(path.join(d, '.project-map', 'Ärger.md'), path.join(d, '.project-map', 'ärger.md'));
-    g(d, 'config', 'core.ignorecase', 'true');
-    assert.equal(index(d), `${HEADER}\n.project-map/: captured.md, Ärger.md, ärger.md\n`);
-    assert.equal(index(d), gits(d));
-    g(d, 'config', 'core.ignorecase', 'false');
-    assert.equal(index(d), `${HEADER}\n.project-map/: captured.md, Ärger.md, Captured.md, ärger.md\n`);
-    assert.equal(index(d), gits(d));
-  }
-}
-// I2: an index past the 10,000-character cap of one hook output is cut at a directory, and says so
-{
-  const big = `${HEADER}\n${Array.from({ length: 400 }, (_, i) => `packages/package-${i}/: README.md`).join('\n')}\n`;
-  const { text, listed, total } = startText(big);
-  assert.ok(text.length <= CAP && total === 400 && listed > 0 && listed < 400 && text.endsWith('of one hook output.)\n'));
-  assert.ok(text.includes(`packages/package-${listed - 1}/: README.md\n(${400 - listed} more directories not listed`));
-  assert.equal(startText(index(repo)).text, `${LEAD}\n\n${index(repo)}`);
-  // the second review's J2: when cut, the map folder's line comes first; J1: one pass, so 10,000 directories are quick
-  const withMap = big.replace(/\n$/, '\n.project-map/: captured.md\n');
-  assert.ok(startText(withMap).text.includes(`${HEADER}\n.project-map/: captured.md\npackages/package-0/: README.md\n`));
-  const huge = `${HEADER}\n${Array.from({ length: 10_000 }, (_, i) => `packages/package-${i}/: README.md`).join('\n')}\n`;
-  const t = performance.now();
-  assert.ok(startText(huge).text.length <= CAP && performance.now() - t < 100, 'the cut takes one pass');
-}
 // J3: past the cap, the labels are cut at a line and every entry after the last one shown fails closed
 {
   put('.project-map/many.md', Array.from({ length: 301 }, (_, i) => entry(`decision ${i + 1}`, `Rule ${i + 1} applies here.`, '2026-10-27')).join('\n'));
@@ -583,25 +523,21 @@ const shell = (env) => {
   assert.equal(r.status, 0, r.stderr);
   return JSON.parse(r.stdout);
 };
-assert.equal(shell(process.env).hookSpecificOutput.additionalContext, `${LEAD}\n\n${index(repo)}`);
-assert.equal(hook('prompt', { session_id: `${sid}-sh` }), FORCE);
+assert.equal(shell(process.env).hookSpecificOutput.additionalContext, LEAD);
 assert.deepEqual(shell(noNode), { systemMessage: 'The project map needs Node 20 or later; install it, or disable the plugin.' });
 
-// outside git: no index, no forced decision, every entry unreviewed
+// outside git: no start text, every entry unreviewed
 const loose = path.join(tmp, 'loose');
 fs.mkdirSync(path.join(loose, '.project-map'), { recursive: true });
 fs.writeFileSync(path.join(loose, '.project-map', 'captured.md'), entry('a', 'b', '2026-10-25'));
-assert.equal(index(loose), null);
 // 8k (Q-8): a folder outside git holds no map to keep, so session start gives Claude nothing there
 assert.equal(hook('session-start', { session_id: `${sid}-loose` }, loose), '');
-assert.equal(hook('prompt', { session_id: `${sid}-loose` }, loose), '');
 assert.ok(labels(loose, '.project-map/captured.md').includes(`1. a: ${UNREVIEWED}; ${ST}`));
 
-// a repo with no documents: an empty index, the three texts alone
+// a repo with no documents and no commit
 const bare = path.join(tmp, 'bare');
 fs.mkdirSync(bare);
 spawnSync('git', ['init', '-q'], { cwd: bare });
-assert.equal(index(bare), '');
 assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
 {
   const ins = path.join(tmp, 'instr');
@@ -609,74 +545,29 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   spawnSync('git', ['init', '-q'], { cwd: ins });
   const at = (f, t) => fs.writeFileSync(path.join(ins, f), t);
   const rest = `${SOURCE}\n\n${NAME}`;
-  const want = (lead) => { const idx = index(ins); return [lead, idx].filter(Boolean).join('\n\n'); };
-  assert.equal(hook('session-start', { session_id: `${sid}-i0` }, ins), want(LEAD));
+  assert.equal(hook('session-start', { session_id: `${sid}-i0` }, ins), LEAD);
   at('CLAUDE.md', `# Mine\n\n${INSTRUCTION}\n`);
-  assert.equal(hook('session-start', { session_id: `${sid}-i1` }, ins), want(rest));
+  assert.equal(hook('session-start', { session_id: `${sid}-i1` }, ins), rest);
   at('CLAUDE.md', `# Mine\r\n\r\n${INSTRUCTION.replace(/\n/g, '\r\n').replace(' ', ' \t ')}\r\n`);
-  assert.equal(hook('session-start', { session_id: `${sid}-i2` }, ins), want(rest));
+  assert.equal(hook('session-start', { session_id: `${sid}-i2` }, ins), rest);
   at('CLAUDE.md', `# Mine\n\n${INSTRUCTION.replace('in the words used', 'in our words')}\n`);
-  assert.equal(hook('session-start', { session_id: `${sid}-i3` }, ins), want(LEAD));
+  assert.equal(hook('session-start', { session_id: `${sid}-i3` }, ins), LEAD);
   fs.rmSync(path.join(ins, 'CLAUDE.md'));
   at('.claude/CLAUDE.md', `${INSTRUCTION}\n`);
-  assert.equal(hook('session-start', { session_id: `${sid}-i4` }, ins), want(rest));
+  assert.equal(hook('session-start', { session_id: `${sid}-i4` }, ins), rest);
   // 06, section 29: each text is sent only where neither file holds it, and nothing is sent when both together hold all
   TEXTS.forEach(([name, text], i) => {
     at('.claude/CLAUDE.md', `${leadOf(TEXTS.filter((x) => x[1] !== text))}\n`);
-    assert.equal(hook('session-start', { session_id: `${sid}-m${i}` }, ins), want(text), name);
+    assert.equal(hook('session-start', { session_id: `${sid}-m${i}` }, ins), text, name);
   });
   at('.claude/CLAUDE.md', `${INSTRUCTION}\n\n${NAME}\n`);
   at('CLAUDE.md', `${SOURCE}\n`);
-  assert.equal(hook('session-start', { session_id: `${sid}-all` }, ins), index(ins));
-  assert.equal(startText('', '').text, '');
+  assert.equal(hook('session-start', { session_id: `${sid}-all` }, ins), '');
 }
-{
-  const big = `${HEADER}\n${Array.from({ length: 400 }, (_, i) => `packages/package-${i}/: README.md`).join('\n')}\n`;
-  const a = startText(big), b = startText(big, '');
-  assert.ok(a.text.length <= CAP && b.text.length <= CAP && b.listed > a.listed && a.text.startsWith(LEAD) && b.text.startsWith(HEADER), `${a.listed} ${b.listed}`);
-}
-// a map file in a repo with no commit yet (no HEAD): listed, and every entry unreviewed
+// a map file in a repo with no commit yet (no HEAD): every entry unreviewed
 fs.mkdirSync(path.join(bare, '.project-map'));
 fs.writeFileSync(path.join(bare, '.project-map', 'captured.md'), entry('a', 'b', '2026-10-27'));
-assert.equal(index(bare), `${HEADER}\n.project-map/: captured.md\n`);
 assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-map', 'captured.md') } }, bare), `[project map] Labels on the entries of .project-map/captured.md, in file order:\n1. a: ${UNREVIEWED}; ${ST}\n`);
-// 2i, L2: a control character in a tracked path is printed as ?, so the path stays on its line. Added to git's index
-// only: no file system takes a newline or a tab in a name everywhere
-{
-  const g = (args, input) => { const r = spawnSync('git', ['-c', 'core.protectNTFS=false', ...args], { cwd: bare, input, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
-  g(['update-index', '--add', '--cacheinfo', `100644,${g(['hash-object', '-w', '--stdin'], 'x')},docs/a\nb\tc.md`]);
-  assert.equal(index(bare), `${HEADER}\ndocs/: a?b?c.md\n.project-map/: captured.md\n`);
-}
-// 2k: the root's .claude/rules/ is Claude Code's, so it is left out; a look-alike folder and a nested one stay listed
-{
-  const rules = path.join(tmp, 'rules');
-  const put2 = (f, s) => { fs.mkdirSync(path.dirname(path.join(rules, f)), { recursive: true }); fs.writeFileSync(path.join(rules, f), s); };
-  const g = (...a) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd: rules, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); };
-  fs.mkdirSync(rules);
-  g('init', '-q');
-  put2('.claude/rules/a.md', '---\npaths:\n  - src/**\n---\nx\n');
-  put2('.claude/rules/sub/b.md', 'x\n');
-  g('add', '-A');
-  g('commit', '-q', '-m', 'rules');
-  // only rules: an empty index, the three texts alone, and no forced decision
-  assert.equal(index(rules), '');
-  assert.equal(hook('session-start', { session_id: `${sid}-rules` }, rules), `${LEAD}`);
-  assert.equal(hook('prompt', { session_id: `${sid}-rules`, prompt: 'add a feature' }, rules), '');
-  // an untracked map file beside the rules is listed
-  put2('.project-map/captured.md', entry('a', 'b', '2026-11-03'));
-  assert.equal(index(rules), `${HEADER}\n.project-map/: captured.md\n`);
-  put2('.claude/rulesets/c.md', 'x\n');
-  put2('pkg/.claude/rules/d.md', 'x\n');
-  g('add', '.claude/rulesets/c.md', 'pkg/.claude/rules/d.md');
-  g('commit', '-q', '-m', 'more');
-  assert.equal(index(rules), `${HEADER}\n.claude/rulesets/: c.md\npkg/.claude/rules/: d.md\n.project-map/: captured.md\n`);
-  // 2m: Claude Code loads only names ending in .md there, case and all, so other documents stay listed
-  put2('.claude/rules/policy.txt', 'x\n');
-  put2('.claude/rules/Upper.MD', 'x\n');
-  g('add', '.claude/rules/policy.txt', '.claude/rules/Upper.MD');
-  assert.equal(index(rules), `${HEADER}\n.claude/rules/: Upper.MD, policy.txt\n.claude/rulesets/: c.md\npkg/.claude/rules/: d.md\n.project-map/: captured.md\n`);
-}
-
 // 06, 2r (D28's L): a status line's head is a label, so an output that shows the entry without the line still says it
 {
   const r = path.join(tmp, 'status');
@@ -870,7 +761,7 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
     'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': 'c0941d335dfd3aab', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
-    'claude/agents/codebase-guide.md': '26df656f4d0a6b34', 'claude/agents/memory-curator.md': '3f840cf3fd21dcb5', 'project-map/README.md': 'bca81b688fbe445d',
+    'claude/agents/codebase-guide.md': '26df656f4d0a6b34', 'claude/agents/memory-curator.md': '3f840cf3fd21dcb5', 'project-map/README.md': '9e06afcbd6df7b90',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
   const BASE = now('CLAUDE.template.md').replace(`\n${LEAD}\n`, '');
   assert.equal(now('CLAUDE.template.md'), `${BASE}\n${LEAD}\n`);
@@ -988,6 +879,7 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   // the templates obey Anthropic's rules: CLAUDE.md short; the rule scoped by paths; the skill user-invoked; the agents
   // with project memory and no Bash; topic files with front matter
   const T = path.join(tmp, 'setup-empty');
+  assert.equal(hook('session-start', { session_id: `${sid}-setup`, source: 'startup' }, T), '');
   assert.ok(fs.readFileSync(path.join(T, 'CLAUDE.md'), 'utf8').split('\n').length < 200);
   assert.match(fs.readFileSync(path.join(T, '.claude/rules/project-map.md'), 'utf8'), /^---\npaths:\n {2}- "\.project-map\/\*\*"\n---\n/);
   assert.doesNotMatch(fs.readFileSync(path.join(T, '.claude/skills/map-review/SKILL.md'), 'utf8'), /disable-model-invocation/); // 8l: Claude may start it
@@ -1028,7 +920,7 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   }
 }
 
-// 06, section 3, S6 (D30, D32): the catalog, the waiting-review line and the dream-due nudge
+// 06, section 3, S6 (D30, D32): the waiting-review line and the dream-due nudge
 {
   const r = path.join(tmp, 's6');
   const data = path.join(tmp, 's6-data');
@@ -1042,12 +934,8 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   fs.writeFileSync(path.join(r, '.project-map', '.dream-run', 'proposals.md'), e('staged'));
   g('add', '.project-map/captured.md');
   g('commit', '-q', '-m', 'm');
-  // a 2.2.0-shaped map keeps its bare names; the run folder is never listed
-  assert.equal(index(r), `${HEADER}\n.project-map/: captured.md\n`);
-  // front matter turns the map line into a catalog, with counts; commas in a description cannot split the line
   fs.writeFileSync(path.join(r, '.project-map', 'ui.md'), `---\nname: ui\ndescription: Spacing, grids and type. Read before changing a layout.\n---\n${[e('a', '- id: a-1\n- review: 2000-01-01\n'), e('b', '- id: b-1\n- proposed: dream 2026-11-19\n'), e('c', '- id: c-1\n')].join('\n')}`);
-  assert.equal(index(r), `${HEADER}\n.project-map/: captured.md, ui.md (Spacing; grids and type. Read before changing a layout.; 3 entries, 1 due, 1 proposed)\n`);
-  // the session-start output: the catalog in Claude's context; the waiting line for the user only
+  // the session-start output: the waiting line for the user only, and no map file in Claude's context
   const run = (input, env = {}) => {
     const x = spawnSync('node', [HOOK, 'session-start'], { input: JSON.stringify(input), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: r, CLAUDE_PLUGIN_DATA: data, BRAIN_DIR: path.join(tmp, 'no-v1'), ...env } });
     assert.equal(x.status, 0, x.stderr);
@@ -1055,7 +943,7 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   };
   const tp = path.join(tdir, 'now.jsonl');
   let o = run({ session_id: 's6a', cwd: r, source: 'startup', transcript_path: tp });
-  assert.ok(o.hookSpecificOutput.additionalContext.includes('ui.md (Spacing'));
+  assert.equal(o.hookSpecificOutput.additionalContext, LEAD);
   // a repo that never ran setup has no /map-review, so the line points to setup first (the devils-advocate review)
   assert.equal(o.systemMessage, 'second-brain: waiting for review: 1 proposed entry. Run /second-brain:setup, which adds /map-review, then /map-review.');
   assert.ok(!o.hookSpecificOutput.additionalContext.includes('second-brain:'));
@@ -1075,11 +963,6 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   fs.writeFileSync(path.join(r, '.project-map', 'ui.md'), `---\nname: ui\ndescription: Layout.\n---\n${e('c', '- id: c-1\n')}`);
   // nothing waiting and nothing due: no line at all
   assert.equal(run({ session_id: 's6e', cwd: r, source: 'startup', transcript_path: tp }).systemMessage, undefined);
-  // past 3,000 characters the catalog keeps counts and drops descriptions
-  for (let k = 0; k < 40; k++) fs.writeFileSync(path.join(r, '.project-map', `topic${String(k).padStart(2, '0')}.md`), `---\nname: t${k}\ndescription: ${'A long description of what this topic covers and when to read it. '.repeat(2)}\n---\n${e(`h${k}`)}`);
-  const big = index(r).split('\n').find((l) => l.startsWith('.project-map/: '));
-  assert.ok(big.length < 3000 && big.includes('topic00.md (1 entry)') && !big.includes('A long description'), big.slice(0, 300));
-  for (let k = 0; k < 40; k++) fs.rmSync(path.join(r, '.project-map', `topic${String(k).padStart(2, '0')}.md`));
   fs.mkdirSync(sd, { recursive: true });
   fs.writeFileSync(path.join(sd, 'state.json'), JSON.stringify({ seen: {}, lastDream: '2026-11-19T12:00:00Z' }));
   fs.writeFileSync(path.join(sd, 'dirs.log'), `${tdir}\n`);
@@ -1117,8 +1000,6 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   ].join('\n'));
   const s = status(r, path.join(tmp, 'n12-data'));
   assert.match(s, /Retired \(with a status line\): 1\. Proposed by a dream: 1\. Current: 4\./, s);
-  // the audit (4k, A7): onboard does not count the catalog's ", 1 proposed" as a document
-  assert.match(spawnSync('node', [HOOK, 'onboard'], { encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: r } }).stdout, /^Index: 1 documents in 1 directories/m);
   // the audit (4k, A4): a report that stops exits 0, so a failed ! line cannot abort the skill
   const nogit = path.join(tmp, 'n12-nogit');
   w('../n12-nogit/.project-map/a.md', '# a\n');
@@ -1253,8 +1134,7 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
 { const f19 = spawnRaw('node', [path.join(PLUGIN, 'test', 'fix19.mjs')], { encoding: 'utf8', timeout: 600_000 }); assert.equal(f19.status, 0, f19.stdout + f19.stderr); }
 
 fs.rmSync(tmp, { recursive: true, force: true });
-// F-1: the markers this run made go; one another process made meanwhile goes too (the listing cannot tell them apart)
-for (const f of markers()) if (!markersBefore.has(f)) fs.rmSync(path.join(os.tmpdir(), f), { force: true });
+assert.deepEqual(markers(), []);
 if (process.env.SELFTEST_TRACE) console.log(`calls: ${calls}`);
 
 // 06, 8k (H7): no script starts git or claude by bare name, since on Windows a bare name runs a git.exe in the working

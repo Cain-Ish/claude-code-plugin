@@ -17,7 +17,6 @@ let tail20 = '';
 try { tail20 = `${fs.readFileSync(path.join(repo, '.project-map', 'captured.md'), 'utf8').replace(/\n$/, '').split('\n').slice(-20).join('\n')}\n`; } catch {}
 const KINDS = {
   'session-start': (i) => ['session-start', { session_id: `pb-${i}`, source: 'startup', ...(TDIR ? { transcript_path: path.join(TDIR, `pb-${i}.jsonl`) } : {}) }],
-  prompt: () => ['prompt', { session_id: 'pb-none' }],
   'read-other': () => ['read', { tool_input: { file_path: doc } }],
   'read-map': () => ['read', { tool_input: { file_path: path.join(repo, '.project-map', 'captured.md') } }],
   'bash-map': () => ['bash', { tool_input: { command: 'tail -20 .project-map/captured.md' }, tool_response: { stdout: tail20, stderr: '', interrupted: false, isImage: false } }],
@@ -55,6 +54,5 @@ for (const c of [1, 8]) {
       errors: rs.filter(([b, r]) => b !== 'empty' && r.code !== 0).length };
   }
 }
-for (const f of fs.readdirSync(os.tmpdir())) if (/^project-map-pb-\d+\.pending$/.test(f)) fs.rmSync(path.join(os.tmpdir(), f), { force: true });
 console.log(JSON.stringify(result, null, 1));
 process.exitCode = Object.values(result).some((v) => v.errors || (v.candidateAdded > 100)) ? 1 : 0;

@@ -44,7 +44,7 @@ one language or stack.
   design and UX rules; decisions with the rejected options and the reason.
 - **On demand, cheap.** Claude always sees a small index and reads a branch of the map only when the task touches
   it. Token cost is a design constraint, measured per task. *Since 2026-12-21 (V2-D10): cost is D37's bar against
-  native, not a claimed saving; the index stands until D37's item 6.*
+  native, not a claimed saving. Since 2026-12-23 no index is sent (V2-D22; 06, section 32): `CLAUDE.md` sends Claude to the map.*
 - **Starts from what the project has** (user, 2026-10-20). The project's existing rules and documents (instruction
   files, rule files, docs, skill bodies) stay where they are, and they stay the source. The plugin's first act in a
   repo indexes them, so Claude sees where the project's knowledge lives and reads what binds its task (V2-D22,
@@ -54,7 +54,7 @@ one language or stack.
   layout (`CLAUDE.md`, a scoped rule, a review skill, three project agents, the team memory). To an instruction file
   or `.gitattributes` that git shows committed and unchanged, it only appends its section or line; a file that is an
   earlier release's template, committed and unchanged, it replaces with the current one (2.5.1); nothing else is
-  overwritten (V2-D29). Entries are versioned in topic files (V2-D30), and a dream run on demand proposes what was missed (V2-D31).
+  overwritten (V2-D29). *Since 2026-12-23 the repo's documents are not indexed; Claude finds them by its own search (V2-D22).* Entries are versioned in topic files (V2-D30), and a dream run on demand proposes what was missed (V2-D31).
 - **Followed, not only shown** (user, 2026-10-20). Claude is held to the rules that bind its task, not merely given
   them; V2-D20 decides how. Only the project's own rules in the map are enforced: general code review stays a
   non-goal. *Since 2026-12-21 (V2-D10): "checkable against a change". D20's delivery and the decision-checker stand;
@@ -92,7 +92,7 @@ it has run.
 
 | Outcome | Measure |
 | --- | --- |
-| Onboarding | Every document file of the repo listed in the index; the rules that bind a task followed once Claude has read them (Consistency) |
+| Onboarding | Setup's layout made (every document listed in the index, until 2026-12-23); the rules that bind a task followed once Claude has read them (Consistency) |
 | Capture | Share of the decisions made in earlier sessions that are in the map afterwards, and what was kept that should not have been |
 | Consistency | Share of acceptance tasks whose output follows the recorded decisions |
 | Orientation | Tool calls and files read before the first correct file |

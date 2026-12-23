@@ -57,15 +57,6 @@ const WHEN = {
 };
 for (const [k, w] of Object.entries(WHEN)) await tryCheck(`2 when Claude starts ${k}`, () => check(`2 when Claude starts ${k}`, desc(SK[k]).endsWith(w) && !desc(SK[k]).includes(': '), desc(SK[k])));
 
-// 3. the due line: in Claude's context when the entry point is not sdk-cli, with the person's line as before; inside
-// the cap, so a cut index keeps both its cut and the line
-await tryCheck('3 the cap holds with the line', () => {
-  const big = `${M.HEADER}\n${Array.from({ length: 400 }, (_, i) => `packages/package-${i}/: README.md`).join('\n')}\n`;
-  const cut = M.startText(big);
-  check('3 the cap holds with the line', cut.text.length <= M.CAP && cut.text.startsWith(M.leadOf(M.TEXTS)) && cut.listed < 400 && cut.listed > 0
-    && cut.text.includes(`(${400 - cut.listed} more directories not listed`), `${cut.text.length} ${cut.listed}`);
-});
-
 // 4. the README says each skill's first start by Claude asks once, and how to allow them in advance
 await tryCheck('4 permissions in the README', () => check('4 permissions in the README', flat(text(README)).includes('Each asks your permission the first time. To allow them in advance, add rules such as `Skill(second-brain:status)` to `permissions.allow` in `.claude/settings.json`.'), text(README).slice(-400)));
 
@@ -103,9 +94,6 @@ await tryCheck('20 Q-15 undone.txt once', () => {
   check('20 Q-15 undone.txt once', !String(sdk.systemMessage).includes('Undone') && kept && String(first.systemMessage).includes('Undone, because they changed during the dream: CLAUDE.md.')
     && !fs.existsSync(note) && !String(second.systemMessage).includes('Undone') && !String(first.hookSpecificOutput?.additionalContext).includes('Undone'), JSON.stringify([sdk.systemMessage, kept, first.systemMessage, second.systemMessage]));
 });
-
-// 22. the 8k and audit README items: index.ignore, and what [private] means
-await tryCheck('22 index.ignore in the README', () => check('22 index.ignore in the README', flat(text(README)).includes("**`index.ignore`** in this folder leaves folders out of the document index: one folder or glob pattern per line, from the repo's root, such as `docs/archive` or `**/fixtures`; `#` starts a comment. This folder is always listed. When git rejects a line, the file is not used that session"), ''));
 
 // R. the two reviews of 8l (2026-11-26), one case per fix
 // a repo with a dream due, its data folder, and session start's output for an entry point

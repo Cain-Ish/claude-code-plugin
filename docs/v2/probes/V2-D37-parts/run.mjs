@@ -6,10 +6,12 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FORCE, NAME } from '../../../../plugin/scripts/map.mjs';
+import { NAME } from '../../../../plugin/scripts/map.mjs';
 import { TASKS, TRUE, OTHER, FOLLOW } from './tasks.mjs';
 import { GOLD, REPLIES } from './golds.mjs';
 
+// the forced question, as the plugin sent it until 06's section 32
+export const FORCE = "Before you start: for each directory in this project's document index, state in one line whether its documents bear on this task (yes or no). Then read the documents in every directory you marked yes before you change anything.";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '..', '..', '..', '..'), SHOP = path.join(HERE, 'shop'), RESULTS = path.join(HERE, 'results');
 if (!process.env.R8_BASE) throw new Error('set R8_BASE to a folder outside the home folder');
 export const BASE = path.resolve(process.env.R8_BASE), HOME = process.env.USERPROFILE, CLAUDE = path.join(BASE, 'cli', 'claude.exe'), PLUGINS = path.join(BASE, 'plugins');

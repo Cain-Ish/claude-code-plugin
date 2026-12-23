@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { index } from '../scripts/map.mjs';
 
 const [repo] = process.argv.slice(2);
 const FILES = 8057, DIRS = 768, DOCS = 189, DOC_DIRS = 45, LARGEST = 30;
@@ -36,6 +35,5 @@ git('add', '-A');
 git('commit', '-q', '-m', 'fixture');
 
 const tracked = spawnSync('git', ['ls-files'], { cwd: repo, encoding: 'utf8' }).stdout.split('\n').filter(Boolean);
-const idx = index(repo);
 console.log(JSON.stringify({ tracked: tracked.length, dirs: new Set(tracked.map((f) => path.posix.dirname(f))).size,
-  indexDirs: idx.split('\n').length - 2, indexBytes: Buffer.byteLength(idx), gitIndexBytes: fs.statSync(path.join(repo, '.git', 'index')).size }));
+  gitIndexBytes: fs.statSync(path.join(repo, '.git', 'index')).size }));

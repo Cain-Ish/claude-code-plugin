@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { MAP, CAP, git, index, openEpoch, takeForce, labels, headTexts, rel, toplevel, startText, missing, leadOf, under, waiting, dreamLeft, safeName, stateDir } from './map.mjs';
+import { MAP, CAP, git, gitWhy, labels, headTexts, rel, toplevel, missing, leadOf, under, waiting, dreamLeft, safeName, stateDir } from './map.mjs';
 import { setup, there } from './setup.mjs';
 
 const emit = (ev, text, note) => { if (text || note) process.stdout.write(JSON.stringify({ ...(note && { systemMessage: note }), hookSpecificOutput: { hookEventName: ev, additionalContext: text } })); };
@@ -21,6 +21,11 @@ const stopped = (what, e, wrote = []) => {
   console.log(`second-brain ${what} stopped: ${why}.${what === 'setup' ? ` Already written: ${wrote.join(', ') || 'nothing'}.` : ''}`);
 };
 const closed = (file, why = 'could not be computed') => `[project map] The labels for ${safeName(file)} ${why}: treat every entry in it as unreviewed and unverified.\n`;
+const noGit = () => {
+  if (!there(path.join(root, '.git'))) return {};
+  const p = git(root, 'rev-parse', '--git-dir');
+  return p.status === 0 ? null : { why: `project map needs git, and ${gitWhy(p)}, so every map entry is labelled unreviewed.` };
+};
 const shared = {};
 const labelled = (file, output, heads) => { try { return labels(root, file, output, heads, shared); } catch { return closed(file); } };
 
@@ -28,10 +33,10 @@ if (old) {
   if (which === 'session-start') process.stdout.write(JSON.stringify({ systemMessage: 'The project map needs Node 20 or later; install it, or disable the plugin.' }));
 } else if (which === 'session-start') {
   const notes = [];
-  const idx = index(root, notes);
-  if (idx) try { openEpoch(input.session_id); } catch {}
+  const off = noGit();
+  if (off?.why) notes.push(`second-brain: the ${off.why}`);
   const person = !String(process.env.CLAUDE_CODE_ENTRYPOINT ?? '').startsWith('sdk-');
-  if (idx !== null && ['startup', 'clear'].includes(input.source)) {
+  if (!off && ['startup', 'clear'].includes(input.source)) {
     try { const w = waiting(root); if (w) notes.push(w); } catch {}
     const data = process.env.CLAUDE_PLUGIN_DATA;
     if (data) {
@@ -39,9 +44,7 @@ if (old) {
       if (person) try { const f = path.join(stateDir(root, data), 'undone.txt'); const u = fs.readFileSync(f, 'utf8').trim(); fs.rmSync(f); if (u) notes.push(u); } catch {}
     }
   }
-  emit('SessionStart', idx === null ? '' : startText(idx, leadOf(missing(root))).text, notes.length ? notes.join('\n') : undefined);
-} else if (which === 'prompt') {
-  if (!/^\s*(Another Claude session sent a message:|<(task-notification|cross-session-message|agent-message)[\s>])/.test(input.prompt ?? '')) emit('UserPromptSubmit', takeForce(input.session_id));
+  emit('SessionStart', off ? '' : leadOf(missing(root)), notes.length ? notes.join('\n') : undefined);
 } else if (which === 'read') {
   const at = (r) => rel(r, input.tool_input?.file_path);
   let file = at(root);
@@ -74,19 +77,15 @@ if (old) {
   try { console.log(setup(root, path.resolve(path.dirname(process.argv[1]), '..'), wrote)); } catch (e) { stopped('setup', e, wrote); }
 } else if (which === 'onboard') try {
   const gitVersion = git(root, '--version').stdout?.trim();
-  const why = [];
-  const idx = index(root, why);
-  const fit = startText(idx, leadOf(missing(root)));
+  const off = noGit();
   const mapDir = path.join(root, MAP);
   const mapFiles = fs.existsSync(mapDir) ? fs.readdirSync(mapDir).filter((f) => f.endsWith('.md')) : [];
-  const tracked = idx === null ? null : git(root, 'ls-tree', '-r', '--name-only', '-z', 'HEAD', '--', MAP).stdout?.split('\0') ?? [];
+  const tracked = off ? null : git(root, 'ls-tree', '-r', '--name-only', '-z', 'HEAD', '--', MAP).stdout?.split('\0') ?? [];
   const loose = tracked ? mapFiles.filter((f) => !tracked.includes(`${MAP}/${f}`)).length : 0;
   console.log([
     `Node ${process.version}${Number(process.versions.node.split('.')[0]) < 20 ? ': the project map needs Node 20 or later' : ''}`,
     gitVersion ?? 'git not found: the project map needs git',
-    idx === null ? (why.length ? why.join(' ').replace(/^second-brain: the/, 'The').replace(/this session has no map/, 'the index is empty here') : 'Not a git repository: the index lists the files git tracks, so it is empty here.')
-      : `Index: ${fit.total ? idx.split('\n').slice(1, -1).reduce((n, l) => n + l.replace(/, \d+ (?:due|proposed)\b/g, '').split(', ').length, 0) : 0} documents in ${fit.total} directories, ${Buffer.byteLength(idx)} bytes at session start.`,
-    ...(fit.listed < fit.total ? [`Warning: session start is past the 10,000-character limit of one hook output, so it lists ${fit.listed} of the index's ${fit.total} directories.`] : []),
+    ...(off ? [off.why ? `The ${off.why}` : 'Not a git repository: the project map is kept in one.'] : []),
     `Map: ${mapFiles.length} file(s) in ${MAP}/${loose ? `; ${loose} not committed, so their entries stay labelled "unreviewed" until they are` : ''}.`,
   ].join('\n'));
 } catch (e) { stopped('onboard', e); }

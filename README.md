@@ -10,11 +10,8 @@ Claude Code's own auto memory stays on one machine and is advisory; these entrie
 These are instructions Claude follows, not locks: no hook blocks a write. Keeping decisions claims no saving in tokens
 or steps; on the measured task, it cost the same as Claude Code's own memory.
 
-Around that core it ships:
-- `/second-brain:setup`, which adds what the core needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`, a
-  review skill, `/check-decisions`, three project agents with project memory, and `.project-map/`;
-- at every session start, an index of the repo's own documents and a catalog of `.project-map/`, and at the first
-  prompt, an instruction to say which of those documents bear on the task and to read them before changing anything.
+`/second-brain:setup` adds what this needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`, a review skill,
+`/check-decisions`, three project agents with project memory, and `.project-map/`.
 
 **Status:** `2.8.1` is the latest release; From 2.7 says what it removed. Work goes on in branch `v2`.
 - It has been tested in live Claude Code sessions on Windows only.
@@ -51,25 +48,16 @@ Around that core it ships:
   branch it wrote on and any uncommitted work that was already there, lists the files you kept that differ from this
   version's templates because you changed them (Claude offers their new lines), and says where the agents keep their
   notes.
-- **At session start**, and again after `/clear`, a resume, a fork or a compaction, Claude gets two things:
-  - an index of the repo's documents, by directory: every tracked `.md`, `.mdx`, `.markdown`, `.txt` and `.rst`
-    file, except in the folders or glob patterns listed one per line in `.project-map/index.ignore`, plus every Markdown file in `.project-map/`, even one that is not committed or that `.gitignore` excludes.
-    Files under the root's `.claude/rules/` are left out: Claude Code loads those itself, at launch or, for a rule
-    with `paths:`, when Claude reads, writes or edits a matching file. Once a map file has `name` and `description`
-    front matter, the map's line becomes a catalog: each topic file with its description and its counts of entries,
-    entries due for review and proposals;
-  - each of the three instructions setup writes that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds.
+- **At session start**, and again after `/clear`, a resume, a fork or a compaction, Claude gets
+  each of the three instructions setup writes that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: nothing, once
+  setup has run. It is not shown a list of the repo's documents: see From 2.8.1.
 
-  At session start and after `/clear`, not after a resume or a compaction, you also see these lines when they apply:
+  At session start and after `/clear`, not after a resume or a compaction, you see these lines when they apply:
   - *waiting for review:* drafts, and entries marked `- proposed: dream`;
   - two lines that only 2.7.0's leftovers can cause: see From 2.7.
 
   Claude's first start of each of the plugin's skills asks your permission; to allow them in advance, add rules such
   as `Skill(second-brain:status)` to your settings.
-- **At the first prompt you type** after any session start (a new session, `/clear`, a resume, a fork or a
-  compaction), Claude is told to state for each document
-  directory whether it bears on the task (yes or no), and to read the yes ones before it changes anything. A
-  background subagent's report or another Claude session's message does not count as that prompt.
 - **When someone states a decision or rule in passing**, or Claude reads a document of requirements from outside the repo, Claude is told
   to add it to the topic file in `.project-map/` that covers its area, or to start one with `name` and `description`
   front matter (an older `captured.md` stays valid). Each entry is versioned:
@@ -114,7 +102,7 @@ Around that core it ships:
   - stale entries: a review date passed, a quote no longer word for word in the file its source names (stretches of
     three or more words), a source committed after the entry was
     verified, a replacement the map does not hold, or a repo path the entry names that no longer exists.
-- **`/second-brain:onboard`** checks Node and git, sizes the index, and says how many map files are not committed.
+- **`/second-brain:onboard`** checks Node and git, and says how many map files are not committed.
 
 The hooks call no model and use no network or MCP server. They run Node and start only `git`. Nothing leaves your machine except what your sessions send to Claude.
 
@@ -156,7 +144,7 @@ changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 
   listed under Known issues.
 - *Hooks:* see What it costs your machine.
 
-**Up to 2.2.0**, the plugin was measured on Claude Code 2.1.305 with Opus 5.5, against Claude Code's own auto memory.
+**Up to 2.2.0**, the plugin, with the document index and the forced decision that are now gone, was measured on Claude Code 2.1.305 with Opus 5.5, against Claude Code's own auto memory.
 - *A1:* a front-end scenario run over several sessions, 10 runs per arm.
 - *A2:* build, plan and question tasks in three real repos (two private ones, and this plugin's own repo at an earlier
   version), 10 runs per task.
@@ -183,18 +171,17 @@ Claude Code. No hook error. Subagents never saw the index: 42 of 96 wrote files.
 **Where it did not:**
 - *Cost and steps.* They were the same as auto memory's on A1, not fewer. On the real repos they were mixed: lower on
   4 tasks and higher on 6, with one planning task above the no-worse ceiling.
-- *Questions about the project.* The index did not lead Claude to the answer, and ordinary search does as well. The
+- *Questions about the project.* The document index did not lead Claude to the answer, and ordinary search does as well. The
   claim is for changing, creating and planning a part.
 - *A change named after the session's first prompt.* That covers a session that opens on a symptom and names the
   change later, and a second task after a compaction. In one repo a rule was then missed in 3 to 4 of 5 runs.
 - *Pattern rules* (a required call or a forbidden one) on Opus. One such rule was followed in only 3 of 10 runs.
-- *Subagents* do not see the index.
 
 ## Requirements
 
 - Claude Code: the evals ran on 2.1.305, and live checks on Windows on 2.1.305 to 2.1.332.
 - Node 20 or later.
-- git. Outside a git repo the index is empty.
+- git. The map is kept per git repo. If git cannot run in one, session start tells you.
 - On Windows, Git Bash: the session-start hook runs through bash, as Claude Code itself needs on Windows.
 
 ## Install
@@ -213,7 +200,6 @@ claude plugin install second-brain@second-brain --scope project
 - Start Claude at the repo's root. With a project-scope install, the plugin does not load when Claude starts in a
   subdirectory (checked on Claude Code 2.1.311). A local-scope install keeps its settings in the same root `.claude/` folder, so
   expect the same.
-- `/second-brain:onboard` reports what the index holds.
 
 ## Review is the commit
 
@@ -241,9 +227,7 @@ claude plugin install second-brain@second-brain --scope project
 - *Setup* writes the files listed under What it does, only the missing ones, and commits nothing. It also rewrites a
   kept file that is an earlier version's template, committed and unchanged.
 - *At run time:*
-  - `.project-map/*.md` in your repo, written by Claude under the capture instruction;
-  - one empty marker file per session in the OS temp folder (`project-map-<session>.pending`). The session's first
-    prompt removes it, so a session that ends before any prompt leaves its marker behind.
+  - `.project-map/*.md` in your repo, written by Claude under the capture instruction.
 - *Installing and uninstalling* change `.claude/settings.json` (or `settings.local.json`) and Claude Code's plugin
   cache.
 
@@ -252,41 +236,23 @@ claude plugin install second-brain@second-brain --scope project
 - *Hook latency:* with 300 unseen transcripts on disk, on a 32-thread Windows machine at 8 sessions at once, every
   hook added at most 83.6 ms in 2.6.1's reference bench (a Grep that names the map). On 2.8.0, with other
   programs holding the CPU at 30 to 45%, every hook added at most 92.8 ms at 1 session and 120.9 ms at 8 at once; its
-  quiet-machine run is still due. CI holds session start, the prompt hook and the Read and Bash routes
+  quiet-machine run is still due. CI holds session start and the Read and Bash routes
   to 100 ms added p95 at 1 session, on every CI system. "Added" is the p95 over an empty Node process; each hook also
   pays Node's start. On a 3- or 4-core machine that runs many sessions
   at once, expect each session start and map read to take a few tenths of a second.
-- *Context, always on:* about 2.2 KB of instructions in `CLAUDE.md` per session, plus the index (2 to 6
-  KB in the tested repos), and 227 B for each forced decision. Each read of a map file, through the Read tool or
+- *Context, always on:* about 2.2 KB of instructions in `CLAUDE.md` per session. Each read of a map file, through the Read tool or
   Bash, adds that file's labels. The skills (setup, status, and the repo's map-review and check-decisions) and the onboard command each add
   their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. Each of the three
   project agents adds its one-line description to Claude's list of agents.
 
 ## Known issues
 
-- **Without Node,** session start says so once. After that, every prompt, every file read and every Grep shows a hook error, as does every
+- **Without Node,** session start says so once. After that, every file read and every Grep shows a hook error, as does every
   Bash or PowerShell command that names `.project-map`.
   Install Node 20 or later, or disable the plugin.
-- **A large index is cut.** Claude Code documents a 10,000-character limit for one hook's output. Once the
-  session-start text would pass it (an index of about 10,000 characters, or 7,800 where `CLAUDE.md` lacks the instructions), the
-  index lists as many directories as fit, and says how many more there are. Onboarding warns. The forced decision
-  then covers only the listed directories. On 2.1.311 the real limit sat higher, between about 12,400 and 16,300
-  characters. Past it, Claude saw only a 2,000-character preview. Claude then searches past the cut: in a
-  179-directory test repo it found the binding document in a left-out directory in 5 of 5 runs. Listing every
-  directory without file names was tried, and found it in only 3 of 5.
-- **A very large map file's labels are cut.** Past the same 10,000-character limit (about 150 or more labelled
+- **A very large map file's labels are cut.** Claude Code documents a 10,000-character limit for one hook's output. Past it (about 150 or more labelled
   entries in one file), the read hook lists as many labels as fit. It then tells Claude to treat every later entry in
   that file as unreviewed and unverified. Splitting a long `captured.md` into several files keeps every label.
-- **The forced decision** adds a step at the start of each session and after each compaction, even for a question.
-- **The forced decision covers the first prompt you type in a session, or after a compaction.** A change you ask for
-  in a later prompt gets none. Neither does work in a turn a background task started. In one real session (on an alpha of
-  2.0.0), Claude made 45 file writes, and none came in reply to a first prompt that asked for that change:
-  - 22 followed a first prompt that was a question: 1 in that turn, and 21 in the next prompt;
-  - 6 came in the turn that carried on after a compaction while the session was idle;
-  - 17 came in turns that background tasks started.
-- **Claude often reads only some of the directories it marks yes.** In two real sessions (on an alpha of 2.0.0), each of three
-  checked context windows marked 6 to 8 directories yes. Before changing code, Claude opened documents from 0 to 3 of
-  them with the Read tool (3 to 4, counting reads through Bash and the rule files Claude Code loads on its own).
 - **Some map reads get no label:** a script that reads the file, a command that names only the folder, a Grep over
   the whole repo, or a subagent. In the same sessions, Claude read map entries 11 times: 2 through the Read tool and
   9 through Bash (`cat`, `tail`, `grep`); both kinds are labelled. Every uncommitted entry's label comes with each
@@ -326,18 +292,9 @@ claude plugin install second-brain@second-brain --scope project
   file's output shows the same line.
 - **Before Claude Code 2.1.85,** which ignores the hook's `if` field, the Bash handler starts on every Bash command. It
   labels the map entries any command prints.
-- **A turn nobody typed** is told apart by its first words, as Claude Code's transcripts record them: a background
-  subagent's report or another session's message. If Claude Code passes such a turn in another form, it takes the
-  forced decision, and your next prompt gets none. If the first turn after a compaction is a
-  subagent's report and Claude goes on working from it, that work comes before the forced decision.
 - **Rules in `.claude/rules/` reach Claude only through Claude Code.** Claude Code delivers a `paths:` rule
   when Claude reads, writes or edits a matching file. After a compaction, an edit made without a new read of the file
-  gets no delivery: in the user's own sessions, 22 of 92 rule cases. The forced decision had not covered them either.
-- **A repo whose only documents are in `.claude/rules/`** gets an empty index and no forced decision.
-- **A `.claude/rules/` folder below the root** (`pkg/.claude/rules/`) stays in the index, since whether Claude Code
-  loads one was not checked.
-- **An automatic compaction in the middle of a turn** lets that turn keep writing before the next prompt brings the
-  forced decision back.
+  gets no delivery: in the user's own sessions, 22 of 92 rule cases.
 - **On a resume,** Claude Code does not attach session-start text identical to what the resumed conversation already
   holds. Claude still has it, from the earlier delivery. A transcript then shows the hook's run without its context.
 - **The closing line** about decisions followed appears even where nothing applies ("none").
@@ -391,6 +348,15 @@ followed. They replace the read labels "not found word for word", "cannot read" 
 session start sent. In 20 tasks on Sonnet 5.5, the `CLAUDE.md` lines did both jobs: right in 9 of 10 and 10 of 10, against
 4 and 0 without them, and 5 and 0 for Claude Code without the plugin (V2-D37, item 5). The naming line cost more tokens
 than its bar allowed, and ships by the maintainer's choice. Setup adds them to your `CLAUDE.md`. Until you run it, session start sends them.
+
+**The document index, the catalog of the map and the forced decision are gone.** Session start no longer lists the repo's
+documents, and no hook runs on your prompts. In 20 runs each on Sonnet 5.5, on a small made-up shop (V2-D37, item 6):
+- *a rule in the map* was followed in 20 of 20 with nothing listed, since `CLAUDE.md` sends Claude to the map;
+- *a rule that only a repo document holds* was followed in 12 of 20 with the index and the question, and in 3 of 20 without,
+  at 129k tokens against 95k. That is short of the 16 the bar asked for.
+
+**So put a rule that must be followed in the map, `CLAUDE.md` or `.claude/rules/`.** Claude will often miss one that only a
+document holds. A `.project-map/index.ignore` file has no reader now; delete it. A map of many files was not measured.
 
 **`/second-brain:tailor` and its trials are gone.** Ask Claude in your own words instead:
 - *To make* a skill, agent or path rule. It is live from the next session, unless you ask for a draft: the same file with

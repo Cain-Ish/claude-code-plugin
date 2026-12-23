@@ -63,13 +63,6 @@ await tryCheck('AU-7 HEAD texts at once', () => {
   check('AU-7 HEAD texts at once', got instanceof Map && got.size === 8 && Object.entries(files).every(([f, t]) => got.get(f)?.toString('utf8') === t) && !got.has('.project-map/new.md'), String(got?.size));
 });
 
-// AU-8: one large directory early on hides no later one
-await tryCheck('AU-8 the cut skips what does not fit', () => {
-  const idx = `${M.HEADER}\n${['big/: ' + 'x'.repeat(9000), ...Array.from({ length: 41 }, (_, k) => `d${k}/: a.md, b.md`)].join('\n')}\n`;
-  const s = M.startText(idx);
-  check('AU-8 the cut skips what does not fit', s.listed === 41 && s.total === 42 && s.text.length <= M.CAP && s.text.includes('(1 more directory not listed') && s.text.includes('d40/: a.md'), JSON.stringify({ listed: s.listed, total: s.total, len: s.text.length }));
-});
-
 // AU-11: a map file renamed by letter case only keeps its committed entries; one whose name folds to two tracked
 // names is read as uncommitted
 await tryCheck('AU-11 a case-only rename', () => {

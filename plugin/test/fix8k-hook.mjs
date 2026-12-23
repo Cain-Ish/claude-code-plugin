@@ -91,7 +91,7 @@ await tryCheck('H3 the map folder linked out', () => {
   check('H3 the map folder linked out', x.out.includes('The labels for .project-map/ could not be computed') && ![x.out, s.out].some((o) => /client-acme|Outside map heading/.test(o)), `${x.out.slice(0, 160)} | ${s.out.slice(0, 300)}`);
 });
 
-// H4: a map file over 4 MB is read nowhere: its labels fail closed, the catalog shows its bare name, its proposal does
+// H4: a map file over 4 MB is read nowhere: its labels fail closed, session start does not name it, its proposal does
 // not wait, its ids are not read (so no id is called missing on a partial read), and status names it as unreadable
 await tryCheck('H4 map file over 4 MB', () => {
   const r = base();
@@ -101,7 +101,7 @@ await tryCheck('H4 map file over 4 MB', () => {
   const y = hook(r, 'read', { tool_input: { file_path: path.join(r, MAPF) } });
   const s = hook(r, 'session-start', { source: 'startup' }, { extra: { CLAUDE_PLUGIN_DATA: path.join(tmp, 'h4-data') } });
   const st = status(r).stdout;
-  check('H4 map file over 4 MB', /could not be computed/.test(x.out) && y.out.includes('3. ended') && !y.out.includes('replaced by gone-1') && s.status === 0 && s.out.includes('.project-map/: decisions.md, huge.md\n') && !s.msg && st.includes('Cannot read .project-map/huge.md'), `${x.out.slice(0, 100)} | ${y.out.slice(0, 300)} | ${s.out.split('\n').find((l) => l.startsWith('.project-map/'))} | ${s.msg} | ${st}`);
+  check('H4 map file over 4 MB', /could not be computed/.test(x.out) && y.out.includes('3. ended') && !y.out.includes('replaced by gone-1') && s.status === 0 && !s.out.includes('huge') && !s.msg && st.includes('Cannot read .project-map/huge.md'), `${x.out.slice(0, 100)} | ${y.out.slice(0, 300)} | ${s.msg} | ${st}`);
 });
 if (posix) {
   await tryCheck('H4 FIFO at session start', () => {
@@ -172,12 +172,12 @@ await tryCheck('H7 no git on PATH', () => {
 });
 
 // Q-1: a forked session starts as a resumed one does, so it gets the start context too (the docs leave open whether a
-// fork carries its parent's). Q-3: each hook stops after 10 seconds, not the default 600 (30 for UserPromptSubmit)
+// fork carries its parent's). Q-3: each hook stops after 10 seconds, not the default 600
 await tryCheck('Q-1 and Q-3 in hooks.json', () => {
   const { hooks } = JSON.parse(fs.readFileSync(path.join(PLUGIN, 'hooks', 'hooks.json'), 'utf8'));
   const all = Object.values(hooks).flatMap((g) => g.flatMap((m) => m.hooks));
   check('Q-1 the fork source', hooks.SessionStart[0].matcher.split('|').includes('fork'), hooks.SessionStart[0].matcher);
-  check('Q-3 a 10-second timeout on every hook', all.length === 8 && all.every((h) => h.timeout === 10), JSON.stringify(all.map((h) => h.timeout)));
+  check('Q-3 a 10-second timeout on every hook', all.length === 7 && all.every((h) => h.timeout === 10), JSON.stringify(all.map((h) => h.timeout)));
 });
 
 // Q-8: a folder with no .git gets nothing at session start
@@ -188,7 +188,7 @@ await tryCheck('Q-8 no .git, no start text', () => {
   const x = hook(r, 'session-start', { source: 'startup' });
   check('Q-8 no .git, no start text', x.status === 0 && x.raw === '', `${x.raw.length} bytes: ${x.raw.slice(0, 80)}`);
 });
-// a repo whose git cannot run (not found, a folder git does not trust, a broken index): nothing for Claude, and one
+// a repo whose git cannot run (not found, a folder git does not trust, a broken .git): nothing for Claude, and one
 // line for the person saying why, with no absolute path
 const empty = path.join(tmp, 'no-git-here');
 fs.mkdirSync(empty);
@@ -196,22 +196,21 @@ for (const [why, extra, says, pre] of [
   ['git not found', { PATH: empty }, 'git was not found on PATH'],
   // no system or global config, so a runner's safe.directory (CI's macOS and Linux) cannot trust the folder
   ['an untrusted folder', { GIT_TEST_ASSUME_DIFFERENT_OWNER: '1', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: path.join(empty, 'none') }, "git does not trust this folder (another user owns it; see git's safe.directory)"],
-  ['a broken index', {}, "git could not list this repository's files", (r) => fs.writeFileSync(path.join(r, '.git', 'index'), 'not an index')],
+  ['a broken .git', {}, 'git could not read this repository', (r) => fs.writeFileSync(path.join(r, '.git', 'HEAD'), 'not a ref')],
 ]) {
   await tryCheck(`Q-8 a repo where git cannot run: ${why}`, () => {
     const r = base();
     pre?.(r);
-    const x = hook(r, 'session-start', { source: 'startup' }, { extra });
-    check(`Q-8 a repo where git cannot run: ${why}`, x.status === 0 && x.out === '' && x.msg === `second-brain: the project map needs git, and ${says}, so this session has no map.`, `${x.msg} | ${x.out.slice(0, 80)}`);
+    const x = hook(r, 'session-start', { source: 'startup' }, { extra }), l = hook(r, 'read', { tool_input: { file_path: path.join(r, MAPF) } }, { extra });
+    check(`Q-8 a repo where git cannot run: ${why}`, x.status === 0 && x.out === '' && x.msg === `second-brain: the project map needs git, and ${says}, so every map entry is labelled unreviewed.` && /1\. dates: unreviewed/.test(l.out), `${x.msg} | ${x.out.slice(0, 80)} | ${l.out}`);
   });
 }
 
-// Q-9: an entry a status line ended is never due, in the catalog's count or the read labels (status already skips it)
+// Q-9: an entry a status line ended is never due in the read labels (status already skips it)
 await tryCheck('Q-9 an ended entry is never due', () => {
   const r = repoWith({ '.project-map/ui.md': `---\nname: ui\ndescription: UI.\n---\n${entry('old', 'Old rule here.', 'the PM, 2026-11-01', '- id: old-1\n- review: 2000-01-01\n- status: superseded 2026-11-02 by new-1: nothing\n')}\n${entry('new', 'New rule here.', 'the PM, 2026-11-02', '- id: new-1\n- review: 2000-01-01\n')}` });
-  const s = hook(r, 'session-start', { source: 'compact' });
   const x = hook(r, 'read', { tool_input: { file_path: path.join(r, '.project-map', 'ui.md') } });
-  check('Q-9 an ended entry is never due', s.out.includes('ui.md (UI.; 2 entries, 1 due)') && !/1\. old:[^\n]*review due/.test(x.out) && /2\. new:[^\n]*review due since 2000-01-01/.test(x.out), `${s.out.split('\n').find((l) => l.startsWith('.project-map/'))} | ${x.out}`);
+  check('Q-9 an ended entry is never due', !/1\. old:[^\n]*review due/.test(x.out) && /2\. new:[^\n]*review due since 2000-01-01/.test(x.out), x.out);
 });
 
 // Q-11: status with no .git says so plainly: no raw error and no absolute path
@@ -244,11 +243,11 @@ await tryCheck("Q-12 no file-system call on the model's path", () => {
 });
 
 // Q-13: below Node 20 (a preload reports 16.20.2) every hook exits 0 without reading its input, and only session start
-// says so, so the person reads it once a session, not after every prompt and Read
+// says so, so the person reads it once a session, not after every Read
 await tryCheck('Q-13 Node below 20', () => {
   const r = base();
   const old = pre("Object.defineProperty(process, 'versions', { value: { ...process.versions, node: '16.20.2' } });");
-  const got = ['session-start', 'prompt', 'read', 'bash', 'bash-failure'].map((w) => { const x = node([...old, HOOK, w], r, { input: 'not json' }); return `${w}: ${x.status} ${x.stdout}${x.stderr.split('\n').find((l) => /Error/.test(l)) ?? ''}`; });
+  const got = ['session-start', 'read', 'bash', 'bash-failure'].map((w) => { const x = node([...old, HOOK, w], r, { input: 'not json' }); return `${w}: ${x.status} ${x.stdout}${x.stderr.split('\n').find((l) => /Error/.test(l)) ?? ''}`; });
   check('Q-13 Node below 20', got[0] === `session-start: 0 ${JSON.stringify({ systemMessage: NEEDS })}` && got.slice(1).every((g) => g.endsWith(': 0 ')), got.join(' | '));
 });
 
@@ -278,43 +277,6 @@ await tryCheck('Audit 2 a rejected proposal', () => {
   check('Audit 2 a rejected proposal', !/waiting/.test(s.msg ?? '') && !x.out.includes('proposed by a dream') && st.includes('Retired (with a status line): 1. Proposed by a dream: 0.'), `${s.msg} | ${x.out} | ${st.split('\n').at(-1)}`);
 });
 
-// the index's exclusions: .project-map/index.ignore. A folder line (with a byte-order mark, a leading / and CRLF), and
-// the patterns **/fixtures and */fixtures/*, each leave out what a glob of the line, or of everything under it, matches;
-// every other start-text line stays, and one ls-files call still. A line naming the map leaves it listed. A line git
-// rejects gives the full index, one call more, and the person is told the file is not used
-const EX = { 'README.md': '# r\n', 'docs/archive/old.md': 'x\n', 'docs/archive/deep/older.md': 'x\n', 'docs/guide.md': 'x\n', 'a/fixtures/f.md': 'x\n', 'a/fixtures/deep/h.md': 'x\n', 'b/c/fixtures/g.md': 'x\n', 'fixtures/r.md': 'x\n', 'a/z.md': 'x\n', [MAPF]: entry('dates', 'Dates show as DD.MM.YYYY across the app.') };
-const lsCalls = (trace) => (fs.existsSync(trace) ? fs.readFileSync(trace, 'utf8').split('\n').filter((l) => /\btrace: built-in: git ls-files\b/.test(l)).length : 0);
-const startIn = (r, name) => { const trace = path.join(tmp, `${name}.trace`); const x = hook(r, 'session-start', { source: 'startup' }, { extra: { GIT_TRACE: trace } }); return { ...x, calls: lsCalls(trace) }; };
-const dirsOf = (r) => Number(/in (\d+) directories/.exec(node([HOOK, 'onboard'], r).stdout)?.[1]);
-let exN = 0;
-const exclusion = (text, uncommitted = {}) => {
-  const r = repoWith(EX, uncommitted);
-  const before = startIn(r, `ex${++exN}a`), d0 = dirsOf(r);
-  fs.writeFileSync(path.join(r, '.project-map', 'index.ignore'), text);
-  const after = startIn(r, `ex${exN}b`);
-  const was = before.out.split('\n'), is = after.out.split('\n');
-  const gone = was.filter((l) => !is.includes(l));
-  return { gone, same: is.every((l) => was.includes(l)) && dirsOf(r) === d0 - gone.length, calls: after.calls, msg: after.msg, out: after.out };
-};
-for (const [name, text, want] of [
-  ['a folder line', '﻿/docs/archive\r\n# old notes\n\n', ['docs/archive/deep/: older.md', 'docs/archive/: old.md']],
-  ['the pattern **/fixtures', '**/fixtures\n', ['a/fixtures/deep/: h.md', 'a/fixtures/: f.md', 'b/c/fixtures/: g.md', 'fixtures/: r.md']],
-  ['the pattern */fixtures/*', '*/fixtures/*\n', ['a/fixtures/deep/: h.md', 'a/fixtures/: f.md']],
-]) {
-  await tryCheck(`exclusions: ${name}`, () => {
-    const x = exclusion(text);
-    check(`exclusions: ${name}`, JSON.stringify(x.gone) === JSON.stringify(want) && x.same && x.calls === 1 && !x.msg, `gone ${JSON.stringify(x.gone)}; the rest unchanged ${x.same}; ls-files calls ${x.calls}; ${x.msg}`);
-  });
-}
-await tryCheck('exclusions: the map stays listed', () => {
-  const x = exclusion('.project-map\n', { '.project-map/new.md': entry('fresh', 'Fresh and untracked here.') });
-  check('exclusions: the map stays listed', x.gone.length === 0 && x.out.split('\n').includes('.project-map/: decisions.md, new.md'), `gone ${JSON.stringify(x.gone)}`);
-});
-await tryCheck('exclusions: a line git rejects', () => {
-  const x = exclusion('docs/archive\n../outside\n');
-  check('exclusions: a line git rejects', x.gone.length === 0 && x.same && x.msg === 'second-brain: git rejected a line of .project-map/index.ignore, so the index does not use that file this session.' && x.calls === 2, `gone ${JSON.stringify(x.gone)}; ${x.msg}; ls-files calls ${x.calls}`);
-});
-
 // R8: no hook writes to the repo, whatever it is given; checked after each hook event
 await tryCheck('R8 hooks write nothing', () => {
   const r = base();
@@ -322,7 +284,6 @@ await tryCheck('R8 hooks write nothing', () => {
   const before = snap();
   const changed = [
     ['session-start', () => hook(r, 'session-start', { source: 'startup' })],
-    ['prompt', () => hook(r, 'prompt', { prompt: 'go' })],
     ['read', () => hook(r, 'read', { tool_input: { file_path: path.join(r, MAPF) } })],
     ['bash', () => bashHook(r, `cat ${MAPF}`, { stdout: 'x\n', stderr: '' })],
     ['bash-failure', () => hook(r, 'bash-failure', { tool_input: { command: `cat ${MAPF}` }, error: 'exit 1' })],

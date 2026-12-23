@@ -44,13 +44,6 @@ When a new entry replaces, narrows or ends an existing one, keep the old entry a
 Never write session ids, email addresses or absolute file paths into an entry. The map is plain files in this
 repository: your changes to it stay in the working tree and are reviewed with the commit, like any other change.`;
 
-export const HEADER = 'IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. '
-  + "This project's documents, by directory:";
-
-export const FORCE = 'Before you start: for each directory in this project\'s document index, state in one line whether its '
-  + 'documents bear on this task (yes or no). Then read the documents in every directory you marked yes before you '
-  + 'change anything.';
-
 export const SOURCE = 'Before you follow an entry of `.project-map/`, check that its source still says it; if not, follow the source.';
 
 export const NAME = 'When you finish, name each of this project\'s recorded decisions you followed and its source, as the '
@@ -140,63 +133,8 @@ function ignoreCase(root) {
   } catch { return false; }
 }
 
-const IGNORE = `${MAP}/index.ignore`;
-export const gitWhy = (r) => (r.error ? 'git was not found on PATH' : /safe\.directory/.test(r.stderr ?? '') ? "git does not trust this folder (another user owns it; see git's safe.directory)" : "git could not list this repository's files");
-const excluded = (ls) => ls.flatMap((l) => [`:(exclude,glob)${l}`, `:(exclude,glob)${l}/**`]);
-export function index(root, notes = []) {
-  let skip = [];
-  try { const b = readMapFile(root, IGNORE); if (b) skip = decode(b).split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.replace(/^\/+/, '')).filter(Boolean); } catch {}
-  const list = (ls) => git(root, 'ls-files', '-z', '--cached', ...(ls.length ? ['--', ...excluded(ls)] : []));
-  let tracked = list(skip);
-  if (tracked.status !== 0 && skip.length && !tracked.error) {
-    tracked = list([]);
-    if (tracked.status === 0) notes.push(`second-brain: git rejected a line of ${IGNORE}, so the index does not use that file this session.`);
-  }
-  if (tracked.status !== 0) {
-    if (fs.existsSync(path.join(root, '.git'))) notes.push(`second-brain: the project map needs git, and ${gitWhy(tracked)}, so this session has no map.`);
-    return null;
-  }
-  const fold = ignoreCase(root) ? (p) => p.replace(/[A-Z]+/g, (s) => s.toLowerCase()) : (p) => p;
-  const known = new Set(tracked.stdout.split('\0').filter((p) => p.slice(0, MAP.length + 1).toLowerCase() === `${MAP}/`).map(fold));
-  let fresh = [];
-  try { fresh = under(root, MAP).filter((p) => !known.has(fold(p))).sort(); } catch {}
-  const byDir = new Map();
-  for (const p of [...tracked.stdout.split('\0'), ...fresh]) {
-    if (!DOC.test(p) || (p.startsWith('.claude/rules/') && p.endsWith('.md'))) continue;
-    if (p.startsWith(`${MAP}/.dream-run/`)) continue;
-    const i = p.lastIndexOf('/');
-    const d = i < 0 ? '.' : p.slice(0, i);
-    if (!byDir.has(d)) byDir.set(d, []);
-    byDir.get(d).push(p.slice(i + 1));
-  }
-  if (byDir.has(MAP)) byDir.set(MAP, catalog(root, byDir.get(MAP)));
-  return byDir.size ? `${HEADER}\n${[...byDir].map(([d, f]) => `${safeName(d)}/: ${f.map(safeName).join(', ')}`).join('\n')}\n` : '';
-}
-
+export const gitWhy = (r) => (r.error ? 'git was not found on PATH' : /safe\.directory/.test(r.stderr ?? '') ? "git does not trust this folder (another user owns it; see git's safe.directory)" : "git could not read this repository");
 export const localDate = (now = new Date()) => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-const FRONT = /^﻿?---\r?\n([\s\S]*?)\r?\n---\r?\n/;
-function catalog(root, files) {
-  const today = localDate();
-  let any = false;
-  const parts = files.map((f) => {
-    let t;
-    try { const b = readMapFile(root, `${MAP}/${f}`); if (!b) return f; t = decode(b); } catch { return f; }
-    const fm = FRONT.exec(t);
-    const desc = fm && /^name:[ \t]*\S/m.test(fm[1]) ? /^description:[ \t]*(\S.*?)[ \t]*\r?$/m.exec(fm[1])?.[1] : null;
-    if (!desc) return f;
-    any = true;
-    const es = entries(t);
-    const due = es.filter((b) => !ended(b) && reviewOn(b) < today).length;
-    const prop = es.filter(proposedOn).length;
-    const d = desc.replace(/\s+/g, ' ').replace(/,\s*/g, '; ');
-    const counts = `${es.length} ${es.length === 1 ? 'entry' : 'entries'}${due ? `, ${due} due` : ''}${prop ? `, ${prop} proposed` : ''}`;
-    return { full: `${f} (${d.length > 80 ? `${d.slice(0, 79)}…` : d}; ${counts})`, short: `${f} (${counts})` };
-  });
-  if (!any) return files;
-  const full = parts.map((p) => (typeof p === 'string' ? p : p.full));
-  return full.join(', ').length <= 3000 ? full : parts.map((p) => (typeof p === 'string' ? p : p.short));
-}
-
 export const stateDir = (root, data) => path.join(data, 'repos', repoKey(root));
 function drafts(root) {
   const out = [];
@@ -219,8 +157,6 @@ export function dreamLeft(root, data) {
   return 'second-brain: a 2.7.0 dream stopped before it finished; see the README\'s "From 2.7".';
 }
 export const CAP = 10_000;
-const notListed = (n) => `(${n} more ${n === 1 ? 'directory' : 'directories'} not listed: session start is past the `
-  + '10,000-character limit of one hook output.)';
 const same = (s) => s.replace(/\s+/g, ' ');
 export const TEXTS = [['the capture instruction', INSTRUCTION], ['the source check', SOURCE], ['the naming line', NAME]];
 export function missing(root) {
@@ -228,26 +164,6 @@ export function missing(root) {
   return TEXTS.filter(([, t]) => !held.some((h) => h.includes(same(t))));
 }
 export const leadOf = (texts) => texts.map(([, t]) => t).join('\n\n');
-export function startText(idx, lead = leadOf(TEXTS)) {
-  const pre = lead ? `${lead}\n\n` : '';
-  const full = idx ? `${pre}${idx}` : lead;
-  let [head, ...dirs] = (idx ?? '').trimEnd().split('\n');
-  if (full.length <= CAP) return { text: full, listed: dirs.length, total: dirs.length };
-  const m = dirs.findIndex((l) => l.startsWith(`${MAP}/: `));
-  if (m > 0) dirs = [dirs[m], ...dirs.slice(0, m), ...dirs.slice(m + 1)];
-  const fixed = pre.length + head.length + 2;
-  const listed = [];
-  let used = fixed;
-  for (const d of dirs) if (used + d.length + 1 + notListed(dirs.length - listed.length - 1).length <= CAP) { listed.push(d); used += d.length + 1; }
-  return { text: `${pre}${[head, ...listed].join('\n')}\n${notListed(dirs.length - listed.length)}\n`, listed: listed.length, total: dirs.length };
-}
-
-const marker = (id) => path.join(os.tmpdir(), `project-map-${String(id).replace(/[^\w-]/g, '')}.pending`);
-export const openEpoch = (id) => fs.writeFileSync(marker(id), '');
-export function takeForce(id) {
-  try { fs.unlinkSync(marker(id)); return FORCE; } catch { return ''; }
-}
-
 export const entries = (text) => text.replace(/^﻿/, '').replace(/\r/g, '').split(/^(?=#{1,3} )/m).filter((b) => b.startsWith('### ') && /^>/m.test(b)).map((b) => b.trim());
 
 const WORD = /[\p{L}\p{N}]+/gu;
