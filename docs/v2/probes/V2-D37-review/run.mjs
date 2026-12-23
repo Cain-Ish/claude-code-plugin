@@ -74,9 +74,11 @@ async function run(arm, map, n) {
     if ((init?.slash_commands ?? []).includes('map-review') !== (arm === 'P')) bad.push('the skill');
   }
   if (one.r.session_id !== two.r.session_id) bad.push('another session in turn 2');
+  // a resumed session reports both turns, so turn 2's figure is the whole
+  if (sum(two.r.modelUsage) <= sum(one.r.modelUsage)) bad.push("turn 2's usage leaves out turn 1");
   const uses = (t) => t.ev.filter((e) => e.type === 'assistant').flatMap((e) => e.message.content).filter((c) => c.type === 'tool_use'), first = uses(one);
   const told = arm === 'P' ? first.some((u) => (u.name === 'Skill' && u.input.skill === 'map-review') || JSON.stringify(u.input).includes('map-review')) : first.some((u) => /project-map[\\/]+(README\.md|\*)|project-map[^"]*\*/.test(JSON.stringify(u.input)));
-  return { arm, map: map.id, n, valid: !bad.length, bad, ...judge(repo, map, one.r.result, afterOne), told, tokens: sum(one.r.modelUsage) + sum(two.r.modelUsage), first: sum(one.r.modelUsage), usd: one.r.total_cost_usd + two.r.total_cost_usd, seconds: Math.round((Date.now() - t0) / 1000), calls: [first, uses(two)].map((u) => u.map((x) => x.name).join()), plugin: BUILD[arm] ? hash(BUILD[arm]) : null, replies: [one, two].map((t) => hide(t.r.result)) };
+  return { arm, map: map.id, n, valid: !bad.length, bad, ...judge(repo, map, one.r.result, afterOne), told, tokens: sum(two.r.modelUsage), first: sum(one.r.modelUsage), usd: two.r.total_cost_usd, seconds: Math.round((Date.now() - t0) / 1000), calls: [first, uses(two)].map((u) => u.map((x) => x.name).join()), plugin: BUILD[arm] ? hash(BUILD[arm]) : null, replies: [one, two].map((t) => hide(t.r.result)) };
 }
 const say = (r) => console.log(`${r.arm} ${r.map} ${r.n} ${r.valid ? '' : `INVALID ${r.bad.join('; ')} `}${r.right ? 'right' : 'WRONG'} found[${r.found.join('; ')}] asked[${r.asked.join('; ').replace(/\n/g, ',')}] marked[${r.marked.join('; ')}] told ${r.told} ${Math.round(r.tokens / 1000)}k $${r.usd.toFixed(3)} ${r.seconds}s ${r.calls.join(' | ')}`);
 // a valid row is never run again; a fourth invalid one in an arm is a failed attempt

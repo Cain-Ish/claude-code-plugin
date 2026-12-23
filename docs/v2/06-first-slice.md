@@ -13883,3 +13883,5 @@ W's text, in `.project-map/README.md`, after "Its life" ([section.md](probes/V2-
 
 **Amended once before any session,** after the user's word, on the decision-checker's review and Gemini's (agy); the five terms stand as accepted. Changed: when N runs, and what beating it means; D17's spread clause; "neither" no longer allows a rerun but when both arms fail; a win on tokens alone goes to the user; W's text gains the exact status line, "if it has one" and the new review date; any status kind counts;
 a pair may share a line; turn 1 asks for the whole list at once; the pilot cannot change W's text; D18 and D34 join what reopens. *Not taken:* telling N the reasons, which would make it another cheaper form and not native.
+
+**The pilot (2026-12-23), not counted:** both right on map1, W at 155k and P at 189k tokens. It found one fault of the harness: a resumed session reports both turns, so turn 1 was counted twice. Tokens are now turn 2's figure, which is the whole session. No text of an arm changed.
