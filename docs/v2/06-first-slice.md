@@ -13157,6 +13157,30 @@ its lead. The bar is D37's and is not lowered for it.
 4. **A loss of the index takes the forced question's ground away,** so it comes back to the user, exception included.
 5. **Smaller:** no worse, less two; a cell where every arm is at 10 or fewer is a failed attempt; 6 replaced runs per arm.
 
+### The result (2026-12-23): both lose. The index leads by 9 and 8 and stays under its bar; the catalog has no room to win
+86 runs, none invalid, 9.3 million tokens. One epoch: CLI 2.1.353, Sonnet 5.5, the builds named in each row of
+[probes/V2-D37-index](probes/V2-D37-index/README.md). The task was done in every run.
+
+| Cell | Arm | Right of 20 | Median tokens | Spread | Hook bytes | By the bars |
+| --- | --- | --- | --- | --- | --- | --- |
+| **D** | Z, nothing | 3 | 95k | 3k | 0 | |
+| | C, the catalog with the question | 4 | 96k | 49k | 503 | |
+| | **F, the full index** | **12** | 129k | not taken | 874 | under 16: **a loss**. The cost bar holds against C (ceiling 145k) and is missed against Z (98k) |
+| **M** | Z, nothing | **20** | 93k | 96k | 0 | the early stop: **K and C lose unrun** |
+
+- **D:** in every run where the rule's document was read, the rule was followed, and in no other. In F's 8 misses it was never opened:
+  its directory got a "no" each time, twice with "but I'll check" beside it. That is D22's trigger, 8 times in 20. Four of the 8 are on the two tasks
+  whose rule sits in `docs/onboarding/`. The question without the documents (C) adds nothing to Z.
+- **M:** setup's `CLAUDE.md` line alone sent Claude to the right topic file in 20 of 20, unprompted, with five files in the map. So the
+  catalog adds nothing on a map of that size, and D38's trigger does not fire.
+- **Read together:** the same ten rules were followed in 20 of 20 from the map with no list, and in 12 of 20 from a repo document with the
+  full list. The cells were not registered as a comparison with each other.
+- **Not shown:** K and C in M, unrun; a map of many files, where the descriptions may matter; a large repo; documents whose place does give the
+  task away, which this fixture avoids on purpose.
+- **With the user:** whether the index goes, and with it the forced question and the catalog, so that session start lists nothing; D22's
+  trigger; and whether D10's second half ("it notices when the work could be done a better way") stays, since D38 stays deferred. No code
+  changes before that.
+
 ## 31: D37 item 7: codebase-guide, memory-curator and `/second-brain:onboard` (registered 2026-12-23, before any code)
 **The user's word (2026-12-23):** as section 30, its acceptance included. **Every term D37 does not set was proposed here.** It runs after section 30. Nothing in
 `plugin/` changes here. **Amended once,** as section 30.

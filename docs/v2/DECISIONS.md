@@ -5990,6 +5990,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
       hooks no room and unrun; native got 5 and 0. The labels' line meets every bar; the naming line misses only the cost bar
       against native. Q's three misses are D22's own trigger. Nothing changes before the user's word.
   - **Items 6 and 7:** registered 2026-12-23 (06, sections 30 and 31), before any code; terms accepted by the user the same day.
+    **Item 6's result (2026-12-23):** both lose. A rule in a repo document was followed in 12 of 20 with the full index, 4 with the catalog and
+    the question, 3 with nothing; the bar was 16, and the cost bar against nothing was missed (129k against 98k). A rule in the map was
+    followed in 20 of 20 with nothing listed. With the user: the index, the forced question that rests on it, the catalog, D22's trigger
+    (8 of 20), and D10's second half.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.
