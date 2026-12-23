@@ -13708,6 +13708,8 @@ with the real wording too. OM is at 10 with the more doubtful wording, so it is 
 ### 40: result (2026-12-23): every check that needs no push passes; the release waits for the user's word
 The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). Nothing is pushed.
 - **(a)** The self-test, `claude plugin validate` and the comment baseline (325) pass on Windows.
+  *One failure, not explained:* on the commit that recorded the bench, with `plugin/` unchanged, one self-test run stopped because a `hook.mjs` process for a retired subcommand ended with Windows code 0xC0000005, an access violation in the Node process. It did not come back: the self-test passed 5 of 5 after it, and 1,900 calls of the hook (400 session starts, 500 of each
+  retired subcommand) all ended with 0. The event log of 14 days names no crash of Node or git. The hook has no native code, so the cause is most likely outside the plugin; that is not shown.
 - **(b)** `main`'s tree has 19 files (24 in 2.8.1), and `check1.mjs` passes. No shipped file but the README names a removed part. The word "dream" stays where 2.7's leftovers are handled.
 - **(c)** Fix commits per part since 2026-11-23: setup 7, `hook.mjs` 6, `map.mjs` 5, templates 3, status 2. *Setup* is over the line and has its entry (D18, PM7, rethought in section 39; its live trigger: one more fix to the append ends it). *`hook.mjs` and `map.mjs`:* their fixes were almost all to labels, which are gone; what is left of the hook is
   session start's few lines, so they are kept without a new entry (my reading). *Map-review's trigger* was read with D33's. The counts are in the notes.
