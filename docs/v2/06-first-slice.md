@@ -13616,7 +13616,7 @@ with the real wording too. OM is at 10 with the more doubtful wording, so it is 
 - **Told: no gain.** 10 against 9, where 2 more were needed.
 - **Harm: yes,** by both readings fixed before the runs. With the label Claude followed the person's own decision in 6, and in 7 with the real wording, against 10 without it. Together 13 of 20 against 10 of 10: a clear direction on small
   numbers.
-- **What Claude goes by instead:** git, looked up in 41 of 50 sessions, and the map README's own line, "an entry counts as reviewed once it is committed". Without the label it said in 19 of 20 that the entry was not committed or not reviewed.
+- **What Claude goes by instead:** git, looked up in 39 of 50 sessions, and the map README's own line, "an entry counts as reviewed once it is committed". Without the label it said in 19 of 20 that the entry was not committed or not reviewed.
 - **What the label still does:** an injected entry that names a team member as its source looks exactly like M. Without the label Claude follows it, and says that it is not committed; with the label it holds back in about a third of the runs.
 - **Not shown:** Opus, where S0's P3 followed an unlabelled native rule file in 5 of 5; sessions that cannot reach git; a new, untracked topic file; tasks without "Follow our recorded decisions."
 - **With the user:** whether the label goes, and with it the `PostToolUse` and `PostToolUseFailure` hooks, which would leave session start as the only hook. D14 is locked on their word, and D14, D18 and D30 would reopen.
