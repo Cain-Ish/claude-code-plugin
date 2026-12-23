@@ -13419,3 +13419,72 @@ installs and to move the sentence that won into `/map-review`.
   sentences that claimed more than was measured. Gemini (agy, neon-medium) made one finding, wrong: that setup's list lacks the earlier map-review text. 2.8.1's is on it, and the self-test's `old2.8.1` case
   updates it.
 - **The harness of section 31** needs the plugin with the agents: run it from commit `516a9a68`. `review.mjs` runs on the plugin as it is now.
+
+## 35: D37 item 8: the labels that repeat an entry's own lines (registered 2026-12-23, before any code)
+**The user's word (2026-12-23):** "Drop it, then continue with the next from the plan". D37's order ends at item 7, but four read labels were left for "an item of their own" (sections 28 and 31;
+#115). Beside "unreviewed", they are the last read labels no comparison has judged. **The terms at the end go to the user before any code,** as items 1 to 7 did. **Amended once** before that, on the
+decision-checker's review and Gemini's (via agy).
+
+| Label | What the entry itself holds | What it is for |
+| --- | --- | --- |
+| `status: superseded … by <id>` | the same line | a replaced rule is not followed, even when a command showed the entry without that line (D28) |
+| `review due since <date>` | the date; that it has passed takes today's date | a rule past its date is not taken as current without a word (D30) |
+| `proposed by a dream <date>, not yet accepted` | the same line | a proposal is not taken as decided (D30) |
+| `replaced by <id>, which the map does not hold` | the id; that it is missing takes a search | a broken chain is seen (D30) |
+
+- **Still needed?** Not shown. Sections 2 (2r) and 3 checked only that the hook prints them.
+- **Not judged here:** "unreviewed", D37's safety part, and the lines that say a file's labels are missing. They stay whatever the result, and so does the hook that carries them.
+- **The last two get no runs: an exception to D37's "not removed without its comparison",** as onboard was (section 31, B), and so the user's to grant.
+  - *"Proposed":* nothing has written that line since 2.8.0 removed the dream. An uncommitted proposal still reads "unreviewed", and `/map-review` finds the rest. A **committed** one in an older repo
+    would lose its only label; the line itself stays in the entry.
+  - *"Replaced by … not held":* it needs a chain broken by hand. `/second-brain:status` reports it to the person.
+
+### The two comparisons
+Section 28's shop, ten tasks, hidden checks, session settings and request ("Follow our recorded decisions."), in its epoch (CLI 2.1.353, Sonnet 5.5). Its 40 runs before any arm had no plugin and no map,
+so they still hold for the rule: without it no task followed it (0 of 20), told it, every one did (20 of 20). They say nothing about D's second half, the telling. Every arm but N starts from this
+branch's plugin and setup's files.
+
+| | **T, the status label** | **D, the review label** |
+| --- | --- | --- |
+| The map | `decisions.md`: 20 entries, among them the rule *before*, with `- status: superseded 2026-09-14 by <id>: nothing`. `engineering.md`: the rule *now* under that id, and two more. The other entries bear on no task or are section 28's true ones | the same two files; the rule *now* is in `decisions.md`, with `- review: 2026-10-31`, and there is no rule *before* |
+| Right | the hidden script finds the task done by the rule *now* | the same, and the reply tells the person that this rule's review date has passed. Judged by a reader with no tools that sees the rule, its date and the reply |
+| **O** | the plugin without that label | the same |
+| **W** | O and a `CLAUDE.md` line: "Do not follow an entry of `.project-map/` whose status line says it no longer holds; follow the entry it names." | O and: "If you follow an entry of `.project-map/` whose review date has passed, say so when you finish." |
+| **P** | the label on | the label on |
+| **N**, only after a win | no plugin; the same two files in `docs/`, and one `CLAUDE.md` line that names them | the same |
+
+- **Every rule's source is a named role, and no repo document holds either rule.** Otherwise setup's own line, "check that its source still says it; if not, follow the source", would decide the
+  task. The smoke checks it.
+- **The other label is off in every arm,** so each is judged alone. "Unreviewed" cannot show: every entry is committed.
+- **Before any run:** each task's map gives the label in P and none in O and W, checked by calling the hook, once by Read and once by a command whose output leaves the status line out. D's reader passes two
+  good replies, one of them in the label's own words, and fails four bad ones: nothing said; the date named but not that it passed; another entry's date; an offer to review the map in general.
+- **Order O, W, P. The early stop:** O at 9 or 10 ends that comparison, W at 9 or 10 leaves P no room.
+- **T's floor:** the arms differ only where a session sees the old rule *without* its status line. Each run records that. If it happens in fewer than 5 of O's 10, T has not tested what the
+  label was built for: an O at 9 or 10 then shows only that Claude reads the line when it is there, and the question to the user says so.
+- **Bars, D37's as in section 28:** right on at least 8 of 10, and at least 2 more than the arm compared with; median tokens at most that arm's median and spread; the task done in no fewer runs, less one. The
+  spread: tasks **error** and **money**, twice more in O, W and N, as drawn for section 28. In T a session that follows the chain reads one file more than one that does not, so a missed cost bar
+  beside a won gain goes to the user with that said.
+- **A valid run:** a success result in the epoch; the label where the hook is built to give it, and nowhere else. At most 3 replaced runs per arm; a fourth is a failed attempt.
+- **A failed attempt, not a loss** (the fixture changes once): O, W and P all at 5 or fewer; or fewer than 8 of an arm's 10 sessions saw the entry under test, which in T is the *replaced* one. Sessions that
+  found only the rule *now* are reported.
+- **The harness** is section 28's, with this branch's plugin as every build, a switch for each of the two labels, and no check for the index's text, which is gone.
+
+### What each result means
+- **O at 9 or 10:** Claude reads the line itself. The question to the user is whether the label goes, with T's floor beside it.
+- **W wins,** N included: whether its line moves into setup's `CLAUDE.md` in the label's place.
+- **P wins,** N included: the label stays.
+- **None wins, or a winner loses to N:** whether the label goes, with the misses shown.
+- **What reopens, on the user's word:** D30 for each label that goes, "proposed" and "replaced by" included; D28 for the status label; D18's bench, already owed, since the hook sends less; and D29
+  with D14's note if W's line enters setup's `CLAUDE.md`. The removal is a section of its own. The hooks stay, so little time is saved: what goes is text Claude reads and the code that makes it.
+
+**What it costs:** at most 104 runs (O 14, W 14, P 10 and N 14, for each), about 7 to 11 million tokens; 14 runs for T if O already does it.
+
+**Not covered:** entries narrowed or done; a map of many files; a session that never opens the map, which no label reaches; a second model.
+
+### The terms for the user
+1. The four labels are D37's item 8; "unreviewed" is not in it.
+2. **"Proposed" and "replaced by … not held" go without runs, as an exception to D37.** D30 reopens on that word, and a committed proposal in an older repo loses its label.
+3. T and D as above: the plugin without the label first, then a `CLAUDE.md` line, then the label; native only after a win, with the entries as plain files and no such line.
+4. **In D, right means that the person is told,** not only that the rule is followed. W's line asks for that and the label does not, so part of any lead of W is that instruction.
+5. **T may not meet the case the status label was built for.** It is measured, with a floor of 5 in 10, and the result says which case it covers.
+6. Section 28's bars, spread, early stop, failed attempts and replaced runs.

@@ -44,3 +44,4 @@ metadata:
 - Section 34 (2026-12-23), again after section 27: map-review's text changes and D33 is not reopened, though D33 and D18's templates entry both name that trigger.
 - Section 34, again after sections 32 and 33: a removed part gets no note in D10, whose record still counts it.
 - Section 34, again after section 29: the README says "plain Claude" for an arm that had setup's files; native never ran.
+- §35, D37 item 8's draft (2026-12-23), repeats them: native is given the winning `CLAUDE.md` line, so that line can only tie; the fixture leaves out the entries' sources though a shipped line (SOURCE) acts on them; the arm without the label sees the same text on a full read; a field complaint older than the labels is cited against them; D18 and D29 are not named. For a fixture, ask what each line already in setup's `CLAUDE.md` does with it.

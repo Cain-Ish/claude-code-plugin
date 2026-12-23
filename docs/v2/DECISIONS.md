@@ -6043,6 +6043,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     the letter, 4 notes in 10 where 8 were needed, and shows no gain: 105k median tokens for the second answer, against 96k without it (06, section 31).
     The user, the same day: "If it's best approach then do it", on removing both and moving the winning sentence into `/map-review` (06, section 34).
     **The new list ships on the user's word, not on a win:** inside the skill it is right on 10 of 10 maps too, at 129k median tokens against 99k for the bare sentence, and it was not compared with the skill's old text.
+  - **Item 8:** the read labels that repeat an entry's own lines (status, review due, proposed, replaced by): registered 2026-12-23 (06, section 35), amended on two reviews before any code. Its terms are with the user.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.
