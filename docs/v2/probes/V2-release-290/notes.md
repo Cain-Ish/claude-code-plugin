@@ -32,5 +32,5 @@ The README's "From 2.8.1" says what you can delete, and has one sentence to put 
 ## Known limits
 
 - The comparisons ran on Sonnet 5.5, in small made-up repos.
-- Hook timing: {{BENCH}}
+- Hook timing: on a quiet 32-thread Windows machine, session start added 59 ms with one session and 95 ms with 8 at once (2.8.1: 75 and 116). On a busier one, up to 86 and 156 ms.
 - Fix commits in the last 30 days, by part: setup 7, session start and the removed hooks 6, the shared map code 5, templates 3, status 2.

@@ -13705,13 +13705,21 @@ with the real wording too. OM is at 10 with the more doubtful wording, so it is 
   - **(g)** The status check the project's rule asks for before a release: each of the sections above against what is in `plugin/` and the README, then a lean pass on the product (what can be deleted).
 - **From a copy:** this worktree, as before.
 
-### 40: result so far (2026-12-23): ready but for the quiet bench and the user's word
+### 40: result (2026-12-23): every check that needs no push passes; the release waits for the user's word
 The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). Nothing is pushed.
 - **(a)** The self-test, `claude plugin validate` and the comment baseline (325) pass on Windows.
 - **(b)** `main`'s tree has 19 files (24 in 2.8.1), and `check1.mjs` passes. No shipped file but the README names a removed part. The word "dream" stays where 2.7's leftovers are handled.
 - **(c)** Fix commits per part since 2026-11-23: setup 7, `hook.mjs` 6, `map.mjs` 5, templates 3, status 2. *Setup* is over the line and has its entry (D18, PM7, rethought in section 39; its live trigger: one more fix to the append ends it). *`hook.mjs` and `map.mjs`:* their fixes were almost all to labels, which are gone; what is left of the hook is
   session start's few lines, so they are kept without a new entry (my reading). *Map-review's trigger* was read with D33's. The counts are in the notes.
-- **(d)** Waiting for a quiet window ([quiet.mjs](probes/V2-release-290/quiet.mjs)).
+- **(d) Passes on its one valid run, close to the bar at 8** ([quiet.mjs](probes/V2-release-290/quiet.mjs), [rows](probes/V2-release-290/results/bench.jsonl)). Added p95 of session start, 200 calls, 0 errors:
+
+  | Run | CPU before | Empty Node's p95 at 8 | At 1: 2.8.1, 2.9.0 | At 8: 2.8.1, 2.9.0 | |
+  | --- | --- | --- | --- | --- | --- |
+  | 1 | 9.1% | 120.4 | 83.5, 86.2 | 173.9, 156.3 | void |
+  | 2 | 10.0% | 107.6 | 101.1, 84.7 | 144.4, 125.4 | void |
+  | 3 | 9.2% | 87.2 | 75.1, 59.2 | 116.4, 94.8 | valid |
+
+  Runs 1 and 2 are void by the registered state (empty Node over 100 ms at 8); the driver stops at the first valid run, as registered. In the valid run 2.8.1 is over the bar at 8, and 2.9.0 is under it by 5 ms. 2.9.0 is faster at 8 in all three.
 - **(e) Passes, 3 of 3 on every point** ([accept.mjs](probes/V2-release-290/accept.mjs), [rows](probes/V2-release-290/results/accept.jsonl); a pilot before the review's fixes passed too): 2.8.1's setup, then this one's, then four sessions each: the rule was kept as an entry, followed in a new session, and its break named by `/check-decisions`;
   `/second-brain:status` reported (added after the review, since its command line changed); 12 hook runs, all session start, no error. Installed by `--plugin-dir`: the marketplace route comes with the release.
 - **(f)** Two reviews of the whole. **Gemini** (agy, neon-medium, on the five code files): two of four points right, fixed: status asked for an argument it did not use, and outside a git repo it said to run setup, which refuses there. A dropped first entry was wrong (the byte-order mark is in the pattern, unseen in print); unused exports serve the tests.
