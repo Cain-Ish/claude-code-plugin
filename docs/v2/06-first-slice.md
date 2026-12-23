@@ -13267,6 +13267,15 @@ It does not report a line of `index.ignore` that git rejects, which session star
   dropped, since the first draft's command could not report one of its five states and native has no index to ask about.
 - *Not taken:* D's order with F first, which would save up to 44 runs but give the user no lead to judge by; M at 10 runs an arm.
 
+**Made exact, 2026-12-23, before the first counted run** (the terms were accepted with section 30's; the harness is [probes/V2-D37-agents](probes/V2-D37-agents/README.md)):
+- **The plugin:** this branch after section 33. The epoch is as before: CLI 2.1.353, Sonnet 5.5.
+- **(G):** 513 files, not about 600: v1's built copies (`plugin/`, `mcp/dist`) are left out too, since each answer would otherwise be two or three files. Each of the ten
+  answers was read in the code. The repeated pairs, drawn at random: **vector** and **keys**.
+- **(A):** the due entry may be named by its id or its heading, since no arm is told to use ids. A duplicate is right with either of the two marked, not both. The
+  repeated maps, drawn at random: **map1** and **map5**.
+- **The checks of the checks pass:** three right results and sixteen wrong ones for each map, eight replies for (G).
+- **The notes can land:** the smoke's P pair wrote one, by its second session, with no refusal. Its first session never tried to, so the floor of 8 in 10 is in doubt before the runs, and stays.
+
 ## 32: the document index, the forced question and the catalog removed (registered 2026-12-23, before the code)
 **The user's word (2026-12-23):** "Remove all three", on section 30's result, which named the cost: a rule that only a repo document holds
 goes from 12 of 20 back to about 3. It ends the user's own exception for the question (section 28).
