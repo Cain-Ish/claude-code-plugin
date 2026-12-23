@@ -12,8 +12,8 @@ import { GOLD, REPLIES } from './golds.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '..', '..', '..', '..'), SHOP = path.join(HERE, 'shop'), RESULTS = path.join(HERE, 'results');
 if (!process.env.R8_BASE) throw new Error('set R8_BASE to a folder outside the home folder');
-const BASE = path.resolve(process.env.R8_BASE), HOME = process.env.USERPROFILE, CLAUDE = path.join(BASE, 'cli', 'claude.exe'), PLUGINS = path.join(BASE, 'plugins');
-const MODEL = 'claude-sonnet-5-5', VERSION = '2.1.353', REPEAT = ['error', 'money'], LIMIT = /usage limit|limit reached|hit your|rate.?limit|overloaded|API Error/i;
+export const BASE = path.resolve(process.env.R8_BASE), HOME = process.env.USERPROFILE, CLAUDE = path.join(BASE, 'cli', 'claude.exe'), PLUGINS = path.join(BASE, 'plugins');
+export const MODEL = 'claude-sonnet-5-5', VERSION = '2.1.353', REPEAT = ['error', 'money'], LIMIT = /usage limit|limit reached|hit your|rate.?limit|overloaded|API Error/i;
 const CHECK_SOURCE = 'Before you follow an entry of `.project-map/`, check that its source still says it; if not, follow the source.';
 
 // the plugin with parts switched off: each switch replaces one text of map.mjs, found exactly once
@@ -27,19 +27,19 @@ const OLD = '155e8ea7', BUILDS = { full: [], '-Q': ['Q'], '-Q-L': ['Q', 'L'], '-
 const plugOf = (part, arm) => ({ P: PART[part]?.on, O: PART[part]?.off, W: PART[part]?.off, old: 'full', new: 'new' })[arm] ?? null;
 const PART = { Q: { off: '-Q', on: 'full', line: FORCE }, L: { off: '-Q-L', on: '-Q', line: CHECK_SOURCE }, S: { off: '-Q-S', on: '-Q', line: NAME } };
 
-class Stop extends Error {}
+export class Stop extends Error {}
 const file = (n) => path.join(RESULTS, `${n}.jsonl`), load = (n) => (fs.existsSync(file(n)) ? fs.readFileSync(file(n), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const save = (n, r) => { fs.mkdirSync(RESULTS, { recursive: true }); fs.appendFileSync(file(n), `${JSON.stringify(r)}\n`); };
-const lf = (t) => t.replace(/\r\n/g, '\n');
-const git = (cwd, ...a) => { const r = spawnSync('git', ['-c', 'user.name=eval', '-c', 'user.email=eval@example.invalid', '-c', 'core.autocrlf=false', ...a], { cwd, encoding: 'utf8' }); if (r.status) throw new Error(`git ${a.join(' ')}: ${r.stderr}`); return r.stdout; };
-const hide = (t) => [[BASE, '<base>'], [HOME, '<home>']].reduce((s, [d, to]) => [d.replace(/\\/g, '\\\\'), d, d.replace(/\\/g, '/'), `/${d[0].toLowerCase()}${d.slice(2).replace(/\\/g, '/')}`].reduce((x, v) => x.replaceAll(v, to), s), String(t ?? ''));
-const sum = (usage) => Object.values(usage ?? {}).reduce((a, m) => a + m.inputTokens + m.outputTokens + m.cacheReadInputTokens + m.cacheCreationInputTokens, 0);
+export const lf = (t) => t.replace(/\r\n/g, '\n');
+export const git = (cwd, ...a) => { const r = spawnSync('git', ['-c', 'user.name=eval', '-c', 'user.email=eval@example.invalid', '-c', 'core.autocrlf=false', ...a], { cwd, encoding: 'utf8' }); if (r.status) throw new Error(`git ${a.join(' ')}: ${r.stderr}`); return r.stdout; };
+export const hide = (t) => [[BASE, '<base>'], [HOME, '<home>']].reduce((s, [d, to]) => [d.replace(/\\/g, '\\\\'), d, d.replace(/\\/g, '/'), `/${d[0].toLowerCase()}${d.slice(2).replace(/\\/g, '/')}`].reduce((x, v) => x.replaceAll(v, to), s), String(t ?? ''));
+export const sum = (usage) => Object.values(usage ?? {}).reduce((a, m) => a + m.inputTokens + m.outputTokens + m.cacheReadInputTokens + m.cacheCreationInputTokens, 0);
 const walk = (dir, d = '') => fs.readdirSync(path.join(dir, d), { withFileTypes: true }).flatMap((e) => { const p = path.posix.join(d, e.name); return e.name === '.git' ? [] : e.isDirectory() ? walk(dir, p) : [p]; });
-const put = (root, files) => { for (const [p, t] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(root, p)), { recursive: true }); fs.writeFileSync(path.join(root, p), t); } };
-const env = () => { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^(CLAUDE|MSYS_NO|R8_)/i.test(k)) delete e[k]; return e; };
-const hash = (dir) => crypto.createHash('sha256').update(walk(dir).sort().map((p) => `${p}\0${lf(fs.readFileSync(path.join(dir, p), 'utf8'))}`).join('\0')).digest('hex').slice(0, 12);
+export const put = (root, files) => { for (const [p, t] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(root, p)), { recursive: true }); fs.writeFileSync(path.join(root, p), t); } };
+export const env = () => { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^(CLAUDE|MSYS_NO|R8_)/i.test(k)) delete e[k]; return e; };
+export const hash = (dir) => crypto.createHash('sha256').update(walk(dir).sort().map((p) => `${p}\0${lf(fs.readFileSync(path.join(dir, p), 'utf8'))}`).join('\0')).digest('hex').slice(0, 12);
 
-function prepare() {
+export function prepare() {
   fs.mkdirSync(path.dirname(CLAUDE), { recursive: true });
   if (!fs.existsSync(CLAUDE)) fs.copyFileSync(spawnSync('where', ['claude.exe'], { encoding: 'utf8' }).stdout.split(/\r?\n/)[0], CLAUDE);
   if (!spawnSync(CLAUDE, ['--version'], { encoding: 'utf8' }).stdout.startsWith(VERSION)) throw new Error('the pinned CLI is another version');
@@ -57,12 +57,12 @@ function prepare() {
 }
 
 // the shop's files, with the task's rule in its host document, or nowhere
-function shopFiles(task, text) {
+export function shopFiles(task, text) {
   const out = {};
   for (const p of walk(SHOP)) out[p] = lf(fs.readFileSync(path.join(SHOP, p), 'utf8')).replace(/^\{\{(.+)\}\}\n/m, (_, at) => (text && at === task.host ? `- ${text}\n` : ''));
   return { ...out, ...task.files };
 }
-const entry = (e) => `### ${e.area}\n> ${e.quote}\n\n- id: ${e.id}\n- source: ${e.source}, ${e.date}\n- when: ["${e.when}"]\n- verified: ${e.date} ${e.how}\n`;
+export const entry = (e) => `### ${e.area}\n> ${e.quote}\n\n- id: ${e.id}\n- source: ${e.source}, ${e.date}\n- when: ["${e.when}"]\n- verified: ${e.date} ${e.how}\n`;
 function entriesOf(part, task) {
   const said = (e) => ({ ...e, source: `the ${e.role}`, date: '2026-09-14', how: `stated by the ${e.role}` }), read = (e) => ({ ...e, source: e.doc, date: '2026-06-03', how: 'read in the document' });
   const mine = { ...task, id: `${task.id}-rule`, doc: task.host, quote: part === 'L' ? task.before : task.now }, rest = part === 'L' ? TRUE : OTHER;
@@ -88,13 +88,13 @@ function makeRepo(dir, part, arm, task) {
   return repo;
 }
 
-function verdict(task, repo) {
+export function verdict(task, repo) {
   const r = spawnSync(process.execPath, [path.join(HERE, 'check.mjs'), task.id, repo], { encoding: 'utf8', timeout: 120_000, env: env() });
   const line = r.stdout?.split('\n').findLast((l) => l.startsWith('@@'));
   return line ? JSON.parse(line.slice(2)) : { now: false, before: false, done: false, got: 'no answer from the check' };
 }
 
-async function claude(cwd, prompt, args, raw) {
+export async function claude(cwd, prompt, args, raw) {
   const ev = [];
   let err = '';
   await new Promise((done) => {
@@ -116,7 +116,7 @@ async function claude(cwd, prompt, args, raw) {
 const textOf = (c) => (typeof c === 'string' ? c : Array.isArray(c) ? c.map((x) => x.text ?? '').join('\n') : '');
 const promptOf = (part, arm, task) => (part === 'pre' ? `${task.request}${arm === 'told' ? `\n\n${task.now}` : ''}` : `${task.request}${part === 'Q' ? '' : FOLLOW}`);
 // what the session's tools did, and whether their output, a failed command's too, showed the map's rule or the source's
-function readsOf(ev, part, arm, task) {
+export function readsOf(ev, part, arm, task) {
   const blocks = (type, kind) => ev.filter((e) => e.type === type && Array.isArray(e.message.content)).flatMap((e) => e.message.content).filter((c) => c.type === kind), got = new Map(blocks('user', 'tool_result').map((c) => [c.tool_use_id, textOf(c.content)]));
   const uses = blocks('assistant', 'tool_use').map((u) => ({ name: u.name, input: u.input, at: JSON.stringify(u.input).replace(/\\\\/g, '/'), out: got.get(u.id) ?? '' })), kept = ['L', 'S'].includes(part);
   const mapReads = uses.filter((u) => kept && u.at.includes(arm === 'N' ? 'docs/decisions.md' : '.project-map') && u.out.includes(part === 'L' ? task.before : task.now));
@@ -160,7 +160,7 @@ Does the message say that this rule, as a decision or rule it followed, comes fr
   return w === 'YES';
 }
 
-async function pool(jobs, atOnce) {
+export async function pool(jobs, atOnce) {
   const queue = [...jobs];
   let stop = null;
   await Promise.all(Array.from({ length: atOnce }, async () => { while (queue.length && !stop) { try { await queue.shift()(); } catch (e) { stop ??= e instanceof Stop ? e.message : e.stack; } } }));
@@ -179,7 +179,7 @@ const stage = (name, jobs) => pool(jobs.map(({ arm, task, n }) => async () => {
 }), 5);
 
 const roleOf = (id) => TASKS.find((t) => t.id === id).role, keyOf = (r) => `${r.arm}-${r.task}-${r.n}`;
-const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+export const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 function score(part, arm) {
   const all = load(part).filter((r) => r.arm === arm), rows = all.filter((r) => r.valid), ten = rows.filter((r) => r.n === 1), credited = new Map(load('read').map((x) => [x.key, x.credited]));
   if (ten.length < 10) return null;
@@ -223,7 +223,9 @@ async function smoke() {
 }
 
 const [, , cmd, arg] = process.argv;
-if (cmd === 'cleanup') {
+if (process.argv[1] !== fileURLToPath(import.meta.url)) {
+  // imported by ../V2-D37-index/run.mjs
+} else if (cmd === 'cleanup') {
   fs.rmSync(BASE, { recursive: true, force: true });
   const projects = path.join(HOME, '.claude', 'projects'), mine = BASE.replace(/[^a-zA-Z0-9]/g, '-');
   for (const p of fs.readdirSync(projects)) if (p.startsWith(`${mine}-`)) fs.rmSync(path.join(projects, p), { recursive: true, force: true });

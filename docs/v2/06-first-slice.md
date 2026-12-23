@@ -13069,6 +13069,9 @@ repeats its "For you" line for a `CLAUDE.md` that is a link out of the repo.
 ## 30: D37 item 6: the document index against a catalog of the map, and against nothing (registered 2026-12-23, before any code)
 **The user's word (2026-12-23):** "Continue", on items 6 and 7. **Every term below that D37 does not set is proposed here,** and goes to
 the user before any code. Nothing in `plugin/` changes here. **Amended once** before that, on the reviews named at the end.
+**Accepted by the user, 2026-12-23:** "Accept the terms and run item 6", to this section's terms and section 31's, before any code. Made exact with it,
+before the first run: the harness is `probes/V2-D37-index/`, on section 28's; N in M holds the four entries in `docs/decisions.md` with one `CLAUDE.md` line, as
+section 28's S; if K beats Z but not N, K has not won, so C runs.
 - **What is judged:** what session start lists. Today that is every tracked document by directory, and for `.project-map/` one line with
   each topic file's description and counts (the catalog). Owners: D22, with D13 and D15.
 - **Still needed?** Yes. Neither the index nor the catalog was ever run against its absence on the present build. Setup's `CLAUDE.md`
@@ -13155,7 +13158,7 @@ its lead. The bar is D37's and is not lowered for it.
 5. **Smaller:** no worse, less two; a cell where every arm is at 10 or fewer is a failed attempt; 6 replaced runs per arm.
 
 ## 31: D37 item 7: codebase-guide, memory-curator and `/second-brain:onboard` (registered 2026-12-23, before any code)
-**The user's word (2026-12-23):** as section 30. **Every term D37 does not set is proposed here.** It runs after section 30. Nothing in
+**The user's word (2026-12-23):** as section 30, its acceptance included. **Every term D37 does not set was proposed here.** It runs after section 30. Nothing in
 `plugin/` changes here. **Amended once,** as section 30.
 - **What is judged:** two agents that setup writes into a repo. The command gets no runs (below).
 - **Not judged here:** the labels that repeat a line of the entry (status, proposed, review due, replaced by), which #115 thought of putting with item 7.
