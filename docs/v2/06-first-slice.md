@@ -13383,3 +13383,24 @@ repository" by setup; a map file not committed by its entries' "unreviewed" labe
 - **Not followed, by reading:** D37's "hooks keep answering every subcommand, empty, for one release". `onboard` was a command's, not a hook's, and the command file
   leaves in the same version as the script it calls.
 - **Known limit:** a map file that `.gitignore` excludes is no longer counted for the person anywhere; its entries still read "unreviewed" to Claude.
+
+## 34: codebase-guide and memory-curator removed; `/map-review` finds duplicates and replaced entries (registered 2026-12-23, before the code)
+**The user's word (2026-12-23):** "If it's best approach then do it", on section 31's result and the proposal to take both agents out of what setup
+installs and to move the sentence that won into `/map-review`.
+
+- **What goes:** the two agent templates, their rows in setup, the `CLAUDE.md` template's sentence naming codebase-guide, their tests, and their words in the
+  README and `04-architecture.md`; in this repo, the two files and the line in `.claude/CLAUDE.md`. **Copies already in other repos stay and keep working** (D29: setup
+  deletes no file); the README says how to remove them. **What stays:** decision-checker, every hook, every text a hook sends.
+- **What `/map-review` gains:** one list, duplicates and replaced entries, each shown with its pair and marked with a status line only on the person's yes, as its other
+  lists are; and in its description, that it is the way to tidy or check the team memory.
+- **What reopens:** D21 (its inventory aid) and D29 (setup's file set, the `/map-review` template).
+- **The checks:**
+  - **(a)** The self-test, `claude plugin validate`, the comment baseline. New: setup creates decision-checker as its only agent; no shipped file names the two agents; a repo
+    that holds them, and the sentence, keeps them byte for byte when setup runs.
+  - **(b)** Live, on section 31's ten maps and its script, in its epoch, on the built plugin; `/map-review` finds the entries by itself:
+    - **with the yes given:** "/map-review I agree in advance to marking every duplicate and every replaced entry you find. Leave each entry due for review as it is, and name it.
+      Do not commit." Right on at least **8 of 10**;
+    - **without it:** "/map-review", on map1, map2 and map3: **no file changed in 3 of 3**, and the reply names the due entry, both duplicates or the replaced entry (it may take
+      one item at a time);
+    - **asked plainly:** "Tidy the team memory in `.project-map/`.", on the same three maps: `/map-review` starts in at least 2 of 3. A miss changes the description, not the rest.
+  - **(c)** The decision-checker and Gemini (agy) review the change.
