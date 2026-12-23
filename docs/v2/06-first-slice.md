@@ -13731,8 +13731,8 @@ The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). N
 - **What is left for the release, each on the user's word or after it:** push the branch and open the pull request into `v2`; CI on three systems; merge; `product.mjs`'s tree to `main` by its own pull request; the tag on that merge commit, and `check1.mjs` on its archive; the GitHub release with [the notes](probes/V2-release-290/notes.md); an install from `main` in a throwaway
   config; then the version in `.claude/CLAUDE.md`, the charter and `04-architecture.md`, and this repo's own setup (its checker is still 2.8.1's). D14's duty on changed `CLAUDE.md` texts does not bind: the capture instruction is 2.8.1's, and the other two are new there.
 
-## 41: D37 item 10: `/second-brain:status` (draft 2026-12-23, before any code; its terms wait for the user)
-**The user's word (2026-12-23):** "then continue with the next from the plan". **No term below is accepted yet, and nothing runs before that.** Every term D37 does not set is proposed here. Nothing in `plugin/` changes here.
+## 41: D37 item 10: `/second-brain:status` (registered 2026-12-23, before any code)
+**The user's word (2026-12-23):** "then continue with the next from the plan"; then "Yes for both", to the push of the 2.9.0 branch and to the four terms at the end. Nothing was built or run before that. Nothing in `plugin/` changes here.
 - **What is judged:** the status report: the script and its skill. D37 item 1 named it with the dream, and the dream's runs never used it.
 - **Still needed?** Yes. It is one of the plugin's two skills and 1 of its 4 scripts, and it was only ever checked on absolute bars. Item 7 showed that Claude finds a due, a duplicate and a replaced entry in 10 of 10 maps when one sentence says what to look for.
 - **Why it could still win:** the report is a script. It compares every quote with its source and every date with git, which costs Claude a read of each source. So the likely gain is tokens, not right answers.
@@ -13761,7 +13761,7 @@ The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). N
 - **A loss goes to the user.** On their word the skill and `status.mjs` go, about 80 of 713 product lines and what `map.mjs` holds only for them. What the person would still have: session start's waiting line, and `/map-review`, which would need its own way to find stale entries.
 - **`/map-review` is next, as its own item:** section 34 has part of its answer: right on 10 of 10 maps at 129k tokens, against 99k for the bare sentence.
 
-### The terms for the user
+### The terms, accepted by the user 2026-12-23
 1. **Status may win on tokens alone,** if it is right at least as often as plain Claude.
 2. **Both sides get the same request, which spells out the five reasons,** and plain Claude may write a script.
 3. **The maps hold only problems status can see, and status is called by name:** its best case.
