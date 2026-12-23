@@ -6099,6 +6099,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Item 5's outcome, 2026-12-23** (06, sections 28 and 29): "Keep the forced question and move the other two". The question stays as the user's exception
   to the rule (ended the same day: item 6, "Remove all three"). The source labels and the naming line are gone from the hooks, and their two `CLAUDE.md` lines do the work: the shipped build is
   right in 10 of 10 on each, against the old hooks' 8 and 10.
+- **Item 10, `/second-brain:status`, drafted 2026-12-23** (06, section 41): against plain Claude given the same request. Its terms wait for the user; nothing runs before that.
 
 ### V2-D38 — Workflow tips grounded in the repo: do they beat the same tips without the plugin?
 - **Question:** does Claude give better workflow tips when the plugin grounds them in the repo's decisions and in its

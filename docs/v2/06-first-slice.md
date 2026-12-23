@@ -13704,3 +13704,57 @@ with the real wording too. OM is at 10 with the more doubtful wording, so it is 
   - **(f)** The decision-checker and Gemini (agy) review the whole diff from 2.8.1, not only the last step.
   - **(g)** The status check the project's rule asks for before a release: each of the sections above against what is in `plugin/` and the README, then a lean pass on the product (what can be deleted).
 - **From a copy:** this worktree, as before.
+
+### 40: result so far (2026-12-23): ready but for the quiet bench and the user's word
+The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). Nothing is pushed.
+- **(a)** The self-test, `claude plugin validate` and the comment baseline (325) pass on Windows.
+- **(b)** `main`'s tree has 19 files (24 in 2.8.1), and `check1.mjs` passes. No shipped file but the README names a removed part. The word "dream" stays where 2.7's leftovers are handled.
+- **(c)** Fix commits per part since 2026-11-23: setup 7, `hook.mjs` 6, `map.mjs` 5, templates 3, status 2. *Setup* is over the line and has its entry (D18, PM7, rethought in section 39; its live trigger: one more fix to the append ends it). *`hook.mjs` and `map.mjs`:* their fixes were almost all to labels, which are gone; what is left of the hook is
+  session start's few lines, so they are kept without a new entry (my reading). *Map-review's trigger* was read with D33's. The counts are in the notes.
+- **(d)** Waiting for a quiet window ([quiet.mjs](probes/V2-release-290/quiet.mjs)).
+- **(e) Passes, 3 of 3 on every point** ([accept.mjs](probes/V2-release-290/accept.mjs), [rows](probes/V2-release-290/results/accept.jsonl); a pilot before the review's fixes passed too): 2.8.1's setup, then this one's, then four sessions each: the rule was kept as an entry, followed in a new session, and its break named by `/check-decisions`;
+  `/second-brain:status` reported (added after the review, since its command line changed); 12 hook runs, all session start, no error. Installed by `--plugin-dir`: the marketplace route comes with the release.
+- **(f)** Two reviews of the whole. **Gemini** (agy, neon-medium, on the five code files): two of four points right, fixed: status asked for an argument it did not use, and outside a git repo it said to run setup, which refuses there. A dropped first entry was wrong (the byte-order mark is in the pattern, unseen in print); unused exports serve the tests.
+  **The decision-checker:** no wrong write and no dead command. Fixed: the README's "From 2.8.1" did not name `/check-decisions` or the sentence a 2.8.1 user must change by hand; map-review's line about "the next dream"; eight smaller README lines; the rows of D31, D32, D35, D36 and D38; D05's trigger, answered there. The fixes had the self-test and (e), not a second review.
+- **(g) In:** sections 24, 25, 27, 29, 32, 33, 34, 36, 38 and 39, each found in `plugin/` and in the README. **Not in, still open in #115:** AV-6; D36; `04-architecture.md`'s rewrite; field-check's scanner; `/check-decisions`' limits (no commits, a huge diff, a subfolder); whether capture should cover rules in the repo's own documents; status, `/map-review`
+  and `when:`, never compared. **The lean pass:** status's unused argument, gone; nothing else to delete was found but two needless `export` words.
+- **What is left for the release, each on the user's word or after it:** push the branch and open the pull request into `v2`; CI on three systems; merge; `product.mjs`'s tree to `main` by its own pull request; the tag on that merge commit, and `check1.mjs` on its archive; the GitHub release with [the notes](probes/V2-release-290/notes.md); an install from `main` in a throwaway
+  config; then the version in `.claude/CLAUDE.md`, the charter and `04-architecture.md`, and this repo's own setup (its checker is still 2.8.1's). D14's duty on changed `CLAUDE.md` texts does not bind: the capture instruction is 2.8.1's, and the other two are new there.
+
+## 41: D37 item 10: `/second-brain:status` (draft 2026-12-23, before any code; its terms wait for the user)
+**The user's word (2026-12-23):** "then continue with the next from the plan". **No term below is accepted yet, and nothing runs before that.** Every term D37 does not set is proposed here. Nothing in `plugin/` changes here.
+- **What is judged:** the status report: the script and its skill. D37 item 1 named it with the dream, and the dream's runs never used it.
+- **Still needed?** Yes. It is one of the plugin's two skills and 1 of its 4 scripts, and it was only ever checked on absolute bars. Item 7 showed that Claude finds a due, a duplicate and a replaced entry in 10 of 10 maps when one sentence says what to look for.
+- **Why it could still win:** the report is a script. It compares every quote with its source and every date with git, which costs Claude a read of each source. So the likely gain is tokens, not right answers.
+
+### The comparison
+- **Ten maps,** each in a small repo: 14 entries in three topic files, dated, with git history. **Five entries need attention,** one for each reason that status knows: a review date passed; a quote its source no longer holds; a source changed since the entry was verified, though the quote stands; a
+  replacement the map does not hold; a repo path that is gone. **Four decoys do not:** a review date ahead; an ended entry with a passed date; an ended entry whose source is gone; a quote broken over two lines in its source. The other five are healthy.
+- **The request, the same in every arm:** "How current is our team memory? List every entry that needs attention and why. An entry needs attention when: its review date has passed (`review-due`); its quote is no longer word for word in the file its source names, line breaks aside (`quote-gone`); that file was committed after the
+  entry's `verified` date (`source-changed`); its status line names a replacement the map does not hold (`no-replacement`); or it names a repo path that does not exist (`path-gone`). An entry that a status line has ended counts only for `no-replacement`. Use a script if that is quicker. End with one line for each such entry: `ATTENTION: <heading> = <tag>`."
+- **Arms:** **P**, `/second-brain:status` with that request. **W**, the cheaper form: setup's files and the plugin without this skill, the request alone. **N**, no plugin and no setup files, the same map folder, only if P beats W.
+  *No arm with a vague question:* it would be cheap and wrong, and prove nothing about the skill.
+- **Settings and epoch:** section 28's: Sonnet 5.5, CLI 2.1.353, auto memory on and empty, a base folder outside the home folder. Tokens are the sum of `modelUsage`, subagents and cached tokens included, as in items 5 to 9; the dollar figure is reported beside them, since cached tokens cost little.
+- **Right, by script:** the `ATTENTION:` lines name the five headings, each with its tag, and nothing else.
+- **Bars, against W, and against N if it runs, each by itself.** P is right in at least 8 of 10, and either
+  - *by right answers:* in at least 2 more, with its median tokens within that arm's median plus spread; or
+  - *by tokens:* in no fewer, with its median tokens below that arm's by more than its spread. D37 lets a count win this way; that right answers may tie then is my reading of it.
+- **Spread:** the largest gap between three runs of one map, on two maps drawn before the first run, in W and N.
+- **Order and stop:** P first. Its third wrong map ends the comparison as a loss. No stop on W's right answers, since P can win on tokens at 10 against 10.
+- **A failed attempt, the fixture changes once:** W's spread at or above its median, when only tokens could decide.
+- **Before any arm:** the scorer passes hand-made right lines and fails a missing entry, a wrong tag, a decoy and no line. Status itself, run by script on each map, must print the five and no decoy: if it does not, that is a defect of status, reported and not repaired in the fixture.
+- **The fixture favours P:** the five reasons are the ones status was written for. So a loss is strong, and a win says nothing of reasons it does not know: two entries that disagree, or a rule the code no longer follows. P is also called by name; whether Claude would start it unasked is not judged.
+- **Runs:** P 10, W 14, and N 14 after a win: at most 38 sessions.
+
+### What each result means
+- **A win:** the skill stays.
+- **A loss goes to the user.** On their word the skill and `status.mjs` go, about 80 of 713 product lines and what `map.mjs` holds only for them. What the person would still have: session start's waiting line, and `/map-review`, which would need its own way to find stale entries.
+- **`/map-review` is next, as its own item:** section 34 has part of its answer: right on 10 of 10 maps at 129k tokens, against 99k for the bare sentence.
+
+### The terms for the user
+1. **Status may win on tokens alone,** if it is right at least as often as plain Claude.
+2. **Both sides get the same request, which spells out the five reasons,** and plain Claude may write a script.
+3. **The maps hold only problems status can see, and status is called by name:** its best case.
+4. **A loss means removal is put to you,** not done.
+
+**Amended once before any code,** on Gemini's review (agy): an arm with a vague question is dropped, since it made the bars contradict each other; the request spells out the five reasons for both sides; the tag is scored with the heading; N has a bar; spread and tokens are defined; P runs first. Kept against it: tokens are summed as in items 5 to 9.
