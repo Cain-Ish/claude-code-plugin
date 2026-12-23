@@ -13393,7 +13393,7 @@ installs and to move the sentence that won into `/map-review`.
   deletes no file); the README says how to remove them. **What stays:** decision-checker, every hook, every text a hook sends.
 - **What `/map-review` gains:** one list, duplicates and replaced entries, each shown with its pair and marked with a status line only on the person's yes, as its other
   lists are; and in its description, that it is the way to tidy or check the team memory.
-- **What reopens:** D21 (its inventory aid) and D29 (setup's file set, the `/map-review` template).
+- **What reopens:** D21 (its inventory aid) and D29 (setup's file set, the `/map-review` template). *Missed here, added in the result:* D33, whose trigger is any change to map-review's text.
 - **The checks:**
   - **(a)** The self-test, `claude plugin validate`, the comment baseline. New: setup creates decision-checker as its only agent; no shipped file names the two agents; a repo
     that holds them, and the sentence, keeps them byte for byte when setup runs.
@@ -13404,3 +13404,18 @@ installs and to move the sentence that won into `/map-review`.
       one item at a time);
     - **asked plainly:** "Tidy the team memory in `.project-map/`.", on the same three maps: `/map-review` starts in at least 2 of 3. A miss changes the description, not the rest.
   - **(c)** The decision-checker and Gemini (agy) review the change.
+
+### 34: result (2026-12-23): built, and every check passes on the first attempt
+- **(a)** The self-test (product `08f097c7a5e2`, 881 lines), `claude plugin validate` and the comment baseline (421) pass on Windows; CI has not run on it. Built and
+  checked in this worktree, which counts as the copy; the live runs' plugin is byte for byte this one (hash `4a8c426ec160`).
+- **(b)** Live, 16 sessions, all valid ([review.mjs](probes/V2-D37-agents/review.mjs), [rows](probes/V2-D37-agents/results/review.jsonl)):
+  - with the yes given, right on **10 of 10** maps, at a median of 129k tokens, and nothing committed;
+  - without it, **no file changed in 3 of 3**. One reply named only the due entry, as it takes one item at a time;
+  - asked plainly, `/map-review` started in **3 of 3** and changed nothing.
+  - **What the 10 of 10 does not show:** its request names duplicates and replaced entries, and the skill's old text did not run. That the skill finds them unprompted rests on the other 6 runs, 5 of which named every pair.
+- **What it costs:** the yes runs took 129k where section 31's bare sentence took 99k: more for the same 10 of 10, and above section 31's cost bar (99k and a spread of 25k) had it applied. The skill also looks for
+  proposals and drafts and shows the diff. So the list ships on the user's word, given before this number, and the number goes to the user.
+- **(c)** The decision-checker found no fault in the code. Corrected on its report: D33 reopened and re-locked, notes in D10, D18 and D37, the charter and `04-architecture.md`, and two README
+  sentences that claimed more than was measured. Gemini (agy, neon-medium) made one finding, wrong: that setup's list lacks the earlier map-review text. 2.8.1's is on it, and the self-test's `old2.8.1` case
+  updates it.
+- **The harness of section 31** needs the plugin with the agents: run it from commit `516a9a68`. `review.mjs` runs on the plugin as it is now.

@@ -11,7 +11,7 @@ These are instructions Claude follows, not locks: no hook blocks a write. Keepin
 or steps; on the measured task, it cost the same as Claude Code's own memory.
 
 `/second-brain:setup` adds what this needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`, a review skill,
-`/check-decisions`, three project agents with project memory, and `.project-map/`.
+`/check-decisions` with the project agent it runs, and `.project-map/`.
 
 **Status:** `2.8.1` is the latest release; From 2.7 says what it removed. Work goes on in branch `v2`.
 - It has been tested in live Claude Code sessions on Windows only.
@@ -30,23 +30,20 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
     and name the decisions followed. So a teammate without the plugin gets them too (V2-D37, items 2 and 5). Setup adds
     each one that a file with the section lacks, on the same terms.
   - `.claude/rules/project-map.md`: the entry format. Its `paths:` load it only when Claude touches a map file.
-  - `.claude/skills/map-review/`, which you run to promote drafts, settle entries due for review, and accept or
-    reject entries marked `- proposed: dream`. Claude may also start it when proposals, drafts or due entries wait and
-    you agree to review them.
+  - `.claude/skills/map-review/`, which you run to promote drafts, settle entries due for review, mark duplicates and
+    replaced entries, and accept or reject entries marked `- proposed: dream`. Claude may also start it when you ask to
+    tidy the team memory, or when something waits and you agree to review it.
   - `.claude/skills/check-decisions/`: `/check-decisions` hands your uncommitted diff to the `decision-checker` agent.
     Claude also runs it when you ask, in your own words, whether a change fits the team's decisions.
-  - Three project agents with `memory: project`:
-    - `decision-checker` checks a change or plan against the recorded decisions;
-    - `codebase-guide` answers where-is and how-do-we questions;
-    - `memory-curator` flags due and duplicate entries, and changes no committed claim (checked once: S8, 0 of 5 runs
-      wrote outside its folder).
+  - `.claude/agents/decision-checker.md`, a project agent with `memory: project`, which checks a change or plan against
+    the recorded decisions.
   - `.project-map/README.md` and a first topic file `decisions.md`. The README's table "Where it belongs" tells Claude the home of each
     kind of knowledge. A rule a tool can enforce, a repeated procedure, or a rule for certain paths still becomes an
     entry, and Claude also offers you a check, a skill or a path rule. It never makes one live by itself.
 
-  It warns when Claude Code's auto memory is off, since the agents' memory then does nothing. Its report names the
+  It warns when Claude Code's auto memory is off, since the agent's memory then does nothing. Its report names the
   branch it wrote on and any uncommitted work that was already there, lists the files you kept that differ from this
-  version's templates because you changed them (Claude offers their new lines), and says where the agents keep their
+  version's templates because you changed them (Claude offers their new lines), and says where the agent keeps its
   notes.
 - **At session start**, and again after `/clear`, a resume, a fork or a compaction, Claude gets
   each of the three instructions setup writes that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: nothing, once
@@ -133,7 +130,7 @@ changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 
     The first attempt managed 2 of 5; `CLAUDE.md` now says why to hand the check over;
 - *Capture into topic files* (scenario A1, 10 runs): every A1 check passed in 10 of 10. A topic file with front
   matter was written in 10 of 10, and every entry carried `id` and `verified`.
-- *The project agents,* 5 runs each:
+- *The project agents,* 5 runs each (the last two are gone since: see From 2.8.1):
   - `decision-checker` flagged a change that broke a committed decision in 5 of 5;
   - `codebase-guide` answered a repeated question with fewer tool calls in 4 of 5;
   - `memory-curator` flagged a due entry and a duplicate in 5 of 5, and changed a committed claim in 0 of 5;
@@ -214,7 +211,9 @@ claude plugin install second-brain@second-brain --scope project
     line), or reject it;
   - each draft rule, skill or agent: the whole of it, the powers it sets, such as `permissionMode` or `hooks`, and the
     files that ship with it. Promote it, by dropping `.draft`, or delete it. A draft beside a file of the same name is a change to that file, shown as a diff; promoting it replaces the file;
-  - each entry whose review date has passed.
+  - each entry whose review date has passed;
+  - each entry that says the same as another, or that a later one replaced without a status line. On your yes, it gets a
+    `- status: superseded` line naming the other; both entries stay.
 
   Then commit.
 - **Agent memory** under `.claude/agent-memory/` loads into its agent before you review it, as Claude Code's own
@@ -241,8 +240,8 @@ claude plugin install second-brain@second-brain --scope project
   at once, expect each session start and map read to take a few tenths of a second.
 - *Context, always on:* about 2.2 KB of instructions in `CLAUDE.md` per session. Each read of a map file, through the Read tool or
   Bash, adds that file's labels. The skills (setup, status, and the repo's map-review and check-decisions) each add
-  their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. Each of the three
-  project agents adds its one-line description to Claude's list of agents.
+  their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. The
+  project agent adds its one-line description to Claude's list of agents.
 
 ## Known issues
 
@@ -303,7 +302,7 @@ claude plugin install second-brain@second-brain --scope project
   bare `ignorecase`, `true`, `yes`, `on` or a whole number other than 0 count as true. Git's other spellings of true,
   such as `1k`, `0x1` or a value continued with `\`, count as false here, and a partly quoted value is skipped, so
   the line above it stands.
-- **Agent memory loads before review**, as Claude Code's own does. The starter agents are told to keep only working
+- **Agent memory loads before review**, as Claude Code's own does. The starter agent is told to keep only working
   notes there.
 - **A template file you changed is not updated.** Run `/second-brain:setup` after an update: it updates each file
   that is an earlier version's template, committed and unchanged. A file you edited, or one with uncommitted
@@ -358,6 +357,16 @@ documents, and no hook runs on your prompts. In 20 runs each on Sonnet 5.5, on a
 **So put a rule that must be followed in the map, `CLAUDE.md` or `.claude/rules/`.** Claude will often miss one that only a
 document holds. A `.project-map/index.ignore` file has no reader now; delete it. A map of many files was not measured.
 
+**The agents `codebase-guide` and `memory-curator` are gone from setup.** On Sonnet 5.5 (V2-D37, item 7):
+- *`memory-curator`:* with setup's files but without the agent, Claude tidied 10 of 10 maps rightly when the request said in one sentence
+  what to look for. That left the agent no room to win, so it was not run. The sentence is now a list of `/map-review`, which asks you before it marks anything.
+- *`codebase-guide`:* its notes were to make the second where-is question cheaper. It took a note in 4 of 10 pairs, too
+  few for a fair test by our own rule, and no gain showed: a median of 105k tokens for the second answer, against 96k without it.
+
+The copies in your repo keep working, and setup deletes no file. To drop them, delete `.claude/agents/codebase-guide.md`,
+`.claude/agents/memory-curator.md` and their folders in `.claude/agent-memory/`, and take the sentence that names `codebase-guide` out of your
+`CLAUDE.md`.
+
 **`/second-brain:onboard` is gone.** Session start tells you when Node or git is missing, and `/second-brain:status` counts the map's uncommitted changes.
 
 **`/second-brain:tailor` and its trials are gone.** Ask Claude in your own words instead:
@@ -383,7 +392,7 @@ claude plugin marketplace remove second-brain --scope project
 
 - For a `--scope local` install, use `--scope local` in both commands.
 - Your `.project-map/` files stay, and so does everything setup created (`CLAUDE.md`, the rule, the two skills, the
-  agents). They are plain files: keep them, or delete them.
+  agent). They are plain files: keep them, or delete them.
 - Claude Code deletes the plugin's data folder (what 2.7 kept there: see From 2.7) when you uninstall it from the last
   scope it is installed at (Claude Code's documentation; not tested here).
 - `.claude/settings.json` is left with empty `enabledPlugins` and `extraKnownMarketplaces` entries.

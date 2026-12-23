@@ -2,7 +2,7 @@
 
 **Status:** written for 2.3.0; the plugin is now 2.8.1, released 2026-12-22. **2.8.0 removed the dream
 and its analyzer, and moved the capture instruction into setup's `CLAUDE.md`; where this page still describes them,
-06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, and the onboard command with section 33 (none released)** (06, sections 8 to 33; [DECISIONS.md](DECISIONS.md): D10
+06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, and the agents codebase-guide and memory-curator with section 34 (none released)** (06, sections 8 to 34; [DECISIONS.md](DECISIONS.md): D10
 re-locked on the built surface, D18 re-locked on the release bench). Rewritten for the redesign onto Anthropic's layout (06, section 3; D29-D32). The 2.2.0 page is in git
 history. One page by design (charter, definition of done item 3).
 
@@ -10,7 +10,7 @@ history. One page by design (charter, definition of done item 3).
 
 A Claude Code plugin with 3 hook events and 2 skills. It has no MCP server and
 makes no model call in a hook (V2-D18). Setup puts Anthropic's layout into the repo: `CLAUDE.md`, a path-scoped rule,
-a review skill, a skill that checks a change, three project agents and the team memory in `.project-map/` (V2-D29). The repo's own documents and
+a review skill, a skill that checks a change, the project agent it runs, and the team memory in `.project-map/` (V2-D29). The repo's own documents and
 that memory stay the source of its knowledge.
 - `CLAUDE.md` sends Claude to the map before a change. It finds the repo's other documents by its own search: no list of them is sent (V2-D22).
 - What a session decides, and no document holds, Claude writes as versioned entries in topic files (V2-D13, D14,
@@ -25,8 +25,8 @@ Everything a person needs is readable and correctable with the plugin off (PM4).
 | Path | What | Who writes it | Decision |
 | --- | --- | --- | --- |
 | the repo's documents (`.md`, `.mdx`, `.markdown`, `.txt`, `.rst`) | the project's own rules and knowledge | the project's people | D15, D22 |
-| `CLAUDE.md`, `.claude/rules/project-map.md` (`paths: .project-map/**`), `.claude/skills/{map-review,check-decisions}/`, `.claude/agents/{decision-checker,codebase-guide,memory-curator}.md`, `.gitattributes` (`dreams.md merge=union`), `.project-map/{README,decisions,dreams}.md` | the layout. Each file is created with `wx` only when missing. An existing `CLAUDE.md` (or `.claude/CLAUDE.md`) or `.gitattributes` that lacks setup's section or line gets it appended when git shows the file committed and unchanged; otherwise setup shows the user the lines to add (4b). Nothing is committed | `/second-brain:setup` | D29 |
-| `.claude/agent-memory/<agent>/` | the project agents' notes (`memory: project`; needs Claude Code's auto memory on) | the agents | D21, D29 |
+| `CLAUDE.md`, `.claude/rules/project-map.md` (`paths: .project-map/**`), `.claude/skills/{map-review,check-decisions}/`, `.claude/agents/decision-checker.md`, `.gitattributes` (`dreams.md merge=union`), `.project-map/{README,decisions,dreams}.md` | the layout. Each file is created with `wx` only when missing. An existing `CLAUDE.md` (or `.claude/CLAUDE.md`) or `.gitattributes` that lacks setup's section or line gets it appended when git shows the file committed and unchanged; otherwise setup shows the user the lines to add (4b). Nothing is committed | `/second-brain:setup` | D29 |
+| `.claude/agent-memory/<agent>/` | the project agent's notes (`memory: project`; needs Claude Code's auto memory on) | the agent | D20, D29 |
 | `.project-map/*.md` | topic files with `name` and `description` front matter, holding entries: a heading, the quote, `id`, `source` ending in a date, `when`, `verified`, and optionally `review`, `status` (naming the replacing `id`), and `proposed` (a dream's, until accepted; then `origin`). `README.md` explains the format, and `dreams.md` logs each dream. `captured.md` from 2.2.0 stays valid | Claude under the capture instruction; a dream's proposals; committed with the work | D11, D13, D14, D16, D28, D30 |
 | `.claude/rules/*.md.draft`, `.claude/skills/*/SKILL.md.draft`, `.claude/agents/*.md.draft`, and `<live file>.draft` beside a skill or agent a draft changes | rule, skill and agent drafts. Claude Code loads only names ending in `.md`, so a draft binds nothing until `/map-review` promotes it | a person or Claude, by hand (tailor's `draft` until 2.8.1; the dream's finish step until 2.7) | D31, D34 |
 | `.project-map/drafts/<name>/`, `.project-map/evals/<name>.json`, `.project-map/evals/checks/` | what tailor left (until 2.8.1): draft sources, and cases and check scripts nothing reads now. | nothing since 2.8.1 | D34, D35 |
@@ -57,13 +57,13 @@ may start each, and its first start by Claude asks the person for permission onc
 
 | Name | What it does | Decision |
 | --- | --- | --- |
-| `/second-brain:setup` | creates the layout above at the top of a git repo. Refuses a home folder, and any target a link would carry out of the repo. Warns when auto memory is off. Its report names the branch and the uncommitted work already there (N9), the kept plugin files that differ from this version's templates (N10), and where the agents keep notes (N11) | D29 |
+| `/second-brain:setup` | creates the layout above at the top of a git repo. Refuses a home folder, and any target a link would carry out of the repo. Warns when auto memory is off. Its report names the branch and the uncommitted work already there (N9), the kept plugin files that differ from this version's templates (N10), and where the agent keeps notes (N11) | D29 |
 | `/second-brain:dream` | *prepare*: lock, snapshot, and turn unread transcripts into tagged digests. *Analyze*: one `dream-analyzer` call per digest. *Stage*: the main session writes proposals. *Finish*: format lint, privacy and secret scan, and provenance (a proposal must rest on the user's typed lines, a chosen answer or a tracked file); committed entries are never changed; drafts are written. *Close*: compare with the snapshot, write the log line, move the watermark. All in one turn, since the skill's grant ends with it | D31 |
 | `/second-brain:status` | the report: stale entries (the read hook's states, a quote its source file no longer holds, a source committed after its `verified` date, and a repo path the entry names that is gone (N12)), what waits for review, the last dream and the sessions since, uncommitted agent memory. Changes no file | D30, D32 |
 | `dream-analyzer` (plugin agent) | reads one digest and returns candidates, each resting on a typed or chosen line. Tools: Read, Grep, Glob | D31 |
-| `decision-checker`, `codebase-guide`, `memory-curator` (project agents, from setup) | check a change against the recorded decisions; keep navigation notes; flag due and duplicate entries. `memory: project`, no Bash. It also gives them Write and Edit with no path scope, so their limit to their memory folder is an instruction, not a guard | D20, D21, D29 |
+| `decision-checker` (project agent, from setup) | checks a change against the recorded decisions. `memory: project`, no Bash. It also gives it Write and Edit with no path scope, so its limit to its memory folder is an instruction, not a guard | D20, D29 |
 | `/check-decisions` (project skill, from setup) | hands the uncommitted diff to the `decision-checker` agent, in its own context | D20, D29, D37 |
-| `/map-review` (project skill, from setup) | walks the user through proposals, drafts and due entries, then the commit | D29, D31 |
+| `/map-review` (project skill, from setup) | walks the user through proposals, drafts, due entries, duplicates and replaced entries, then the commit | D29, D31 |
 
 ## Budgets (PM8)
 
@@ -102,6 +102,6 @@ may start each, and its first start by Claude asks the person for permission onc
 
 ## Not v2
 
-Everything in the charter's non-goals. Also: no per-language code parser (V2-D21: `codebase-guide`'s notes are the
-inventory aid), no conversion of documents (V2-D15), no selector, and no rule text pushed for a document's rules
+Everything in the charter's non-goals. Also: no per-language code parser (V2-D21: Claude's own
+search finds what exists), no conversion of documents (V2-D15), no selector, and no rule text pushed for a document's rules
 (V2-D22). The dream keeps no copy of a transcript (D10).

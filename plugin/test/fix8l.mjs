@@ -52,7 +52,7 @@ await tryCheck("1 the template's old hash for setup", () => {
 const WHEN = {
   setup: "Use, after asking the person, when the layout is missing or a kept file is an earlier release's template.",
   status: 'Use when asked how current the team memory is.',
-  review: 'Use when proposals, drafts or due entries wait and the user agrees to review them.',
+  review: 'Use when the user asks to tidy or check the team memory, or when proposals, drafts or due entries wait and the user agrees to review them.',
 };
 for (const [k, w] of Object.entries(WHEN)) await tryCheck(`2 when Claude starts ${k}`, () => check(`2 when Claude starts ${k}`, desc(SK[k]).endsWith(w) && !desc(SK[k]).includes(': '), desc(SK[k])));
 

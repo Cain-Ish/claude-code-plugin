@@ -54,7 +54,7 @@ one language or stack.
   layout (`CLAUDE.md`, a scoped rule, a review skill, three project agents, the team memory). To an instruction file
   or `.gitattributes` that git shows committed and unchanged, it only appends its section or line; a file that is an
   earlier release's template, committed and unchanged, it replaces with the current one (2.5.1); nothing else is
-  overwritten (V2-D29). *Since 2026-12-23 the repo's documents are not indexed; Claude finds them by its own search (V2-D22).* Entries are versioned in topic files (V2-D30), and a dream run on demand proposes what was missed (V2-D31).
+  overwritten (V2-D29). *Since 2026-12-23 the repo's documents are not indexed; Claude finds them by its own search (V2-D22), and setup creates one project agent, decision-checker (V2-D29).* Entries are versioned in topic files (V2-D30), and a dream run on demand proposes what was missed (V2-D31).
 - **Followed, not only shown** (user, 2026-10-20). Claude is held to the rules that bind its task, not merely given
   them; V2-D20 decides how. Only the project's own rules in the map are enforced: general code review stays a
   non-goal. *Since 2026-12-21 (V2-D10): "checkable against a change". The `CLAUDE.md` lines and the decision-checker carry it;

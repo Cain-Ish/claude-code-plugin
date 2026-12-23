@@ -26,8 +26,7 @@ written before it runs, and the step gate at the end of every step.
 v2's decisions (`V2-Dnn`) live only in `docs/v2/DECISIONS.md`, as above. `.project-map/` is the plugin's team memory
 here: it holds other working rules for this repo, such as release steps, and points to the ledger rather than
 copying it. To check a change or a plan, hand it to the `decision-checker` agent, and name the ledger and the step's
-registration in `docs/v2/06-first-slice.md`. For where-is and how-do-we questions about the code, use the
-`codebase-guide` agent.
+registration in `docs/v2/06-first-slice.md`.
 
 ## Agent skills
 
