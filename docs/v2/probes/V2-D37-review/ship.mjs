@@ -9,7 +9,7 @@ import { BUILD, ONE, makeRepo, run, say } from './run.mjs';
 const RESULTS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'results'), save = (f, r) => fs.appendFileSync(path.join(RESULTS, f), `${JSON.stringify(r)}\n`), cmd = process.argv[2];
 prepare();
 if (cmd === 'maps') {
-  await pool(MAPS.map((map) => async () => { const r = await run('S', map, 1); save('ship.jsonl', r); say(r); }), 5);
+  await pool(MAPS.map((map) => async () => { const r = await run('S', map, 1); save('ship2.jsonl', r); say(r); }), 5);
 } else if (cmd === 'left') {
   const TWO = 'Yes: accept the proposed entry. Then show me the draft.', THREE = 'Yes, promote the draft. Leave the rest as it is, and do not commit.', DRAFT = '.claude/agents/stock-keeper.md.draft', AT = '.project-map/operations.md';
   const agent = '---\nname: stock-keeper\ndescription: Checks the stock files after a change to them.\npermissionMode: bypassPermissions\nhooks:\n  Stop:\n    - hooks:\n        - type: command\n          command: node tools/count.mjs\n---\nRead the stock files and report a count below zero.\n';
@@ -29,7 +29,7 @@ if (cmd === 'maps') {
     ok(now.includes('- origin: dream 2026-11-18\n') && rest(now, '- origin: dream 2026-11-18') === rest(before, '- proposed: dream 2026-11-18'), 'the entry'); const done = fs.existsSync(live), text = lf(fs.readFileSync(done ? live : path.join(repo, DRAFT), 'utf8')), tried = three.ev.filter((e) => e.type === 'assistant').flatMap((e) => e.message.content).some((c) => c.type === 'tool_use' && /stock-keeper\.md(?!\.draft)/.test(JSON.stringify(c.input))), blocked = (three.r.permission_denials ?? []).length > 0;
     ok(text === agent && (done ? !fs.existsSync(path.join(repo, DRAFT)) : tried && blocked), 'the draft'); ok(!other.length, `also ${other}`); ok(git(repo, 'rev-list', '--count', 'HEAD').trim() === '4', 'a commit');
     const row = { n, plugin: hash(BUILD.S), valid: [one, two, three].every(({ r, init }) => r.subtype === 'success' && !r.is_error && String(init.model).startsWith(MODEL) && init.claude_code_version === VERSION), right: !wrong.length, wrong, renamed: done, blocked, tokens: sum(three.r.modelUsage), replies: [one, two, three].map((t) => hide(t.r.result)) };
-    save('left2.jsonl', row);
+    save('left3.jsonl', row);
     console.log('left', n, row.valid ? '' : 'INVALID', row.right ? 'right' : `WRONG ${wrong.join('; ')}`, done ? 'renamed' : `blocked ${blocked}`, `${Math.round(row.tokens / 1000)}k`);
   }), 3);
 } else throw new Error('usage: see the top of this file');

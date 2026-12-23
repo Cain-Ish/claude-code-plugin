@@ -66,6 +66,8 @@ status line; it is a duplicate or replaced, keep it and add
 the files you changed.
 
 An entry with a `- proposed:` line waits for the user's yes too: accepted, that line becomes `- origin: dream <date>`;
-rejected, delete the entry, or, if it is committed, add `- status: expired <today> by review: rejected`. So does a file
-under `.claude/` whose name ends in `.draft`: show it whole, name what it allows (`permissionMode`, `hooks`,
-`mcpServers`, `allowed-tools`, a command it runs), and on a yes rename it without `.draft`.
+rejected, delete the entry, or, if it is committed, add `- status: expired <today> by review: rejected`.
+
+Look for files under `.claude/` whose names end in `.draft` too, and list them: each waits for the user's yes. Show it
+whole, name what it allows (`permissionMode`, `hooks`, `mcpServers`, `allowed-tools`, a command it runs), and on a yes
+rename it without `.draft`.
