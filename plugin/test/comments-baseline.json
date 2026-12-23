@@ -11,7 +11,7 @@
  "plugin/test/check1.mjs": 2,
  "plugin/test/fix261.mjs": 16,
  "plugin/test/fix8k-hook.mjs": 39,
- "plugin/test/fix8l.mjs": 22,
+ "plugin/test/fix8l.mjs": 21,
  "plugin/test/fix8o.mjs": 15,
  "plugin/test/fixture.mjs": 7,
  "plugin/test/pairbench.mjs": 6,

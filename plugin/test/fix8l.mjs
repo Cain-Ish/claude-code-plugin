@@ -26,7 +26,6 @@ const README = 'templates/project-map/README.md';
 // children run without the session's own plugin variables or entry point; each case sets the entry point it needs
 const ostemp = path.join(tmp, 'ostemp');
 fs.mkdirSync(ostemp);
-// and with their own temp folder, which session start's marker goes to
 const clean = { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(NoDefaultCurrentDirectoryInExePath|CLAUDE_PLUGIN_DATA|CLAUDE_PLUGIN_ROOT|CLAUDE_CODE_ENTRYPOINT|CLAUDE_PROJECT_DIR)$/i.test(k))), TEMP: ostemp, TMP: ostemp, TMPDIR: ostemp };
 let n = 0;
 const repoWith = (files) => {

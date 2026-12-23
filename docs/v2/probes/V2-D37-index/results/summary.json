@@ -114,6 +114,18 @@
       "spread": 95927,
       "hookBytes": 0,
       "invalid": 0
+    },
+    "R": {
+      "right": 10,
+      "done": 10,
+      "ruleRead": 10,
+      "readNotFollowed": 0,
+      "mapOpened": 10,
+      "missed": [],
+      "median": 108417.5,
+      "spread": null,
+      "hookBytes": 0,
+      "invalid": 0
     }
   }
 }

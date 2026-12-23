@@ -100,7 +100,7 @@ const files = [];
 const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) if (e.name !== 'test') (e.isDirectory() ? walk : (p) => files.push(p))(path.join(d, e.name)); };
 walk(PLUGIN);
 // 06, section 11, G-4 (scripts too, since Claude reads what they print): nothing Claude reads from the plugin points into this repo's own docs or research notes, which
-// other repos lack (the map's plugin-is-self-contained); `docs/archive`, the README template's example, is not one
+// other repos lack (the map's plugin-is-self-contained)
 for (const p of files) {
   const rel = path.relative(PLUGIN, p).split(path.sep).join('/');
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /docs\/(?:v2|agents)\/|research\/\d{4}-\d\d-\d\d-/, rel);
@@ -410,9 +410,7 @@ assert.equal(hook('bash', { tool_input: { command: 'tail -5 .project-map/capture
 // the release review's fixes (06, 2g attempt 3; D18 reopened 2026-10-27)
 // I1: a session started in a subdirectory takes the git toplevel as its root
 const docs = path.join(repo, 'docs');
-fs.writeFileSync(path.join(repo, 'CLAUDE.md'), `${LEAD}\n`);
-assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), '');
-fs.rmSync(path.join(repo, 'CLAUDE.md'));
+assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), LEAD);
 assert.equal(hook('read', { tool_input: { file_path: path.join(repo, '.project-map', 'captured.md') } }, docs), labels(repo, '.project-map/captured.md'));
 // I4: a cited source that cannot be read is told apart from one that lacks the quote; a map file that fails is labelled as a whole
 {
@@ -879,7 +877,10 @@ assert.equal(hook('read', { tool_input: { file_path: path.join(bare, '.project-m
   // the templates obey Anthropic's rules: CLAUDE.md short; the rule scoped by paths; the skill user-invoked; the agents
   // with project memory and no Bash; topic files with front matter
   const T = path.join(tmp, 'setup-empty');
-  assert.equal(hook('session-start', { session_id: `${sid}-setup`, source: 'startup' }, T), '');
+  for (const source of ['startup', 'clear', 'resume', 'compact', 'fork']) {
+    const quiet = spawnSync('node', [HOOK, 'session-start'], { input: JSON.stringify({ cwd: T, session_id: `${sid}-setup`, source }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: T } });
+    assert.deepEqual([quiet.status, quiet.stdout], [0, ''], source);
+  }
   assert.ok(fs.readFileSync(path.join(T, 'CLAUDE.md'), 'utf8').split('\n').length < 200);
   assert.match(fs.readFileSync(path.join(T, '.claude/rules/project-map.md'), 'utf8'), /^---\npaths:\n {2}- "\.project-map\/\*\*"\n---\n/);
   assert.doesNotMatch(fs.readFileSync(path.join(T, '.claude/skills/map-review/SKILL.md'), 'utf8'), /disable-model-invocation/); // 8l: Claude may start it

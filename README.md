@@ -351,7 +351,8 @@ than its bar allowed, and ships by the maintainer's choice. Setup adds them to y
 
 **The document index, the catalog of the map and the forced decision are gone.** Session start no longer lists the repo's
 documents, and no hook runs on your prompts. In 20 runs each on Sonnet 5.5, on a small made-up shop (V2-D37, item 6):
-- *a rule in the map* was followed in 20 of 20 with nothing listed, since `CLAUDE.md` sends Claude to the map;
+- *a rule in the map* was followed in 20 of 20 with nothing listed, since `CLAUDE.md` sends Claude to the map. That left the
+  catalog no room to win, so it was not run by itself there;
 - *a rule that only a repo document holds* was followed in 12 of 20 with the index and the question, and in 3 of 20 without,
   at 129k tokens against 95k. That is short of the 16 the bar asked for.
 
@@ -367,7 +368,7 @@ On ten requests, one run each on Sonnet 5.5, the skills plain Claude made were r
 it judged 9 right, at a median of 218k tokens. So tailor could not lead by the 2 its bar asked, and did not run on
 either ten (V2-D37, items 4a and 4b).
 
-- Setup updates `/map-review`, whose 2.8.1 text sends an untested draft to tailor. If you
+- Setup updates the files that are 2.8.1's templates, unchanged. One is `/map-review`, whose 2.8.1 text sends an untested draft to tailor. If you
   changed that file, setup shows you the difference.
 - Nothing reads `.project-map/evals/`, `.project-map/.trial/` or `.project-map/drafts/` any more. Keep them or delete them.
 - Drafts you have still wait for `/map-review`, which no longer asks for a verdict.

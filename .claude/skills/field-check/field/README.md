@@ -27,6 +27,8 @@ files). It runs nothing and changes nothing.
 Thresholds are fixed here. "Defect" means one occurrence is enough: it is diagnosed, and fixed under its decision
 with its own registered check, in a new release epoch.
 
+C2 to C4, and C9's index, apply to builds up to 2.8.1 only: the index and the forced decision are gone since (06, section 32).
+
 | # | What | Measured | Pass |
 | --- | --- | --- | --- |
 | C1 | Arrival (D12) | each epoch start carries the plugin's `SessionStart` context, holding the frozen capture instruction's first sentence. *Amended 2026-11-12 (D24):* a resume whose hook printed the same text the restored conversation already holds passes, since Claude Code does not attach it again | every epoch; a miss is a defect |

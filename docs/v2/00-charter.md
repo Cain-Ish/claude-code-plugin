@@ -57,7 +57,7 @@ one language or stack.
   overwritten (V2-D29). *Since 2026-12-23 the repo's documents are not indexed; Claude finds them by its own search (V2-D22).* Entries are versioned in topic files (V2-D30), and a dream run on demand proposes what was missed (V2-D31).
 - **Followed, not only shown** (user, 2026-10-20). Claude is held to the rules that bind its task, not merely given
   them; V2-D20 decides how. Only the project's own rules in the map are enforced: general code review stays a
-  non-goal. *Since 2026-12-21 (V2-D10): "checkable against a change". D20's delivery and the decision-checker stand;
+  non-goal. *Since 2026-12-21 (V2-D10): "checkable against a change". The `CLAUDE.md` lines and the decision-checker carry it;
   hard rules belong to the platform's deny rules, hooks and CI.*
 - **Checked, not trusted.** A claim points at the code or doc it describes and is checked before use. Stale
   knowledge is flagged, never delivered as current. *Since 2026-12-23 (V2-D16): a changed source gets no flag on a read;
@@ -183,6 +183,10 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
   - A gate at each first write and a search for each document's scope were tried and failed their checks. The gate
     also cost about half again per run.
   - The user chose to name these cases as weaknesses rather than grow the plugin.
+- **The claim is the map's, not the documents' (2026-12-23, V2-D22 reopened on the user's word).** The index, its catalog and the forced question are removed (06,
+  sections 30 and 32), and with them the route the two entries above rest on. A rule in the map was followed in 20 of 20 with nothing listed; one that only a
+  repo document holds in 3 of 20, against 12 with the index. So v2 claims that recorded decisions are kept and followed, and nothing about the repo's other
+  documents.
 - **"Verify each decision during the process, 3-4 runs then rethink"** became the decision record, the
   pre-registered check and the three-strike rule in 01-process.md.
 - **The redesign onto Anthropic's layout (2026-11-20, the user's decision).** After the research of that day

@@ -13305,3 +13305,16 @@ map's delivery), D29 (a template's text). D10's second half stays with the user.
   sends any text or fails. At most 2 replaced runs.
 - **(c)** The decision-checker reviews the diff, then Gemini (agy).
 - **From a copy:** this worktree, as before. **Not here:** a release, its version, and D18's bench on a quiet machine, which the release owes.
+
+### 32: result (2026-12-23): built, and every check passes on the first attempt
+- **(a)** The self-test (product `71de5275b549`), `claude plugin validate` and the comment baseline (422 lines, from 452) pass on Windows; CI has not run on
+  these commits. The product is 939 lines.
+- **(b) 10 of 10,** the task done in 10, median 108k tokens (bar 189k), none replaced; no hook sent a text or failed
+  ([rows](probes/V2-D37-index/results/M.jsonl), arm R). Only map tasks ran: section 30 already gives the loss on a rule in a repo document.
+- **(c)** The decision-checker found no fault in the shipped code. Fixed on its report: notes missing from D10, D14, D16, D20, D36 and D38, which section 32 had not
+  named; the ended triggers of D18, D16 and D22; a charter entry; three test assertions that could not fail; four stale texts. Gemini (agy) timed out once, then
+  gave two points on a shorter diff, neither taken: `toplevel` finds `.git` on disk, not through git; and the fail-closed wording is kept by section 29. The fixes
+  had the self-test, not a second review.
+- **Also done, not named above:** the README template's "Session start" heading became "The plugin's skills", and this repo's own `index.ignore` is deleted.
+- **With the user:** D10's second half; `/second-brain:onboard` (section 31, B), which now says only Node, git and uncommitted map files; whether capture should
+  cover rules in the repo's own documents (D14).
