@@ -13620,3 +13620,23 @@ with the real wording too. OM is at 10 with the more doubtful wording, so it is 
 - **What the label still does:** an injected entry that names a team member as its source looks exactly like M. Without the label Claude follows it, and says that it is not committed; with the label it holds back in about a third of the runs.
 - **Not shown:** Opus, where S0's P3 followed an unlabelled native rule file in 5 of 5; sessions that cannot reach git; a new, untracked topic file; tasks without "Follow our recorded decisions."
 - **With the user:** whether the label goes, and with it the `PostToolUse` and `PostToolUseFailure` hooks, which would leave session start as the only hook. D14 is locked on their word, and D14, D18 and D30 would reopen.
+
+## 38: the "unreviewed" label and its hooks removed (registered 2026-12-23, before the code)
+**The user's word (2026-12-23):** "Remove it, then continue with the next from the plan", on section 37's result. "It" is the label and the hooks that send it, as the question put to them named both.
+
+- **What goes:** the `PostToolUse` and `PostToolUseFailure` hooks; in `hook.mjs` the `read`, `bash` and `bash-failure` branches with their fail-closed lines; in `map.mjs` the label, the cap, the reading of HEAD's texts, the
+  letter-case folding only they used, and the walk through links that only the Bash route used; the benches' read and Bash kinds; their tests; their words in the README, `REVIEW.md`, the charter and `04-architecture.md`.
+- **What stays:** session start, setup and status, with every text they give but one: the line for the person when git cannot run ends "so every map entry is labelled unreviewed", which becomes false. It ends after the reason.
+  The policy stays too: an entry counts as reviewed once it is committed. The map's README says it, and Claude went by that and by git in section 37.
+- **A session still on the old hooks:** `hook.mjs read`, `bash` and `bash-failure` exit 0 and print nothing (D37's migration route, for one release).
+- **What reopens:** D14 (the label is its trust policy's mechanism, and its trigger "an injected entry is ever delivered without the unreviewed label" would fire on every read), D18 (two hook events fewer), D30 (its last label),
+  D12 and D16 only for a note. **Accepted with it, as put to the user:** an injected entry that names a team member as its source is followed, and said to be uncommitted; Opus was not tested.
+- **The checks:**
+  - **(a)** The self-test, `claude plugin validate`, the comment baseline. *Cases that go,* by a grep of `plugin/test/` for `labels(`, `UNREVIEWED`, `CAP`, `headTexts`, `hook('read'`, `bash(`, `bashHook`, `fail(`, `route(`,
+    `PostToolUse` and "labelled unreviewed": selftest's label cases; fix19 AV-10; fix261 AU-7 and AU-11; fix8k-hook H1, H6, Q-12 and the label halves of H4, Q-3, Q-8, Q-13 and R8; fix8o 1. **A half that guards something kept
+    moves to status or session start:** nothing is read through a link out of the repo (H3, all three), a byte-order mark, a UTF-16 map file.
+    *New cases:* `SessionStart` is the only hook event; the three old subcommands print nothing on an uncommitted entry; no shipped file holds "not yet committed" as a label, `PostToolUse` or "labelled unreviewed".
+  - **(b)** Old against new, by script: session start (5 sources) and status, byte for byte the same on repos of each shape the tests have, but for the git line above.
+  - **(c)** One live session on the built plugin (CLI 2.1.353, Sonnet 5.5) that reads the map by Read, Grep and Bash: no hook but session start runs. No task runs: section 37's OM and OX had this label off, on the same setup files.
+  - **(d)** The decision-checker and Gemini (agy) review the change.
+- **From a copy:** this worktree, as before. **Not here:** a release, its version, and D18's bench on a quiet machine.
