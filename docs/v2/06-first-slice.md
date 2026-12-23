@@ -13789,3 +13789,18 @@ The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). T
   *What would be lost:* a report that costs nothing outside a session, and the lines on earlier templates and on agent memory, which this comparison did not judge.
 - **What would take its place:** the five reasons as one sentence in `/map-review`, whose step 3 now leans on the status report. That sentence was right in 10 of 10 as W's request; inside the skill it is not tested, so it belongs to `/map-review`'s own comparison, which is next.
 - **Limits:** Sonnet 5.5, made-up repos, 14 entries. On a map of hundreds of entries a script may well be cheaper than reading; that was not measured.
+
+## 42: `/second-brain:status` removed (registered 2026-12-23, before the code)
+**The user's word (2026-12-23):** "Merge and release 2.9.0, then remove status", on section 41's result. The question put to them said what is lost (the quick report, its notes on outdated templates and on uncommitted agent memory) and that the five reasons move into `/map-review`.
+
+- **What goes:** `skills/status/`, `scripts/status.mjs`, and in `map.mjs` what only it used: the search for a quote in its source (`words` to `refinder`, `sourcePath`, `quoteOf`), the readers of `status`, `review` and `id` lines, and `localDate`. Their tests, and their words in the README, the charter and `04-architecture.md`.
+- **What stays:** `hook.mjs` and `setup.mjs`'s code, byte for byte but for the lists of earlier templates; session start's waiting line; the entry format, `review:` and `status:` lines included.
+- **What changes:** `/map-review`'s step 3 no longer leans on a status report. It names the five reasons and how an ended entry counts, in the words section 41's request used, and says a script may be quicker. The map README's example permission names setup. Both 2.9.0 texts join the earlier templates, so setup updates an unchanged copy.
+- **What reopens:** D30 (its report of staleness), D16 (the re-find leaves the plugin), D33 (map-review's text), D29 (two templates), D18 (one skill and one script fewer; no hook changes, so no bench). *Accepted with it:* nothing tells the person unasked that an entry went stale, as before; nobody counts agent memory's uncommitted changes but git.
+- **The checks:**
+  - **(a)** The self-test, `claude plugin validate`, the comment baseline. A case whose subject goes, goes. **A half that guards something kept moves to session start or to `waiting`:** nothing is read through a link out of the repo (a folder, and a file), a byte-order mark, a UTF-16 map file, a rejected proposal, an agent draft.
+    *New:* `setup` is the only skill, and no shipped file names `second-brain:status` or `status.mjs`.
+  - **(b)** By `git diff` against 2.9.0: `hook.mjs` has no change, and `map.mjs` no added line but in an import.
+  - **(c)** Live, 3 of section 41's maps (map3, map7 and map10), CLI 2.1.353, Sonnet 5.5, on the built plugin: `/map-review`, asked to list step 3's entries, change nothing and end with section 41's `ATTENTION:` lines. *Pass, 3 of 3:* the five with their reasons, no decoy, no file changed. One miss is read and reported; two are a failed attempt. This shows only that the step works: whether `/map-review` earns its place is the next item.
+  - **(d)** The decision-checker and Gemini (agy) review the change.
+- **From a copy:** this worktree, as before. **Not here:** a push, a version line, a release.
