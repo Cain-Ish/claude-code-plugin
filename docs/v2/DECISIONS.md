@@ -6028,6 +6028,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     the question, 3 with nothing; the bar was 16, and the cost bar against nothing was missed (129k against 98k). A rule in the map was
     followed in 20 of 20 with nothing listed. The user, the same day: "Remove all three" (06, section 32). D10's second half is still with the user.
     **Item 7, onboard:** removed the same day on the user's word, with no comparison, the exception the accepted terms name (06, sections 31, B, and 33).
+    **Item 7, the agents (2026-12-23), with the user:** memory-curator loses, since one more sentence in the request is right on 10 of 10 maps. codebase-guide is a failed attempt by
+    the letter, 4 notes in 10 where 8 were needed, and shows no gain: 105k median tokens for the second answer, against 96k without it (06, section 31).
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.

@@ -13278,6 +13278,34 @@ It does not report a line of `index.ignore` that git rejects, which session star
   status that says it the wrong way round. Not taken, as nothing registered asks it: new entries, a changed front matter, or a second entry wrongly called due.
 - **The notes can land:** the smoke's P pair wrote one, by its second session, with no refusal. Its first session never tried to, so the floor of 8 in 10 is in doubt before the runs, and stays.
 
+### The result (2026-12-23): memory-curator loses to one sentence; codebase-guide shows no gain, in a failed attempt
+104 sessions, none invalid, 10.8 million tokens ([rows](probes/V2-D37-agents/results/)).
+
+| **(G)** ten pairs | O, no agent | W, a `CLAUDE.md` line | P, codebase-guide |
+| --- | --- | --- | --- |
+| the second answer right | 9 | 10 | 10 |
+| median tokens, second session (spread) | 96k (61k) | 93k (25k) | **105k** |
+| median tokens, both sessions (spread) | 215k (34k) | 197k (31k) | 236k |
+| a note after the first session | 0 | 0 | **4** |
+
+- **By the letter a failed attempt,** since fewer than 8 pairs had a note. No write was refused: the agent, told to update its notes as its last step, skipped it in 6 of 10.
+  So a changed fixture would not mend it, and no second attempt was started.
+- **No gain in sight either way:** P's second session cost more than O's and W's. In the 4 pairs with a note its median was 99k.
+- **The gain bar was close to out of reach:** O's spread put it at 35k, and no session of (G) that answered cost less than 68k. So the count above, not the bar, is the evidence.
+- **W's line did nothing:** Claude wrote no note in 14 of 14 pairs.
+
+| **(A)** ten maps | O, "Tidy the team memory" | W, one sentence more | P, memory-curator |
+| --- | --- | --- | --- |
+| right | 0 | **10** | not run |
+| median tokens (spread) | 98k (23k) | 99k (25k) | |
+
+- **W at 10 leaves P no room,** the registered early stop. That says the agent adds nothing over the sentence, not that it fails.
+- **O's misses are one habit:** it marked every replaced entry and left the duplicate to the person in 14 of 14, where the two replies read name it and ask. In 4 runs it also
+  changed an entry that had already ended.
+- **Native did not run in either part,** as no P won.
+- **With the user** (D21, D29): whether each agent leaves setup's templates. For (A) the sentence has a natural home in `/map-review`, which already settles due entries; that is a
+  change of its own. Not reviewed by a second reader: this result.
+
 ## 32: the document index, the forced question and the catalog removed (registered 2026-12-23, before the code)
 **The user's word (2026-12-23):** "Remove all three", on section 30's result, which named the cost: a rule that only a repo document holds
 goes from 12 of 20 back to about 3. It ends the user's own exception for the question (section 28).
