@@ -10,7 +10,7 @@ Claude Code's own auto memory stays on one machine and is advisory; these entrie
 These are instructions Claude follows, not locks: no hook blocks a write. Keeping decisions claims no saving in tokens
 or steps; on the measured task, it cost the same as Claude Code's own memory.
 
-`/second-brain:setup` adds what this needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`, a review skill,
+`/second-brain:setup` adds what this needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`,
 `/check-decisions` with the project agent it runs, and `.project-map/`.
 
 **Status:** `2.9.0` is the latest release; From 2.8.1 says what it removed and what to do. Work goes on in branch `v2`.
@@ -193,8 +193,8 @@ claude plugin install second-brain@second-brain --scope project
   it what to look for, and to change nothing before your answer:
   - each proposed entry: accept it (its `- proposed:` line becomes `- origin: dream <date>`, with a `- verified:`
     line), or reject it;
-  - each draft rule, skill or agent: the whole of it, and the powers it sets, such as `permissionMode` or `hooks`. Promote it, by dropping `.draft`, or delete it.
-    Look yourself at the other files in a skill draft's folder, which ship with it, and at a file of the same name without `.draft`, which it replaces;
+  - each draft rule, skill or agent: the whole of it, and the powers it sets, such as `permissionMode` or `hooks`. Claude also names the other files in a skill draft's folder,
+    which ship with it, and a file of the same name that it would replace. Promote it, by dropping `.draft`, or delete it;
   - each entry that is due or stale: its review date passed, its quote is no longer word for word in the file its source names, that file was committed after
     the entry was verified, the replacement it names is not in the map, or a repo path it names is gone. Claude checks this by reading, or with a script it writes;
   - each entry that says the same as another, or that a later one replaced without a status line. On your yes, it gets a
@@ -349,10 +349,12 @@ the same time: in 9 of 10 sessions Claude read the map again to check the report
 If your settings allow `Skill(second-brain:status)`, delete that rule: nothing reads it now.
 
 **Setup no longer adds `/map-review`.** A section of `.project-map/README.md`, a third of its length, takes its place. On ten made-up maps of 15 entries (Sonnet 5.5; V2-D37, item 11),
-Claude with the section was right in 10 of 10, with the skill in 8, and one of its two misses was a miswritten heading; both used about the same tokens. Claude with neither was right in 0 of 10: it
-was not told the map's rules, but still found most of the problems and asked before any edit. What went without a test is the skill's walk through one item at a time, and its longer steps on drafts.
+Claude with the section was right in 10 of 10, with the skill in 8, and one of its two misses was a miswritten heading; both used about the same tokens. Claude Code without the plugin and setup's files
+was right in 0 of 10: it was not told the map's rules, but still found most of the problems and asked before any edit. The request asked for the whole list at once; the skill's walk through
+one item at a time, and its longer steps on drafts, went without a test.
 - **Run `/second-brain:setup` again** to get the section. A README that you edited is kept, and setup shows you what it lacks.
-- Then delete the skill, which setup leaves alone: `git rm -r .claude/skills/map-review`. If you keep it, it still works, but it is not updated any more.
+- Then delete the skill, which setup leaves alone: `git rm -r .claude/skills/map-review`. If you keep it, Claude may start it instead of using the section, and it is not updated any more: 2.9.0's text
+  still speaks of the status report.
 
 ## Uninstall
 

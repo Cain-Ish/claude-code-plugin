@@ -10,7 +10,7 @@ history. One page by design (charter, definition of done item 3).
 
 A Claude Code plugin with 1 hook event and 1 skill. It has no MCP server and
 makes no model call in a hook (V2-D18). Setup puts Anthropic's layout into the repo: `CLAUDE.md`, a path-scoped rule,
-a review skill, a skill that checks a change, the project agent it runs, and the team memory in `.project-map/` (V2-D29). The repo's own documents and
+a skill that checks a change, the project agent it runs, and the team memory in `.project-map/` (V2-D29). The repo's own documents and
 that memory stay the source of its knowledge.
 - `CLAUDE.md` sends Claude to the map before a change. It finds the repo's other documents by its own search: no list of them is sent (V2-D22).
 - What a session decides, and no document holds, Claude writes as versioned entries in topic files (V2-D13, D14,
