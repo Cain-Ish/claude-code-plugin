@@ -24,7 +24,7 @@ the user decides, since a new rule or skill loads at once.
 ## The plugin's skills
 
 Claude starts them when they fit: status and setup. Each asks your permission the first time. To allow them in
-advance, add rules such as `Skill(second-brain:status)` to `permissions.allow` in `.claude/settings.json`.
+advance, add rules such as `Skill(second-brain:setup)` to `permissions.allow` in `.claude/settings.json`.
 
 ## An entry
 

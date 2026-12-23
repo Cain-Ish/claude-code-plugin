@@ -21,7 +21,7 @@ const text = (f) => { try { return fs.readFileSync(path.join(PLUGIN, f), 'utf8')
 const flat = (s) => s.replace(/\s+/g, ' ');
 const front = (f) => /^---\n([\s\S]*?)\n---\n/.exec(text(f))?.[1] ?? '';
 const desc = (f) => /^description: (.*)$/m.exec(front(f))?.[1] ?? '';
-const SK = { setup: 'skills/setup/SKILL.md', status: 'skills/status/SKILL.md', review: 'templates/claude/skills/map-review/SKILL.md' };
+const SK = { setup: 'skills/setup/SKILL.md', review: 'templates/claude/skills/map-review/SKILL.md' };
 const README = 'templates/project-map/README.md';
 // children run without the session's own plugin variables or entry point; each case sets the entry point it needs
 const ostemp = path.join(tmp, 'ostemp');
@@ -51,13 +51,12 @@ await tryCheck("1 the template's old hash for setup", () => {
 // 2. each description says when Claude starts it, with no ": " inside, which a YAML parser refuses in a plain value
 const WHEN = {
   setup: "Use, after asking the person, when the layout is missing or a kept file is an earlier release's template.",
-  status: 'Use when asked how current the team memory is.',
   review: 'Use when the user asks to tidy or check the team memory, or when proposals, drafts or due entries wait and the user agrees to review them.',
 };
 for (const [k, w] of Object.entries(WHEN)) await tryCheck(`2 when Claude starts ${k}`, () => check(`2 when Claude starts ${k}`, desc(SK[k]).endsWith(w) && !desc(SK[k]).includes(': '), desc(SK[k])));
 
 // 4. the README says each skill's first start by Claude asks once, and how to allow them in advance
-await tryCheck('4 permissions in the README', () => check('4 permissions in the README', flat(text(README)).includes('Each asks your permission the first time. To allow them in advance, add rules such as `Skill(second-brain:status)` to `permissions.allow` in `.claude/settings.json`.'), text(README).slice(-400)));
+await tryCheck('4 permissions in the README', () => check('4 permissions in the README', flat(text(README)).includes('Each asks your permission the first time. To allow them in advance, add rules such as `Skill(second-brain:setup)` to `permissions.allow` in `.claude/settings.json`.'), text(README).slice(-400)));
 
 // 5. audit 6: setup's grant covers only its own command
 await tryCheck("5 setup's grant", () => {
@@ -127,7 +126,7 @@ await tryCheck('R11 no due line while a dream runs', () => {
 // template is listed for setup's update
 await tryCheck('A4 commands through the Bash tool', () => {
   const row = FILES.find(([from]) => from === 'claude/skills/map-review/SKILL.md');
-  check('A4 commands through the Bash tool', flat(text(SK.status)).includes('Run any command with the Bash tool, never PowerShell.') && flat(text(SK.review)).includes('Run its commands with the Bash tool, never PowerShell.')
+  check('A4 commands through the Bash tool', flat(text(SK.review)).includes('Run its commands with the Bash tool, never PowerShell.')
     && (row?.[2] ?? []).includes('7e5d413c03dfa3ea'), JSON.stringify(row));
 });
 

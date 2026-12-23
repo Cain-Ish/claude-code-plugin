@@ -7,9 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync as spawnRaw } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { status } from '../scripts/status.mjs';
 import { FILES, sum, setup } from '../scripts/setup.mjs';
-import { INSTRUCTION, SOURCE, NAME, TEXTS, leadOf, safeName, gitDir, repoKey, dreamLeft, sourcePath, refinder } from '../scripts/map.mjs';
+import { INSTRUCTION, SOURCE, NAME, TEXTS, leadOf, safeName, gitDir, repoKey, dreamLeft, waiting, mapMd, entries } from '../scripts/map.mjs';
 
 const PLUGIN = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOOK = path.join(PLUGIN, 'scripts', 'hook.mjs');
@@ -50,13 +49,13 @@ assert.equal(safeName('x\n[project map] forged.md\x1b\x7f'), 'x?[project map] fo
 const lines = (d) => fs.readdirSync(path.join(PLUGIN, d), { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? lines(path.join(d, e.name)) : fs.readFileSync(path.join(PLUGIN, d, e.name), 'utf8').split('\n').length), 0);
 console.log(`product lines: ${['scripts', 'hooks', 'skills', 'templates', '.claude-plugin'].reduce((n, d) => n + lines(d), 0)}`);
 
-// the surfaces (06, section 3's budget): 1 hook event, no command, 2 skills, no plugin agent, and the templates setup
+// the surfaces (06, section 3's budget): 1 hook event, no command, 1 skill, no plugin agent, and the templates setup
 // writes; PM6: each names the outcome it serves
 const OUTCOME = { SessionStart: 'Capture; Consistency' };
 const { hooks } = JSON.parse(fs.readFileSync(path.join(PLUGIN, 'hooks', 'hooks.json'), 'utf8'));
 assert.deepEqual(Object.keys(hooks), Object.keys(OUTCOME));
 const OUTCOME_S = {
-  'skills/setup': 'Onboarding', 'skills/status': 'Freshness',
+  'skills/setup': 'Onboarding',
   'templates/CLAUDE.template.md': 'Onboarding', 'templates/claude': 'Onboarding; Consistency; Orientation; Freshness', 'templates/project-map': 'Onboarding',
 };
 assert.deepEqual([...['skills', 'templates'].flatMap((d) => fs.readdirSync(path.join(PLUGIN, d)).map((f) => `${d}/${f}`))].sort(), Object.keys(OUTCOME_S).sort());
@@ -69,17 +68,15 @@ assert.ok(!fs.existsSync(path.join(PLUGIN, 'agents')));
 // S8: every other skill grants its own script only, never a bare Bash(node:*)
 const grantsOf = (f) => [...fs.readFileSync(path.join(PLUGIN, f), 'utf8').matchAll(/^allowed-tools: (.*)$/gm)].map((m) => m[1]);
 // 8l (audit 6): setup's grant covers only its own command of hook.mjs
-for (const [f, script] of [['skills/setup/SKILL.md', 'hook.mjs" setup'], ['skills/status/SKILL.md', 'status.mjs"']]) {
-  assert.deepEqual(grantsOf(f), [`Bash(node "\${CLAUDE_PLUGIN_ROOT}/scripts/${script}:*)`], f);
-}
+assert.deepEqual(grantsOf('skills/setup/SKILL.md'), ['Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup:*)']);
 // 06, section 3: the skills; 8l (the user's word): Claude may start each, so none carries disable-model-invocation
-assert.deepEqual(fs.readdirSync(path.join(PLUGIN, 'skills')), ['setup', 'status']);
+assert.deepEqual(fs.readdirSync(path.join(PLUGIN, 'skills')), ['setup']);
 for (const s of fs.readdirSync(path.join(PLUGIN, 'skills'))) assert.doesNotMatch(fs.readFileSync(path.join(PLUGIN, 'skills', s, 'SKILL.md'), 'utf8'), /disable-model-invocation/, s);
 
 // D18: no model and no network, and hooks spawn only git. A tripwire over the product scripts' source, not a proof:
 // imports in either quote style (side-effect ones too) from these modules only; from child_process only spawnSync,
 // always on git; and no code loaded or built at run time
-for (const f of ['hook.mjs', 'map.mjs', 'setup.mjs', 'status.mjs']) {
+for (const f of ['hook.mjs', 'map.mjs', 'setup.mjs']) {
   const src = fs.readFileSync(path.join(PLUGIN, 'scripts', f), 'utf8');
   const imports = [...src.matchAll(/^\s*import\b[^'"]*['"]([^'"]+)['"]/gm)].map((m) => m[1]);
   assert.equal(imports.length, (src.match(/^\s*import\b/gm) ?? []).length, `${f}: every import has a module path`);
@@ -102,7 +99,7 @@ for (const p of files) {
   const rel = path.relative(PLUGIN, p).split(path.sep).join('/');
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /docs\/(?:v2|agents)\/|research\/\d{4}-\d\d-\d\d-/, rel);
   assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /tailor|\btrial|evals\b|onboard|codebase-guide|memory-curator/i, rel);
-  assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /index\.ignore|document index|by directory|UserPromptSubmit|PostToolUse|unreviewed, not yet committed|labelled unreviewed/i, rel);
+  assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /index\.ignore|document index|by directory|UserPromptSubmit|PostToolUse|unreviewed, not yet committed|labelled unreviewed|second-brain:status|status\.mjs/i, rel);
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /buddy-statusline|sb-extract-drain|BRAIN_DIR|coming-from-v1/i, rel);
 }
 const product = crypto.createHash('sha256');
@@ -114,7 +111,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), 'e15cc358ee14', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), 'a5b531201e26', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -135,39 +132,6 @@ put('notes.txt', 'untracked, not listed\n');
 put('.project-map/captured.md', `${entry('components', 'Each component keeps its files in its own folder.', '2026-10-20')}\n${entry('avatars', 'Avatars load locally, never from the CDN.', '2026-10-24')}`);
 put('.project-map/new.md', entry('x', 'y', '2026-10-25'));
 
-// D16, option (b): a source that names a repo file is re-found in it now; a miss claims nothing about change
-put('docs/style.md', '# Style\n\nColours come only from the theme tokens. No hex values anywhere.\n');
-const found = (q, at) => refinder(repo)(at, q);
-assert.deepEqual([found('Colours come only from the theme tokens.', 'docs/style.md'), found('Colours: theme tokens only, never hex.', 'docs/style.md'), found('Avatars load locally.', 'docs/avatars.md')], [true, false, false]);
-put('docs/style.md', '# Style\n\nColours come from the theme tokens. No hex values anywhere.\n');
-assert.equal(found('Colours come only from the theme tokens.', 'docs/style.md'), false);
-
-// 06, 2q attempt 3: the path a source names, withheld inside parentheses that pair across it; status re-finds the quote there
-for (const [src, at] of [
-  ['the lead developer, 2026-11-03 (after docs/grid.md, section 2)', undefined],
-  ['docs/grid.md (section 2), 2026-11-04', 'docs/grid.md'],
-  ['the designer, via docs/grid.md, 2026-11-05', 'docs/grid.md'],
-  ['the PM, 2026-11-06; asked again in the review', undefined],
-  ['the lead developer, in the 2026-01-02-sync call', undefined],
-  ['the PM (asked 2026-11-07)', undefined],
-  ['the PM (answer to "the 2026-10-28 rule (grid): still on?"), 2026-11-18', undefined],
-  ['the PM, 2026-11-08 (from docs/grid.md', 'docs/grid.md'],
-  ['Record 16 (docs/grid.md), 2026-11-09', undefined],
-  ['the PM (1) said it in lib/run.mjs), 2026-11-10', 'lib/run.mjs'],
-  ['docs/guide(v2).md, 2026-11-11', undefined],
-  ['https://example.com/view?file=README.md, 2026-11-12', undefined],
-  ['docs/(archive)/README.md, 2026-11-13', 'README.md'],
-  ['the PM asked "what changed after 2026-10-01?", 2026-11-14', undefined],
-  ['the PM (asked "why fn(" broke), recorded in lib/run.mjs, 2026-11-15', 'lib/run.mjs'],
-  ['the PM, on release 2.0.1+2026-10-01 notes', undefined],
-  ['the PM, commits 2026-10-01..2026-10-15 reviewed', undefined],
-  ['docs\\grid.md, 2026-11-16', 'grid.md'],
-]) assert.equal(sourcePath(src), at, src);
-// 06, section 5, 5b (N13): a path inside a URL is no file of this repo; a plain path, or one beside a URL, still is
-assert.equal(sourcePath('https://github.com/o/r/blob/main/docs/adr/001.md, 2026-11-01'), undefined);
-assert.equal(sourcePath('docs/adr/001.md, 2026-11-01'), 'docs/adr/001.md');
-assert.equal(sourcePath('docs/a.md (mirrored at https://x.io/b.md), 2026-11-01'), 'docs/a.md');
-
 // each hook as a process, as Claude Code runs it
 const hook = (which, input, dir = repo) => {
   const r = spawnSync('node', [HOOK, which], { input: JSON.stringify({ cwd: dir, ...input }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: dir, BRAIN_DIR: path.join(tmp, 'no-v1') } });
@@ -182,12 +146,6 @@ for (const which of ['read', 'bash', 'bash-failure']) assert.equal(hook(which, {
 // I1: a session started in a subdirectory takes the git toplevel as its root
 const docs = path.join(repo, 'docs');
 assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), LEAD);
-// I4: a cited source that cannot be read is told apart from one that lacks the quote
-{
-  const read = fs.readFileSync;
-  fs.readFileSync = (p, ...a) => { if (String(p).endsWith('style.md')) throw Object.assign(new Error('denied'), { code: 'EPERM' }); return read(p, ...a); };
-  try { assert.equal(found('Colours come only from the theme tokens.', 'docs/style.md'), null); } finally { fs.readFileSync = read; }
-}
 // I9: a missing TEMP costs nothing
 {
   const gone = path.join(tmp, 'no-such-temp');
@@ -196,13 +154,12 @@ assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), LEAD);
   assert.equal(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, LEAD);
 }
 {
-  const text = `${entry('first', 'A rule.', '2026-10-27')}\n${entry('second', 'Another rule.', '2026-10-27')}`;
-  const total = () => Number(/Team memory: (\d+) entries/.exec(status(repo))[1]);
-  const before = total();
-  put('.project-map/bom.md', `\ufeff${text}`);
-  assert.equal(total(), before + 2);
-  fs.writeFileSync(path.join(repo, '.project-map', 'bom.md'), Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(text, 'utf16le')]));
-  assert.equal(total(), before + 2);
+  const proposal = (h) => `${entry(h, 'A rule.', '2026-10-27')}- proposed: dream 2026-10-27\n`, text = `${proposal('first')}\n${proposal('second')}`;
+  assert.equal(waiting(repo), '');
+  for (const b of [`\ufeff${text}`, Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(text, 'utf16le')])]) {
+    put('.project-map/bom.md', b);
+    assert.match(waiting(repo), /waiting for review: 2 proposed entries\./);
+  }
   fs.rmSync(path.join(repo, '.project-map', 'bom.md'));
 }
 
@@ -355,8 +312,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const since = (v) => OLD.filter(([from]) => versions(from).includes(v));
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
-    'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': '44da29e3f4ac6375', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
-    'project-map/README.md': '9e06afcbd6df7b90',
+    'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': '230b9be4a4c4b602', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
+    'project-map/README.md': 'bc3af2e283fcb09b',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
   const BASE = now('CLAUDE.template.md').replace(`\n${LEAD}\n`, '');
   assert.equal(now('CLAUDE.template.md'), `${BASE}\n${LEAD}\n`);
@@ -498,10 +455,10 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   assert.match(fs.readFileSync(path.join(T, '.claude/rules/project-map.md'), 'utf8'), /^---\npaths:\n {2}- "\.project-map\/\*\*"\n---\n/);
   assert.doesNotMatch(fs.readFileSync(path.join(T, '.claude/skills/map-review/SKILL.md'), 'utf8'), /disable-model-invocation/); // 8l: Claude may start it
   // 06, section 4, 4c: N2, the rule names the four status kinds and origin, and the README defines origin; N3, review
-  // walks a status report's stale entries; N1, the analyzer has no failure kind; N4, the manifest names an author
+  // walks the stale entries; N1, the analyzer has no failure kind; N4, the manifest names an author
   assert.match(fs.readFileSync(path.join(T, '.claude/rules/project-map.md'), 'utf8'), /<superseded\|narrowed\|expired\|done>[\s\S]*- origin: dream <date>/);
   assert.match(fs.readFileSync(path.join(T, '.project-map/README.md'), 'utf8'), /- origin: dream <date>/);
-  assert.match(fs.readFileSync(path.join(T, '.claude/skills/map-review/SKILL.md'), 'utf8'), /stale entries a `\/second-brain:status` report[\s\S]*It changed: update the quote or the source/);
+  assert.match(fs.readFileSync(path.join(T, '.claude/skills/map-review/SKILL.md'), 'utf8'), /committed after the entry's `verified` date[\s\S]*It changed: update the quote, the source or the status line/);
   // 06, section 5, 5a: P1, the README's placement table (seven homes since 8l, the other homes only offered) and the rule's
   // pointer to it, which loads whenever Claude touches a map file; P2, the dream skill's draft-writing rules
   const readme = fs.readFileSync(path.join(T, '.project-map/README.md'), 'utf8');
@@ -588,63 +545,17 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   }
 }
 
-// 06, section 4, 4j, N12: status flags an entry that names a repo path which is gone; a path under a top folder the
-// repo lacks, a URL, a glob, a package name, "and/or" and an entry a status line ended are not flagged
-{
-  const r = path.join(tmp, 'n12');
-  const w = (f, t) => { fs.mkdirSync(path.dirname(path.join(r, f)), { recursive: true }); fs.writeFileSync(path.join(r, f), t); };
-  w('src/app.ts', '');
-  w('release/notes.md', '');
-  w('docs/guide.md', '# Guide\n\nOrders ship in two days.\n');
-  spawnSync('git', ['init', '-q'], { cwd: r });
-  const e = (h, q, more = [], src = 'the lead developer') => `### ${h}\n> ${q}\n\n- id: ${h}\n- source: ${src}, 2026-11-01\n${more.map((l) => `- ${l}\n`).join('')}`;
-  w('.project-map/decisions.md', '---\nname: decisions\ndescription: d\n---\n' + [
-    e('present', 'The app starts in src/app.ts, also written ./src/app.ts.'),
-    e('missing', 'Prices go through src/utils/money.ts (./src/utils/money.ts) and show in src/widgets/, never toFixed.'),
-    // the decision-checker's review of 4j: a missing source path is left to the source check, said once
-    e('source', 'The guide says so in docs/gone.md.', [], 'docs/gone.md'),
-    e('reworded', 'Orders ship in three days.', [], 'docs/guide.md'),
-    e('elsewhere', 'Build output (dist/bundle.js, dist/) is never committed; see https://example.com/a/b.html.'),
-    // the review of 4j: a version, the folder before a glob, a path out through ..
-    e('patterns', 'Tests match src/**/*.test.ts or src/old/*.ts, and/or use @scope/pkg.js, node:fs/promises, release/2.3.0 and src/../../outside.txt.'),
-    e('ended', 'Old code lived in src/old/thing.ts.', ['status: superseded 2026-11-10 by present: nothing']),
-    e('orphan', 'Old rules go too.', ['status: superseded 2026-11-10 by gone-id: nothing']),
-    // the audit (4k, A6): a dream's status line ends nothing until review, so the entry counts as proposed
-    // 5b (N13): a URL source is not re-found as a repo path, so the entry is not stale
-    e('url', 'Each decision gets its own record.', [], 'https://github.com/o/r/blob/main/docs/adr/001.md'),
-    e('proposal', 'Buttons use the accent colour.', ['status: done 2026-11-19 by present: shipped', 'proposed: dream 2026-11-19']),
-  ].join('\n'));
-  const s = status(r);
-  assert.match(s, /Retired \(with a status line\): 1\. Proposed by a dream: 1\. Current: 4\./, s);
-  // the audit (4k, A4): a report that stops exits 0, so a failed ! line cannot abort the skill
-  const nogit = path.join(tmp, 'n12-nogit');
-  w('../n12-nogit/.project-map/a.md', '# a\n');
-  const st = spawnSync('node', [path.join(PLUGIN, 'scripts', 'status.mjs')], { encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: nogit } });
-  // 8k (Q-11): with no .git it says so plainly, with no raw error and no absolute path
-  assert.ok(st.status === 0 && st.stdout.startsWith('This folder is not in a git repository') && !st.stdout.includes(tmp), st.stdout + st.stderr);
-  assert.match(s, /Stale: 4 entries to verify/, s);
-  assert.ok(s.includes('"orphan": replaced by gone-id, which the map does not hold'), s);
-  assert.ok(s.includes('entry 2 "missing": names src/utils/money.ts, src/widgets/, which do not exist'), s);
-  assert.ok(s.includes('entry 3 "source": not found word for word in docs/gone.md\n'), s);
-  assert.ok(s.includes('entry 4 "reworded": not found word for word in docs/guide.md'), s);
-}
-
-// 06, section 3, S8: the status report, on a fixture repo
+// 06, section 3, S8: setup's refusals, and the line a stopped dream left
 {
   const r = path.join(tmp, 's8');
   const data = path.join(tmp, 's8-data');
-  assert.match(status(path.join(tmp, 's8-none')), /^This folder is not in a git repository/);
-  fs.mkdirSync(path.join(tmp, 's8-none', '.git'), { recursive: true });
-  assert.match(status(path.join(tmp, 's8-none')), /^The team memory needs git/);
-  fs.rmSync(path.join(tmp, 's8-none'), { recursive: true });
-  spawnSync('git', ['init', '-q', path.join(tmp, 's8-none')]);
-  assert.match(status(path.join(tmp, 's8-none')), /no team memory .*Run \/second-brain:setup/);
+  spawnSync('git', ['init', '-q', r]);
   // /code-review: right after setup the team memory holds no entry (the README's example is not one)
   const fresh = path.join(tmp, 's8-fresh');
   fs.mkdirSync(fresh, { recursive: true });
   spawnSync('git', ['init', '-q'], { cwd: fresh });
   assert.equal(spawnSync('node', [HOOK, 'setup'], { cwd: fresh, encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: fresh } }).status, 0);
-  assert.match(status(fresh), /Team memory: 0 entries in 2 files under \.project-map\//);
+  assert.deepEqual(mapMd(fresh).flatMap((f) => entries(fs.readFileSync(path.join(fresh, f), 'utf8'))), []);
   // /code-review: a linked subfolder (.claude/skills to a folder outside the repo) takes no write from setup
   const linkedSetup = path.join(tmp, 's8-linked');
   const awaySkills = path.join(tmp, 's8-away-skills');
@@ -655,64 +566,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const linkedOut = spawnSync('node', [HOOK, 'setup'], { cwd: linkedSetup, encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: linkedSetup } }).stdout;
   assert.match(linkedOut, /Refused, because a folder resolves outside the repo: \.claude\/skills\/map-review\/SKILL\.md/);
   assert.deepEqual(fs.readdirSync(awaySkills), []);
-  fs.mkdirSync(path.join(r, '.project-map'), { recursive: true });
-  fs.mkdirSync(path.join(r, 'docs'));
-  const on = (date) => ({ ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date });
-  const g = (env, ...a) => { const x = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd: r, encoding: 'utf8', env }); assert.equal(x.status, 0, x.stderr); return x.stdout; };
-  g(process.env, 'init', '-q');
-  fs.writeFileSync(path.join(r, 'docs', 'guide.md'), '# Guide\n\nNew components go under src/widgets/.\n');
-  const e = (h, q, id, lines) => '### ' + h + '\n> ' + q + '\n\n- id: ' + id + '\n' + lines.map((l) => '- ' + l + '\n').join('');
-  fs.writeFileSync(path.join(r, '.project-map', 'decisions.md'), '---\nname: decisions\ndescription: Team decisions.\n---\n' + [
-    e('components', 'New components go under src/widgets/.', 'widgets-home', ['source: docs/guide.md, 2026-11-01', 'verified: 2026-11-12 re-found in docs/guide.md']),
-    e('review', 'Ship on Fridays only after the freeze.', 'ship-friday', ['source: the lead developer, 2026-01-01', 'review: 2026-01-01']),
-    e('missing quote', 'This sentence is not in the guide at all.', 'not-there', ['source: docs/guide.md, 2026-11-01']),
-    e('changed', 'New components go under src/widgets/.', 'widgets-again', ['source: docs/guide.md, 2026-11-01', 'verified: 2026-11-05 re-found in docs/guide.md']),
-    // N8 (06, section 4, 4h): an entry a later status line ended, whose quote left its source and whose review date
-    // passed, is not stale
-    e('old rule', 'Components went under src/parts/.', 'parts-home', ['source: docs/guide.md, 2026-10-01', 'review: 2026-01-01', 'status: narrowed 2026-11-01 by widgets-home: parts only', 'status: superseded 2026-11-15 by widgets-home: nothing']),
-    // the devils-advocate review: a narrowed entry still binds in part, so it gets every check
-    e('narrowed', 'Widgets may also live under src/shared/.', 'widgets-shared', ['source: the lead developer, 2026-09-01', 'review: 2026-01-01', 'status: narrowed 2026-11-15 by widgets-home: only shared widgets']),
-  ].join('\n'));
-  g(on('2026-11-10T12:00:00'), 'add', '-A');
-  g(on('2026-11-10T12:00:00'), 'commit', '-q', '-m', 's8');
-  // uncommitted: a dream's proposal, a draft, an agent's memory
-  // its status line is a dream's proposal, so it ends nothing: its passed review date still makes it stale (N8)
-  fs.appendFileSync(path.join(r, '.project-map', 'decisions.md'), '\n' + e('buttons', 'Buttons use the accent colour for primary actions.', 'buttons-accent', ['source: the lead developer, 2026-11-19', 'review: 2026-01-01', 'status: done 2026-11-19 by widgets-home: shipped', 'proposed: dream 2026-11-19']));
-  fs.mkdirSync(path.join(r, '.claude', 'rules'), { recursive: true });
-  fs.writeFileSync(path.join(r, '.claude', 'rules', 'dates.md.draft'), '---\npaths: ["src/**"]\n---\nDates.\n');
-  fs.mkdirSync(path.join(r, '.claude', 'agent-memory', 'decision-checker'), { recursive: true });
-  fs.writeFileSync(path.join(r, '.claude', 'agent-memory', 'decision-checker', 'MEMORY.md'), '- Checks miss the widgets rule.\n');
-  fs.mkdirSync(path.join(r, '.claude', 'skills', 'map-review'), { recursive: true });
-  fs.writeFileSync(path.join(r, '.claude', 'skills', 'map-review', 'SKILL.md'), '---\nname: map-review\n---\n');
-  // the state: a dream on 2026-11-12 read one session; three more since
   const sd = path.join(data, 'repos', repoKey(r));
-  const tdir = path.join(tmp, 's8-transcripts');
   fs.mkdirSync(sd, { recursive: true });
-  fs.mkdirSync(tdir, { recursive: true });
-  for (const n of ['a', 'b', 'c', 'd']) fs.writeFileSync(path.join(tdir, n + '.jsonl'), '{}\n');
-  fs.writeFileSync(path.join(sd, 'state.json'), JSON.stringify({ seen: { 'a.jsonl': 3 }, lastDream: '2026-11-12T10:00:00.000Z', pending: null }));
-  fs.writeFileSync(path.join(sd, 'dirs.log'), tdir + '\n');
-  const before = fs.readdirSync(sd).map((f) => f + fs.readFileSync(path.join(sd, f), 'utf8')).join('|') + g(process.env, 'status', '--porcelain', '--untracked-files=all');
-  // a tracked file touched but unchanged leaves git's index stale, so a plain git status would rewrite it
-  const later = new Date(Date.now() + 5000);
-  fs.utimesSync(path.join(r, 'docs', 'guide.md'), later, later);
-  const indexBefore = fs.statSync(path.join(r, '.git', 'index')).mtimeMs;
-  const s = status(r);
-  assert.equal(fs.statSync(path.join(r, '.git', 'index')).mtimeMs, indexBefore, 'the report leaves .git/index alone');
-  assert.match(s, /Team memory: 7 entries in 1 file under \.project-map\/; last committed 2026-11-10; 1 uncommitted change\./, s);
-  assert.ok(!/Dreams:|dream is due/.test(s), s);
-  assert.match(s, /Waiting for review: 1 proposed entry and 1 draft\. Run \/map-review\./);
-  assert.match(s, /Agent memory: 1 uncommitted change under \.claude\/agent-memory\//);
-  assert.match(s, /Stale: 5 entries/);
-  assert.ok(s.includes('.project-map/decisions.md, entry 7 "buttons": review due since 2026-01-01'));
-  assert.ok(s.includes('.project-map/decisions.md, entry 6 "narrowed": review due since 2026-01-01'));
-  assert.ok(s.includes('.project-map/decisions.md, entry 2 "review": review due since 2026-01-01'));
-  assert.ok(s.includes('.project-map/decisions.md, entry 3 "missing quote": not found word for word in docs/guide.md'));
-  assert.ok(s.includes('.project-map/decisions.md, entry 4 "changed": its source docs/guide.md changed on 2026-11-10, after it was verified on 2026-11-05'));
-  assert.ok(!s.includes('entry 1 ') && !s.includes('entry 5 '), 'a current and a retired entry are not listed');
-  assert.match(s, /Retired \(with a status line\): 1\. Proposed by a dream: 0\. Current: 1\./);
-  // the report changes no file
-  assert.equal(fs.readdirSync(sd).map((f) => f + fs.readFileSync(path.join(sd, f), 'utf8')).join('|') + g(process.env, 'status', '--porcelain', '--untracked-files=all'), before);
   // the devils-advocate review: session start's line for a dream that holds the lock (running elsewhere, or stopped)
   assert.equal(dreamLeft(r, data), '');
   fs.writeFileSync(path.join(sd, 'dream.lock'), r);

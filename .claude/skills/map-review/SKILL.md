@@ -1,6 +1,6 @@
 ---
 name: map-review
-description: Reviews the team memory in .project-map/ with the user. It accepts or rejects a dream's proposals, promotes draft rules, skills and agents and changes to them, settles entries due for review, and marks duplicates and replaced entries. Use when the user asks to tidy or check the team memory, or when proposals, drafts or due entries wait and the user agrees to review them.
+description: Reviews the team memory in .project-map/ with the user. It accepts or rejects a dream's proposals, promotes draft rules, skills and agents and changes to them, settles entries that are due or stale, and marks duplicates and replaced entries. Use when the user asks to tidy or check the team memory, or when proposals, drafts or due entries wait and the user agrees to review them.
 ---
 # Review the team memory
 
@@ -27,18 +27,25 @@ commands with the Bash tool, never PowerShell.
    - Promote, on the user's yes: rename it without `.draft`, which replaces the file a change draft sits
      beside. Claude Code loads it from the next session.
    - Discard: delete it.
-3. **Due entries.** Entries whose `- review:` date has passed, and the stale entries a `/second-brain:status` report
-   in this session listed. Ask whether each one still holds.
+3. **Due and stale entries.** Read every topic file; use a script if that is quicker. An entry needs attention when:
+   - its `- review:` date has passed;
+   - its quote is no longer word for word in the file its source names, line breaks aside;
+   - that file was committed after the entry's `verified` date;
+   - its status line names a replacement the map does not hold;
+   - it names a repo path that does not exist.
+
+   An entry that a status line has ended counts only for the missing replacement. Show each one with its reason, and ask
+   whether it still holds.
    - It holds: set `- verified:` to today with how it was confirmed, and set a new `- review:` date or remove the line.
-   - It changed: update the quote or the source to what holds now, and set `- verified:` to today.
+   - It changed: update the quote, the source or the status line to what holds now, and set `- verified:` to today.
    - It ended: add `- status: expired <today> by review: <what still holds>`.
 4. **Duplicates and replaced entries.** Read every topic file. Look for entries that say the same as another, and entries
    that a later one replaced without a status line. Show each pair, and wait for the user's answer before any edit. On a
    yes, keep both entries and their quotes, and add to the duplicate, or to the replaced one, the line
    `- status: superseded <today> by <the other's id>: <what still holds>`.
 5. Show `git diff --stat`. Tell the user that committing is the review: an entry counts as reviewed once it is
-   committed. Offer to commit only the files this review changed, and `.project-map/dreams.md` when it holds a dream's
-   log line not yet committed (the next dream waits for that commit), so other work on the branch stays as it is:
+   committed. Offer to commit only the files this review changed, and `.project-map/dreams.md` when it holds a line
+   not yet committed, so other work on the branch stays as it is:
    `git add <those files> && git commit -m "Review the team memory" -- <those files>`. Before it, show any change in
    those files that this review did not make (`git diff HEAD -- <those files>`), and commit a file that holds one
    only on the user's yes.

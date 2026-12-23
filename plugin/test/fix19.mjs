@@ -38,8 +38,7 @@ item('AV-11', () => {
   const a = path.join(tmp, 'ab'), b = path.join(tmp, 'abc');
   fs.mkdirSync(a); fs.mkdirSync(b);
   put(tmp, 'at-root.md', 'Every price is stored in cents.\n');
-  const at = path.relative(root, path.join(tmp, 'at-root.md')).split(path.sep).join('/');
-  return { 'a file under the disk root': M.inRepo(root, path.join(tmp, 'at-root.md')), 'the root itself': M.inRepo(root, root), 'the refinder reads there': M.refinder(root)(at, 'Every price is stored in cents.') === true, 'a sibling stays outside': !M.inRepo(a, b), 'a child is inside': M.inRepo(a, path.join(a, 'new.md')) };
+  return { 'a file under the disk root': M.inRepo(root, path.join(tmp, 'at-root.md')), 'the root itself': M.inRepo(root, root), 'a sibling stays outside': !M.inRepo(a, b), 'a child is inside': M.inRepo(a, path.join(a, 'new.md')) };
 });
 
 item('AV-22', () => {

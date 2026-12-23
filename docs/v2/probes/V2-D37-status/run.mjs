@@ -32,7 +32,7 @@ function commit(repo, day, message) {
   process.env.GIT_AUTHOR_DATE = process.env.GIT_COMMITTER_DATE = `${day}T12:00:00`;
   try { git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', message); } finally { delete process.env.GIT_AUTHOR_DATE; delete process.env.GIT_COMMITTER_DATE; }
 }
-function makeRepo(dir, arm, map) {
+export function makeRepo(dir, arm, map) {
   const repo = path.join(dir, 'shop');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(path.join(dir, 'memory'), { recursive: true });
@@ -116,7 +116,9 @@ function smoke() {
 }
 
 const [, , cmd] = process.argv;
-if (cmd === 'smoke') smoke();
+if (process.argv[1] !== fileURLToPath(import.meta.url)) {
+  // imported by cut.mjs
+} else if (cmd === 'smoke') smoke();
 else if (['P', 'W', 'N'].includes(cmd)) { build(); await stage(cmd); }
 else if (cmd === 'summary') {
   const s = Object.fromEntries([...'PWN'].map((a) => [a, score(a)]).filter(([, v]) => v)), out = { ...s, ...Object.fromEntries('WN'.split('').filter((b) => s.P && s[b]).map((b) => [`P against ${b}`, beats(s.P, s[b])])) };
