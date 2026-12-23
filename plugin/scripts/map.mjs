@@ -44,20 +44,11 @@ When a new entry replaces, narrows or ends an existing one, keep the old entry a
 Never write session ids, email addresses or absolute file paths into an entry. The map is plain files in this
 repository: your changes to it stay in the working tree and are reviewed with the commit, like any other change.`;
 
-export const HEADER = 'IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any task in this project. '
-  + "This project's documents, by directory:";
-
-export const FORCE = 'Before you start: for each directory in this project\'s document index, state in one line whether its '
-  + 'documents bear on this task (yes or no). Then read the documents in every directory you marked yes before you '
-  + 'change anything.';
+export const SOURCE = 'Before you follow an entry of `.project-map/`, check that its source still says it; if not, follow the source.';
 
 export const NAME = 'When you finish, name each of this project\'s recorded decisions you followed and its source, as the '
   + 'map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not '
   + 'follow, one whose status line says it no longer holds, or a source the record does not give.';
-
-export const UNREVIEWED = 'unreviewed, not yet committed';
-export const UNVERIFIED_NOTE = '("unverified quote": the entry\'s source is not a file in this repo, such as a person\'s words, so its '
-  + 'quote cannot be re-found; the date is when it was captured.)';
 
 const DOC = /\.(md|mdx|markdown|txt|rst)$/i;
 const bins = new Map();
@@ -99,22 +90,10 @@ export function inRepo(root, p) {
   } catch { return false; }
 }
 
-export const under = (root, d, seen) => {
+const under = (root, d) => {
   if (d === MAP && !inRepo(root, path.join(root, MAP))) throw new Error('the map folder is a link out of the repo');
-  return walk(root, d, seen);
+  return fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? under(root, `${d}/${e.name}`) : e.isFile() || e.isSymbolicLink() ? [`${d}/${e.name}`] : []));
 };
-const walk = (root, d, seen) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => {
-  const p = `${d}/${e.name}`;
-  if (!seen) return e.isDirectory() ? under(root, p) : e.isFile() || e.isSymbolicLink() ? [p] : [];
-  const st = e.isSymbolicLink() ? fs.statSync(path.join(root, p), { throwIfNoEntry: false }) : e;
-  if (!st) { fs.lstatSync(path.join(root, p)); return []; }
-  if (e.isSymbolicLink() && !inRepo(root, path.join(root, p))) { if (st.isDirectory()) throw new Error('a link out of the repo'); return [p]; }
-  if (!st.isDirectory()) return st.isFile() ? [p] : [];
-  const real = fs.realpathSync(path.join(root, p));
-  if (seen.has(real)) return [];
-  seen.add(real);
-  return under(root, p, seen);
-});
 export const mapMd = (root) => under(root, MAP).filter((p) => p.endsWith('.md') && !p.includes('/.dream-run/') && !p.startsWith(`${MAP}/drafts/`));
 export const mapIdsOf = (root) => { try { return new Set(mapMd(root).flatMap((f) => { const b = readMapFile(root, f); if (!b) throw new Error('unreadable'); return idsIn(decode(b)); })); } catch { return null; } };
 
@@ -126,77 +105,8 @@ export function gitDir(root) {
 }
 export const repoKey = (root) => crypto.createHash('sha256').update(fs.realpathSync.native(gitDir(root))).digest('hex').slice(0, 16);
 
-function ignoreCase(root) {
-  try {
-    const dir = gitDir(root);
-    let core = false, on = false;
-    for (let line of fs.readFileSync(path.join(dir, 'config'), 'utf8').split(/\r?\n/)) {
-      const s = /^\s*\[([^\]]*)\](.*)$/.exec(line);
-      if (s) [core, line] = [s[1].trim().toLowerCase() === 'core', s[2]];
-      const kv = /^\s*ignorecase\s*(?:=\s*("?)([^"#;]*)\1)?\s*(?:[#;].*)?$/i.exec(line);
-      if (core && kv) on = kv[2] === undefined || /^(true|yes|on|[+-]?0*[1-9]\d*)$/i.test(kv[2].trim());
-    }
-    return on;
-  } catch { return false; }
-}
-
-const IGNORE = `${MAP}/index.ignore`;
-export const gitWhy = (r) => (r.error ? 'git was not found on PATH' : /safe\.directory/.test(r.stderr ?? '') ? "git does not trust this folder (another user owns it; see git's safe.directory)" : "git could not list this repository's files");
-const excluded = (ls) => ls.flatMap((l) => [`:(exclude,glob)${l}`, `:(exclude,glob)${l}/**`]);
-export function index(root, notes = []) {
-  let skip = [];
-  try { const b = readMapFile(root, IGNORE); if (b) skip = decode(b).split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.replace(/^\/+/, '')).filter(Boolean); } catch {}
-  const list = (ls) => git(root, 'ls-files', '-z', '--cached', ...(ls.length ? ['--', ...excluded(ls)] : []));
-  let tracked = list(skip);
-  if (tracked.status !== 0 && skip.length && !tracked.error) {
-    tracked = list([]);
-    if (tracked.status === 0) notes.push(`second-brain: git rejected a line of ${IGNORE}, so the index does not use that file this session.`);
-  }
-  if (tracked.status !== 0) {
-    if (fs.existsSync(path.join(root, '.git'))) notes.push(`second-brain: the project map needs git, and ${gitWhy(tracked)}, so this session has no map.`);
-    return null;
-  }
-  const fold = ignoreCase(root) ? (p) => p.replace(/[A-Z]+/g, (s) => s.toLowerCase()) : (p) => p;
-  const known = new Set(tracked.stdout.split('\0').filter((p) => p.slice(0, MAP.length + 1).toLowerCase() === `${MAP}/`).map(fold));
-  let fresh = [];
-  try { fresh = under(root, MAP).filter((p) => !known.has(fold(p))).sort(); } catch {}
-  const byDir = new Map();
-  for (const p of [...tracked.stdout.split('\0'), ...fresh]) {
-    if (!DOC.test(p) || (p.startsWith('.claude/rules/') && p.endsWith('.md'))) continue;
-    if (p.startsWith(`${MAP}/.dream-run/`)) continue;
-    const i = p.lastIndexOf('/');
-    const d = i < 0 ? '.' : p.slice(0, i);
-    if (!byDir.has(d)) byDir.set(d, []);
-    byDir.get(d).push(p.slice(i + 1));
-  }
-  if (byDir.has(MAP)) byDir.set(MAP, catalog(root, byDir.get(MAP)));
-  return byDir.size ? `${HEADER}\n${[...byDir].map(([d, f]) => `${safeName(d)}/: ${f.map(safeName).join(', ')}`).join('\n')}\n` : '';
-}
-
+export const gitWhy = (r) => (r.error ? 'git was not found on PATH' : /safe\.directory/.test(r.stderr ?? '') ? "git does not trust this folder (another user owns it; see git's safe.directory)" : "git could not read this repository");
 export const localDate = (now = new Date()) => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-const FRONT = /^﻿?---\r?\n([\s\S]*?)\r?\n---\r?\n/;
-function catalog(root, files) {
-  const today = localDate();
-  let any = false;
-  const parts = files.map((f) => {
-    let t;
-    try { const b = readMapFile(root, `${MAP}/${f}`); if (!b) return f; t = decode(b); } catch { return f; }
-    const fm = FRONT.exec(t);
-    const desc = fm && /^name:[ \t]*\S/m.test(fm[1]) ? /^description:[ \t]*(\S.*?)[ \t]*\r?$/m.exec(fm[1])?.[1] : null;
-    if (!desc) return f;
-    any = true;
-    const es = entries(t);
-    const due = es.filter((b) => !ended(b) && reviewOn(b) < today).length;
-    const prop = es.filter(proposedOn).length;
-    const d = desc.replace(/\s+/g, ' ').replace(/,\s*/g, '; ');
-    const counts = `${es.length} ${es.length === 1 ? 'entry' : 'entries'}${due ? `, ${due} due` : ''}${prop ? `, ${prop} proposed` : ''}`;
-    return { full: `${f} (${d.length > 80 ? `${d.slice(0, 79)}…` : d}; ${counts})`, short: `${f} (${counts})` };
-  });
-  if (!any) return files;
-  const full = parts.map((p) => (typeof p === 'string' ? p : p.full));
-  return full.join(', ').length <= 3000 ? full : parts.map((p) => (typeof p === 'string' ? p : p.short));
-}
-
 export const stateDir = (root, data) => path.join(data, 'repos', repoKey(root));
 function drafts(root) {
   const out = [];
@@ -218,32 +128,17 @@ export function dreamLeft(root, data) {
   if (!fs.existsSync(f)) return '';
   return 'second-brain: a 2.7.0 dream stopped before it finished; see the README\'s "From 2.7".';
 }
-export const CAP = 10_000;
-const notListed = (n) => `(${n} more ${n === 1 ? 'directory' : 'directories'} not listed: session start is past the `
-  + '10,000-character limit of one hook output.)';
 const same = (s) => s.replace(/\s+/g, ' ');
-export const instructed = (root) => ['CLAUDE.md', '.claude/CLAUDE.md'].some((f) => { try { const b = readMapFile(root, f); return !!b && same(decode(b)).includes(same(INSTRUCTION)); } catch { return false; } });
-export function startText(idx, lead = INSTRUCTION) {
-  const end = NAME;
-  const pre = lead ? `${lead}\n\n` : '';
-  const full = idx ? `${pre}${idx}\n${end}` : `${pre}${end}`;
-  let [head, ...dirs] = (idx ?? '').trimEnd().split('\n');
-  if (full.length <= CAP) return { text: full, listed: dirs.length, total: dirs.length };
-  const m = dirs.findIndex((l) => l.startsWith(`${MAP}/: `));
-  if (m > 0) dirs = [dirs[m], ...dirs.slice(0, m), ...dirs.slice(m + 1)];
-  const fixed = pre.length + head.length + 1 + 2 + end.length;
-  const listed = [];
-  let used = fixed;
-  for (const d of dirs) if (used + d.length + 1 + notListed(dirs.length - listed.length - 1).length <= CAP) { listed.push(d); used += d.length + 1; }
-  return { text: `${pre}${[head, ...listed].join('\n')}\n${notListed(dirs.length - listed.length)}\n\n${end}`, listed: listed.length, total: dirs.length };
+export const TEXTS = [
+  ['the capture instruction', INSTRUCTION, 'keeps a map of its knowledge in the folder .project-map/'],
+  ['the source check', SOURCE, 'Before you follow an entry of `.project-map/`'],
+  ['the naming line', NAME, "name each of this project's recorded decisions you followed"],
+];
+export function missing(root, whole) {
+  const held = ['CLAUDE.md', '.claude/CLAUDE.md'].map((f) => { try { const b = readMapFile(root, f); return b ? same(decode(b)) : ''; } catch { return ''; } });
+  return TEXTS.filter(([, t, phrase]) => !held.some((h) => h.includes(whole ? same(t) : phrase)));
 }
-
-const marker = (id) => path.join(os.tmpdir(), `project-map-${String(id).replace(/[^\w-]/g, '')}.pending`);
-export const openEpoch = (id) => fs.writeFileSync(marker(id), '');
-export function takeForce(id) {
-  try { fs.unlinkSync(marker(id)); return FORCE; } catch { return ''; }
-}
-
+export const leadOf = (texts) => texts.map(([, t]) => t).join('\n\n');
 export const entries = (text) => text.replace(/^﻿/, '').replace(/\r/g, '').split(/^(?=#{1,3} )/m).filter((b) => b.startsWith('### ') && /^>/m.test(b)).map((b) => b.trim());
 
 const WORD = /[\p{L}\p{N}]+/gu;
@@ -288,14 +183,6 @@ export const sourcePath = (src) => {
     if ((p.includes('/') || DOC.test(p)) && !p.split('/').includes('..')) return paired && depth[m.index] > 0 ? undefined : p;
   }
 };
-const flat = (s) => s.replace(/[ \t]+/g, ' ');
-function shown(all, output) {
-  const out = flat(output);
-  const lines = all.map((b) => [...new Set(b.split('\n').map((l) => flat(l).trim()).filter(Boolean))]);
-  const count = new Map();
-  for (const ls of lines) for (const l of ls) count.set(l, (count.get(l) ?? 0) + 1);
-  return lines.map((ls) => ls.some((l) => (/^(### |>\s*\S)/.test(l) || (!l.startsWith('>') && count.get(l) === 1)) && out.includes(l)));
-}
 export const refinder = (root) => {
   const docs = new Map();
   let base;
@@ -313,105 +200,3 @@ export const refinder = (root) => {
     } catch { return null; }
   };
 };
-
-const catFile = (root, specs) => {
-  const out = spawnSync(exe('git'), ['cat-file', '--batch'], { cwd: root, input: specs.map((s) => `${s}\n`).join(''), maxBuffer: 64 << 20 }).stdout ?? Buffer.alloc(0);
-  const got = [];
-  let at = 0;
-  for (let i = 0; i < specs.length && at < out.length; i++) {
-    const nl = out.indexOf(10, at);
-    if (nl < 0) break;
-    const m = /^([0-9a-f]+) (\w+) (\d+)$/.exec(out.toString('utf8', at, nl));
-    if (!m) { at = nl + 1; continue; }
-    got[i] = { oid: m[1], type: m[2], body: out.subarray(nl + 1, nl + 1 + Number(m[3])) };
-    at = nl + 1 + Number(m[3]) + 1;
-  }
-  return got;
-};
-const fileNames = (tree) => {
-  const names = [];
-  for (let at = 0; at < tree.body.length;) {
-    const sp = tree.body.indexOf(32, at), nul = tree.body.indexOf(0, sp);
-    if (sp < 0 || nul < 0) break;
-    if (tree.body.toString('latin1', at, sp).startsWith('100')) names.push(tree.body.toString('utf8', sp + 1, nul));
-    at = nul + 1 + tree.oid.length / 2;
-  }
-  return names;
-};
-export function headTexts(root, files) {
-  const named = files.filter((f) => !/[\r\n]/.test(f));
-  const folds = ignoreCase(root);
-  const got = catFile(root, [...named.map((f) => `HEAD:${f}`), ...(folds ? [`HEAD:${MAP}`] : [])]);
-  const heads = new Map();
-  named.forEach((f, i) => got[i]?.type === 'blob' && heads.set(f, got[i].body));
-  const tree = folds ? got[named.length] : null;
-  const lost = named.filter((f) => !heads.has(f) && !f.slice(MAP.length + 1).includes('/'));
-  if (!lost.length || tree?.type !== 'tree') return heads;
-  const fold = (p) => p.replace(/[A-Z]+/g, (s) => s.toLowerCase());
-  const names = fileNames(tree);
-  const pairs = lost.flatMap((f) => { const ts = names.filter((t) => fold(t) === fold(f.slice(MAP.length + 1))); return ts.length === 1 ? [[f, `${MAP}/${ts[0]}`]] : []; });
-  if (pairs.length) catFile(root, pairs.map(([, t]) => `HEAD:${t}`)).forEach((b, i) => b?.type === 'blob' && heads.set(pairs[i][0], b.body));
-  return heads;
-}
-
-export function labels(root, file, output, heads, shared = { refind: refinder(root) }) {
-  let bytes;
-  try { bytes = readMapFile(root, file); } catch (e) { if (e.code === 'ENOENT') return ''; throw e; }
-  if (bytes === null) { if (!fs.existsSync(path.join(root, file))) return ''; throw new Error('not a regular file under 4 MB inside the repo'); }
-  if (output?.includes('\0') && utf16(bytes)) output = undefined;
-  const all = entries(decode(bytes));
-  if (!all.length) return '';
-  const head = (heads ?? headTexts(root, [file])).get(file);
-  const held = new Set(head ? entries(decode(head)) : []);
-  const seen = output === undefined ? null : shown(all, output);
-  const picked = all.map((b, i) => !seen || !held.has(b) || seen[i]);
-  const mapIds = () => (shared.ids === undefined ? (shared.ids = mapIdsOf(root)) : shared.ids);
-  const today = localDate();
-  const plain = [];
-  const out = all.flatMap((b, i) => {
-    if (!picked[i]) return [];
-    const src = /^- source:(.*)$/m.exec(b)?.[1] ?? '';
-    const date = /(\d{4}-\d{2}-\d{2})\s*$/.exec(src)?.[1];
-    const at = sourcePath(src);
-    const ls = held.has(b) ? [] : [UNREVIEWED];
-    const status = statusOf(b);
-    const cut = status?.lastIndexOf(' ', 60);
-    if (status) ls.push(`status: ${status.length <= 60 ? status : `${status.slice(0, cut > 0 ? cut : 60)}…`}`);
-    const proposed = proposedOn(b);
-    if (proposed) ls.push(`proposed by a dream ${proposed}, not yet accepted`);
-    const review = !ended(b) && reviewOn(b);
-    if (review && review < today) ls.push(`review due since ${review}`);
-    const by = replacedBy(status);
-    if (by && mapIds()?.size && !mapIds().has(by)) ls.push(`replaced by ${by}, which the map does not hold`);
-    if (!at) ls.push(`unverified quote${date ? `, captured ${date}` : ''}`);
-    else {
-      const found = shared.refind(at, quoteOf(b));
-      if (found === null) ls.push(`cannot read ${at}; check it${date ? `, captured ${date}` : ''}`);
-      else if (!found) ls.push(`not found word for word in ${at}; check it${date ? `, captured ${date}` : ''}`);
-    }
-    if (!ls.length) return [];
-    const line = `${i + 1}. ${b.split('\n')[0].slice(4)}: ${ls.join('; ')}`;
-    if (ls.length === 1 && ls[0].startsWith('unverified quote')) plain.push({ i, date, line });
-    return [line];
-  });
-  const runs = [];
-  for (const { i, date } of plain) {
-    const r = runs.at(-1);
-    if (r && date && r.date === date && r.to === i - 1) r.to = i; else runs.push({ from: i, to: i, date });
-  }
-  const grouped = runs.length ? `unverified quote, committed: entries ${runs.map((r) => `${r.from + 1}${r.to > r.from ? `-${r.to + 1}` : ''}${r.date ? ` (captured ${r.date})` : ''}`).join(', ')}` : '';
-  if (!out.length) return '';
-  const note = (ls) => (ls.some((l) => l.includes('unverified quote')) ? `${UNVERIFIED_NOTE}\n` : '');
-  const top = `[project map] Labels on the entries of ${safeName(file)}${output === undefined ? '' : ' not yet committed, and on those this output shows'}, in file order:\n`;
-  const solo = new Set(plain.map((p) => p.line));
-  const short = grouped ? [grouped, ...out.filter((l) => !solo.has(l))] : out;
-  const brief = `${top}${short.join('\n')}\n${note(short)}`;
-  if (brief.length <= CAP) return brief;
-  const tail = (k, n = out.length - k) => (k ? `(${n} more ${n === 1 ? 'label' : 'labels'} not shown: treat every entry after entry ${parseInt(out[k - 1], 10)} `
-    : `(${n} ${n === 1 ? 'label' : 'labels'} not shown: treat every entry `) + 'in this file as unreviewed and unverified.)\n';
-  const whole = `${top}${out.join('\n')}\n${note(out)}`;
-  if (whole.length <= CAP) return whole;
-  let k = 0;
-  for (let used = top.length + note(out).length; k < out.length && used + out[k].length + 1 + tail(k + 1).length <= CAP; k++) used += out[k].length + 1;
-  return `${top}${out.slice(0, k).map((l) => `${l}\n`).join('')}${tail(k)}${note(out.slice(0, k))}`;
-}
