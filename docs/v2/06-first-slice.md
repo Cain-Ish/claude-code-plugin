@@ -13318,3 +13318,18 @@ map's delivery), D29 (a template's text). D10's second half stays with the user.
 - **Also done, not named above:** the README template's "Session start" heading became "The plugin's skills", and this repo's own `index.ignore` is deleted.
 - **With the user:** D10's second half; `/second-brain:onboard` (section 31, B), which now says only Node, git and uncommitted map files; whether capture should
   cover rules in the repo's own documents (D14).
+
+## 33: `/second-brain:onboard` removed (registered 2026-12-23, before the code)
+**The user's word (2026-12-23):** "Remove onboard, then continue with the next from the plan", on section 31's table (B). What it still said
+has another place: Node too old, git missing and a folder git does not trust are told to the person at session start; "not a git
+repository" by setup; a map file not committed by its entries' "unreviewed" label and `git status`.
+
+- **What goes:** `plugin/commands/` (its one file), the `onboard` branch of `hook.mjs` and what only it used, its tests, and its words in the README and
+  `04-architecture.md`. **What stays:** the 3 hook events, setup, status, and every text they send, unchanged.
+- **What reopens:** D15 (its command; onboarding stays setup) and D18 (one command fewer, no hook changed).
+- **The checks:**
+  - **(a)** The self-test, `claude plugin validate`, the comment baseline. The command's own cases go: selftest's count of uncommitted map
+    files and its grant, fix19 AV-23's onboard half, fix8l 5's grant. **A case that used it to guard something kept moves:** fix8k-hook H7 (a `git` in the repo
+    never runs; no git on PATH), fix261 AU-12 (why git cannot run). New: the plugin ships no command, and no shipped file names onboard.
+  - **(b)** One live start of the built plugin (CLI 2.1.353): its list of commands holds setup and status, and no onboard.
+  - **(c)** The decision-checker reviews the change. No second review by Gemini: the change only deletes, and hooks keep their text.
