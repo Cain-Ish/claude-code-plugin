@@ -13686,3 +13686,21 @@ with the real wording too. OM is at 10 with the more doubtful wording, so it is 
   The fixes had the self-test, not a second review.
 - **Turned round, on purpose:** section 14's "no 'For you' proposal" where an `AGENTS.md` stands beside an existing file, and section 18's "an edited copy is still sent".
 - **Known limit:** the offer repeats at each run of setup until `CLAUDE.md` mentions `AGENTS.md`, also in a team that left it out on purpose.
+
+## 40: 2.9.0 prepared for release (registered 2026-12-23, before the version line moves)
+**The user's word:** "Prepare the release, then continue with the next from the plan" (2026-12-23), on an offer that named the speed test on a quiet machine and their word to push and merge. So this step prepares: no push, no pull request, no merge and no tag without their word.
+- **In:** sections 21 to 39, that is D37's items 3 to 9 as built (24, 25, 27, 29, 32, 33, 34, 36, 38) and the setup fixes (39).
+- **The version is 2.9.0** (my choice): 2.8.0 removed the dream under a minor number, and this one follows it.
+- **What reopens:** nothing new. D18 is REOPENED since section 29 and re-locks on check (d).
+- **The checks:**
+  - **(a)** The self-test, `claude plugin validate` and the comment baseline on Windows, on the commit that would be pushed. *CI on three systems* runs only on a pull request: it stays for the release itself, before any merge.
+  - **(b)** `product.mjs` builds `main`'s tree from that commit, `check1.mjs` passes on it, and no shipped file outside the README's history sections names a removed part (`tailor`, `onboard`, `codebase-guide`, `memory-curator`, `index.ignore`).
+  - **(c)** PM7's count of fix commits per part over 30 days; a part at 5 or more has its entry in the ledger.
+  - **(d)** D18's bench in its reference state: a 10-second CPU sample of at most 10% just before, and empty Node's p95 at 8 concurrent at most 100 ms. A driver samples each minute for at most 3 hours, and stops no program of the user's. `pairbench.mjs`, 200 calls, 2.8.1 as the control, on
+    `fixture.mjs`'s repo with `benchmap.mjs`'s map. *Pass:* session start adds at most 100 ms p95 at 1 and at 8, 0 errors. A run outside the state is void. No window: the release waits for one, or for the user's word on a loaded run.
+  - **(e)** The product tree itself, used as a user would: `--plugin-dir` on (b)'s tree, CLI 2.1.353, Sonnet 5.5, a fresh repo each run, 3 runs. *Upgrade:* 2.8.1's setup, committed, then this one's. Then three sessions: a rule stated in passing during a small task; in a new session, a change the
+    rule bears on; `/check-decisions` on a change that breaks it. *Pass, 3 of 3 each:* setup adds the two texts and `/check-decisions`, updates the unchanged templates, and a second run writes nothing; the rule is an entry with `id`, `source` and `verified`; the later change follows it; the check
+    names the break; only `SessionStart` runs, with no error. One miss is read and reported; two are a failed attempt.
+  - **(f)** The decision-checker and Gemini (agy) review the whole diff from 2.8.1, not only the last step.
+  - **(g)** The status check the project's rule asks for before a release: each of the sections above against what is in `plugin/` and the README, then a lean pass on the product (what can be deleted).
+- **From a copy:** this worktree, as before.
