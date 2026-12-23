@@ -25,7 +25,9 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   - `CLAUDE.md`, under 200 lines, pointing to the team memory. If you already have one (`CLAUDE.md` or
     `.claude/CLAUDE.md`), it adds a short section at its end when git shows that file committed and unchanged, and
     otherwise gives you the section to add. If the repo has only an `AGENTS.md`, the `CLAUDE.md` it creates starts
-    with `@AGENTS.md`: Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`, so the import keeps it read.
+    with `@AGENTS.md`: Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`, so the import keeps it read. Beside a `CLAUDE.md` you already have, setup writes no import; it
+    offers you the line when neither file mentions the other. If you reword one of the plugin's instructions in your `CLAUDE.md`, setup keeps your wording and says
+    so, as long as its opening words are still there.
     The section ends with three instructions: keep decisions in the map, check an entry's source before following it,
     and name the decisions followed. So a teammate without the plugin gets them too (V2-D37, items 2 and 5). Setup adds
     each one that a file with the section lacks, on the same terms.

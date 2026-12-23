@@ -129,10 +129,14 @@ export function dreamLeft(root, data) {
   return 'second-brain: a 2.7.0 dream stopped before it finished; see the README\'s "From 2.7".';
 }
 const same = (s) => s.replace(/\s+/g, ' ');
-export const TEXTS = [['the capture instruction', INSTRUCTION], ['the source check', SOURCE], ['the naming line', NAME]];
-export function missing(root) {
+export const TEXTS = [
+  ['the capture instruction', INSTRUCTION, 'keeps a map of its knowledge in the folder .project-map/'],
+  ['the source check', SOURCE, 'Before you follow an entry of `.project-map/`'],
+  ['the naming line', NAME, "name each of this project's recorded decisions you followed"],
+];
+export function missing(root, whole) {
   const held = ['CLAUDE.md', '.claude/CLAUDE.md'].map((f) => { try { const b = readMapFile(root, f); return b ? same(decode(b)) : ''; } catch { return ''; } });
-  return TEXTS.filter(([, t]) => !held.some((h) => h.includes(same(t))));
+  return TEXTS.filter(([, t, phrase]) => !held.some((h) => h.includes(whole ? same(t) : phrase)));
 }
 export const leadOf = (texts) => texts.map(([, t]) => t).join('\n\n');
 export const entries = (text) => text.replace(/^﻿/, '').replace(/\r/g, '').split(/^(?=#{1,3} )/m).filter((b) => b.startsWith('### ') && /^>/m.test(b)).map((b) => b.trim());

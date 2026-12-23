@@ -13672,3 +13672,17 @@ with the real wording too. OM is at 10 with the more doubtful wording, so it is 
   - **(b)** Old against new: session start, status and setup are the same on section 38's shapes, none of which has an `AGENTS.md` or an edited text.
   - **(c)** The decision-checker and Gemini (agy) review the change. No live run: section 14's probe showed that the import reaches Claude, 3 of 3.
 - **From a copy:** this worktree, as before. **Not here:** a release.
+
+### 39: result (2026-12-23): built, and every check passes, with two corrections after the reviews
+- **(a)** The self-test (product `ff170feab1c6`, 715 lines), `claude plugin validate` and the comment baseline (325) pass on Windows; CI has not run on it. Built and checked in this worktree, which counts as the copy.
+- **(b)** On section 38's 15 shapes session start and status are the same as before. Setup is the same on 12; it is not compared on the 3 shapes with a link, since the script copies the repo for each build.
+- **(c)** Gemini (agy, neon-medium) found one fault, fixed with a case: an `AGENTS.md` copied into `CLAUDE.md` with other line endings was offered again. The decision-checker found no wrong write. On its report:
+  - **a wrong offer:** an `AGENTS.md` that only points to `CLAUDE.md` got the import offered. It no longer does, with a case;
+  - **a claim without a probe:** `@../AGENTS.md` from `.claude/CLAUDE.md`. Probed: it arrives in 3 of 3, and in 0 of 3 without the line, so the defect was real there too;
+  - **D18's trigger on a further fix to appending had fired,** which the registration missed. The rethink is in D18's record;
+  - **the accepted cost is wider than registered:** a later text change reaches no repo that holds the phrase, edited or not, and an instruction cut down to its phrase counts as there. In D14's record. The report's line now says "worded differently", which stays true then;
+  - the case with `.claude/CLAUDE.md` now reads that file.
+
+  The fixes had the self-test, not a second review.
+- **Turned round, on purpose:** section 14's "no 'For you' proposal" where an `AGENTS.md` stands beside an existing file, and section 18's "an edited copy is still sent".
+- **Known limit:** the offer repeats at each run of setup until `CLAUDE.md` mentions `AGENTS.md`, also in a team that left it out on purpose.

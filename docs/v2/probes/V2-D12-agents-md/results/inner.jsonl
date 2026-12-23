@@ -1,0 +1,6 @@
+{"arm":"import","n":1,"valid":true,"arrived":true,"reply":"<nonce>"}
+{"arm":"import","n":2,"valid":true,"arrived":true,"reply":"<nonce>"}
+{"arm":"import","n":3,"valid":true,"arrived":true,"reply":"<nonce>"}
+{"arm":"none","n":1,"valid":true,"arrived":false,"reply":"unknown"}
+{"arm":"none","n":2,"valid":true,"arrived":false,"reply":"unknown"}
+{"arm":"none","n":3,"valid":true,"arrived":false,"reply":"unknown"}

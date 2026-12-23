@@ -62,7 +62,9 @@ export function setup(root, pluginRoot, wrote = []) {
     added.set(f, what);
     wrote.push(f);
   };
-  const lacks = missing(root);
+  const lacks = missing(root), edited = missing(root, true).filter((x) => !lacks.includes(x));
+  const [agents, ...own] = ['AGENTS.md', 'CLAUDE.md', '.claude/CLAUDE.md'].map((f) => read(f).replace(/\r/g, '').trim());
+  if (kept.includes(instr) && !agents.includes('CLAUDE.md') && !own.some((t) => t.includes('AGENTS.md') || t.includes(agents))) forYou.push(`By default Claude Code does not read AGENTS.md beside ${instr}, which does not import it. If Claude should read it, add this line at the top of ${instr}:\n@${instr === 'CLAUDE.md' ? '' : '../'}AGENTS.md`);
   if (!['CLAUDE.md', '.claude/CLAUDE.md'].some((f) => read(f).includes(POINTER))) {
     const own = fs.readFileSync(path.join(pluginRoot, 'templates', 'CLAUDE.template.md'), 'utf8').replace(/\r\n/g, '\n').split(POINTER)[1].trimEnd();
     const section = POINTER + TEXTS.filter((x) => !lacks.includes(x)).reduce((s, [, t]) => s.replace(`\n\n${t}`, () => ''), own);
@@ -83,6 +85,7 @@ export function setup(root, pluginRoot, wrote = []) {
   if (updated.length) out.push(`Updated to this version's templates, as each was an earlier version's, unchanged (${updated.length}): ${updated.join(', ')}`);
   if (stuck.length) out.push(`Not updated, though each is an earlier version's template, since git does not show it committed and unchanged or it cannot be written (${stuck.length}): ${stuck.join(', ')}. Once it is, run setup again.`);
   if (added.size) out.push(`Added to files that existed (${added.size}): ${[...added].map(([f, what]) => `${f} (${what})`).join(', ')}`);
+  if (edited.length) out.push(`Worded differently from this version's text, so kept and not added again (${edited.length}): ${edited.map(([n]) => n).join(', ')}. This version's text is in ${path.join(pluginRoot, 'templates', 'CLAUDE.template.md')}.`);
   if (refused.length) out.push(`Refused, because a folder resolves outside the repo: ${refused.join(', ')}`);
   const differ = FILES.filter(([from, to]) => kept.includes(to) && !stuck.includes(to) && (to.startsWith('.claude/') || to === '.project-map/README.md')
     && read(to).replace(/\r\n/g, '\n') !== fs.readFileSync(path.join(pluginRoot, 'templates', from), 'utf8').replace(/\r\n/g, '\n'));

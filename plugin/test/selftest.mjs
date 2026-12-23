@@ -114,7 +114,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), '299666d9bbd7', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), 'ff170feab1c6', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -241,7 +241,9 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   at('CLAUDE.md', `# Mine\r\n\r\n${INSTRUCTION.replace(/\n/g, '\r\n').replace(' ', ' \t ')}\r\n`);
   assert.equal(hook('session-start', { session_id: `${sid}-i2` }, ins), rest);
   at('CLAUDE.md', `# Mine\n\n${INSTRUCTION.replace('in the words used', 'in our words')}\n`);
-  assert.equal(hook('session-start', { session_id: `${sid}-i3` }, ins), LEAD);
+  assert.equal(hook('session-start', { session_id: `${sid}-i3` }, ins), rest);
+  at('CLAUDE.md', `# Mine\n\n${INSTRUCTION.replace('keeps a map', 'has a map')}\n`);
+  assert.equal(hook('session-start', { session_id: `${sid}-i3b` }, ins), LEAD);
   fs.rmSync(path.join(ins, 'CLAUDE.md'));
   at('.claude/CLAUDE.md', `${INSTRUCTION}\n`);
   assert.equal(hook('session-start', { session_id: `${sid}-i4` }, ins), rest);
@@ -450,22 +452,37 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const crlfPlugin = path.join(tmp, 'setup14-plugin');
   fs.cpSync(path.join(PLUGIN, 'templates'), path.join(crlfPlugin, 'templates'), { recursive: true });
   fs.writeFileSync(path.join(crlfPlugin, 'templates', 'CLAUDE.template.md'), TPL.replace(/\r?\n/g, '\r\n'));
-  for (const [name, files, want, plugin] of [
+  for (const [name, files, want, plugin, line, edited] of [
     ['agentsOnly', { 'AGENTS.md': '# Shared\n' }, `@AGENTS.md\n\n${TPL}`],
     ['agentsLocal', { 'AGENTS.md': '# Shared\n', 'CLAUDE.local.md': '# Me\n' }, `@AGENTS.md\n\n${TPL}`],
     ['agentsCrlf', { 'AGENTS.md': '# Shared\n' }, `@AGENTS.md\r\n\r\n${TPL.replace(/\r?\n/g, '\r\n')}`, crlfPlugin],
-    ['agentsRoot', { 'AGENTS.md': '# Shared\n', 'CLAUDE.md': '# Mine\n' }, `# Mine\n\n${SECTION}\n`],
-    ['agentsInner', { 'AGENTS.md': '# Shared\n', '.claude/CLAUDE.md': '# Mine\n' }, null],
+    ['agentsRoot', { 'AGENTS.md': '# Shared\n', 'CLAUDE.md': '# Mine\n' }, `# Mine\n\n${SECTION}\n`, null, '@AGENTS.md'],
+    ['agentsInner', { 'AGENTS.md': '# Shared\n', '.claude/CLAUDE.md': '# Mine\n' }, null, null, '@../AGENTS.md'],
+    ['agentsEarlier', { 'AGENTS.md': '# Shared\n', 'CLAUDE.md': TPL }, TPL, null, '@AGENTS.md'],
+    ['agentsNamed', { 'AGENTS.md': '# Shared\n', 'CLAUDE.md': `${TPL}\nSee AGENTS.md.\n` }, `${TPL}\nSee AGENTS.md.\n`],
+    ['agentsCopied', { 'AGENTS.md': '# Shared\r\nRun it.\r\n', 'CLAUDE.md': `# Shared\nRun it.\n\n${TPL}` }, `# Shared\nRun it.\n\n${TPL}`],
+    ['agentsPointer', { 'AGENTS.md': 'See CLAUDE.md.\n', 'CLAUDE.md': TPL }, TPL],
+    ['agentsEmpty', { 'AGENTS.md': '\n', 'CLAUDE.md': TPL }, TPL],
+    ...TEXTS.map(([n, t]) => [`edited ${n}`, { 'CLAUDE.md': TPL.replace(t, () => t.replace(/a decision|check that|its source/, 'our $&')) }, TPL.replace(t, () => t.replace(/a decision|check that|its source/, 'our $&')), null, null, n]),
     ['agentsBelow', { 'web/AGENTS.md': '# Web\n' }, TPL],
   ]) {
     const r = path.join(tmp, `setup14-${name}`);
     for (const [f, t] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(r, f)), { recursive: true }); fs.writeFileSync(path.join(r, f), t); }
     for (const a of [['init', '-q'], ['add', '-A'], ['commit', '-q', '-m', 'base']]) assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd: r }).status, 0, name);
     const out = plugin ? setup(r, plugin) : setupRun(r);
-    if (want === null) assert.ok(!fs.existsSync(path.join(r, 'CLAUDE.md')), `${name}: CLAUDE.md created`);
+    if (want === null) {
+      assert.ok(!fs.existsSync(path.join(r, 'CLAUDE.md')), `${name}: CLAUDE.md created`);
+      assert.equal(fs.readFileSync(path.join(r, '.claude/CLAUDE.md'), 'utf8'), `# Mine\n\n${SECTION}\n`, name);
+    }
     else assert.equal(fs.readFileSync(path.join(r, 'CLAUDE.md'), 'utf8'), want, name);
     for (const [f, t] of Object.entries(files)) if (f.endsWith('AGENTS.md') || f === 'CLAUDE.local.md') assert.equal(fs.readFileSync(path.join(r, f), 'utf8'), t, `${name}: ${f} changed`);
-    assert.ok(!out.includes('For you'), `${name}: ${out}`);
+    assert.equal(/^For you: By default Claude Code does not read AGENTS\.md beside [^\n]*:\n(.*)$/m.exec(out)?.[1], line ?? undefined, name);
+    assert.equal(out.includes('For you'), Boolean(line), `${name}: ${out}`);
+    assert.equal(/^Worded differently from this version's text, so kept and not added again \(1\): (.*?)\. /m.exec(out)?.[1], edited, name);
+    if (edited) {
+      assert.notEqual(want, TPL, name);
+      assert.equal(hook('session-start', { session_id: `${sid}-${name}` }, r), '', name);
+    }
     const after = snapshot(r);
     assert.match(plugin ? setup(r, plugin) : setupRun(r), /\nNothing was written\.\n?$/, name);
     assert.deepEqual(snapshot(r), after, `${name}: the second run changed something`);
