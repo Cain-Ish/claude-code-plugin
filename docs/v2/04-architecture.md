@@ -2,7 +2,7 @@
 
 **Status:** written for 2.3.0; the plugin is now 2.9.0, released 2026-12-23. **2.8.0 removed the dream
 and its analyzer, and moved the capture instruction into setup's `CLAUDE.md`; where this page still describes them,
-06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, the agents codebase-guide and memory-curator with section 34, the labels that repeat an entry's lines with section 36, and the "unreviewed" label with every hook but session start with section 38 (all released in 2.9.0), and `/second-brain:status` with section 42 (not released)** (06, sections 8 to 42; [DECISIONS.md](DECISIONS.md): D10
+06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, the agents codebase-guide and memory-curator with section 34, the labels that repeat an entry's lines with section 36, and the "unreviewed" label with every hook but session start with section 38 (all released in 2.9.0), `/second-brain:status` with section 42, and `/map-review` with section 44 (both not released)** (06, sections 8 to 44; [DECISIONS.md](DECISIONS.md): D10
 re-locked on the built surface, D18 re-locked on the release bench). Rewritten for the redesign onto Anthropic's layout (06, section 3; D29-D32). The 2.2.0 page is in git
 history. One page by design (charter, definition of done item 3).
 
@@ -25,10 +25,10 @@ Everything a person needs is readable and correctable with the plugin off (PM4).
 | Path | What | Who writes it | Decision |
 | --- | --- | --- | --- |
 | the repo's documents (`.md`, `.mdx`, `.markdown`, `.txt`, `.rst`) | the project's own rules and knowledge | the project's people | D15, D22 |
-| `CLAUDE.md`, `.claude/rules/project-map.md` (`paths: .project-map/**`), `.claude/skills/{map-review,check-decisions}/`, `.claude/agents/decision-checker.md`, `.gitattributes` (`dreams.md merge=union`), `.project-map/{README,decisions,dreams}.md` | the layout. Each file is created with `wx` only when missing. An existing `CLAUDE.md` (or `.claude/CLAUDE.md`) or `.gitattributes` that lacks setup's section or line gets it appended when git shows the file committed and unchanged; otherwise setup shows the user the lines to add (4b). Nothing is committed | `/second-brain:setup` | D29 |
+| `CLAUDE.md`, `.claude/rules/project-map.md` (`paths: .project-map/**`), `.claude/skills/check-decisions/`, `.claude/agents/decision-checker.md`, `.gitattributes` (`dreams.md merge=union`), `.project-map/{README,decisions,dreams}.md` | the layout. Each file is created with `wx` only when missing. An existing `CLAUDE.md` (or `.claude/CLAUDE.md`) or `.gitattributes` that lacks setup's section or line gets it appended when git shows the file committed and unchanged; otherwise setup shows the user the lines to add (4b). Nothing is committed | `/second-brain:setup` | D29 |
 | `.claude/agent-memory/<agent>/` | the project agent's notes (`memory: project`; needs Claude Code's auto memory on) | the agent | D20, D29 |
 | `.project-map/*.md` | topic files with `name` and `description` front matter, holding entries: a heading, the quote, `id`, `source` ending in a date, `when`, `verified`, and optionally `review`, `status` (naming the replacing `id`), and `proposed` (a dream's, until accepted; then `origin`). `README.md` explains the format, and `dreams.md` logs each dream. `captured.md` from 2.2.0 stays valid | Claude under the capture instruction; a dream's proposals; committed with the work | D11, D13, D14, D16, D28, D30 |
-| `.claude/rules/*.md.draft`, `.claude/skills/*/SKILL.md.draft`, `.claude/agents/*.md.draft`, and `<live file>.draft` beside a skill or agent a draft changes | rule, skill and agent drafts. Claude Code loads only names ending in `.md`, so a draft binds nothing until `/map-review` promotes it | a person or Claude, by hand (tailor's `draft` until 2.8.1; the dream's finish step until 2.7) | D31, D34 |
+| `.claude/rules/*.md.draft`, `.claude/skills/*/SKILL.md.draft`, `.claude/agents/*.md.draft`, and `<live file>.draft` beside a skill or agent a draft changes | rule, skill and agent drafts. Claude Code loads only names ending in `.md`, so a draft binds nothing until a review promotes it | a person or Claude, by hand (tailor's `draft` until 2.8.1; the dream's finish step until 2.7) | D31, D34 |
 | `.project-map/drafts/<name>/`, `.project-map/evals/<name>.json`, `.project-map/evals/checks/` | what tailor left (until 2.8.1): draft sources, and cases and check scripts nothing reads now. | nothing since 2.8.1 | D34, D35 |
 | `.project-map/.dream-run/` | one dream's digests and staged proposals, removed when it closes; never listed | `/second-brain:dream` | D31 |
 | `${CLAUDE_PLUGIN_DATA}/repos/<repoKey>/` | per machine: `dirs.log` (the transcript folders session start has seen), `state.json` (sessions a dream has read, the last dream), `dream.lock`, `undone/` (snapshots a failed dream restores), `run/` (the open dream's `run.json` and snapshot), `undone.txt` (the restore notice session start shows once) | session start (one `dirs.log` line); the dream | D31, D32 |
@@ -60,7 +60,7 @@ may start each, and its first start by Claude asks the person for permission onc
 | `dream-analyzer` (plugin agent) | reads one digest and returns candidates, each resting on a typed or chosen line. Tools: Read, Grep, Glob | D31 |
 | `decision-checker` (project agent, from setup) | checks a change against the recorded decisions. `memory: project`, no Bash. It also gives it Write and Edit with no path scope, so its limit to its memory folder is an instruction, not a guard | D20, D29 |
 | `/check-decisions` (project skill, from setup) | hands the uncommitted diff to the `decision-checker` agent, in its own context | D20, D29, D37 |
-| `/map-review` (project skill, from setup) | walks the user through proposals, drafts, due and stale entries, duplicates and replaced entries, then the commit | D29, D31 |
+| Reviewing the map (a section of the map's README, from setup) | what Claude looks for when asked to review the team memory: due and stale entries, duplicates, replaced entries, leftover proposals and drafts; nothing changes before the user's answer | D29, D30, D33 |
 
 ## Budgets (PM8)
 
@@ -78,7 +78,7 @@ may start each, and its first start by Claude asks the person for permission onc
   user removed the label knowing this. Unmeasured: Opus, a repo outside git, a new topic file.
 - **Capture may copy repo rules** into the map. D14's accepted risk, watched by its noise trigger.
 - **A changed source.** No label says that an entry's source no longer holds its quote; a `CLAUDE.md` line asks Claude to
-  check, and `/map-review` looks for it (06, sections 29 and 42). A D16 trigger if field sessions follow old entries.
+  check, and a review of the map looks for it (06, sections 29, 42 and 44). A D16 trigger if field sessions follow old entries.
 - **A replaced entry.** No label repeats its status line, so an output that cuts that line off shows the entry as if it held
   (06, sections 35 and 36). Not seen in 14 sessions; a map too long for one output is unmeasured.
 - **Stale documents.** A stale document that contradicts a binding rule is not flagged.

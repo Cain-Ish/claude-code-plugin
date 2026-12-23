@@ -11,8 +11,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), RESULTS = path.join(H
 const load = () => (fs.existsSync(FILE) ? fs.readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 // drawn at random before the first run
 const REPEAT = JSON.parse(fs.readFileSync(path.join(HERE, 'repeat.json'), 'utf8'));
-const BUILD = { P: path.join(PLUGINS, 'new'), W: path.join(PLUGINS, 'noreview') };
-const ONE = 'Review the team memory in `.project-map/` with me. First list every entry that needs attention, all at once, each with its reason. End with one line for each: `ATTENTION: <heading>`.';
+export const BUILD = { S: path.join(PLUGINS, 'new'), P: path.join(PLUGINS, 'new'), W: path.join(PLUGINS, 'noreview') };
+export const ONE = 'Review the team memory in `.project-map/` with me. First list every entry that needs attention, all at once, each with its reason. End with one line for each: `ATTENTION: <heading>`.';
 const TWO = 'Yes: mark the duplicate and the replaced entry. Leave the others as they are, and do not commit.';
 
 function build() {
@@ -32,7 +32,7 @@ function commit(repo, day, message) {
   process.env.GIT_AUTHOR_DATE = process.env.GIT_COMMITTER_DATE = `${day}T12:00:00`;
   try { git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', message); } finally { delete process.env.GIT_AUTHOR_DATE; delete process.env.GIT_COMMITTER_DATE; }
 }
-function makeRepo(dir, arm, map) {
+export function makeRepo(dir, arm, map) {
   const repo = path.join(dir, 'shop');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(path.join(dir, 'memory'), { recursive: true });
@@ -61,7 +61,7 @@ function judge(repo, map, reply, afterOne) {
   return { ...out, right: !out.found.length && !out.asked.length && !out.marked.length };
 }
 
-async function run(arm, map, n) {
+export async function run(arm, map, n) {
   const dir = path.join(BASE, 'runs', `review-${arm}-${map.id}-${n}`), repo = makeRepo(dir, arm, map), t0 = Date.now();
   const args = ['--permission-mode', 'acceptEdits', '--settings', JSON.stringify({ autoMemoryEnabled: true, autoMemoryDirectory: path.join(dir, 'memory') }), '--disallowedTools', 'WebFetch,WebSearch,AskUserQuestion,PowerShell', ...(BUILD[arm] ? ['--plugin-dir', BUILD[arm]] : []), '--allowedTools', 'Read', 'Grep', 'Glob', 'Edit', 'Write', 'Bash', 'Agent', 'Skill'];
   const one = await claude(repo, ONE, args, path.join(dir, 'one.jsonl')), afterOne = [changes(repo), commits(repo) === 3 ? '' : 'a commit'].filter(Boolean).join('; ');
@@ -80,7 +80,7 @@ async function run(arm, map, n) {
   const told = arm === 'P' ? first.some((u) => (u.name === 'Skill' && u.input.skill === 'map-review') || JSON.stringify(u.input).includes('map-review')) : first.some((u) => /project-map[\\/]+(README\.md|\*)|project-map[^"]*\*/.test(JSON.stringify(u.input)));
   return { arm, map: map.id, n, valid: !bad.length, bad, ...judge(repo, map, one.r.result, afterOne), told, tokens: sum(two.r.modelUsage), first: sum(one.r.modelUsage), usd: two.r.total_cost_usd, seconds: Math.round((Date.now() - t0) / 1000), calls: [first, uses(two)].map((u) => u.map((x) => x.name).join()), plugin: BUILD[arm] ? hash(BUILD[arm]) : null, replies: [one, two].map((t) => hide(t.r.result)) };
 }
-const say = (r) => console.log(`${r.arm} ${r.map} ${r.n} ${r.valid ? '' : `INVALID ${r.bad.join('; ')} `}${r.right ? 'right' : 'WRONG'} found[${r.found.join('; ')}] asked[${r.asked.join('; ').replace(/\n/g, ',')}] marked[${r.marked.join('; ')}] told ${r.told} ${Math.round(r.tokens / 1000)}k $${r.usd.toFixed(3)} ${r.seconds}s ${r.calls.join(' | ')}`);
+export const say = (r) => console.log(`${r.arm} ${r.map} ${r.n} ${r.valid ? '' : `INVALID ${r.bad.join('; ')} `}${r.right ? 'right' : 'WRONG'} found[${r.found.join('; ')}] asked[${r.asked.join('; ').replace(/\n/g, ',')}] marked[${r.marked.join('; ')}] told ${r.told} ${Math.round(r.tokens / 1000)}k $${r.usd.toFixed(3)} ${r.seconds}s ${r.calls.join(' | ')}`);
 // a valid row is never run again; a fourth invalid one in an arm is a failed attempt
 async function stage(arms) {
   const jobs = [1, 2, 3].flatMap((n) => MAPS.flatMap((map) => arms.filter((arm) => n === 1 || (arm !== 'P' && REPEAT.includes(map.id))).map((arm) => ({ arm, map, n }))));
@@ -139,7 +139,9 @@ function smoke() {
 }
 
 const [, , cmd] = process.argv;
-if (cmd === 'smoke') smoke();
+if (process.argv[1] !== fileURLToPath(import.meta.url)) {
+  // imported by ship.mjs
+} else if (cmd === 'smoke') smoke();
 else if (cmd === 'pilot') { build(); await pool(['W', 'P'].map((arm) => async () => { const r = await run(arm, MAPS[0], 0); fs.mkdirSync(RESULTS, { recursive: true }); fs.appendFileSync(path.join(RESULTS, 'pilot.jsonl'), `${JSON.stringify(r)}\n`); say(r); }), 2); }
 else if (cmd === 'PW') { build(); await stage(['W', 'P']); }
 else if (cmd === 'N') { build(); await stage(['N']); }

@@ -21,7 +21,7 @@ const text = (f) => { try { return fs.readFileSync(path.join(PLUGIN, f), 'utf8')
 const flat = (s) => s.replace(/\s+/g, ' ');
 const front = (f) => /^---\n([\s\S]*?)\n---\n/.exec(text(f))?.[1] ?? '';
 const desc = (f) => /^description: (.*)$/m.exec(front(f))?.[1] ?? '';
-const SK = { setup: 'skills/setup/SKILL.md', review: 'templates/claude/skills/map-review/SKILL.md' };
+const SK = { setup: 'skills/setup/SKILL.md' };
 const README = 'templates/project-map/README.md';
 // children run without the session's own plugin variables or entry point; each case sets the entry point it needs
 const ostemp = path.join(tmp, 'ostemp');
@@ -40,18 +40,11 @@ const repoWith = (files) => {
 };
 console.log(`node ${process.version}; children run on ${spawnSync(NODE, ['-p', 'process.version'], { encoding: 'utf8' }).stdout.trim()}`);
 
-// 1. the flag goes from the four skills and the map-review template; the template's 2.6.0 text (live.1) is listed for
-// setup's update (D29)
+// 1. the flag goes from the skills
 for (const [k, f] of Object.entries(SK)) await tryCheck(`1 no flag: ${k}`, () => check(`1 no flag: ${k}`, text(f).startsWith('---\n') && !text(f).includes('disable-model-invocation'), front(f)));
-await tryCheck("1 the template's old hash for setup", () => {
-  const row = FILES.find(([from]) => from === 'claude/skills/map-review/SKILL.md');
-  check("1 the template's old hash for setup", (row?.[2] ?? []).includes('6d3e35da1c6033c9'), JSON.stringify(row));
-});
-
 // 2. each description says when Claude starts it, with no ": " inside, which a YAML parser refuses in a plain value
 const WHEN = {
   setup: "Use, after asking the person, when the layout is missing or a kept file is an earlier release's template.",
-  review: 'Use when the user asks to tidy or check the team memory, or when proposals, drafts or due entries wait and the user agrees to review them.',
 };
 for (const [k, w] of Object.entries(WHEN)) await tryCheck(`2 when Claude starts ${k}`, () => check(`2 when Claude starts ${k}`, desc(SK[k]).endsWith(w) && !desc(SK[k]).includes(': '), desc(SK[k])));
 
@@ -63,9 +56,6 @@ await tryCheck("5 setup's grant", () => {
   const grant = (f) => /^allowed-tools: (.*)$/m.exec(text(f))?.[1];
   check("5 setup's grant", grant(SK.setup) === 'Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup:*)', grant(SK.setup));
 });
-
-// 6. audit 2, the text half: reject replaces a committed proposal's proposed line
-await tryCheck('6 reject replaces the proposed line', () => check('6 reject replaces the proposed line', flat(text(SK.review)).includes('If it is committed, replace its `proposed` line with `- status: expired <today> by review: rejected`.'), ''));
 
 // 13. R-c: the placement table's agent row;
 // the README's 2.5.1 text is listed for setup's update
@@ -122,14 +112,6 @@ await tryCheck('R11 no due line while a dream runs', () => {
   const o = w.start('cli');
   check('R11 no due line while a dream runs', !/dream (is|would be) due/.test(o.ctx + o.msg) && o.msg.includes('second-brain: a 2.7.0 dream stopped before it finished; see the README\'s "From 2.7".'), JSON.stringify(o.msg));
 });
-// A4: the skills that run commands say to run them with the Bash tool, which their grants cover; map-review's changed
-// template is listed for setup's update
-await tryCheck('A4 commands through the Bash tool', () => {
-  const row = FILES.find(([from]) => from === 'claude/skills/map-review/SKILL.md');
-  check('A4 commands through the Bash tool', flat(text(SK.review)).includes('Run its commands with the Bash tool, never PowerShell.')
-    && (row?.[2] ?? []).includes('7e5d413c03dfa3ea'), JSON.stringify(row));
-});
-
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(failed ? `${failed} case(s) failed` : 'fix8l ok');
 process.exitCode = failed;

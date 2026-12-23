@@ -184,7 +184,7 @@ await tryCheck('K-5 agent drafts wait', () => {
 
 // the audit's item 2: a proposal review rejected (its "by review:" status line) no longer waits
 await tryCheck('Audit 2 a rejected proposal', () => {
-  const r = repoWith({ '.claude/skills/map-review/SKILL.md': 'x\n', [MAPF]: entry('rejected', 'Buttons use the accent colour.', 'the PM, 2026-11-08', '- proposed: dream 2026-11-19\n- status: expired 2026-11-20 by review: rejected\n') });
+  const r = repoWith({ [MAPF]: entry('rejected', 'Buttons use the accent colour.', 'the PM, 2026-11-08', '- proposed: dream 2026-11-19\n- status: expired 2026-11-20 by review: rejected\n') });
   const s = hook(r, 'session-start', { source: 'startup' }, { extra: { CLAUDE_PLUGIN_DATA: path.join(tmp, 'a2-data') } });
   check('Audit 2 a rejected proposal', s.status === 0 && !/waiting/.test(s.msg ?? ''), s.msg);
 });

@@ -24,8 +24,6 @@ const check = (id, ok, why = '') => { console.log(`${ok ? 'pass' : 'FAIL'}  ${id
 const only = process.env.FIX261_ONLY ? new RegExp(process.env.FIX261_ONLY) : null;
 const tryCheck = async (id, f) => { if (only && !only.test(`${id} `)) return; try { await f(); } catch (e) { check(id, false, e.message.split('\n')[0]); } };
 const text = (f) => { try { return fs.readFileSync(path.join(PLUGIN, f), 'utf8'); } catch { return ''; } };
-const MR = 'templates/claude/skills/map-review/SKILL.md';
-const MR260 = fs.readFileSync(path.join(HERE, 'earlier', '2.6.0-release', 'claude', 'skills', 'map-review', 'SKILL.md'), 'utf8');
 const saved = { cfg: process.env.CLAUDE_CONFIG_DIR, TEMP: process.env.TEMP, TMP: process.env.TMP, TMPDIR: process.env.TMPDIR };
 for (const k of ['TEMP', 'TMP', 'TMPDIR']) process.env[k] = ostemp;
 // children run as from a plain shell, never with the session's own plugin variables, project or config
@@ -71,13 +69,6 @@ await tryCheck('AU-14 a UTF-16 CLAUDE.md', () => {
   spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 'claude'], { cwd: r });
   const out = S.setup(r, PLUGIN);
   check('AU-14 a UTF-16 CLAUDE.md', !/has no team-memory section/.test(out), out);
-});
-
-await tryCheck('AU-17 an earlier map-review is updated', () => {
-  const { r } = repoWith({ 'README.md': '# r\n', '.claude/skills/map-review/SKILL.md': MR260 });
-  const out = S.setup(r, PLUGIN);
-  const now = fs.readFileSync(path.join(r, '.claude/skills/map-review/SKILL.md'), 'utf8');
-  check('AU-17 an earlier map-review is updated', /Updated to this version's templates[^\n]*\.claude\/skills\/map-review\/SKILL\.md/.test(out) && now === text(MR), out.split('\n').slice(0, 4).join(' | '));
 });
 
 // AU-19 (attempt 2): a staged draft is not team memory, so its entry is not counted as waiting

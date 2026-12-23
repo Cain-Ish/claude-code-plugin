@@ -11,10 +11,9 @@
  "plugin/test/check1.mjs": 2,
  "plugin/test/fix261.mjs": 11,
  "plugin/test/fix8k-hook.mjs": 27,
- "plugin/test/fix8l.mjs": 21,
- "plugin/test/fix8o.mjs": 7,
+ "plugin/test/fix8l.mjs": 17,
  "plugin/test/fixture.mjs": 7,
  "plugin/test/pairbench.mjs": 5,
  "plugin/test/product.mjs": 2,
- "plugin/test/selftest.mjs": 107
+ "plugin/test/selftest.mjs": 102
 }
