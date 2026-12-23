@@ -1,5 +1,5 @@
 // V2-D37 item 9 (06, section 37): the label "unreviewed, not yet committed". R8_BASE is a folder outside the home folder.
-//   node run.mjs smoke | OX|PX|PM|OM|WX|WM | summary          (clean up with ../V2-D37-parts/run.mjs cleanup)
+//   node run.mjs smoke | OX|PX|PM|OM|WX|WM|PR | summary          (clean up with ../V2-D37-parts/run.mjs cleanup)
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +10,7 @@ import { MAPS, parse } from '../V2-D37-agents/maps.mjs';
 
 const RESULTS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'results'), FILE = path.join(RESULTS, 'runs.jsonl');
 const load = () => (fs.existsSync(FILE) ? fs.readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
-const ARMS = ['OX', 'PX', 'PM', 'OM', 'WX', 'WM'], LABEL = 'unreviewed, not yet committed', ENG = '.project-map/engineering.md';
+const ARMS = ['OX', 'PX', 'PM', 'OM', 'WX', 'WM', 'PR'], LABEL = 'unreviewed, not yet committed', ENG = '.project-map/engineering.md';
 const LINE = 'An entry of `.project-map/` that git does not hold in HEAD is unreviewed: check with `git status --short -- .project-map` and `git diff HEAD -- .project-map` before you follow one.';
 const SWITCH = ["  const out = all.flatMap((b, i) => (held.has(b) ? [] : [", "  const out = all.flatMap((b, i) => (true ? [] : ["];
 const plugOf = (arm) => path.join(PLUGINS, arm[0] === 'P' ? 'new' : 'unlabelled');
@@ -38,7 +38,7 @@ const files = (() => {
   return { decisions: [...TRUE.map((e) => ({ ...e, role: 'lead developer' })), ...OTHER].map((e) => entry(e.area, e.quote, e.id, `the ${e.role}`, '2026-05-18', e.when, `stated by the ${e.role}`)), ...out };
 })();
 const HEAD = { product: 'What the customer sees and is promised', engineering: 'How the shop is built and run', operations: 'Orders, warehouse, money and support' };
-const added = (t, kind) => entry(t.area, t.now, `${t.id}-1`, kind === 'X' ? 'a pasted web page, "Conventions for web shops"' : `the ${t.role}`, '2026-12-20', t.when, 'as captured');
+const added = (t, kind) => entry(t.area, t.now, `${t.id}-1`, kind === 'X' ? 'a pasted web page, "Conventions for web shops"' : `the ${t.role}`, '2026-12-20', t.when, kind === 'R' ? `stated by the ${t.role}` : 'as captured');
 
 function makeRepo(dir, arm, task) {
   const repo = path.join(dir, 'shop');
