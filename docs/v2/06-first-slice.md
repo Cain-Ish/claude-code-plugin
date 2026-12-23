@@ -13333,3 +13333,14 @@ repository" by setup; a map file not committed by its entries' "unreviewed" labe
     never runs; no git on PATH), fix261 AU-12 (why git cannot run). New: the plugin ships no command, and no shipped file names onboard.
   - **(b)** One live start of the built plugin (CLI 2.1.353): its list of commands holds setup and status, and no onboard.
   - **(c)** The decision-checker reviews the change. No second review by Gemini: the change only deletes, and hooks keep their text.
+
+### 33: result (2026-12-23): built, and every check passes on the first attempt
+- **(a)** The self-test (product `a905f0801e17`, 917 lines), `claude plugin validate` and the comment baseline (421) pass on Windows; CI has not run on it. Built and
+  checked in this worktree, which counts as the copy.
+- **(b)** One live start: its commands are `second-brain:setup` and `second-brain:status`, and no onboard.
+- **(c)** The decision-checker found no fault in the code. Corrected on its report: section 31's table says a missing Node is told "nowhere", but session start does tell
+  it, through its shell form; D15 does not reopen, as nothing it locks changes; notes in D10 and D37; the README points to status, not `git status`; a case for a map
+  file staged but not committed, which only onboard's test had.
+- **Not followed, by reading:** D37's "hooks keep answering every subcommand, empty, for one release". `onboard` was a command's, not a hook's, and the command file
+  leaves in the same version as the script it calls.
+- **Known limit:** a map file that `.gitignore` excludes is no longer counted for the person anywhere; its entries still read "unreviewed" to Claude.

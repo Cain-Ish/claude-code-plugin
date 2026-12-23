@@ -59,10 +59,10 @@ for (const [k, w] of Object.entries(WHEN)) await tryCheck(`2 when Claude starts 
 // 4. the README says each skill's first start by Claude asks once, and how to allow them in advance
 await tryCheck('4 permissions in the README', () => check('4 permissions in the README', flat(text(README)).includes('Each asks your permission the first time. To allow them in advance, add rules such as `Skill(second-brain:status)` to `permissions.allow` in `.claude/settings.json`.'), text(README).slice(-400)));
 
-// 5. audit 6: setup's and onboard's grants cover only their own command
-await tryCheck("5 setup's and onboard's grants", () => {
+// 5. audit 6: setup's grant covers only its own command
+await tryCheck("5 setup's grant", () => {
   const grant = (f) => /^allowed-tools: (.*)$/m.exec(text(f))?.[1];
-  check("5 setup's and onboard's grants", grant(SK.setup) === 'Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup:*)' && grant('commands/onboard.md') === 'Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" onboard:*)', `${grant(SK.setup)} | ${grant('commands/onboard.md')}`);
+  check("5 setup's grant", grant(SK.setup) === 'Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup:*)', grant(SK.setup));
 });
 
 // 6. audit 2, the text half: reject replaces a committed proposal's proposed line

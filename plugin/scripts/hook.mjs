@@ -10,15 +10,15 @@ const readInput = () => {
   for (let k; (k = fs.readSync(0, b, 0, b.length, null)) > 0;) parts.push(Buffer.from(b.subarray(0, k)));
   return Buffer.concat(parts).toString('utf8');
 };
-const old = !['onboard', 'setup'].includes(which) && Number(process.versions.node.split('.')[0]) < 20;
-const input = old || ['onboard', 'setup'].includes(which) ? {} : JSON.parse(readInput());
+const old = which !== 'setup' && Number(process.versions.node.split('.')[0]) < 20;
+const input = old || which === 'setup' ? {} : JSON.parse(readInput());
 const root = toplevel(process.env.CLAUDE_PROJECT_DIR ?? input.cwd ?? process.cwd());
-const stopped = (what, e, wrote = []) => {
+const stopped = (e, wrote) => {
   let at = e.path ?? root;
   while (!there(at) && path.dirname(at) !== at) at = path.dirname(at);
   const p = rel(root, at);
   const why = !p || p.startsWith('..') || path.isAbsolute(p) ? e.code ?? 'an unexpected error' : ['EEXIST', 'ENOTDIR'].includes(e.code) ? `${safeName(p)} is not a folder` : `${e.code} at ${safeName(p)}`;
-  console.log(`second-brain ${what} stopped: ${why}.${what === 'setup' ? ` Already written: ${wrote.join(', ') || 'nothing'}.` : ''}`);
+  console.log(`second-brain setup stopped: ${why}. Already written: ${wrote.join(', ') || 'nothing'}.`);
 };
 const closed = (file, why = 'could not be computed') => `[project map] The labels for ${safeName(file)} ${why}: treat every entry in it as unreviewed and unverified.\n`;
 const noGit = () => {
@@ -74,18 +74,5 @@ if (old) {
     : '[project map] The output of this command could not be read, so the map entries it showed are not labelled: treat every map entry it showed as unreviewed and unverified.\n');
 } else if (which === 'setup') {
   const wrote = [];
-  try { console.log(setup(root, path.resolve(path.dirname(process.argv[1]), '..'), wrote)); } catch (e) { stopped('setup', e, wrote); }
-} else if (which === 'onboard') try {
-  const gitVersion = git(root, '--version').stdout?.trim();
-  const off = noGit();
-  const mapDir = path.join(root, MAP);
-  const mapFiles = fs.existsSync(mapDir) ? fs.readdirSync(mapDir).filter((f) => f.endsWith('.md')) : [];
-  const tracked = off ? null : git(root, 'ls-tree', '-r', '--name-only', '-z', 'HEAD', '--', MAP).stdout?.split('\0') ?? [];
-  const loose = tracked ? mapFiles.filter((f) => !tracked.includes(`${MAP}/${f}`)).length : 0;
-  console.log([
-    `Node ${process.version}${Number(process.versions.node.split('.')[0]) < 20 ? ': the project map needs Node 20 or later' : ''}`,
-    gitVersion ?? 'git not found: the project map needs git',
-    ...(off ? [off.why ? `The ${off.why}` : 'Not a git repository: the project map is kept in one.'] : []),
-    `Map: ${mapFiles.length} file(s) in ${MAP}/${loose ? `; ${loose} not committed, so their entries stay labelled "unreviewed" until they are` : ''}.`,
-  ].join('\n'));
-} catch (e) { stopped('onboard', e); }
+  try { console.log(setup(root, path.resolve(path.dirname(process.argv[1]), '..'), wrote)); } catch (e) { stopped(e, wrote); }
+}

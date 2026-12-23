@@ -2,13 +2,13 @@
 
 **Status:** written for 2.3.0; the plugin is now 2.8.1, released 2026-12-22. **2.8.0 removed the dream
 and its analyzer, and moved the capture instruction into setup's `CLAUDE.md`; where this page still describes them,
-06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32 (none released)** (06, sections 8 to 32; [DECISIONS.md](DECISIONS.md): D10
+06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, and the onboard command with section 33 (none released)** (06, sections 8 to 33; [DECISIONS.md](DECISIONS.md): D10
 re-locked on the built surface, D18 re-locked on the release bench). Rewritten for the redesign onto Anthropic's layout (06, section 3; D29-D32). The 2.2.0 page is in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
 
-A Claude Code plugin with 3 hook events, 2 skills and 1 command. It has no MCP server and
+A Claude Code plugin with 3 hook events and 2 skills. It has no MCP server and
 makes no model call in a hook (V2-D18). Setup puts Anthropic's layout into the repo: `CLAUDE.md`, a path-scoped rule,
 a review skill, a skill that checks a change, three project agents and the team memory in `.project-map/` (V2-D29). The repo's own documents and
 that memory stay the source of its knowledge.
@@ -50,9 +50,9 @@ is missing.
 No `Write`, `Edit` or `Stop` hook: D20's write-time net is the `decision-checker` project agent, which
 `/check-decisions` hands the diff to. Not used: `PreToolUse` (D18), `SubagentStart` (D12), `UserPromptSubmit` (D22), MCP.
 
-## Skills, command and agents
+## Skills and agents
 
-Each skill and the command grants Bash only for its own script. No plugin skill sets `disable-model-invocation`: Claude
+Each skill grants Bash only for its own script. No plugin skill sets `disable-model-invocation`: Claude
 may start each, and its first start by Claude asks the person for permission once (D18, 8l).
 
 | Name | What it does | Decision |
@@ -60,7 +60,6 @@ may start each, and its first start by Claude asks the person for permission onc
 | `/second-brain:setup` | creates the layout above at the top of a git repo. Refuses a home folder, and any target a link would carry out of the repo. Warns when auto memory is off. Its report names the branch and the uncommitted work already there (N9), the kept plugin files that differ from this version's templates (N10), and where the agents keep notes (N11) | D29 |
 | `/second-brain:dream` | *prepare*: lock, snapshot, and turn unread transcripts into tagged digests. *Analyze*: one `dream-analyzer` call per digest. *Stage*: the main session writes proposals. *Finish*: format lint, privacy and secret scan, and provenance (a proposal must rest on the user's typed lines, a chosen answer or a tracked file); committed entries are never changed; drafts are written. *Close*: compare with the snapshot, write the log line, move the watermark. All in one turn, since the skill's grant ends with it | D31 |
 | `/second-brain:status` | the report: stale entries (the read hook's states, a quote its source file no longer holds, a source committed after its `verified` date, and a repo path the entry names that is gone (N12)), what waits for review, the last dream and the sessions since, uncommitted agent memory. Changes no file | D30, D32 |
-| `/second-brain:onboard` | checks that Node and git are present, with a count of uncommitted map files | D15 |
 | `dream-analyzer` (plugin agent) | reads one digest and returns candidates, each resting on a typed or chosen line. Tools: Read, Grep, Glob | D31 |
 | `decision-checker`, `codebase-guide`, `memory-curator` (project agents, from setup) | check a change against the recorded decisions; keep navigation notes; flag due and duplicate entries. `memory: project`, no Bash. It also gives them Write and Edit with no path scope, so their limit to their memory folder is an instruction, not a guard | D20, D21, D29 |
 | `/check-decisions` (project skill, from setup) | hands the uncommitted diff to the `decision-checker` agent, in its own context | D20, D29, D37 |
@@ -70,7 +69,7 @@ may start each, and its first start by Claude asks the person for permission onc
 
 - Always on, per session: 1,794 B of instruction, 110 B of source check and 304 B of naming, in `CLAUDE.md`.
 - Hooks: added p95 at most 100 ms (V2-D18). 2.3.0's release bench: at most 62.7 ms at 8 concurrent (06, S8).
-- Surface: 3 hook events, 2 skills, 1 command, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
+- Surface: 3 hook events, 2 skills, 0 commands, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
   (`claude plugin details`); its hook bench is due at the release (D18).
 
 ## Known weaknesses, each with its trigger

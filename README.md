@@ -102,7 +102,6 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   - stale entries: a review date passed, a quote no longer word for word in the file its source names (stretches of
     three or more words), a source committed after the entry was
     verified, a replacement the map does not hold, or a repo path the entry names that no longer exists.
-- **`/second-brain:onboard`** checks Node and git, and says how many map files are not committed.
 
 The hooks call no model and use no network or MCP server. They run Node and start only `git`. Nothing leaves your machine except what your sessions send to Claude.
 
@@ -241,7 +240,7 @@ claude plugin install second-brain@second-brain --scope project
   pays Node's start. On a 3- or 4-core machine that runs many sessions
   at once, expect each session start and map read to take a few tenths of a second.
 - *Context, always on:* about 2.2 KB of instructions in `CLAUDE.md` per session. Each read of a map file, through the Read tool or
-  Bash, adds that file's labels. The skills (setup, status, and the repo's map-review and check-decisions) and the onboard command each add
+  Bash, adds that file's labels. The skills (setup, status, and the repo's map-review and check-decisions) each add
   their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. Each of the three
   project agents adds its one-line description to Claude's list of agents.
 
@@ -358,6 +357,8 @@ documents, and no hook runs on your prompts. In 20 runs each on Sonnet 5.5, on a
 
 **So put a rule that must be followed in the map, `CLAUDE.md` or `.claude/rules/`.** Claude will often miss one that only a
 document holds. A `.project-map/index.ignore` file has no reader now; delete it. A map of many files was not measured.
+
+**`/second-brain:onboard` is gone.** Session start tells you when Node or git is missing, and `/second-brain:status` counts the map's uncommitted changes.
 
 **`/second-brain:tailor` and its trials are gone.** Ask Claude in your own words instead:
 - *To make* a skill, agent or path rule. It is live from the next session, unless you ask for a draft: the same file with

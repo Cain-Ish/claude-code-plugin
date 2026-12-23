@@ -85,7 +85,7 @@ await tryCheck('AU-11 a case-only rename', () => {
   check('AU-11 a case-only rename', [read, bash].every((o) => o.includes('1. dates: status: narrowed') && !o.includes('unreviewed')) && both.includes('unreviewed'), JSON.stringify({ read, bash, both }));
 });
 
-// AU-12: onboard and status say why git cannot run, and onboard says nothing then of what is committed
+// AU-12: session start and status say why git cannot run
 await tryCheck('AU-12 why git cannot run', () => {
   const { r } = repoWith({ [MAPF]: entry('dates', 'Dates show as DD.MM.YYYY across the app.') });
   const data = path.join(tmp, `data${n}`);
@@ -94,11 +94,11 @@ await tryCheck('AU-12 why git cannot run', () => {
   const empty = path.join(tmp, 'empty.gitconfig');
   fs.writeFileSync(empty, '');
   const owner = { GIT_TEST_ASSUME_DIFFERENT_OWNER: '1', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: empty };
-  const onb = spawnSync(NODE, [HOOK, 'onboard'], { encoding: 'utf8', env: { ...clean, CLAUDE_PROJECT_DIR: r, ...owner } }).stdout;
+  const start = spawnSync(NODE, [HOOK, 'session-start'], { input: JSON.stringify({ source: 'startup' }), encoding: 'utf8', env: { ...clean, CLAUDE_PROJECT_DIR: r, ...owner } }).stdout;
   const st = statusOf(owner);
   const noGit = clean.PATH.split(path.delimiter).filter((d) => !['git', 'git.exe'].some((f) => fs.existsSync(path.join(d, f)))).join(path.delimiter);
   const st2 = statusOf({ PATH: noGit });
-  check('AU-12 why git cannot run', /does not trust this folder/.test(onb) && !/Not a git repository/.test(onb) && !/not committed/.test(onb) && /does not trust this folder/.test(st) && !/never committed/.test(st) && /git was not found/.test(st2) && !/never committed/.test(st2), JSON.stringify({ onb, st, st2 }));
+  check('AU-12 why git cannot run', /does not trust this folder/.test(start) && /does not trust this folder/.test(st) && !/never committed/.test(st) && /git was not found/.test(st2) && !/never committed/.test(st2), JSON.stringify({ start, st, st2 }));
 });
 
 // AU-14: setup finds its section in a UTF-16 CLAUDE.md

@@ -48,13 +48,13 @@ assert.equal(leadOf(TEXTS), LEAD);
 // PM8: product lines, counted and reported (06, section 3's budget has no cap since the redesign); every product
 // folder, the skills, the agent and the templates included (the devils-advocate review)
 const lines = (d) => fs.readdirSync(path.join(PLUGIN, d), { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? lines(path.join(d, e.name)) : fs.readFileSync(path.join(PLUGIN, d, e.name), 'utf8').split('\n').length), 0);
-console.log(`product lines: ${['scripts', 'hooks', 'commands', 'skills', 'templates', '.claude-plugin'].reduce((n, d) => n + lines(d), 0)}`);
+console.log(`product lines: ${['scripts', 'hooks', 'skills', 'templates', '.claude-plugin'].reduce((n, d) => n + lines(d), 0)}`);
 
-// the surfaces (06, section 3's budget): 3 hook events, 1 command, 2 skills, no plugin agent, and the templates setup
+// the surfaces (06, section 3's budget): 3 hook events, no command, 2 skills, no plugin agent, and the templates setup
 // writes; PM6: each names the outcome it serves
-const OUTCOME = { SessionStart: 'Capture; Consistency', PostToolUse: 'Freshness; trust', PostToolUseFailure: 'Freshness; trust', 'onboard.md': 'Onboarding' };
+const OUTCOME = { SessionStart: 'Capture; Consistency', PostToolUse: 'Freshness; trust', PostToolUseFailure: 'Freshness; trust' };
 const { hooks } = JSON.parse(fs.readFileSync(path.join(PLUGIN, 'hooks', 'hooks.json'), 'utf8'));
-assert.deepEqual([...Object.keys(hooks), ...fs.readdirSync(path.join(PLUGIN, 'commands'))], Object.keys(OUTCOME));
+assert.deepEqual(Object.keys(hooks), Object.keys(OUTCOME));
 const OUTCOME_S = {
   'skills/setup': 'Onboarding', 'skills/status': 'Freshness',
   'templates/CLAUDE.template.md': 'Onboarding', 'templates/claude': 'Onboarding; Consistency; Orientation; Freshness', 'templates/project-map': 'Onboarding',
@@ -66,13 +66,13 @@ assert.ok(hooks.SessionStart[0].hooks[0].command.includes('The project map needs
 assert.equal(hooks.PostToolUse[0].matcher, 'Read');
 // 2j: map files read through Bash; the if field spawns the handler only for a command that names the map folder
 assert.deepEqual(hooks.PostToolUse[1], { matcher: 'Bash', hooks: [{ type: 'command', if: 'Bash(*.project-map*)', command: 'node', args: ['${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs', 'bash'], timeout: 10 }] });
-assert.deepEqual(fs.readdirSync(path.join(PLUGIN, 'commands')), ['onboard.md']);
+assert.ok(!fs.existsSync(path.join(PLUGIN, 'commands')));
 assert.ok(!fs.existsSync(path.join(PLUGIN, '.mcp.json')));
 assert.ok(!fs.existsSync(path.join(PLUGIN, 'agents')));
-// S8: every other skill and command grants its own script only, never a bare Bash(node:*)
+// S8: every other skill grants its own script only, never a bare Bash(node:*)
 const grantsOf = (f) => [...fs.readFileSync(path.join(PLUGIN, f), 'utf8').matchAll(/^allowed-tools: (.*)$/gm)].map((m) => m[1]);
-// 8l (audit 6): setup's and onboard's grants cover only their own command of hook.mjs
-for (const [f, script] of [['skills/setup/SKILL.md', 'hook.mjs" setup'], ['skills/status/SKILL.md', 'status.mjs"'], ['commands/onboard.md', 'hook.mjs" onboard']]) {
+// 8l (audit 6): setup's grant covers only its own command of hook.mjs
+for (const [f, script] of [['skills/setup/SKILL.md', 'hook.mjs" setup'], ['skills/status/SKILL.md', 'status.mjs"']]) {
   assert.deepEqual(grantsOf(f), [`Bash(node "\${CLAUDE_PLUGIN_ROOT}/scripts/${script}:*)`], f);
 }
 // 06, section 3: the skills; 8l (the user's word): Claude may start each, so none carries disable-model-invocation
@@ -104,7 +104,7 @@ walk(PLUGIN);
 for (const p of files) {
   const rel = path.relative(PLUGIN, p).split(path.sep).join('/');
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /docs\/(?:v2|agents)\/|research\/\d{4}-\d\d-\d\d-/, rel);
-  assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /tailor|\btrial|evals\b/i, rel);
+  assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /tailor|\btrial|evals\b|onboard/i, rel);
   assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /index\.ignore|document index|by directory|UserPromptSubmit/i, rel);
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /buddy-statusline|sb-extract-drain|BRAIN_DIR|coming-from-v1/i, rel);
 }
@@ -117,7 +117,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), '71de5275b549', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), 'a905f0801e17', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -145,6 +145,9 @@ put('.project-map/private.md', entry('y', 'z', '2026-10-26'));
 // an entry in a file .gitignore excludes is labelled like any uncommitted one (the release review, 2026-10-27)
 assert.equal(labels(repo, '.project-map/private.md'), `[project map] Labels on the entries of .project-map/private.md, in file order:\n1. y: ${UNREVIEWED}; ${ST}\n`);
 fs.rmSync(path.join(repo, '.gitignore'));
+git('add', '.project-map/private.md');
+assert.ok(labels(repo, '.project-map/private.md').includes(UNREVIEWED));
+git('rm', '-q', '--cached', '.project-map/private.md');
 fs.rmSync(path.join(repo, '.project-map', 'private.md'));
 assert.equal(labels(repo, '.project-map/captured.md'), `[project map] Labels on the entries of .project-map/captured.md, in file order:\n1. components: ${ST}\n2. avatars: ${UNREVIEWED}; ${ST}\n`);
 assert.equal(labels(repo, '.project-map/new.md'), `[project map] Labels on the entries of .project-map/new.md, in file order:\n`
@@ -196,15 +199,6 @@ for (const [src, at] of [
 assert.equal(sourcePath('https://github.com/o/r/blob/main/docs/adr/001.md, 2026-11-01'), undefined);
 assert.equal(sourcePath('docs/adr/001.md, 2026-11-01'), 'docs/adr/001.md');
 assert.equal(sourcePath('docs/a.md (mirrored at https://x.io/b.md), 2026-11-01'), 'docs/a.md');
-put('.project-map/sourced.md', entry('sourced', 'A rule.', '2026-11-03'));
-// and onboarding counts the map files HEAD lacks, staged ones too
-const onboard = () => spawnSync('node', [HOOK, 'onboard'], { encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: repo } }).stdout;
-assert.ok(onboard().includes('\nMap: 5 file(s) in .project-map/; 1 not committed, so their entries stay labelled "unreviewed" until they are.\n'));
-git('add', '.project-map/sourced.md');
-assert.ok(onboard().includes('; 1 not committed, so'));
-git('rm', '-q', '--cached', '.project-map/sourced.md');
-fs.rmSync(path.join(repo, '.project-map', 'sourced.md'));
-assert.ok(onboard().includes('\nMap: 4 file(s) in .project-map/.\n'));
 
 // each hook as a process, as Claude Code runs it
 const hook = (which, input, dir = repo) => {

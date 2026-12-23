@@ -65,13 +65,12 @@ item('AV-22', () => {
 
 item('AV-23', () => {
   const facts = {};
-  for (const f of ['.claude', '.project-map']) for (const cmd of ['setup', 'onboard']) {
+  for (const f of ['.claude', '.project-map']) {
     const r = repo({ [f]: 'a file\n' });
-    const x = hook(r, cmd);
+    const x = hook(r, 'setup');
     const out = x.stdout + x.stderr;
-    facts[`${cmd}, ${f}: exit 0, no stack, no path`] = x.status === 0 && x.stderr === '' && !/\n\s+at /.test(out) && !out.includes(tmp) && !out.includes(tmp.replaceAll('\\', '/'));
-    if (cmd === 'setup') facts[`setup, ${f}: says why and what it wrote`] = new RegExp(`^second-brain setup stopped: \\${f} [^\\n]*CLAUDE\\.md[^\\n]*\\n$`).test(x.stdout);
-    if (cmd === 'onboard' && f === '.project-map') facts['onboard, .project-map: one line'] = /^second-brain onboard stopped: \.project-map [^\n]*\n$/.test(x.stdout);
+    facts[`setup, ${f}: exit 0, no stack, no path`] = x.status === 0 && x.stderr === '' && !/\n\s+at /.test(out) && !out.includes(tmp) && !out.includes(tmp.replaceAll('\\', '/'));
+    facts[`setup, ${f}: says why and what it wrote`] = new RegExp(`^second-brain setup stopped: \\${f} [^\\n]*CLAUDE\\.md[^\\n]*\\n$`).test(x.stdout);
   }
   return facts;
 });

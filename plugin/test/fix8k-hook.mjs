@@ -156,8 +156,9 @@ const fakeGit = (dir) => {
 await tryCheck('H7 a git in the repo never runs', () => {
   const r = base();
   fakeGit(r);
-  const x = node([HOOK, 'onboard'], r, { cwd: r, extra: { PATH: `.${path.delimiter}${process.env.PATH}` } });
-  check('H7 a git in the repo never runs', /^git version/m.test(x.stdout), JSON.stringify(x.stdout.split('\n')[1]));
+  const probe = `const m = await import(${JSON.stringify(pathToFileURL(path.join(PLUGIN, 'scripts', 'map.mjs')).href)}); console.log(m.git(process.cwd(), '--version').stdout);`;
+  const x = node(['--input-type=module', '-e', probe], r, { cwd: r, extra: { PATH: `.${path.delimiter}${process.env.PATH}` } });
+  check('H7 a git in the repo never runs', /^git version/.test(x.stdout), `${x.stdout}${x.stderr.slice(0, 200)}`);
 });
 await tryCheck('H7 no git on PATH', () => {
   const r = base();
@@ -167,8 +168,8 @@ await tryCheck('H7 no git on PATH', () => {
   const probe = `const m = await import(${JSON.stringify(pathToFileURL(path.join(PLUGIN, 'scripts', 'map.mjs')).href)}); const p = m.exe('git'); const g = m.git(process.cwd(), '--version'); console.log(JSON.stringify({ p, abs: (await import('node:path')).isAbsolute(p), there: (await import('node:fs')).existsSync(p), status: g.status, out: g.stdout }));`;
   const x = node(['--input-type=module', '-e', probe], r, { cwd: r, extra: { PATH: `.${path.delimiter}${empty}` } });
   const o = JSON.parse(x.stdout || '{}');
-  const ob = node([HOOK, 'onboard'], r, { cwd: r, extra: { PATH: `.${path.delimiter}${empty}` } }).stdout;
-  check('H7 no git on PATH', o.abs === true && o.there === false && o.status !== 0 && !o.out && ob.includes('git not found: the project map needs git'), `${x.stdout}${x.stderr.slice(0, 200)} | ${ob.split('\n')[1]}`);
+  const start = node([HOOK, 'session-start'], r, { cwd: r, input: JSON.stringify({ source: 'startup' }), extra: { PATH: `.${path.delimiter}${empty}` } }).stdout;
+  check('H7 no git on PATH', o.abs === true && o.there === false && o.status !== 0 && !o.out && start.includes('git was not found on PATH'), `${x.stdout}${x.stderr.slice(0, 200)} | ${start}`);
 });
 
 // Q-1: a forked session starts as a resumed one does, so it gets the start context too (the docs leave open whether a
