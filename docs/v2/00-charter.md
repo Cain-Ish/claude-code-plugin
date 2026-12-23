@@ -1,7 +1,7 @@
 # second-brain v2 — charter
 
 **Status:** the concept phase ran from 2026-10-19 to 2026-10-22. v2 replaced v1 on `main` at 2.0.0 (2026-11-12) and is
-at 2.8.1 (released 2026-12-22; `main` and the release tags hold only the product) on branch `v2`. This file is the working brief for v2. It replaces the original request
+at 2.9.0 (released 2026-12-23; `main` and the release tags hold only the product) on branch `v2`. This file is the working brief for v2. It replaces the original request
 (quoted at the end) and says what changed and why. Process: [01-process.md](01-process.md). Decisions:
 [DECISIONS.md](DECISIONS.md).
 
@@ -59,7 +59,7 @@ one language or stack.
   hard rules belong to the platform's deny rules, hooks and CI.*
 - **Checked, not trusted.** A claim points at the code or doc it describes and is checked before use. Stale
   knowledge is flagged, never delivered as current. *Since 2026-12-23 (V2-D16): a changed source gets no flag on a read;
-  a `CLAUDE.md` line asks Claude to check it, and status reports it. Nor does a replaced entry or a passed review date (V2-D28, V2-D30): the entry's own lines say it.*
+  a `CLAUDE.md` line asks Claude to check it, and `/map-review` looks for it. Nor does a replaced entry or a passed review date (V2-D28, V2-D30): the entry's own lines say it.*
 - **Grows from work.** Decisions and lessons are recorded when they are made, with little friction.
 
 **Acceptance scenario A1** (the user's, 2026-10-20). In earlier sessions in a front-end repo, three things happened
@@ -232,7 +232,7 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
   - **What changes:**
     - The dream no longer runs only when typed: Claude starts it when told one is due, after the person's current
       task, or when asked.
-    - The other skills (setup, status, tailor, map-review) are Claude's to start too.
+    - The other skills (setup, map-review; status and tailor while they were here) are Claude's to start too.
     - The dream's skill drafts are no longer user-only.
     - An install downloads only the product, not the whole repo (the user's "do not expose all repo"; D03).
   - **The non-goals stand:**

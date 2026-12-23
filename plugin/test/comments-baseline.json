@@ -6,15 +6,15 @@
  ".claude/skills/field-check/field/hooks.mjs": 7,
  ".claude/skills/field-check/field/scope-probe.mjs": 16,
  "plugin/test/bench.mjs": 9,
- "plugin/test/benchmap.mjs": 4,
+ "plugin/test/benchmap.mjs": 3,
  "plugin/test/benchprep.mjs": 4,
  "plugin/test/check1.mjs": 2,
- "plugin/test/fix261.mjs": 12,
- "plugin/test/fix8k-hook.mjs": 32,
+ "plugin/test/fix261.mjs": 11,
+ "plugin/test/fix8k-hook.mjs": 27,
  "plugin/test/fix8l.mjs": 21,
  "plugin/test/fix8o.mjs": 7,
  "plugin/test/fixture.mjs": 7,
  "plugin/test/pairbench.mjs": 5,
  "plugin/test/product.mjs": 2,
- "plugin/test/selftest.mjs": 127
+ "plugin/test/selftest.mjs": 107
 }

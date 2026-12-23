@@ -1,14 +1,14 @@
 # v2 architecture
 
-**Status:** written for 2.3.0; the plugin is now 2.8.1, released 2026-12-22. **2.8.0 removed the dream
+**Status:** written for 2.3.0; the plugin is now 2.9.0, released 2026-12-23. **2.8.0 removed the dream
 and its analyzer, and moved the capture instruction into setup's `CLAUDE.md`; where this page still describes them,
-06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, the agents codebase-guide and memory-curator with section 34, the labels that repeat an entry's lines with section 36, and the "unreviewed" label with every hook but session start with section 38 (none released)** (06, sections 8 to 38; [DECISIONS.md](DECISIONS.md): D10
+06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, the agents codebase-guide and memory-curator with section 34, the labels that repeat an entry's lines with section 36, and the "unreviewed" label with every hook but session start with section 38 (all released in 2.9.0), and `/second-brain:status` with section 42 (not released)** (06, sections 8 to 42; [DECISIONS.md](DECISIONS.md): D10
 re-locked on the built surface, D18 re-locked on the release bench). Rewritten for the redesign onto Anthropic's layout (06, section 3; D29-D32). The 2.2.0 page is in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
 
-A Claude Code plugin with 1 hook event and 2 skills. It has no MCP server and
+A Claude Code plugin with 1 hook event and 1 skill. It has no MCP server and
 makes no model call in a hook (V2-D18). Setup puts Anthropic's layout into the repo: `CLAUDE.md`, a path-scoped rule,
 a review skill, a skill that checks a change, the project agent it runs, and the team memory in `.project-map/` (V2-D29). The repo's own documents and
 that memory stay the source of its knowledge.
@@ -57,17 +57,16 @@ may start each, and its first start by Claude asks the person for permission onc
 | --- | --- | --- |
 | `/second-brain:setup` | creates the layout above at the top of a git repo. Refuses a home folder, and any target a link would carry out of the repo. Warns when auto memory is off. Its report names the branch and the uncommitted work already there (N9), the kept plugin files that differ from this version's templates (N10), and where the agent keeps notes (N11) | D29 |
 | `/second-brain:dream` | *prepare*: lock, snapshot, and turn unread transcripts into tagged digests. *Analyze*: one `dream-analyzer` call per digest. *Stage*: the main session writes proposals. *Finish*: format lint, privacy and secret scan, and provenance (a proposal must rest on the user's typed lines, a chosen answer or a tracked file); committed entries are never changed; drafts are written. *Close*: compare with the snapshot, write the log line, move the watermark. All in one turn, since the skill's grant ends with it | D31 |
-| `/second-brain:status` | the report: stale entries (a review date passed, a replacement the map does not hold, a quote its source file no longer holds, a source committed after its `verified` date, and a repo path the entry names that is gone (N12)), what waits for review, the last dream and the sessions since, uncommitted agent memory. Changes no file | D30, D32 |
 | `dream-analyzer` (plugin agent) | reads one digest and returns candidates, each resting on a typed or chosen line. Tools: Read, Grep, Glob | D31 |
 | `decision-checker` (project agent, from setup) | checks a change against the recorded decisions. `memory: project`, no Bash. It also gives it Write and Edit with no path scope, so its limit to its memory folder is an instruction, not a guard | D20, D29 |
 | `/check-decisions` (project skill, from setup) | hands the uncommitted diff to the `decision-checker` agent, in its own context | D20, D29, D37 |
-| `/map-review` (project skill, from setup) | walks the user through proposals, drafts, due entries, duplicates and replaced entries, then the commit | D29, D31 |
+| `/map-review` (project skill, from setup) | walks the user through proposals, drafts, due and stale entries, duplicates and replaced entries, then the commit | D29, D31 |
 
 ## Budgets (PM8)
 
 - Always on, per session: 1,794 B of instruction, 110 B of source check and 304 B of naming, in `CLAUDE.md`.
 - Hooks: added p95 at most 100 ms (V2-D18). 2.3.0's release bench: at most 62.7 ms at 8 concurrent (06, S8).
-- Surface: 1 hook event, 2 skills, 0 commands, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
+- Surface: 1 hook event, 1 skill, 0 commands, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
   (`claude plugin details`); its hook bench is due at the release (D18).
 
 ## Known weaknesses, each with its trigger
@@ -79,7 +78,7 @@ may start each, and its first start by Claude asks the person for permission onc
   user removed the label knowing this. Unmeasured: Opus, a repo outside git, a new topic file.
 - **Capture may copy repo rules** into the map. D14's accepted risk, watched by its noise trigger.
 - **A changed source.** No label says that an entry's source no longer holds its quote; a `CLAUDE.md` line asks Claude to
-  check, and `/second-brain:status` reports it (06, section 29). A D16 trigger if field sessions follow old entries.
+  check, and `/map-review` looks for it (06, sections 29 and 42). A D16 trigger if field sessions follow old entries.
 - **A replaced entry.** No label repeats its status line, so an output that cuts that line off shows the entry as if it held
   (06, sections 35 and 36). Not seen in 14 sessions; a map too long for one output is unmeasured.
 - **Stale documents.** A stale document that contradicts a binding rule is not flagged.

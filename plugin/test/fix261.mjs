@@ -49,20 +49,15 @@ const entry = (h, q, src = 'the lead developer, 2026-11-08') => `### ${h}\n> ${q
 const MAPF = '.project-map/decisions.md';
 console.log(`node ${process.version}; plugin ${PLUGIN === path.resolve(HERE, '..') ? 'this one' : 'given'}`);
 
-// AU-12: session start and status say why git cannot run
+// AU-12: session start says why git cannot run
 await tryCheck('AU-12 why git cannot run', () => {
   const { r } = repoWith({ [MAPF]: entry('dates', 'Dates show as DD.MM.YYYY across the app.') });
-  const data = path.join(tmp, `data${n}`);
-  const statusOf = (env) => spawnSync(NODE, ['--input-type=module', '-e', `const { status } = await import(${JSON.stringify(pathToFileURL(path.join(PLUGIN, 'scripts', 'status.mjs')).href)}); console.log(status(${JSON.stringify(r)}, ${JSON.stringify(data)}));`], { encoding: 'utf8', env: { ...clean, ...env }, cwd: r }).stdout;
   // no global or system git config, which on CI's runners trusts every folder (safe.directory=*)
   const empty = path.join(tmp, 'empty.gitconfig');
   fs.writeFileSync(empty, '');
   const owner = { GIT_TEST_ASSUME_DIFFERENT_OWNER: '1', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: empty };
   const start = spawnSync(NODE, [HOOK, 'session-start'], { input: JSON.stringify({ source: 'startup' }), encoding: 'utf8', env: { ...clean, CLAUDE_PROJECT_DIR: r, ...owner } }).stdout;
-  const st = statusOf(owner);
-  const noGit = clean.PATH.split(path.delimiter).filter((d) => !['git', 'git.exe'].some((f) => fs.existsSync(path.join(d, f)))).join(path.delimiter);
-  const st2 = statusOf({ PATH: noGit });
-  check('AU-12 why git cannot run', /does not trust this folder/.test(start) && /does not trust this folder/.test(st) && !/never committed/.test(st) && /git was not found/.test(st2) && !/never committed/.test(st2), JSON.stringify({ start, st, st2 }));
+  check('AU-12 why git cannot run', /does not trust this folder/.test(start), start);
 });
 
 // AU-14: setup finds its section in a UTF-16 CLAUDE.md
@@ -76,18 +71,6 @@ await tryCheck('AU-14 a UTF-16 CLAUDE.md', () => {
   spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 'claude'], { cwd: r });
   const out = S.setup(r, PLUGIN);
   check('AU-14 a UTF-16 CLAUDE.md', !/has no team-memory section/.test(out), out);
-});
-
-// AU-16: a huge source, or one through a link out of the repo, is not read
-await tryCheck('AU-16 the re-find reads as map files are read', () => {
-  const q = 'Prices round half up to whole cents.';
-  const outside = path.join(tmp, `outside${n}`);
-  put(outside, 'rules.md', `${q}\n`);
-  const { r } = repoWith({ [MAPF]: [entry('big', q, 'docs/big.md, 2026-11-01'), entry('out', q, 'docs/out/rules.md, 2026-11-01'), entry('fine', q, 'docs/ok.md, 2026-11-01')].join('\n'),
-    'docs/big.md': `${q}\n${'pad '.repeat(1_400_000)}\n`, 'docs/ok.md': `${q}\n` });
-  fs.symlinkSync(outside, path.join(r, 'docs', 'out'), 'junction');
-  const o = spawnSync(NODE, [path.join(PLUGIN, 'scripts', 'status.mjs'), path.join(tmp, 'au16')], { encoding: 'utf8', env: { ...clean, CLAUDE_PROJECT_DIR: r } }).stdout;
-  check('AU-16 the re-find reads as map files are read', o.includes('cannot read docs/big.md') && o.includes('cannot read docs/out/rules.md') && !o.includes('docs/ok.md'), o);
 });
 
 await tryCheck('AU-17 an earlier map-review is updated', () => {

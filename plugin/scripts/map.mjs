@@ -50,7 +50,6 @@ export const NAME = 'When you finish, name each of this project\'s recorded deci
   + 'map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not '
   + 'follow, one whose status line says it no longer holds, or a source the record does not give.';
 
-const DOC = /\.(md|mdx|markdown|txt|rst)$/i;
 const bins = new Map();
 export const exe = (name) => {
   if (!bins.has(name)) {
@@ -65,13 +64,7 @@ export const utf16 = (b) => (b[0] === 0xff && b[1] === 0xfe) || (b[0] === 0xfe &
 export const decode = (b) => (b[0] === 0xff && b[1] === 0xfe ? b.toString('utf16le')
   : b[0] === 0xfe && b[1] === 0xff ? Buffer.from(b.subarray(0, b.length & ~1)).swap16().toString('utf16le') : b.toString('utf8'));
 export const rel = (root, p) => path.relative(root, String(p ?? '')).replace(/\\/g, '/');
-export const quoteOf = (b) => b.split('\n').filter((l) => l.startsWith('>')).map((l) => l.replace(/^> ?/, '')).join('\n');
-export const idsIn = (t) => [...t.matchAll(/^- id:[ \t]*(\S+)[ \t]*\r?$/gm)].map((m) => m[1]);
 export const proposedOn = (b) => (/^- status:[ \t]*\S+[ \t]+\d{4}-\d{2}-\d{2}[ \t]+by[ \t]+review:/m.test(b) ? undefined : /^- proposed:[ \t]*dream[ \t]+(\d{4}-\d{2}-\d{2})[ \t]*$/m.exec(b)?.[1]);
-export const reviewOn = (b) => /^- review:[ \t]*(\d{4}-\d{2}-\d{2})[ \t]*$/m.exec(b)?.[1];
-export const statusOf = (b) => /^- status:[ \t]*(\S.*)$/m.exec(b)?.[1].trim();
-export const replacedBy = (status) => status && /^\S+[ \t]+\d{4}-\d{2}-\d{2}[ \t]+by[ \t]+((?=[\w.-]*[\d-])[A-Za-z0-9][\w.-]*)[ \t]*(?::|$)/.exec(status)?.[1];
-export const ended = (b) => !proposedOn(b) && /^- status:[ \t]*(superseded|expired|done)\b/m.test(b);
 export const configDir = () => process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
 
 export function toplevel(dir) {
@@ -95,7 +88,6 @@ const under = (root, d) => {
   return fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? under(root, `${d}/${e.name}`) : e.isFile() || e.isSymbolicLink() ? [`${d}/${e.name}`] : []));
 };
 export const mapMd = (root) => under(root, MAP).filter((p) => p.endsWith('.md') && !p.includes('/.dream-run/') && !p.startsWith(`${MAP}/drafts/`));
-export const mapIdsOf = (root) => { try { return new Set(mapMd(root).flatMap((f) => { const b = readMapFile(root, f); if (!b) throw new Error('unreadable'); return idsIn(decode(b)); })); } catch { return null; } };
 
 export function gitDir(root) {
   let dir = path.join(root, '.git');
@@ -106,7 +98,6 @@ export function gitDir(root) {
 export const repoKey = (root) => crypto.createHash('sha256').update(fs.realpathSync.native(gitDir(root))).digest('hex').slice(0, 16);
 
 export const gitWhy = (r) => (r.error ? 'git was not found on PATH' : /safe\.directory/.test(r.stderr ?? '') ? "git does not trust this folder (another user owns it; see git's safe.directory)" : "git could not read this repository");
-export const localDate = (now = new Date()) => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 export const stateDir = (root, data) => path.join(data, 'repos', repoKey(root));
 function drafts(root) {
   const out = [];
@@ -140,63 +131,3 @@ export function missing(root, whole) {
 }
 export const leadOf = (texts) => texts.map(([, t]) => t).join('\n\n');
 export const entries = (text) => text.replace(/^﻿/, '').replace(/\r/g, '').split(/^(?=#{1,3} )/m).filter((b) => b.startsWith('### ') && /^>/m.test(b)).map((b) => b.trim());
-
-const WORD = /[\p{L}\p{N}]+/gu;
-const WORD_CHAR = /[\p{L}\p{N}]/u;
-export const words = (s) => String(s).toLowerCase().match(WORD) ?? [];
-const startsWord = (low, i) => {
-  if (i === 0) return true;
-  const lo = low.charCodeAt(i - 1), hi = low.charCodeAt(i - 2);
-  return !WORD_CHAR.test(lo >= 0xdc00 && lo < 0xe000 && hi >= 0xd800 && hi < 0xdc00 ? low.slice(i - 2, i) : low[i - 1]);
-};
-const SCAN_BUDGET = 200_000;
-let lastLow, lastWords;
-const wordsOf = (low) => (low === lastLow ? lastWords : (lastWords = words((lastLow = low))));
-const scan = (w, low) => {
-  let work = 0;
-  for (let i = low.indexOf(w[0]); i >= 0; i = low.indexOf(w[0], i + 1)) {
-    if (!startsWord(low, i)) continue;
-    WORD.lastIndex = i;
-    let k = 0;
-    while (k < w.length && WORD.exec(low)?.[0] === w[k]) k++;
-    if (k === w.length) return true;
-    if ((work += k + 1) > SCAN_BUDGET) return null;
-  }
-  return false;
-};
-const run = (w, t) => {
-  const f = [0];
-  for (let i = 1, k = 0; i < w.length; i++) { while (k && w[i] !== w[k]) k = f[k - 1]; if (w[i] === w[k]) k++; f[i] = k; }
-  for (let i = 0, k = 0; i < t.length; i++) { while (k && t[i] !== w[k]) k = f[k - 1]; if (t[i] === w[k]) k++; if (k === w.length) return true; }
-  return false;
-};
-const holds = (w, low) => scan(w, low) ?? run(w, wordsOf(low));
-export const foundIn = (quote, low) => quote.split(/…|\.\.\./).map(words).filter((w) => w.length >= 3).every((w) => holds(w, low));
-export const sourcePath = (src) => {
-  const depth = [];
-  let d = 0;
-  for (const c of src.split('')) { if (c === ')') d--; depth.push(d); if (c === '(') d++; if (d < 0) break; }
-  const paired = d === 0 && depth.length === src.length;
-  for (const m of src.matchAll(/[\w.-]+(?:\/[\w.-]+)*\.\w+/g)) {
-    if (/:\/\/\S*$/.test(src.slice(0, m.index))) continue;
-    const p = m[0].replace(/^\.\//, '');
-    if ((p.includes('/') || DOC.test(p)) && !p.split('/').includes('..')) return paired && depth[m.index] > 0 ? undefined : p;
-  }
-};
-export const refinder = (root) => {
-  const docs = new Map();
-  let base;
-  return (at, quote) => {
-    try {
-      const p = path.join(root, at);
-      const st = fs.statSync(p, { throwIfNoEntry: false });
-      if (!st?.isFile()) return false;
-      if (!docs.has(at)) {
-        base ??= fs.realpathSync.native(root);
-        const real = fs.realpathSync.native(p);
-        docs.set(at, st.size <= MAP_CAP && within(base, real) ? decode(fs.readFileSync(p)).toLowerCase() : null);
-      }
-      return docs.get(at) === null ? null : foundIn(quote, docs.get(at));
-    } catch { return null; }
-  };
-};

@@ -13705,8 +13705,8 @@ with the real wording too. OM is at 10 with the more doubtful wording, so it is 
   - **(g)** The status check the project's rule asks for before a release: each of the sections above against what is in `plugin/` and the README, then a lean pass on the product (what can be deleted).
 - **From a copy:** this worktree, as before.
 
-### 40: result (2026-12-23): every check that needs no push passes; the release waits for the user's word
-The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). Nothing is pushed.
+### 40: result (2026-12-23): every check passes; 2.9.0 is released
+The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). The points below were written before the push; the release itself is at the end.
 - **(a)** The self-test, `claude plugin validate` and the comment baseline (325) pass on Windows.
   *One failure, not explained:* on the commit that recorded the bench, with `plugin/` unchanged, one self-test run stopped because a `hook.mjs` process for a retired subcommand ended with Windows code 0xC0000005, an access violation in the Node process. It did not come back: the self-test passed 5 of 5 after it, and 1,900 calls of the hook (400 session starts, 500 of each
   retired subcommand) all ended with 0. The event log of 14 days names no crash of Node or git. The hook has no native code, so the cause is most likely outside the plugin; that is not shown.
@@ -13730,9 +13730,11 @@ The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). N
   and `when:`, never compared. **The lean pass:** status's unused argument, gone; nothing else to delete was found but two needless `export` words.
 - **What is left for the release, each on the user's word or after it:** push the branch and open the pull request into `v2`; CI on three systems; merge; `product.mjs`'s tree to `main` by its own pull request; the tag on that merge commit, and `check1.mjs` on its archive; the GitHub release with [the notes](probes/V2-release-290/notes.md); an install from `main` in a throwaway
   config; then the version in `.claude/CLAUDE.md`, the charter and `04-architecture.md`, and this repo's own setup (its checker is still 2.8.1's). D14's duty on changed `CLAUDE.md` texts does not bind: the capture instruction is 2.8.1's, and the other two are new there.
+- **Released 2026-12-23,** on the user's words "Yes for both" (the push) and "Merge and release 2.9.0, then remove status". CI on `dd64f0fc`: all seven jobs passed on Windows, macOS and Linux. PR #147 merged into `v2` (`dd1244a5`), its tree equal to the tested one. PR #148: `validate` and GitGuardian passed, and an install from that tree through a local marketplace worked before the merge; merged into `main`
+  (`57da815d`). The tag `v2.9.0` is on that merge commit; check 1 passes on its archive (19 files). GitHub release `v2.9.0`. In a throwaway config, an install from GitHub is 2.9.0, file for file the product; its setup wrote 7 files, and session start and status ran. Then the version lines and this repo's own setup. *Not done:* the user's installs and main checkout were not moved.
 
-## 41: D37 item 10: `/second-brain:status` (draft 2026-12-23, before any code; its terms wait for the user)
-**The user's word (2026-12-23):** "then continue with the next from the plan". **No term below is accepted yet, and nothing runs before that.** Every term D37 does not set is proposed here. Nothing in `plugin/` changes here.
+## 41: D37 item 10: `/second-brain:status` (registered 2026-12-23, before any code)
+**The user's word (2026-12-23):** "then continue with the next from the plan"; then "Yes for both", to the push of the 2.9.0 branch and to the four terms at the end. Nothing was built or run before that. Nothing in `plugin/` changes here.
 - **What is judged:** the status report: the script and its skill. D37 item 1 named it with the dream, and the dream's runs never used it.
 - **Still needed?** Yes. It is one of the plugin's two skills and 1 of its 4 scripts, and it was only ever checked on absolute bars. Item 7 showed that Claude finds a due, a duplicate and a replaced entry in 10 of 10 maps when one sentence says what to look for.
 - **Why it could still win:** the report is a script. It compares every quote with its source and every date with git, which costs Claude a read of each source. So the likely gain is tokens, not right answers.
@@ -13761,10 +13763,53 @@ The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). N
 - **A loss goes to the user.** On their word the skill and `status.mjs` go, about 80 of 713 product lines and what `map.mjs` holds only for them. What the person would still have: session start's waiting line, and `/map-review`, which would need its own way to find stale entries.
 - **`/map-review` is next, as its own item:** section 34 has part of its answer: right on 10 of 10 maps at 129k tokens, against 99k for the bare sentence.
 
-### The terms for the user
+### The terms, accepted by the user 2026-12-23
 1. **Status may win on tokens alone,** if it is right at least as often as plain Claude.
 2. **Both sides get the same request, which spells out the five reasons,** and plain Claude may write a script.
 3. **The maps hold only problems status can see, and status is called by name:** its best case.
 4. **A loss means removal is put to you,** not done.
 
 **Amended once before any code,** on Gemini's review (agy): an arm with a vague question is dropped, since it made the bars contradict each other; the request spells out the five reasons for both sides; the tag is scored with the heading; N has a bar; spread and tokens are defined; P runs first. Kept against it: tokens are summed as in items 5 to 9.
+
+### 41: result (2026-12-23): status loses, by its tokens; its removal is the user's to decide
+24 sessions, none invalid ([rows](probes/V2-D37-status/results/runs.jsonl), [summary](probes/V2-D37-status/results/summary.json)). The smoke test passed first: status itself names the five and no decoy on all ten maps, so it has no defect here.
+
+| | P, the skill | W, plain Claude |
+| --- | --- | --- |
+| Right | 10 of 10 | 10 of 10 |
+| Tokens, median | 76.1k | 96.7k (spread 24.8k) |
+| Dollars, median | 0.071 | 0.070 |
+| Seconds, median | 18.5 | 19 |
+
+- **The verdict:** a win on tokens needed less than 71.9k. P has 76.1k, so it does not win, and right answers tie. N did not run, as registered. It is 4k short of the bar, and most of its lead in tokens is cached text: in dollars and seconds the two are level.
+- **Why the script saves so little: Claude does not trust it.** In 9 of 10 P sessions Claude read the map files again after the report, to check it against the request's five reasons; the tenth ran two commands as well, which were not read. So P paid for the report and for the reading.
+  *What this does not show:* a session that relays the report as it is would cost less. The request spells out the reasons (term 2), and that may be what invites the check. No arm judged a bare "how current is our map?".
+- **W's tokens depend on one call:** 73k to 74k in the four of its ten counted sessions with two commands, 96k to 100k with three. Its spread is that one call.
+- **What would go, on the user's word:** the skill (9 lines), `status.mjs` (75) and what `map.mjs` holds only for it (about 60, the search for a quote in its source), so about 140 of 713 product lines, not the 80 the draft guessed; two mentions in templates, and the README's part.
+  *What would be lost:* a report that costs nothing outside a session, and the lines on earlier templates and on agent memory, which this comparison did not judge.
+- **What would take its place:** the five reasons as one sentence in `/map-review`, whose step 3 now leans on the status report. That sentence was right in 10 of 10 as W's request; inside the skill it is not tested, so it belongs to `/map-review`'s own comparison, which is next.
+- **Limits:** Sonnet 5.5, made-up repos, 14 entries. On a map of hundreds of entries a script may well be cheaper than reading; that was not measured.
+
+## 42: `/second-brain:status` removed (registered 2026-12-23, before the code)
+**The user's word (2026-12-23):** "Merge and release 2.9.0, then remove status", on section 41's result. The question put to them said what is lost (the quick report, its notes on outdated templates and on uncommitted agent memory) and that the five reasons move into `/map-review`.
+
+- **What goes:** `skills/status/`, `scripts/status.mjs`, and in `map.mjs` what only it used: the search for a quote in its source (`words` to `refinder`, `sourcePath`, `quoteOf`), the readers of `status`, `review` and `id` lines, and `localDate`. Their tests, and their words in the README, the charter and `04-architecture.md`.
+- **What stays:** `hook.mjs` and `setup.mjs`'s code, byte for byte but for the lists of earlier templates; session start's waiting line; the entry format, `review:` and `status:` lines included.
+- **What changes:** `/map-review`'s step 3 no longer leans on a status report. It names the five reasons and how an ended entry counts, in the words section 41's request used, and says a script may be quicker. The map README's example permission names setup. Both 2.9.0 texts join the earlier templates, so setup updates an unchanged copy.
+- **What reopens:** D30 (its report of staleness), D16 (the re-find leaves the plugin), D33 (map-review's text), D29 (two templates), D18 (one skill and one script fewer; no hook changes, so no bench). *Accepted with it:* nothing tells the person unasked that an entry went stale, as before; nobody counts agent memory's uncommitted changes but git.
+- **The checks:**
+  - **(a)** The self-test, `claude plugin validate`, the comment baseline. A case whose subject goes, goes. **A half that guards something kept moves to session start or to `waiting`:** nothing is read through a link out of the repo (a folder, and a file), a byte-order mark, a UTF-16 map file, a rejected proposal, an agent draft.
+    *New:* `setup` is the only skill, and no shipped file names `second-brain:status` or `status.mjs`.
+  - **(b)** By `git diff` against 2.9.0: `hook.mjs` has no change, and `map.mjs` no added line but in an import.
+  - **(c)** Live, 3 of section 41's maps (map3, map7 and map10), CLI 2.1.353, Sonnet 5.5, on the built plugin: `/map-review`, asked to list step 3's entries, change nothing and end with section 41's `ATTENTION:` lines. *Pass, 3 of 3:* the five with their reasons, no decoy, no file changed. One miss is read and reported; two are a failed attempt. This shows only that the step works: whether `/map-review` earns its place is the next item.
+  - **(d)** The decision-checker and Gemini (agy) review the change.
+- **From a copy:** this worktree, as before. **Not here:** a push, a version line, a release.
+
+### 42: result (2026-12-23): built, and every check passes
+- **(a)** The self-test (product `f3039dc5a80a`, 565 lines, from 713), `claude plugin validate` and the comment baseline (298, from 325) pass on Windows; CI has not run on it. The halves moved as registered. The case of a linked map *file* is skipped on this machine, which allows no file links; it runs on CI's Linux and macOS.
+- **(b)** Against 2.9.0, `hook.mjs` has no change, `map.mjs` loses 69 lines and gains none, and `setup.mjs` changes only its two lists of earlier templates.
+- **(c)** 3 of 3 ([rows](probes/V2-D37-status/results/cut.jsonl), 78k tokens each): the five with their reasons, no decoy, nothing changed. An earlier build passed 3 of 3 too (78k to 135k), before the reviews changed the text, so there are six rows. *Seen and not scored:* both replies on map3 open with "six entries" and then list the right five.
+- **(d)** Two reviews, both acted on. **The decision-checker:** the map README still said that Claude starts "status and setup", which the new test could not see; 04 still counted two skills; D10 and D18's PM7 entries had no note; the README and the ledger gave section 41's 10 of 10 without its condition, that the request spelled out the reasons.
+  **Gemini** (agy, neon-medium): the same line; one more README line; and three gaps in step 3, which now covers an entry without a `verified` date and a quote shortened with `...`, and says to wait for the person's answer before any edit. The fixes had the self-test and (c), not a second review.
+- **Beyond the registration:** map-review's description says "due or stale".
+- **Nothing is pushed or released.** Users of 2.9.0 still have the skill.
