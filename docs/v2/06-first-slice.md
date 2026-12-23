@@ -13644,10 +13644,31 @@ with the real wording too. OM is at 10 with the more doubtful wording, so it is 
 ### 38: result (2026-12-23): built, and every check passes on the first attempt
 - **(a)** The self-test (product `299666d9bbd7`, 708 lines, from 849), `claude plugin validate` and the comment baseline (325, from 388) pass on Windows; CI has not run on it. Built and checked in this worktree, which counts as the copy.
 - **(b)** Old (commit `7fcc8430`) against new on 15 repo shapes ([cut.mjs](probes/V2-D37-unreviewed/cut.mjs), [rows](probes/V2-D37-unreviewed/results/cut-same.jsonl)): session start from 5 sources and status are the same byte for byte but for the git line; the old
-  subcommands print nothing, on 9 shapes where the old build answered. Setup's output is the same on the 12 shapes without a link. *Not in it, though registered as "each shape the tests have":* git missing, an untrusted folder, a start in a subfolder, a linked
+  subcommands print nothing, on 8 shapes where the old build answered. Setup's output is the same on the 12 shapes without a link. *Not in it, though registered as "each shape the tests have":* git missing, an untrusted folder, a start in a subfolder, a linked
   worktree and a FIFO; the self-test covers the first three and the FIFO on the new build only.
 - **(c)** One live session read the map by Read, Grep, a Bash command and a failing one: only session start ran, and no label came ([row](probes/V2-D37-unreviewed/results/cut-live.jsonl); its plugin hash, `01ddccb09138` by the harness's own formula, is this build's).
 - **(d)** The decision-checker found no fault in the code. Corrected on its report: triggers in D14, D18 and D16 that the first map read would have fired, and notes missing from D10, D22 and D24; the field check's C5, which would have
   counted each unlabelled read as a defect; the charter's line on untrusted text; four claims stronger than section 37, among them that an injected entry with a team member's name was tested. Gemini (agy, neon-medium) made two points: that `safeName` had lost its only
   test, right and restored; and that the old subcommands start git, wrong. The fixes had the self-test, not a second review.
 - **D37's items 1 to 9 are done.** Not compared by themselves: status and `/map-review`, named in item 1 with the dream; and the `when:` field. In #115.
+
+## 39: setup and a `CLAUDE.md` that is already there (registered 2026-12-23, before the code)
+**Why now:** the next items of the plan with a subject (#115, 43 (j) and 44), under the user's "then continue with the next from the plan". Both were reproduced on `d0243452`:
+- **`AGENTS.md` never reaches Claude.** Claude Code reads `AGENTS.md` only where there is no `CLAUDE.md`. Since section 14 setup writes the import into a `CLAUDE.md` it creates; a repo that had one, from an earlier setup or its own, gets neither the import nor a word about it.
+- **One edited word doubles the instruction.** `missing()` looks for each text whole. With "in our own words" for "in the words used", setup appended the whole capture instruction a second time, 1,795 characters, and session start sends it to each session until then. The two copies then disagree.
+
+**What changes (my design, by the smallest change):**
+1. **The import:** where `AGENTS.md` stands beside a kept `CLAUDE.md` or `.claude/CLAUDE.md`, and neither names `AGENTS.md`, setup's report gains a "For you" item with the line to add at the top (`@AGENTS.md`, or `@../AGENTS.md` from `.claude/`). Setup does not write it: a team
+   may have left `AGENTS.md` out on purpose.
+2. **An edited text counts as there.** Each of the three texts is known by a phrase of its own. Where a file holds the phrase, neither setup nor session start gives the text again. Where the words differ, setup's report says that the repo's own wording was kept.
+   *Cost, accepted:* a later release that changes a text no longer adds the new one beside the old; the report's line is then the only sign. An edit to the phrase itself still brings a second copy.
+
+- **What stays:** every other line of setup's report, session start where a text is missing or whole, and which files setup writes.
+- **What reopens:** D29 (setup's report, and when it appends) and D14 (when session start sends the instruction). D12's trigger of 2026-12-21 (`AGENTS.md`) gets its rest. The three texts do not change, so D16 and D23 do not reopen.
+- **Not here:** a `CLAUDE.md` that is a link out of the repo, or over 4 MB, whose "For you" line repeats at each run. It is rare, and setup rightly does not write through it. It stays in #115.
+- **The checks:**
+  - **(a)** The self-test, `claude plugin validate`, the comment baseline. *New cases:* an `AGENTS.md` beside a `CLAUDE.md` with setup's section, beside one in `.claude/`, and beside one of the repo's own: the item with the right line, and the file without it; no item where a file names
+    `AGENTS.md`, where setup creates `CLAUDE.md`, and without an `AGENTS.md`; each of the three texts edited by a word: setup leaves the file byte for byte, says so, and session start sends nothing. The case that asks for the whole text after an edit (selftest, `i3`) turns round.
+  - **(b)** Old against new: session start, status and setup are the same on section 38's shapes, none of which has an `AGENTS.md` or an edited text.
+  - **(c)** The decision-checker and Gemini (agy) review the change. No live run: section 14's probe showed that the import reaches Claude, 3 of 3.
+- **From a copy:** this worktree, as before. **Not here:** a release.
