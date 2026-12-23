@@ -16,7 +16,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D04 | Where do v2 planning decisions and research live? | LOCKED 2026-10-19 | evidence | D03 |
 | V2-D05 | How are v2 versions numbered? | LOCKED 2026-10-19 (default) | user | D03 |
 | V2-D06 | Which plugins are enabled while working on v2? | LOCKED 2026-10-19 | user | — |
-| V2-D10 | Scope: which knowledge does v2 hold, and what is out of scope? | LOCKED 2026-10-20 (reopened and re-locked the same day); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the redesign's scope held through S8: three project agents and one plugin agent, all task agents; the decision-checker checks only the project's own decisions); REOPENED 2026-11-24 (the user's word: the plugin also guides the repo's own agents, skills and path rules, as task agents and drafts a person keeps; 06, section 7, 7a); re-LOCKED 2026-11-26 (the built surface, 2.6.0: 4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; tailor and its trial; 06, section 8, 8l result, C-9); REOPENED 2026-12-21 (the user's word: rethink the purpose against Anthropic's newest features; research/2026-12-21-purpose-rethink.md; 06, section 14); re-LOCKED 2026-12-21 (the user's word: Claude works like a senior member of the team; the core, the team's decisions, shipped; noticing a better way only through D38 and D37; every part stays only by D37) | user | D37 |
+| V2-D10 | Scope: which knowledge does v2 hold, and what is out of scope? | LOCKED 2026-10-20 (reopened and re-locked the same day); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the redesign's scope held through S8: three project agents and one plugin agent, all task agents; the decision-checker checks only the project's own decisions); REOPENED 2026-11-24 (the user's word: the plugin also guides the repo's own agents, skills and path rules, as task agents and drafts a person keeps; 06, section 7, 7a); re-LOCKED 2026-11-26 (the built surface, 2.6.0: 4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; tailor and its trial; 06, section 8, 8l result, C-9); REOPENED 2026-12-21 (the user's word: rethink the purpose against Anthropic's newest features; research/2026-12-21-purpose-rethink.md; 06, section 14); re-LOCKED 2026-12-21 (the user's word: Claude works like a senior member of the team; the core, the team's decisions, shipped; noticing a better way only through D38 and D37; every part stays only by D37); REOPENED and re-LOCKED 2026-12-23 (the user's word: noticing a better way is dropped; the core alone is the purpose) | user | D37 |
 | V2-D11 | Where does a repo's knowledge live? | LOCKED 2026-10-20 | user + evidence | D10, D12 |
 | V2-D12 | Which delivery channels actually arrive, and where? | LOCKED 2026-10-20; REOPENED and re-LOCKED 2026-10-22 (interactive cell: D20 stage 3); `clear` and `resume` cells probed at build step 0: both arrive; its trigger "a design depends on a context not probed here" fired 2026-12-21 (a repo with `AGENTS.md`, which Claude Code reads only without a `CLAUDE.md`; setup's case, 06 section 14; the arrival cells stand) | evidence | — |
 | V2-D13 | What does an entry of the project map hold, and within what delivery budget? (Selection: D22) | LOCKED 2026-10-21; REOPENED and re-LOCKED 2026-10-22 (entries hold captured knowledge; the delivery budget became always-on bytes); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (topic files with versioned entries (S3, S4)); REOPENED 2026-12-23 (nothing lists the map at session start any more (06 section 32)); re-LOCKED 2026-12-23 on section 32's checks | evidence | D10, D11, D12, D20 |
@@ -317,8 +317,12 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     direction's shipped form named, rule 9 reconciled with D37, D20 and the 2026-10-20 choice placed, triggers
     completed. Notes went into D21, D22, D32, D34, D35 and D36.
 - **Note 2026-12-23:** D37 item 6 is judged (06, section 30) and D38's trigger did not fire: session-start text added nothing to a session's own map reading.
-  So no route is left for the purpose's second half ("it notices when the work could be done a better way") unless the user asks for one. **With the user:**
-  keep that half, or drop it.
+  So no route is left for the purpose's second half ("it notices when the work could be done a better way") unless the user asks for one.
+- **REOPENED and re-LOCKED 2026-12-23, on the user's word** ("Drop it", asked whether to drop that half or keep it as an open goal). The purpose is now the core alone: second-brain makes
+  Claude work like a senior member of this team: it knows what the team decided. "The direction" of 2026-12-21 is out of scope, and the trigger on it has no subject.
+  - **Why:** no form of it is left. The dream lost to capture alone, tailor to plain Claude, and D38's tips failed twice (D37, items 1 and 4; D38).
+  - **What stands:** all else of the re-lock of 2026-12-21, D37's rule first. No shipped file changes: none stated this half.
+  - *Reopen if:* the triggers of 2026-12-21 but that one; or the user asks for the direction again.
 
 ### V2-D11 — Home of a repo's knowledge
 - **Options:** (a) in the repo, committed and shared by the team through review; (b) in the repo but git-excluded
@@ -6033,7 +6037,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - **Items 6 and 7:** registered 2026-12-23 (06, sections 30 and 31), before any code; terms accepted by the user the same day.
     **Item 6's result (2026-12-23):** both lose. A rule in a repo document was followed in 12 of 20 with the full index, 4 with the catalog and
     the question, 3 with nothing; the bar was 16, and the cost bar against nothing was missed (129k against 98k). A rule in the map was
-    followed in 20 of 20 with nothing listed. The user, the same day: "Remove all three" (06, section 32). D10's second half is still with the user.
+    followed in 20 of 20 with nothing listed. The user, the same day: "Remove all three" (06, section 32). D10's second half was dropped on the user's word the same day (D10).
     **Item 7, onboard:** removed the same day on the user's word, with no comparison, the exception the accepted terms name (06, sections 31, B, and 33).
     **Item 7, the agents (2026-12-23), with the user:** memory-curator loses, since one more sentence in the request is right on 10 of 10 maps. codebase-guide is a failed attempt by
     the letter, 4 notes in 10 where 8 were needed, and shows no gain: 105k median tokens for the second answer, against 96k without it (06, section 31).
@@ -6165,4 +6169,4 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   reading; or the user asks for in-session tips again. A third attempt then needs a fixture whose map reading does
   not lead to the answer, named as a choice that favours B, and pins setup's templates from a tag rather than
   reading `plugin/templates/`.
-- **Note 2026-12-23:** the first half of the trigger is settled and did not fire (06, section 30: 20 of 20 with nothing sent). Only the user's asking is left.
+- **Note 2026-12-23:** the first half of the trigger is settled and did not fire (06, section 30: 20 of 20 with nothing sent). Only the user's asking is left. D10 dropped the goal this served the same day, on the user's word, so that asking would reopen D10 too.

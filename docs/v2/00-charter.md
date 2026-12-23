@@ -16,12 +16,10 @@ re-argues settled decisions.
 ## What v2 is
 
 **The main idea**, which every step is checked against ([01-process.md](01-process.md), rule 9; V2-D10, re-locked
-2026-12-21 on the user's word): second-brain makes Claude work like a senior member of this team.
-- **It knows what the team decided** (the core, shipped). Decisions stated in sessions, and requirements read in
+2026-12-23 on the user's word): second-brain makes Claude work like a senior member of this team.
+- **It knows what the team decided.** Decisions stated in sessions, and requirements read in
   documents outside the repo, are kept as status-tracked entries in committed Markdown. Later sessions and teammates
   see them, and a change can be checked against them.
-- **It notices when the work could be done a better way** (the direction, not shipped). Its grounding is the team's
-  decisions and the sessions' repeated patterns. It enters only through V2-D38's check.
 - **Every part, old or new, stays only if it measurably beats native Claude Code at a token cost the user accepts**
   (V2-D37).
 
@@ -251,7 +249,7 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
     - The main idea is now: Claude works like a senior member of this team. It knows what the team decided (the
       core, shipped), and it notices when the work could be done a better way (the direction: the dream and tailor
       ship its offline form; an in-session form enters only through V2-D38). Both went on 2026-12-21 and 2026-12-22
-      (V2-D37, items 1 and 4), so no form of it ships now.
+      (V2-D37, items 1 and 4), so no form of it ships now. *The user dropped the direction on 2026-12-23 (V2-D10).*
     - Every part, old or new, stays only if it measurably beats native Claude Code at a token cost the user accepts
       (V2-D37). Until its comparison, a shipped part stands.
     - "Followed, not only shown" becomes "checkable against a change". The claim of fewer tokens and steps is
