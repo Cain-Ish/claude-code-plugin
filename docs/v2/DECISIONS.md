@@ -50,7 +50,7 @@ Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/202
 - **Built:** `plugin/` is 2.9.0, prepared 2026-12-23 and not released (06, section 40); the latest release is 2.8.1.
 - **Next:** the open items in the map issue (#115).
 - **Open:** D36. **Deferred:** D38, and the register's "later" list.
-  D37's items 1 to 9 are done (06, sections 15 to 38).
+  D37's items 1 to 10 are run (06, sections 15 to 41); what follows from item 10 is with the user.
 
 ---
 
@@ -6101,7 +6101,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Item 5's outcome, 2026-12-23** (06, sections 28 and 29): "Keep the forced question and move the other two". The question stays as the user's exception
   to the rule (ended the same day: item 6, "Remove all three"). The source labels and the naming line are gone from the hooks, and their two `CLAUDE.md` lines do the work: the shipped build is
   right in 10 of 10 on each, against the old hooks' 8 and 10.
-- **Item 10, `/second-brain:status`, drafted 2026-12-23** (06, section 41): against plain Claude given the same request. Its terms wait for the user; nothing runs before that.
+- **Item 10, `/second-brain:status`, run 2026-12-23** (06, section 41): both right in 10 of 10; 76k tokens against 97k, where a win needed less than 72k. It loses by the rule, 4k short, since Claude checks the report by hand. Whether it goes is with the user.
 
 ### V2-D38 — Workflow tips grounded in the repo: do they beat the same tips without the plugin?
 - **Question:** does Claude give better workflow tips when the plugin grounds them in the repo's decisions and in its

@@ -13768,3 +13768,22 @@ The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). N
 4. **A loss means removal is put to you,** not done.
 
 **Amended once before any code,** on Gemini's review (agy): an arm with a vague question is dropped, since it made the bars contradict each other; the request spells out the five reasons for both sides; the tag is scored with the heading; N has a bar; spread and tokens are defined; P runs first. Kept against it: tokens are summed as in items 5 to 9.
+
+### 41: result (2026-12-23): status loses, by its tokens; its removal is the user's to decide
+24 sessions, none invalid ([rows](probes/V2-D37-status/results/runs.jsonl), [summary](probes/V2-D37-status/results/summary.json)). The smoke test passed first: status itself names the five and no decoy on all ten maps, so it has no defect here.
+
+| | P, the skill | W, plain Claude |
+| --- | --- | --- |
+| Right | 10 of 10 | 10 of 10 |
+| Tokens, median | 76.1k | 96.7k (spread 24.8k) |
+| Dollars, median | 0.071 | 0.070 |
+| Seconds, median | 18.5 | 19 |
+
+- **The verdict:** a win on tokens needed less than 71.9k. P has 76.1k, so it does not win, and right answers tie. N did not run, as registered. It is 4k short of the bar, and most of its lead in tokens is cached text: in dollars and seconds the two are level.
+- **Why the script saves so little: Claude does not trust it.** In 9 of 10 P sessions Claude read the map files again after the report, to check it against the request's five reasons; the tenth ran two commands as well, which were not read. So P paid for the report and for the reading.
+  *What this does not show:* a session that relays the report as it is would cost less. The request spells out the reasons (term 2), and that may be what invites the check. No arm judged a bare "how current is our map?".
+- **W's tokens depend on one call:** 73k to 74k in the four of its ten counted sessions with two commands, 96k to 100k with three. Its spread is that one call.
+- **What would go, on the user's word:** the skill (9 lines), `status.mjs` (75) and what `map.mjs` holds only for it (about 60, the search for a quote in its source), so about 140 of 713 product lines, not the 80 the draft guessed; two mentions in templates, and the README's part.
+  *What would be lost:* a report that costs nothing outside a session, and the lines on earlier templates and on agent memory, which this comparison did not judge.
+- **What would take its place:** the five reasons as one sentence in `/map-review`, whose step 3 now leans on the status report. That sentence was right in 10 of 10 as W's request; inside the skill it is not tested, so it belongs to `/map-review`'s own comparison, which is next.
+- **Limits:** Sonnet 5.5, made-up repos, 14 entries. On a map of hundreds of entries a script may well be cheaper than reading; that was not measured.
