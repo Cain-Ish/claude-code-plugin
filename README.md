@@ -13,7 +13,7 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
 `/second-brain:setup` adds what this needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`, a review skill,
 `/check-decisions` with the project agent it runs, and `.project-map/`.
 
-**Status:** `2.8.1` is the latest release; From 2.7 says what it removed. Work goes on in branch `v2`.
+**Status:** `2.9.0` is the latest release; From 2.8.1 says what it removed and what to do. Work goes on in branch `v2`.
 - It has been tested in live Claude Code sessions on Windows only.
 - On macOS and Linux, only its self-test has run, in CI. Windows and macOS are the targets; Linux is skipped for now.
 
@@ -25,8 +25,9 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   - `CLAUDE.md`, under 200 lines, pointing to the team memory. If you already have one (`CLAUDE.md` or
     `.claude/CLAUDE.md`), it adds a short section at its end when git shows that file committed and unchanged, and
     otherwise gives you the section to add. If the repo has only an `AGENTS.md`, the `CLAUDE.md` it creates starts
-    with `@AGENTS.md`: Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`, so the import keeps it read. Beside a `CLAUDE.md` you already have, setup writes no import; it
-    offers you the line when neither file mentions the other. If you reword one of the plugin's instructions in your `CLAUDE.md`, setup keeps your wording and says
+    with `@AGENTS.md`: Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`, so the import keeps it read.
+    Beside a `CLAUDE.md` you already have, setup writes no import; it offers you the line when neither file mentions
+    the other. If you reword one of the plugin's instructions in your `CLAUDE.md`, setup keeps your wording and says
     so, as long as its opening words are still there.
     The section ends with three instructions: keep decisions in the map, check an entry's source before following it,
     and name the decisions followed. So a teammate without the plugin gets them too (V2-D37, items 2 and 5). Setup adds
@@ -93,7 +94,7 @@ The one hook, at session start, calls no model and uses no network or MCP server
 
 ## What was measured, and what was not
 
-**`/check-decisions`** (not yet released) was measured against Claude Code's own `/code-review medium` on 46 small
+**`/check-decisions`** was measured against Claude Code's own `/code-review medium` on 46 small
 changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 (2026-12-22):
 
 | | Broken decisions found | Right on changes that break none | Median tokens | Median cost |
@@ -177,7 +178,7 @@ claude plugin install second-brain@second-brain --scope project
 ```
 
 - `--scope project` writes `.claude/settings.json`, which your team shares once it is committed.
-- To pin a release, add its tag to the repo in the first command, such as `Cain-Ish/claude-code-plugin#v2.8.1`. From
+- To pin a release, add its tag to the repo in the first command, such as `Cain-Ish/claude-code-plugin#v2.9.0`. From
   `v2.6.1` on, a release tag holds only the plugin; an earlier tag holds the whole repo, its tests and notes included.
   Without a tag, `claude plugin marketplace update second-brain`, then `claude plugin update second-brain@second-brain`,
   bring the latest release.
@@ -290,7 +291,7 @@ The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; e
 
 ## From 2.8.1
 
-Not yet released. **Run `/second-brain:setup` again, and commit what it changes.**
+2.9.0 removed the parts that showed no gain when compared with doing without them. **Run `/second-brain:setup` again, and commit what it changes.**
 
 **Two instructions moved into `CLAUDE.md`:** check an entry's source before following it, and name the decisions you
 followed. They replace the labels "not found word for word", "cannot read" and "unverified quote" that a read of the map carried, and the line
