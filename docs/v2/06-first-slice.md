@@ -13266,3 +13266,42 @@ It does not report a line of `index.ignore` that git rejects, which session star
 - *31:* the edit rule in W; a floor of right answers, W and one kept memory folder in (G); the notes shown to land; checks of the checks; onboard's runs
   dropped, since the first draft's command could not report one of its five states and native has no index to ask about.
 - *Not taken:* D's order with F first, which would save up to 44 runs but give the user no lead to judge by; M at 10 runs an arm.
+
+## 32: the document index, the forced question and the catalog removed (registered 2026-12-23, before the code)
+**The user's word (2026-12-23):** "Remove all three", on section 30's result, which named the cost: a rule that only a repo document holds
+goes from 12 of 20 back to about 3. It ends the user's own exception for the question (section 28).
+
+**What goes:**
+1. **The index and the catalog:** `index`, `catalog`, `startText`, `HEADER`, the cut at the cap and its "not listed" line, and
+   `.project-map/index.ignore`, whose file in a repo stays and has no reader.
+2. **The forced question:** `FORCE`, its marker files, the `prompt` command and the `UserPromptSubmit` hook, so no hook runs on a prompt.
+3. **What onboard says of the index:** its size, its cut, and its description. What is left is Node, git, a folder that is no repo, and
+   the map files not committed. Whether the command itself stays is the user's, still open (section 31, B).
+4. **The words:** the map README template's line on `index.ignore`; the README; the charter; `04-architecture.md`.
+
+**What stays:**
+- **Session start** sends each of the three texts that `CLAUDE.md` lacks, so nothing in a repo that ran this release's setup; and the
+  person's lines (what waits for review, 2.7's leftovers). Outside a git repo it still sends nothing.
+- **The person is still told when git cannot run,** since every entry is then labelled unreviewed. The index's `git ls-files` found that;
+  `git rev-parse --git-dir`, which status uses, finds it now. A broken git index file is no longer reported: nothing reads it. The line's end
+  changes from "so this session has no map" to "so every map entry is labelled unreviewed".
+- **The read labels, setup, status, the agents and both review skills,** and `description` in a topic file, which a person or Claude reads.
+
+**What reopens:** D22 (its route is gone), D18 (one hook event fewer, less at session start), D15 and D13 (the index as onboarding and as the
+map's delivery), D29 (a template's text). D10's second half stays with the user.
+
+**The checks:**
+- **(a)** The self-test, `claude plugin validate`, the comment baseline.
+  - *Cases that go or lose a half,* by a grep of `plugin/test/` for `index(`, `HEADER`, `FORCE`, `startText`, `'prompt'`, `index.ignore`, `.pending` and
+    onboard's `Index:`: in selftest the text pins, the surface, the start strings, the machine turns, I2, I9's marker, I11's listing, the
+    rules folder, the control character and the catalog; fix261 AU-8; fix8k-hook's exclusions, Q-3's count, Q-8's broken index, Q-9's catalog
+    half, Q-13 and R8's prompt; fix8l 3 and 22. The benches lose their prompt kind, and `fixture.mjs` the index's size. **A half that guards
+    something kept stays.**
+  - *New cases:* in a repo set up by this build, session start prints nothing, and the hooks are the three events left; a repo with documents and
+    a map gets only the texts it lacks; 2.8.1's map README is updated by setup; no file the plugin ships names `index.ignore`, a document index or
+    "by directory".
+- **(b) The built plugin, live:** cell M's ten tasks once each (arm R of `probes/V2-D37-index/`), CLI 2.1.353, Sonnet 5.5, this build and its own
+  setup. **Pass:** right in at least 9 of 10 (Z had 20 of 20), the task done in 10, median tokens at most Z's median plus its spread (189k), and no hook
+  sends any text or fails. At most 2 replaced runs.
+- **(c)** The decision-checker reviews the diff, then Gemini (agy).
+- **From a copy:** this worktree, as before. **Not here:** a release, its version, and D18's bench on a quiet machine, which the release owes.
