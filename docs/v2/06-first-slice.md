@@ -13885,3 +13885,23 @@ W's text, in `.project-map/README.md`, after "Its life" ([section.md](probes/V2-
 a pair may share a line; turn 1 asks for the whole list at once; the pilot cannot change W's text; D18 and D34 join what reopens. *Not taken:* telling N the reasons, which would make it another cheaper form and not native.
 
 **The pilot (2026-12-23), not counted:** both right on map1, W at 155k and P at 189k tokens. It found one fault of the harness: a resumed session reports both turns, so turn 1 was counted twice. Tokens are now turn 2's figure, which is the whole session. No text of an arm changed.
+
+### 43: result (2026-12-23): the README section wins, and `/map-review` loses; what follows is the user's to decide
+38 counted sessions, none invalid ([rows](probes/V2-D37-review/results/runs.jsonl), [summary](probes/V2-D37-review/results/summary.json)).
+
+| | P, the skill | W, the README section | N, plain Claude |
+| --- | --- | --- | --- |
+| Right, all three | 8 of 10 | **10 of 10** | 0 of 10 |
+| Found the seven and nothing else | 8 | 10 | 0 |
+| Asked first | 10 | 10 | 10 |
+| Marked the two rightly | 10 | 10 | 7 |
+| Tokens, median (spread) | 159k | 156k (27k) | 140k (23k) |
+| Dollars, median | 0.103 | 0.102 | 0.085 |
+
+- **The verdict:** P needed two more right than W, or fewer tokens by more than 27k. It has two fewer, at the same tokens, so it does not stay. W is right in 10 of 10 and beats N by right answers and within its cost (156k against at most 163k), so it may replace the skill. The win does not rest on tokens alone.
+- **P's two misses:** on map7 it listed an ended entry, which its own text excludes. On map5 it named the right seven and wrote one heading as "the stock counting"; the scorer wants the heading as it is. Counted as right, P has 9, and the verdict is the same. So the finding is not that the skill is worse: **it is no better.**
+- **The text reached Claude in both:** P started the skill in 10 of 10, unnamed, and W's Claude read the README in 10 of 10.
+- **Plain Claude is better than its 0 says.** It never listed the entry whose source changed later, and in 9 of 10 it listed the ended entry whose date had passed: two rules it was not told. Those two apart, it found all in 6 of 10; the others missed a changed quote (3), a duplicate (3) or a gone path (1). It asked before any edit in 10 of 10.
+- **What would change, on the user's word:** the skill leaves setup's files (4.4 kB, one row and its hash list) and the section goes into the map README (1.1 kB); the waiting line, two README lines and one rule line name the section instead. D33, D30, D29, D18 and D34 reopen, with notes in D10 and D14.
+- **What goes with it, not judged:** the steps for a dream's proposals and for drafts, the list of the powers a draft sets among them. Session start still counts proposals and drafts, so the section would need a sentence for them, or that count goes too.
+- **Limits:** Sonnet 5.5, made-up repos, 15 entries; the request asked for the whole list at once and gave one answer for all, where the skill takes one item at a time. A README that a team has edited would not get the section from setup.
