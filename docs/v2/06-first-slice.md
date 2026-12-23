@@ -13938,3 +13938,12 @@ a pair may share a line; turn 1 asks for the whole list at once; the pilot canno
 - **The reviews then changed the section** (decision-checker, and Gemini through agy): an accepted proposal gets its `- verified: <today> accepted in review` line again, which is D30's answer and which the shorter text had dropped; a draft's `tools`, `memory`, its folder's other files and the file it would replace are named; a refused draft is deleted.
 - **So (c) and (d) run once more, with the same bars,** and (d) also asks for the `verified` line. A second miss in (d) sends the drafts and proposals to the user, as registered.
 - **From a copy:** this worktree, as before; the live runs copy its `plugin/`.
+
+### 44: result (2026-12-23): built, and every check passes, (d) on its third attempt
+- **(a)** The self-test (product `8caa873ca42e`, 537 lines, from 565), `claude plugin validate` and the comment baseline (282, from 298) pass on Windows; CI has not run on it. An unchanged 2.9.0 README and rule are updated, and a copy of the skill stays byte for byte.
+- **(b)** `hook.mjs` has no change against `acd34670`; `map.mjs` and `setup.mjs` lose one line each, net.
+- **(c)** On the final text **9 of 10** ([rows](probes/V2-D37-review/results/ship3.jsonl)), at a median of 159k tokens. The miss is on map2: Claude said that a source holds no line on new suppliers, and it does. The two texts before it had 10 of 10 each, so 29 of 30 over the three, which differ only in the last paragraphs.
+- **(d)** On the final text **3 of 3** ([rows](probes/V2-D37-review/results/left4.jsonl)), the `verified` line included; the draft was renamed in all three. Two attempts failed before: the first on the check, the second on the text, which did not tell Claude to look for drafts.
+- **(e)** Both reviews acted on before the final runs. *Not taken from Gemini:* that setup's list lacks 2.9.0's README (it is there, and the self-test updates that text). *Known and kept:* in a repo with neither the section nor the skill, the waiting line asks for a review without saying that setup adds the section.
+- **Size:** the section is a third of the skill's length. In setup's files it is read when Claude reviews the map or opens its README, and costs nothing at session start; the skill's description did.
+- **Nothing is pushed or released.** Users of 2.9.0 still have the skill, and keep their copy after an update until they delete it.
