@@ -2,7 +2,7 @@
 
 **Status:** written for 2.3.0; the plugin is now 2.8.1, released 2026-12-22. **2.8.0 removed the dream
 and its analyzer, and moved the capture instruction into setup's `CLAUDE.md`; where this page still describes them,
-06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, and the agents codebase-guide and memory-curator with section 34 (none released)** (06, sections 8 to 34; [DECISIONS.md](DECISIONS.md): D10
+06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, the agents codebase-guide and memory-curator with section 34, and the labels that repeat an entry's lines with section 36 (none released)** (06, sections 8 to 36; [DECISIONS.md](DECISIONS.md): D10
 re-locked on the built surface, D18 re-locked on the release bench). Rewritten for the redesign onto Anthropic's layout (06, section 3; D29-D32). The 2.2.0 page is in git
 history. One page by design (charter, definition of done item 3).
 
@@ -44,8 +44,8 @@ is missing.
 | --- | --- | --- | --- | --- |
 | `SessionStart`: `startup`, `clear`, `resume`, `compact`, `fork` | each of three texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds (the capture instruction, the source check, the naming line: setup writes them there). Outside headless sessions, with no dream running, one line saying a dream is due (D32, D33) | up to 2.2 KB of texts the file lacks; 0 after setup | Claude's context | D13, D14, D22, D23, D30 |
 | the same, `startup` and `clear` only | for the user, in `systemMessage`: what waits for review (proposals, drafts); a dream that is due (10 or more new sessions; 7 days with 3 or more; sessions Claude Code's cleanup deletes within 5 days); a dream that did not finish | 0 in Claude's context (Claude's own due line is in the row above) | the user only | D32 |
-| `PostToolUse` after a Read of a `.project-map/*.md` file | labels its entries. Uncommitted: "unreviewed, not yet committed". Also: `status: …`; "proposed by a dream <date>, not yet accepted"; "review due since <date>"; "replaced by <id>, which the map does not hold". A file that fails to parse gets one fail-closed label. Past the cap, labels are cut, and the last line says to treat every later entry as unreviewed | per read | Claude's context | D14, D16, D28, D30 |
-| `PostToolUse` and `PostToolUseFailure` on Bash and PowerShell, started by `if: Bash(*.project-map*)` and `if: PowerShell(*.project-map*)`; `PostToolUse` on Grep when its path or glob names `.project-map` | every uncommitted entry's labels, and the labels of committed entries the command's output shows | per command | Claude's context | D14 (06, 2o) |
+| `PostToolUse` after a Read of a `.project-map/*.md` file | labels its entries. Uncommitted: "unreviewed, not yet committed". A committed entry gets none. A file that fails to parse gets one fail-closed label. Past the cap, labels are cut, and the last line says to treat every later entry as unreviewed | per read | Claude's context | D14, D16 |
+| `PostToolUse` and `PostToolUseFailure` on Bash and PowerShell, started by `if: Bash(*.project-map*)` and `if: PowerShell(*.project-map*)`; `PostToolUse` on Grep when its path or glob names `.project-map` | every uncommitted entry's label, whatever the output | per command | Claude's context | D14 (06, 2o) |
 
 No `Write`, `Edit` or `Stop` hook: D20's write-time net is the `decision-checker` project agent, which
 `/check-decisions` hands the diff to. Not used: `PreToolUse` (D18), `SubagentStart` (D12), `UserPromptSubmit` (D22), MCP.
@@ -59,7 +59,7 @@ may start each, and its first start by Claude asks the person for permission onc
 | --- | --- | --- |
 | `/second-brain:setup` | creates the layout above at the top of a git repo. Refuses a home folder, and any target a link would carry out of the repo. Warns when auto memory is off. Its report names the branch and the uncommitted work already there (N9), the kept plugin files that differ from this version's templates (N10), and where the agent keeps notes (N11) | D29 |
 | `/second-brain:dream` | *prepare*: lock, snapshot, and turn unread transcripts into tagged digests. *Analyze*: one `dream-analyzer` call per digest. *Stage*: the main session writes proposals. *Finish*: format lint, privacy and secret scan, and provenance (a proposal must rest on the user's typed lines, a chosen answer or a tracked file); committed entries are never changed; drafts are written. *Close*: compare with the snapshot, write the log line, move the watermark. All in one turn, since the skill's grant ends with it | D31 |
-| `/second-brain:status` | the report: stale entries (the read hook's states, a quote its source file no longer holds, a source committed after its `verified` date, and a repo path the entry names that is gone (N12)), what waits for review, the last dream and the sessions since, uncommitted agent memory. Changes no file | D30, D32 |
+| `/second-brain:status` | the report: stale entries (a review date passed, a replacement the map does not hold, a quote its source file no longer holds, a source committed after its `verified` date, and a repo path the entry names that is gone (N12)), what waits for review, the last dream and the sessions since, uncommitted agent memory. Changes no file | D30, D32 |
 | `dream-analyzer` (plugin agent) | reads one digest and returns candidates, each resting on a typed or chosen line. Tools: Read, Grep, Glob | D31 |
 | `decision-checker` (project agent, from setup) | checks a change against the recorded decisions. `memory: project`, no Bash. It also gives it Write and Edit with no path scope, so its limit to its memory folder is an instruction, not a guard | D20, D29 |
 | `/check-decisions` (project skill, from setup) | hands the uncommitted diff to the `decision-checker` agent, in its own context | D20, D29, D37 |
@@ -79,11 +79,12 @@ may start each, and its first start by Claude asks the person for permission onc
 - **Letter case** in the map folder is folded as the repo's config file says, ASCII only (06, 2h). A value set only in
   a global, system, included or worktree config is not read.
 - **Unlabelled reads.** Reads of the map by subagents, project agents included, arrive
-  unlabelled (D12). So does a map file met by a Grep, Bash or PowerShell call that does not name `.project-map` (a repo-wide search), or by a script. A dream's
-  proposals therefore carry their `- proposed:` line in the file itself (D30). These are accepted risks.
+  unlabelled (D12). So does a map file met by a Grep, Bash or PowerShell call that does not name `.project-map` (a repo-wide search), or by a script. These are accepted risks.
 - **Capture may copy repo rules** into the map. D14's accepted risk, watched by its noise trigger.
 - **A changed source.** No label says that an entry's source no longer holds its quote; a `CLAUDE.md` line asks Claude to
   check, and `/second-brain:status` reports it (06, section 29). A D16 trigger if field sessions follow old entries.
+- **A replaced entry.** No label repeats its status line, so an output that cuts that line off shows the entry as if it held
+  (06, sections 35 and 36). Not seen in 14 sessions; a map too long for one output is unmeasured.
 - **Stale documents.** A stale document that contradicts a binding rule is not flagged. Only map entries are labelled.
 - **Small machines with many sessions.** On a 4-core runner at 8 concurrent, session start and a map read added 143
   to 260 ms p95 in 2.0.0's alpha builds (D18's two-part budget, by the user's choice).

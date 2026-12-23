@@ -66,10 +66,11 @@ await tryCheck('AU-7 HEAD texts at once', () => {
 // AU-11: a map file renamed by letter case only keeps its committed entries; one whose name folds to two tracked
 // names is read as uncommitted
 await tryCheck('AU-11 a case-only rename', () => {
-  const { r, g } = repoWith({ '.project-map/Decisions.md': `${entry('dates', 'Dates show as DD.MM.YYYY across the app.')}- status: narrowed 2026-11-20: web only\n` });
+  const { r, g } = repoWith({ '.project-map/Decisions.md': entry('dates', 'Dates show as DD.MM.YYYY across the app.') });
   g('config', 'core.ignorecase', 'true');
   fs.renameSync(path.join(r, '.project-map', 'Decisions.md'), path.join(r, '.project-map', 'x.tmp'));
   fs.renameSync(path.join(r, '.project-map', 'x.tmp'), path.join(r, '.project-map', 'decisions.md'));
+  fs.appendFileSync(path.join(r, '.project-map', 'decisions.md'), `\n${entry('pricing', 'Prices round half up to whole cents.')}`);
   const read = ctx(hook('read', r, { tool_name: 'Read', tool_input: { file_path: path.join(r, '.project-map', 'decisions.md') } }));
   const bash = ctx(hook('bash', r, { tool_name: 'Bash', tool_input: { command: 'cat .project-map/decisions.md' }, tool_response: { stdout: '### dates\n> Dates show as DD.MM.YYYY across the app.\n', stderr: '' } }));
   // two tracked names, Rules.md and RULES.md, that fold alike (put in git's index by their ids: one disk cannot hold both)
@@ -82,7 +83,7 @@ await tryCheck('AU-11 a case-only rename', () => {
   two.g('commit', '-qm', 'two names');
   put(two.r, '.project-map/rules.md', text);
   const both = ctx(hook('read', two.r, { tool_name: 'Read', tool_input: { file_path: path.join(two.r, '.project-map', 'rules.md') } }));
-  check('AU-11 a case-only rename', [read, bash].every((o) => o.includes('1. dates: status: narrowed') && !o.includes('unreviewed')) && both.includes('unreviewed'), JSON.stringify({ read, bash, both }));
+  check('AU-11 a case-only rename', [read, bash].every((o) => o.includes('2. pricing: unreviewed') && !o.includes('1. dates')) && both.includes('unreviewed'), JSON.stringify({ read, bash, both }));
 });
 
 // AU-12: session start and status say why git cannot run

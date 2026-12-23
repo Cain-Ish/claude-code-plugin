@@ -13527,3 +13527,16 @@ the text above, this holds:
   - **(b)** Old against new, by script, on one repo of each shape the self-test has for labels (committed, uncommitted, a new file, two files, UTF-16, a cut output, a failed command, over 10,000 characters): the new hook names
     exactly the entries the old one called unreviewed, and sends each fail-closed line the old one sent.
   - **(c)** The decision-checker and Gemini (agy) review the change. No live run: section 35's O was this hook, with "unreviewed" left as it was.
+
+### 36: the result (2026-12-23). This worktree counts as the copy
+**Passes, with one registered line changed on review:** "The output of this command could not be read … treat every map entry it showed as unreviewed" is gone too. The labels no longer depend on what a command printed, so the line had
+become false, and such a command now gets the real labels. The registration above said that every such line stays; D14 has a note, and its trigger did not fire.
+
+- **(a)** On the final build: the self-test passes with product hash `af43971952ea`, 849 product lines (881 before). `claude plugin validate` passes. Comments: 388, the baseline lowered from 421.
+- **(b)** 168 hook calls on 12 repos, old build against new. 125 name the same unreviewed entries and send the same fail-closed lines. **43 differ, so the bar is not met to the letter; none names fewer entries:**
+  - 24 are the line above: where it stood, the unreviewed entries are now named;
+  - 19 are maps too large for one hook output. The shorter labels leave room for more names (152 to 244 in one file of 500 entries; both files instead of one), and the fail-closed line still covers what is not named.
+- **Also changed:** the header on the Bash route is now the Read route's, since both list the same thing.
+- **(c)** Both reviews ran before the commit. Gemini (agy): the false line, an unused read in a test, and a test that could pass on an empty output. The decision-checker: this record named an earlier build; status's
+  "replaced by" report had no test, and has one now; false sentences in `04-architecture.md` and the README; notes owed in D14, D18, D28 and D30. All mended. Neither found an uncommitted entry that arrives unlabelled.
+- **Not run:** a live session on this build. Section 35's O had the same two labels off, but still had "proposed" and "replaced by", which its map could not show.

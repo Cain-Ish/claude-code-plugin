@@ -26,8 +26,7 @@ const noGit = () => {
   const p = git(root, 'rev-parse', '--git-dir');
   return p.status === 0 ? null : { why: `project map needs git, and ${gitWhy(p)}, so every map entry is labelled unreviewed.` };
 };
-const shared = {};
-const labelled = (file, output, heads) => { try { return labels(root, file, output, heads, shared); } catch { return closed(file); } };
+const labelled = (file, heads) => { try { return labels(root, file, heads); } catch { return closed(file); } };
 
 if (old) {
   if (which === 'session-start') process.stdout.write(JSON.stringify({ systemMessage: 'The project map needs Node 20 or later; install it, or disable the plugin.' }));
@@ -52,17 +51,13 @@ if (old) {
   if (file.startsWith(`${MAP}/`) && file.endsWith('.md')) emit('PostToolUse', labelled(file));
 } else if ((which === 'bash' || which === 'bash-failure') && String((input.tool_name === 'Grep' ? [input.tool_input?.path, input.tool_input?.glob].join(' ') : input.tool_input?.command) ?? '').toLowerCase().replace(/\\\r?\n/g, '').replace(/["'`\\]/g, '').includes(MAP)) {
   const ev = which === 'bash' ? 'PostToolUse' : 'PostToolUseFailure';
-  const strings = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
-  const got = strings(which === 'bash' ? input.tool_response : input.error);
-  const part = ['backgroundTaskId', 'persistedOutputPath'].some((k) => input.tool_response?.[k]) || got.some((s) => s.length >= 25_000);
-  const output = part || /characters truncated/.test(got.join('\n')) ? undefined : got.join('\n').replace(/\r/g, '');
   let files;
   try { files = under(root, MAP, new Set([fs.realpathSync(path.join(root, MAP))])).filter((f) => f.endsWith('.md')).sort(); } catch (e) { files = e.code === 'ENOENT' && !fs.existsSync(path.join(root, MAP)) ? [] : null; }
   const twice = new Set((files ?? []).filter((f, i) => i && files[i - 1] === f));
   if (files) files = [...new Set(files)];
   let heads;
   try { if (files?.length) heads = headTexts(root, files); } catch {}
-  const walked = (f) => { if (twice.has(f)) return closed(f); const t = labelled(f, output, heads); return t || fs.existsSync(path.join(root, f)) ? t : closed(f); };
+  const walked = (f) => { if (twice.has(f)) return closed(f); const t = labelled(f, heads); return t || fs.existsSync(path.join(root, f)) ? t : closed(f); };
   const texts = files === null ? [[`${MAP}/`, closed(`${MAP}/`)]] : files.map((f) => [f, walked(f)]).filter(([, t]) => t);
   const rest = (k) => texts.slice(k).map(([f]) => closed(f, 'are not shown')).join('');
   let out = '';
@@ -70,8 +65,7 @@ if (old) {
   for (; k < texts.length && out.length + texts[k][1].length + rest(k + 1).length <= CAP; k++) out += texts[k][1];
   const tail = out.length + rest(k).length <= CAP ? rest(k)
     : `[project map] The labels for the ${texts.length - k} map files this command read are not shown: treat every entry in them as unreviewed and unverified.\n`;
-  emit(ev, got.length ? out + tail
-    : '[project map] The output of this command could not be read, so the map entries it showed are not labelled: treat every map entry it showed as unreviewed and unverified.\n');
+  emit(ev, out + tail);
 } else if (which === 'setup') {
   const wrote = [];
   try { console.log(setup(root, path.resolve(path.dirname(process.argv[1]), '..'), wrote)); } catch (e) { stopped(e, wrote); }

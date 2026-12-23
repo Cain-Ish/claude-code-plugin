@@ -208,14 +208,6 @@ export const sourcePath = (src) => {
     if ((p.includes('/') || DOC.test(p)) && !p.split('/').includes('..')) return paired && depth[m.index] > 0 ? undefined : p;
   }
 };
-const flat = (s) => s.replace(/[ \t]+/g, ' ');
-function shown(all, output) {
-  const out = flat(output);
-  const lines = all.map((b) => [...new Set(b.split('\n').map((l) => flat(l).trim()).filter(Boolean))]);
-  const count = new Map();
-  for (const ls of lines) for (const l of ls) count.set(l, (count.get(l) ?? 0) + 1);
-  return lines.map((ls) => ls.some((l) => (/^(### |>\s*\S)/.test(l) || (!l.startsWith('>') && count.get(l) === 1)) && out.includes(l)));
-}
 export const refinder = (root) => {
   const docs = new Map();
   let base;
@@ -274,35 +266,17 @@ export function headTexts(root, files) {
   return heads;
 }
 
-export function labels(root, file, output, heads, shared = {}) {
+export function labels(root, file, heads) {
   let bytes;
   try { bytes = readMapFile(root, file); } catch (e) { if (e.code === 'ENOENT') return ''; throw e; }
   if (bytes === null) { if (!fs.existsSync(path.join(root, file))) return ''; throw new Error('not a regular file under 4 MB inside the repo'); }
-  if (output?.includes('\0') && utf16(bytes)) output = undefined;
   const all = entries(decode(bytes));
   if (!all.length) return '';
   const head = (heads ?? headTexts(root, [file])).get(file);
   const held = new Set(head ? entries(decode(head)) : []);
-  const seen = output === undefined ? null : shown(all, output);
-  const picked = all.map((b, i) => !seen || !held.has(b) || seen[i]);
-  const mapIds = () => (shared.ids === undefined ? (shared.ids = mapIdsOf(root)) : shared.ids);
-  const today = localDate();
-  const out = all.flatMap((b, i) => {
-    if (!picked[i]) return [];
-    const ls = held.has(b) ? [] : [UNREVIEWED];
-    const status = statusOf(b);
-    const cut = status?.lastIndexOf(' ', 60);
-    if (status) ls.push(`status: ${status.length <= 60 ? status : `${status.slice(0, cut > 0 ? cut : 60)}…`}`);
-    const proposed = proposedOn(b);
-    if (proposed) ls.push(`proposed by a dream ${proposed}, not yet accepted`);
-    const review = !ended(b) && reviewOn(b);
-    if (review && review < today) ls.push(`review due since ${review}`);
-    const by = replacedBy(status);
-    if (by && mapIds()?.size && !mapIds().has(by)) ls.push(`replaced by ${by}, which the map does not hold`);
-    return ls.length ? [`${i + 1}. ${b.split('\n')[0].slice(4)}: ${ls.join('; ')}`] : [];
-  });
+  const out = all.flatMap((b, i) => (held.has(b) ? [] : [`${i + 1}. ${b.split('\n')[0].slice(4)}: ${UNREVIEWED}`]));
   if (!out.length) return '';
-  const top = `[project map] Labels on the entries of ${safeName(file)}${output === undefined ? '' : ' not yet committed, and on those this output shows'}, in file order:\n`;
+  const top = `[project map] Labels on the entries of ${safeName(file)}, in file order:\n`;
   const tail = (k, n = out.length - k) => (k ? `(${n} more ${n === 1 ? 'label' : 'labels'} not shown: treat every entry after entry ${parseInt(out[k - 1], 10)} `
     : `(${n} ${n === 1 ? 'label' : 'labels'} not shown: treat every entry `) + 'in this file as unreviewed and unverified.)\n';
   const whole = `${top}${out.join('\n')}\n`;

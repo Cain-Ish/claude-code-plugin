@@ -74,19 +74,14 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   The versions themselves are git's: an entry is reviewed once its file is committed with it.
 - **When Claude reads a map file in the main session** with the Read tool, a hook labels its entries. Every Bash
   command that names the `.project-map` folder carries the labels of every entry not yet committed, whatever it
-  printed, and those of the committed entries it printed. A Bash command that exits with an error gets them too:
+  printed. A Bash command that exits with an error gets them too:
   - "unreviewed, not yet committed", until you commit them;
-  - an entry with a `- status:` line gets `status: <the line's start>`. So a command that shows the entry without
-    that line still says it was superseded or narrowed;
-  - if the map file itself cannot be read, one label says to treat every entry in it as unreviewed and unverified;
-  - "proposed by a dream <date>, not yet accepted", until review accepts it;
-  - "review due since <date>", once the entry's `review` date has passed;
-  - "replaced by <id>, which the map does not hold", when a status line points to an id that no map file holds.
+  - if the map file itself cannot be read, one label says to treat every entry in it as unreviewed and unverified.
 
-  When the hook cannot see all of a command's output (a command run in the background, or output past Claude Code's
-  limit, which it saves to a file), it gives every map file's labels. A Grep whose path or glob names the folder, and a
-  PowerShell command that names it, get the same labels. Reads by subagents, and the output of a command that
-  does not name the folder, are not labelled: see Known issues.
+  An entry's own lines (`status`, `review`, `proposed`) get no label: Claude reads them in the entry. Without such
+  labels it followed the current rule, and said that its review date had passed, in 10 of 10 tasks (V2-D37, item 8).
+  A Grep whose path or glob names the folder, and a PowerShell command that names it, get the same labels. Reads by
+  subagents, and the output of a command that does not name the folder, are not labelled: see Known issues.
 - **Before it follows an entry**, Claude is told, in `CLAUDE.md`, to check that the entry's source still says it, and to
   follow the source if not. No hook checks this.
 - **When it finishes a change**, Claude is told, also there, to name the recorded decisions it followed and where each came from:
@@ -239,7 +234,7 @@ claude plugin install second-brain@second-brain --scope project
   pays Node's start. On a 3- or 4-core machine that runs many sessions
   at once, expect each session start and map read to take a few tenths of a second.
 - *Context, always on:* about 2.2 KB of instructions in `CLAUDE.md` per session. Each read of a map file, through the Read tool or
-  Bash, adds that file's labels. The skills (setup, status, and the repo's map-review and check-decisions) each add
+  Bash, adds the labels of entries not yet committed. The skills (setup, status, and the repo's map-review and check-decisions) each add
   their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. The
   project agent adds its one-line description to Claude's list of agents.
 
@@ -248,7 +243,7 @@ claude plugin install second-brain@second-brain --scope project
 - **Without Node,** session start says so once. After that, every file read and every Grep shows a hook error, as does every
   Bash or PowerShell command that names `.project-map`.
   Install Node 20 or later, or disable the plugin.
-- **A very large map file's labels are cut.** Claude Code documents a 10,000-character limit for one hook's output. Past it (about 150 or more labelled
+- **A very large map file's labels are cut.** Claude Code documents a 10,000-character limit for one hook's output. Past it (about 200 or more uncommitted
   entries in one file), the read hook lists as many labels as fit. It then tells Claude to treat every later entry in
   that file as unreviewed and unverified. Splitting a long `captured.md` into several files keeps every label.
 - **Some map reads get no label:** a script that reads the file, a command that names only the folder, a Grep over
@@ -269,12 +264,9 @@ claude plugin install second-brain@second-brain --scope project
 
   A link from the map folder to a large folder slows every Bash command that names the map, since the hook walks
   what the link leads to.
-- **A committed entry's labels** (`status:`, "review due", "proposed") come with a Bash command only when its output shows
-  the entry, and can be missing when the output is reshaped: shown in part (a line cut short or wrapped, `grep -o`,
-  colour codes), in an encoded form (`cat -A` or `cat -v` of non-ASCII text or tabs, `od`, JSON escapes), with its
-  `>` markers stripped or its spaces changed, or only through a line that other entries of its file share.
-- **Another repo's map entries printed through Bash get no label,** as a Read of them gets none. An entry there with
-  the same line as one in this repo gets this repo's labels for it.
+- **A command that prints an entry without its `- status:` line** gives no sign that the entry was replaced. In 14
+  measured sessions Claude printed the map files whole; a map too long for one output is unmeasured.
+- **Another repo's map entries printed through Bash get no label,** as a Read of them gets none.
 - **`/second-brain:status` does not re-find a document cited only inside parentheses.** For example, with `Style guide
   (docs/style-guide.md), <date>` the quote is not checked against the file. Write the path first:
   `docs/style-guide.md (section 2), <date>`.
@@ -284,12 +276,10 @@ claude plugin install second-brain@second-brain --scope project
   source in 9 of 10 runs; without it, in 4 of 10, and Claude Code without the plugin in 5 of 10 (V2-D37, item 5).
 - **Decisions are named once per session.** A later report in the same session does not repeat them, so it is
   not a full list on its own. After a compaction, "named earlier" rests on what the summary kept.
-- **Each read repeats its labels.** A Read carries the whole file's, and a Bash command those of the uncommitted
-  entries and of the entries it printed. So until you commit the map, each such command lists its new entries.
-  A line that a map file's only entry holds, such as its when line, labels that entry when another
-  file's output shows the same line.
+- **Each read repeats its labels.** A Read carries those of the file's uncommitted entries, and a Bash command
+  those of every map file's. So until you commit the map, each such command lists its new entries.
 - **Before Claude Code 2.1.85,** which ignores the hook's `if` field, the Bash handler starts on every Bash command. It
-  labels the map entries any command prints.
+  still labels only for a command that names the map.
 - **Rules in `.claude/rules/` reach Claude only through Claude Code.** Claude Code delivers a `paths:` rule
   when Claude reads, writes or edits a matching file. After a compaction, an edit made without a new read of the file
   gets no delivery: in the user's own sessions, 22 of 92 rule cases.
@@ -317,7 +307,8 @@ agent, the due line and the dream log). A comparison found the dream added nothi
 The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; each step is optional:
 - `.project-map/dreams.md`, the dream's log: status still reads it as a map file. Keep it, or delete it
   and commit. The `.project-map/dreams.md merge=union` line in `.gitattributes`: nothing reads it now.
-- Entries marked `- proposed: dream <date>` still wait, labelled, until `/map-review` settles them.
+- Entries marked `- proposed: dream <date>` still wait until `/map-review` settles them. A committed one has no label; session start
+  tells you how many wait.
 - A `.project-map/.dream-run/` folder is a dream's working folder. Most often the dream stopped before it finished;
   on Windows a finished dream can also leave it, when a program held it open. Before you delete it:
   - in the plugin's data folder, `repos/<repo key>/run/snapshot/` holds the copies the dream took when it started:
@@ -355,7 +346,13 @@ documents, and no hook runs on your prompts. In 20 runs each on Sonnet 5.5, on a
   at 129k tokens against 95k. That is short of the 16 the bar asked for.
 
 **So put a rule that must be followed in the map, `CLAUDE.md` or `.claude/rules/`.** Claude will often miss one that only a
-document holds. A `.project-map/index.ignore` file has no reader now; delete it. A map of many files was not measured.
+document holds. A `.project-map/index.ignore` file has no reader now; delete it. In a later test, a map of 40 entries in four files was read whole and followed in 14 of 14 sessions.
+
+**A read of the map labels only what is not yet committed.** The labels that repeated an entry's own lines are gone:
+`status: …`, "review due since", "proposed by a dream" and "replaced by …, which the map does not hold". With the first two
+off, Sonnet 5.5 followed the current rule in 10 of 10 tasks, and said each time that the rule's review date had passed
+(V2-D37, item 8). The other two went without a test. `/second-brain:status` still
+lists passed review dates and missing replacements by entry, and counts the replaced and the proposed.
 
 **The agents `codebase-guide` and `memory-curator` are gone from setup.** On Sonnet 5.5 (V2-D37, item 7):
 - *`memory-curator`:* with setup's files but without the agent, Claude tidied 10 of 10 maps rightly when the request said in one sentence

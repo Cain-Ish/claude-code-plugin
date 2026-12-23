@@ -45,15 +45,15 @@ console.log(`node ${process.version}; children run on ${spawnSync(NODE, ['-p', '
 // the Bash route (hooks.json's entry, run as written there) and get its labels; a Grep's pattern alone names nothing
 const MAPF = '.project-map/decisions.md';
 const entry = (h, q) => `### ${h}\n> ${q}\n\n- source: the lead developer, 2026-11-08\n- when: ["work"]\n`;
-const hookRepo = () => repoWith({ [MAPF]: `${entry('dates', 'Dates show as DD.MM.YYYY across the app.')}- status: narrowed 2026-11-20: web only\n`, 'src/a.js': 'x\n' }, { [MAPF]: `\n${entry('pricing', 'Prices round half up to whole cents.')}` }).r;
+const hookRepo = () => repoWith({ [MAPF]: entry('dates', 'Dates show as DD.MM.YYYY across the app.'), 'src/a.js': 'x\n' }, { [MAPF]: `\n${entry('pricing', 'Prices round half up to whole cents.')}` }).r;
 const { hooks } = JSON.parse(text('hooks/hooks.json') || '{"hooks":{}}');
 const route = (event, tool) => (hooks[event] ?? []).filter((m) => m.matcher === tool).flatMap((m) => m.hooks);
 const run = (h, repo, input) => {
   const x = spawnSync(NODE, h.args.map((a) => a.replace('${CLAUDE_PLUGIN_ROOT}', PLUGIN)), { input: JSON.stringify({ cwd: repo, session_id: 'fix8o', ...input }), encoding: 'utf8', env: { ...clean, CLAUDE_PROJECT_DIR: repo, BRAIN_DIR: path.join(tmp, 'no-v1') }, timeout: 60_000 });
   return x.stdout ? JSON.parse(x.stdout).hookSpecificOutput?.additionalContext ?? '' : '';
 };
-// the uncommitted entry's label, and the committed one's that the output shows
-const labelled = (o) => o.includes('pricing: unreviewed, not yet committed') && o.includes('1. dates: status: narrowed');
+// the uncommitted entry's label, and none for the committed one
+const labelled = (o) => o.includes('pricing: unreviewed, not yet committed') && !o.includes('1. dates');
 const want = (arg, rule) => ({ type: 'command', ...(rule && { if: rule }), command: 'node', args: ['${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs', arg], timeout: 10 });
 await tryCheck('1 PowerShell takes the Bash route', () => {
   const r = hookRepo();

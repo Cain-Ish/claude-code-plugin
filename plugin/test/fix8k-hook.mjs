@@ -101,7 +101,7 @@ await tryCheck('H4 map file over 4 MB', () => {
   const y = hook(r, 'read', { tool_input: { file_path: path.join(r, MAPF) } });
   const s = hook(r, 'session-start', { source: 'startup' }, { extra: { CLAUDE_PLUGIN_DATA: path.join(tmp, 'h4-data') } });
   const st = status(r).stdout;
-  check('H4 map file over 4 MB', /could not be computed/.test(x.out) && y.out.includes('3. ended') && !y.out.includes('replaced by gone-1') && s.status === 0 && !s.msg && st.includes('Cannot read .project-map/huge.md'), `${x.out.slice(0, 100)} | ${y.out.slice(0, 300)} | ${s.msg} | ${st}`);
+  check('H4 map file over 4 MB', /could not be computed/.test(x.out) && y.out.includes('3. ended') && s.status === 0 && !s.msg && st.includes('Cannot read .project-map/huge.md') && !st.includes('which the map does not hold'), `${x.out.slice(0, 100)} | ${y.out.slice(0, 300)} | ${s.msg} | ${st}`);
 });
 if (posix) {
   await tryCheck('H4 FIFO at session start', () => {
@@ -207,13 +207,6 @@ for (const [why, extra, says, pre] of [
   });
 }
 
-// Q-9: an entry a status line ended is never due in the read labels (status already skips it)
-await tryCheck('Q-9 an ended entry is never due', () => {
-  const r = repoWith({ '.project-map/ui.md': `---\nname: ui\ndescription: UI.\n---\n${entry('old', 'Old rule here.', 'the PM, 2026-11-01', '- id: old-1\n- review: 2000-01-01\n- status: superseded 2026-11-02 by new-1: nothing\n')}\n${entry('new', 'New rule here.', 'the PM, 2026-11-02', '- id: new-1\n- review: 2000-01-01\n')}` });
-  const x = hook(r, 'read', { tool_input: { file_path: path.join(r, '.project-map', 'ui.md') } });
-  check('Q-9 an ended entry is never due', !/1\. old:[^\n]*review due/.test(x.out) && /2\. new:[^\n]*review due since 2000-01-01/.test(x.out), x.out);
-});
-
 // Q-11: status with no .git says so plainly: no raw error and no absolute path
 await tryCheck('Q-11 status with no .git', () => {
   const r = path.join(tmp, 'q11');
@@ -273,9 +266,8 @@ await tryCheck("L-11 an earlier release's template", () => {
 await tryCheck('Audit 2 a rejected proposal', () => {
   const r = repoWith({ '.claude/skills/map-review/SKILL.md': 'x\n', [MAPF]: entry('rejected', 'Buttons use the accent colour.', 'the PM, 2026-11-08', '- proposed: dream 2026-11-19\n- status: expired 2026-11-20 by review: rejected\n') });
   const s = hook(r, 'session-start', { source: 'startup' }, { extra: { CLAUDE_PLUGIN_DATA: path.join(tmp, 'a2-data') } });
-  const x = hook(r, 'read', { tool_input: { file_path: path.join(r, MAPF) } });
   const st = status(r).stdout;
-  check('Audit 2 a rejected proposal', !/waiting/.test(s.msg ?? '') && !x.out.includes('proposed by a dream') && st.includes('Retired (with a status line): 1. Proposed by a dream: 0.'), `${s.msg} | ${x.out} | ${st.split('\n').at(-1)}`);
+  check('Audit 2 a rejected proposal', !/waiting/.test(s.msg ?? '') && st.includes('Retired (with a status line): 1. Proposed by a dream: 0.'), `${s.msg} | ${st.split('\n').at(-1)}`);
 });
 
 // R8: no hook writes to the repo, whatever it is given; checked after each hook event
