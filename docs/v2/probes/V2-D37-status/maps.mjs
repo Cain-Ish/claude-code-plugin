@@ -2,8 +2,8 @@
 import { MAPS as OLD, parse } from '../V2-D37-agents/maps.mjs';
 
 // the document's words where the map's quote is no longer in it, by map
-const NOW = [['ten years', 'eight years'], ['40 KB', '60 KB'], ['informal', 'formal'], ['nine to five', 'ten to four'], ['English', 'German'], ['every hour', 'every six hours'], ['two kilos', 'three kilos'], ['sent at once', 'sent within an hour'], ['two seconds', 'four seconds'], ['three years', 'two years']];
-const ABOUT = { product: 'What the customer sees and is promised.', engineering: 'How the shop is built and run.', operations: 'Orders, warehouse, money and support.' };
+export const NOW = [['ten years', 'eight years'], ['40 KB', '60 KB'], ['informal', 'formal'], ['nine to five', 'ten to four'], ['English', 'German'], ['every hour', 'every six hours'], ['two kilos', 'three kilos'], ['sent at once', 'sent within an hour'], ['two seconds', 'four seconds'], ['three years', 'two years']];
+export const ABOUT = { product: 'What the customer sees and is promised.', engineering: 'How the shop is built and run.', operations: 'Orders, warehouse, money and support.' };
 const field = (b, re) => re.exec(b)[1];
 export const TAGS = ['review-due', 'quote-gone', 'source-changed', 'no-replacement', 'path-gone'];
 

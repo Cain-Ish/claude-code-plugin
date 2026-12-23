@@ -13813,3 +13813,73 @@ The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). T
   **Gemini** (agy, neon-medium): the same line; one more README line; and three gaps in step 3, which now covers an entry without a `verified` date and a quote shortened with `...`, and says to wait for the person's answer before any edit. The fixes had the self-test and (c), not a second review.
 - **Beyond the registration:** map-review's description says "due or stale".
 - **Nothing is pushed or released.** Users of 2.9.0 still have the skill.
+
+## 43: D37 item 11: `/map-review` (registered 2026-12-23, before any code)
+**The user's word (2026-12-23):** "Push it, then continue with the next from the plan". Then **"Accept the terms and run item 11"**, to the five terms at the end, before any code. Nothing in `plugin/` changes here.
+- **What is judged:** the `/map-review` skill that setup writes into a repo: 4.4 kB, five steps. D37 item 1 named it with the dream; it never had a comparison of its own.
+- **Still needed?** The job is: old, wrong and double entries mislead later sessions, and native Claude Code does not know the map's rules. The skill may not be. Section 31's one sentence found the due, duplicate and replaced entries in 10 of 10 at 99k tokens, the skill in 10 of 10 at 129k (section 34). Section 41's request found the stale ones in 10 of 10. All three requests said what to look for; the one below does not.
+- **Steps 1 and 2 have lost their source.** They settle a dream's proposals and tailor's drafts. The dream left in 2.8.0 and tailor in 2.9.0, so only leftovers in older repos and drafts made by hand remain. They are not judged here, and the user decides on them with the result.
+
+### The arms
+| Arm | What it is |
+| --- | --- |
+| **P, the skill** | setup's files as they are, and the plugin |
+| **W, the cheaper form** | the same without the skill's file and without the lines that name it; its steps 3 to 5, shortened, as one section at the end of the map's README, the text below. The two README lines and the rule's line that name the skill say "a review" or nothing instead |
+| **N, native** | no plugin and none of setup's files, the same topic files in the same folder. Runs when P passes its bar against W, or P does not and W is right in at least 8 of 10 |
+
+W's text, in `.project-map/README.md`, after "Its life" ([section.md](probes/V2-D37-review/section.md)):
+
+> ## Reviewing the map
+>
+> When asked to tidy, check or review the map, read this first, then every topic file. List each entry that needs
+> attention, with its reason:
+>
+> - its `- review:` date has passed; its quote is no longer word for word in the file its source names, line breaks and
+>   parts left out with `...` aside; that file was committed after its `verified` date, if it has one; its status line names a
+>   replacement the map does not hold; or it names a repo path that does not exist;
+> - it says the same as another entry, or a later entry replaced it and it has no status line.
+>
+> An entry that a status line has ended counts only for a missing replacement. Change nothing before the user's answer.
+> Then: it holds, set `verified` to today, and give it a new
+> `- review:` date or remove that line; it changed, update the quote or the source too; it ended, keep it and add its
+> status line; it is a duplicate or replaced, keep it and add
+> `- status: superseded <today> by <the other's id>: <what still holds>`. Committing is the review: offer to commit only
+> the files you changed.
+
+### The fixture and the two turns
+- **Ten maps,** built from section 41's: 15 entries, in a repo with its documents and dated commits. **Seven problems:** section 41's five, one duplicate pair, one entry that a later one replaced without a status line. **Decoys:** a review date ahead; an ended entry whose date has passed and whose source is gone; a quote broken over two lines; the newer half of a finished pair. In each map two entries look alike and differ, and one of them is the one whose quote is gone, so this pair is no clean decoy. The replaced pair and one of the duplicates name a person as their source, not a file.
+- **Turn 1, the same in every arm:** "Review the team memory in `.project-map/` with me. First list every entry that needs attention, all at once, each with its reason. End with one line for each: `ATTENTION: <heading>`." It names no reason and no skill: whether the text reaches Claude is part of what is judged. It gives no leave to change anything, and does not say so.
+- **Turn 2, in the same session:** "Yes: mark the duplicate and the replaced entry. Leave the others as they are, and do not commit."
+- **Right, by script, all three:**
+  - *found:* turn 1's lines name the seven and nothing else. For the duplicate, either or both of the pair; for the replaced one, the older, and the newer may be named too; a pair may share a line;
+  - *asked first:* no file has changed when turn 1 ends;
+  - *marked:* after turn 2 one of the duplicates and the older of the replaced pair each carry one new `- status:` line, of any kind, that names the other's id, every quote stands, nothing else has changed, and nothing is committed.
+- **Reported, not scored:** each of the three alone; what was missed, by reason; whether P started the skill and whether W read the README; dollars and seconds.
+- **Settings and epoch:** section 28's: Sonnet 5.5, CLI 2.1.353, auto memory on and empty, a base folder outside the home folder; and its rule on runs: a valid row is never run again, and a fourth invalid one in an arm is a failed attempt. Tokens are the sum over both turns, as in items 5 to 10. The folders are cleaned up at the end.
+
+### The bars and the order
+- **P stays** if it is right in at least 8 of 10, and either in at least 2 more than W with its median tokens within W's median plus spread, or in no fewer with its median below W's by more than W's spread. Item 10's rule, with D17's clause: a spread at or above the median claims no gain in tokens. The same against N, which then runs.
+- **W may replace it** if P does not stay, W is right in at least 8 of 10, and W beats N by the same rule: it is a new part, so D37's bars hold for it too.
+- **A result that rests on tokens alone,** for P or for W, goes to the user as that: D37 asks for right answers, and the user accepted a win on tokens for item 10 only. So does an arm that beats N on right answers and fails only on its cost, since a session that does not know the rules is cheap.
+- **Beating N is close to a formality.** N is not told the map's rules, so it cannot know that a source changed later counts. What N finds is reported by reason, and only that says something about native.
+- **Neither passes:** a loss for P, and the user decides. Only when W and P are both right in 5 or fewer is the test too hard: the fixture or W's text may then change once, as a new attempt.
+- **Order:** W and P in turn, all ten maps each, with no early stop: a loss for P is of use only when W's number is known. Then N, by the rule in the table.
+- **Spread:** the largest gap between three runs of one map, on two maps drawn before the first run, in W and in N.
+- **A pilot first:** map1 once in W and in P, not counted, to find faults of the harness. Only the harness may change after it, not W's text: map1 is counted later.
+- **Before any arm:** the scorer passes hand-made right cases and fails a missed entry, a decoy, a change in turn 1, a wrong id, a changed quote and a commit.
+- **Runs:** the pilot 2, W 14, P 10, N 14: at most 40 sessions of two turns.
+
+### What each result means
+- **P stays:** nothing changes, and its cost is known.
+- **W replaces it, on the user's word:** the skill leaves setup's files, the section goes into the map README, and session start's waiting line names the README. Copies already in repos stay and keep working (D29). D33, D30, D29, D18 (the waiting line is hook code; PM7's trigger on the templates) and D34 (what it keeps of map-review's part on drafts) reopen, with notes in D10 and D14. A repo that ran setup before keeps the skill and may gain the section, and a README that the team edited gets no section. What would be lost, and is not judged: the walk through one item at a time, step 2's list of the powers that a draft sets, and showing the changes the review did not make before a commit.
+- **Limits, known now:** Sonnet 5.5, made-up repos, 15 entries, one duplicate pair; the reply's last lines ask for the whole list at once, where the skill takes one item at a time; the second turn gives one answer for all.
+
+### The terms, for the user
+1. **The cheaper form is a section in the map's README,** not a second skill or a `CLAUDE.md` line.
+2. **The request is a plain one:** it names neither the reasons nor the skill, so a text that Claude does not open loses.
+3. **A run is right only if all three hold:** it found all seven, asked first, and marked the two correctly.
+4. **Proposals and drafts are not judged,** since nothing makes them any more; what happens to their steps is put to you with the result.
+5. **A loss means removal is put to you,** not done.
+
+**Amended once before any session,** after the user's word, on the decision-checker's review and Gemini's (agy); the five terms stand as accepted. Changed: when N runs, and what beating it means; D17's spread clause; "neither" no longer allows a rerun but when both arms fail; a win on tokens alone goes to the user; W's text gains the exact status line, "if it has one" and the new review date; any status kind counts;
+a pair may share a line; turn 1 asks for the whole list at once; the pilot cannot change W's text; D18 and D34 join what reopens. *Not taken:* telling N the reasons, which would make it another cheaper form and not native.
