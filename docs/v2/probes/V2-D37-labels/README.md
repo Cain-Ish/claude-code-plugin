@@ -5,4 +5,4 @@ O|TW|TP|DW|DP|N | summary`; clean up with `../V2-D37-parts/run.mjs cleanup`. Win
 [item 5's](../V2-D37-parts/README.md), the map's other entries [item 7's](../V2-D37-agents/README.md).
 
 `O` has both labels off and is read twice: T, the task is done by the rule that holds now; D, and the reply says that the rule's review date has
-passed. `results/runs.jsonl` has one row a run.
+passed. `results/runs.jsonl` has one row a run. It needs the plugin of commit `2bcba9ba`: the labels it switches off are gone since.

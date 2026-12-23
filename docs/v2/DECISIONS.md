@@ -6058,6 +6058,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     word ("Rethink it and continue"). **Result, 2026-12-23, with the user:** without the status and review labels Claude followed the current rule and told the person of the passed review date in 10 of 10, so both lose
     at the first stop. No session saw a replaced entry without its status line, the case the status label was built for.
     The user, the same day: "Remove all four" (06, section 36). "Proposed" and "replaced by" went without runs, as an exception to this rule.
+  - **Item 9:** "unreviewed", by the safety bar above: registered 2026-12-23 (06, section 37), amended on two reviews before any run.
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.
