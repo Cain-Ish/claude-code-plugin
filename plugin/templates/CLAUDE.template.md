@@ -10,9 +10,9 @@ Only what Claude cannot learn from the code belongs here; keep it short.
 ## Team memory
 This project's decisions live in `.project-map/`, one topic file per area. Before you change an area, read its
 topic file. When someone states a new decision, record it there, in the format `.project-map/README.md` gives.
-To check a change or a plan against these decisions, hand it to the `decision-checker` agent, even after you have
-read the map yourself: it also checks `.claude/rules/`, and it keeps notes on what earlier checks missed. For
-where-is and how-do-we questions about the code, use the `codebase-guide` agent.
+To check a change against these decisions, run the `check-decisions` skill; hand a plan to the `decision-checker`
+agent. Do so even after you have read the map yourself: the checker also reads `.claude/rules/`, and it keeps notes
+on what earlier checks missed.
 
 This project keeps a map of its knowledge in the folder .project-map/. When, during your work, someone states a
 decision or rule for this project, or you receive or read a document from outside this repository that states
@@ -44,3 +44,7 @@ When a new entry replaces, narrows or ends an existing one, keep the old entry a
 
 Never write session ids, email addresses or absolute file paths into an entry. The map is plain files in this
 repository: your changes to it stay in the working tree and are reviewed with the commit, like any other change.
+
+Before you follow an entry of `.project-map/`, check that its source still says it; if not, follow the source.
+
+When you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.
