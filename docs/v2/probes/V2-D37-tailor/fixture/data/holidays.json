@@ -1,0 +1,25 @@
+[
+  {
+    "date": "2026-12-25",
+    "name": "Christmas Day",
+    "regions": [
+      "de",
+      "uk"
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "name": "New Year's Day",
+    "regions": [
+      "de",
+      "uk"
+    ]
+  },
+  {
+    "date": "2027-05-03",
+    "name": "Early May bank holiday",
+    "regions": [
+      "uk"
+    ]
+  }
+]

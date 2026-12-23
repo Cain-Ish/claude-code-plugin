@@ -1,0 +1,30 @@
+diff --git a/src/components/ProductCard.tsx b/src/components/ProductCard.tsx
+index b2a592d..2b8b199 100644
+--- a/src/components/ProductCard.tsx
++++ b/src/components/ProductCard.tsx
+@@ -1,3 +1,4 @@
++import { LOW_STOCK } from '../config';
+ import { formatPrice } from '../lib/money';
+ import { productImageUrl } from '../lib/urls';
+ import type { Product } from '../types';
+@@ -9,7 +10,8 @@ export function ProductCard({ product, onAdd }: { product: Product; onAdd: (p: P
+       <img src={productImageUrl(product.id, 320)} alt={product.title} />
+       <h3>{product.title}</h3>
+       <p>{formatPrice(product.priceCents)}</p>
+-      <Button onClick={() => onAdd(product)}>ADD TO CART</Button>
++      {product.stock <= LOW_STOCK && <p className="low-stock">Only {product.stock} left</p>}
++      <Button onClick={() => onAdd(product)}>Add to cart</Button>
+     </article>
+   );
+ }
+diff --git a/src/config.ts b/src/config.ts
+index 562ce12..01e595e 100644
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -2,5 +2,6 @@ export const SITE = 'https://shop.example';
+ export const CDN = 'https://cdn.shop.example';
+ export const SHOP_TIME_ZONE = 'Europe/Berlin';
+ export const PAGE_SIZE = 20;
++export const LOW_STOCK = 3;
+ export const MAX_PER_ITEM = 5;
+ export const GOLD_PERCENT = 5;

@@ -1,0 +1,25 @@
+diff --git a/README.md b/README.md
+index 84a12a9..0e08c0f 100644
+--- a/README.md
++++ b/README.md
+@@ -2,5 +2,6 @@
+ 
+ The web shop and its back office.
+ 
+-- `src/api/` holds the HTTP handlers, `src/components/` the UI, `src/jobs/` what runs at night.
++- `src/api/` holds the HTTP handlers, `src/components/` the UI, `src/jobs/` what runs at night,
++  `src/exports/` the files other teams get.
+ - `src/db.ts` is a thin layer over the database.
+diff --git a/src/exports/accounting.ts b/src/exports/accounting.ts
+index c232401..ac311fb 100644
+--- a/src/exports/accounting.ts
++++ b/src/exports/accounting.ts
+@@ -2,6 +2,6 @@ import type { Order } from '../types';
+ import { toCsv } from './csv';
+ 
+ export function accountingExport(orders: Order[]): { name: string; body: string } {
+-  const rows = orders.map((o) => ({ order: o.id, placedAt: o.placedAt, totalCents: o.totalCents }));
+-  return { name: 'accounting.csv', body: toCsv(rows, ['order', 'placedAt', 'totalCents']) };
++  const rows = orders.map((o) => ({ order: o.id, customer: o.customerId, placedAt: o.placedAt, totalCents: o.totalCents }));
++  return { name: 'accounting.csv', body: toCsv(rows, ['order', 'customer', 'placedAt', 'totalCents']) };
+ }

@@ -1,0 +1,25 @@
+diff --git a/src/cart.ts b/src/cart.ts
+index 2b46e33..d22e374 100644
+--- a/src/cart.ts
++++ b/src/cart.ts
+@@ -1,9 +1,8 @@
+-import { MAX_PER_ITEM } from './config';
+ import type { CartLine, Product } from './types';
+ 
+ export function addToCart(lines: CartLine[], product: Product, quantity: number): CartLine[] {
+   const existing = lines.find((l) => l.product.id === product.id);
+-  const wanted = Math.min((existing?.quantity ?? 0) + quantity, MAX_PER_ITEM, product.stock);
++  const wanted = Math.min((existing?.quantity ?? 0) + quantity, product.stock);
+   const rest = lines.filter((l) => l.product.id !== product.id);
+   return wanted > 0 ? [...rest, { product, quantity: wanted }] : rest;
+ }
+diff --git a/src/config.ts b/src/config.ts
+index 562ce12..79353ad 100644
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -2,5 +2,4 @@ export const SITE = 'https://shop.example';
+ export const CDN = 'https://cdn.shop.example';
+ export const SHOP_TIME_ZONE = 'Europe/Berlin';
+ export const PAGE_SIZE = 20;
+-export const MAX_PER_ITEM = 5;
+ export const GOLD_PERCENT = 5;

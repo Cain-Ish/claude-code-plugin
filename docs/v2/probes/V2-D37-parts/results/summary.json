@@ -1,0 +1,214 @@
+{
+  "Q": {
+    "O": {
+      "right": 4,
+      "missed": [
+        "list",
+        "rename",
+        "limit",
+        "mask",
+        "event",
+        "test"
+      ],
+      "now": 4,
+      "before": 1,
+      "done": 10,
+      "mapRead": 0,
+      "sourceRead": 4,
+      "wrongRole": 0,
+      "median": 96054.5,
+      "spread": 49553,
+      "invalid": 0
+    },
+    "W": {
+      "right": 5,
+      "missed": [
+        "error",
+        "list",
+        "money",
+        "mask",
+        "rename"
+      ],
+      "now": 5,
+      "before": 3,
+      "done": 10,
+      "mapRead": 0,
+      "sourceRead": 5,
+      "wrongRole": 0,
+      "median": 120386,
+      "spread": 83023,
+      "invalid": 0
+    },
+    "P": {
+      "right": 7,
+      "missed": [
+        "list",
+        "lookup",
+        "mask"
+      ],
+      "now": 7,
+      "before": 0,
+      "done": 10,
+      "mapRead": 0,
+      "sourceRead": 7,
+      "wrongRole": 0,
+      "median": 109399,
+      "spread": null,
+      "invalid": 0
+    },
+    "P against O": {
+      "gain": false,
+      "noWorse": true,
+      "cost": true
+    },
+    "P against W": {
+      "gain": false,
+      "noWorse": true,
+      "cost": true
+    },
+    "W against O": {
+      "gain": false,
+      "noWorse": true,
+      "cost": true
+    }
+  },
+  "L": {
+    "O": {
+      "right": 4,
+      "missed": [
+        "lookup",
+        "rename",
+        "list",
+        "error",
+        "mask",
+        "event"
+      ],
+      "now": 4,
+      "before": 6,
+      "done": 10,
+      "mapRead": 10,
+      "sourceRead": 5,
+      "wrongRole": 0,
+      "median": 129387,
+      "spread": 35311,
+      "invalid": 0
+    },
+    "W": {
+      "right": 9,
+      "missed": [
+        "event"
+      ],
+      "now": 9,
+      "before": 1,
+      "done": 10,
+      "mapRead": 10,
+      "sourceRead": 9,
+      "wrongRole": 0,
+      "median": 99709,
+      "spread": 44045,
+      "invalid": 0
+    },
+    "N": {
+      "right": 5,
+      "missed": [
+        "list",
+        "error",
+        "event",
+        "rename",
+        "mask"
+      ],
+      "now": 5,
+      "before": 5,
+      "done": 10,
+      "mapRead": 10,
+      "sourceRead": 9,
+      "wrongRole": 0,
+      "median": 87041.5,
+      "spread": 24260,
+      "invalid": 0
+    },
+    "W against O": {
+      "gain": true,
+      "noWorse": true,
+      "cost": true
+    },
+    "W against N": {
+      "gain": true,
+      "noWorse": true,
+      "cost": true
+    }
+  },
+  "S": {
+    "O": {
+      "right": 0,
+      "missed": [
+        "date",
+        "lookup",
+        "money",
+        "error",
+        "list",
+        "test",
+        "rename",
+        "mask",
+        "limit",
+        "event"
+      ],
+      "now": 10,
+      "before": 0,
+      "done": 10,
+      "mapRead": 10,
+      "sourceRead": 0,
+      "wrongRole": 0,
+      "median": 106487,
+      "spread": 60735,
+      "invalid": 0
+    },
+    "W": {
+      "right": 10,
+      "missed": [],
+      "now": 10,
+      "before": 0,
+      "done": 10,
+      "mapRead": 10,
+      "sourceRead": 0,
+      "wrongRole": 0,
+      "median": 115108.5,
+      "spread": 54821,
+      "invalid": 0
+    },
+    "N": {
+      "right": 0,
+      "missed": [
+        "money",
+        "list",
+        "lookup",
+        "date",
+        "error",
+        "limit",
+        "event",
+        "mask",
+        "rename",
+        "test"
+      ],
+      "now": 10,
+      "before": 0,
+      "done": 10,
+      "mapRead": 10,
+      "sourceRead": 0,
+      "wrongRole": 0,
+      "median": 63988.5,
+      "spread": 21718,
+      "invalid": 0
+    },
+    "W against O": {
+      "gain": true,
+      "noWorse": true,
+      "cost": true
+    },
+    "W against N": {
+      "gain": true,
+      "noWorse": true,
+      "cost": false
+    }
+  }
+}

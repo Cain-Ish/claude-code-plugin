@@ -26,8 +26,7 @@ written before it runs, and the step gate at the end of every step.
 v2's decisions (`V2-Dnn`) live only in `docs/v2/DECISIONS.md`, as above. `.project-map/` is the plugin's team memory
 here: it holds other working rules for this repo, such as release steps, and points to the ledger rather than
 copying it. To check a change or a plan, hand it to the `decision-checker` agent, and name the ledger and the step's
-registration in `docs/v2/06-first-slice.md`. For where-is and how-do-we questions about the code, use the
-`codebase-guide` agent.
+registration in `docs/v2/06-first-slice.md`.
 
 ## Agent skills
 
@@ -74,3 +73,7 @@ When a new entry replaces, narrows or ends an existing one, keep the old entry a
 
 Never write session ids, email addresses or absolute file paths into an entry. The map is plain files in this
 repository: your changes to it stay in the working tree and are reviewed with the commit, like any other change.
+
+Before you follow an entry of `.project-map/`, check that its source still says it; if not, follow the source.
+
+When you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.

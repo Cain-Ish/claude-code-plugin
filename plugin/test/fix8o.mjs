@@ -11,7 +11,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const PLUGIN = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const imp = (f) => import(pathToFileURL(path.join(PLUGIN, 'scripts', f)).href);
-const T = await imp('trial.mjs');
 const { FILES } = await imp('setup.mjs');
 const NODE = process.execPath;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-fix8o-'));
@@ -23,62 +22,7 @@ const tryCheck = async (id, f) => { try { await f(); } catch (e) { check(id, fal
 const text = (f) => { try { return fs.readFileSync(path.join(PLUGIN, f), 'utf8'); } catch { return ''; } };
 const flat = (s) => s.replace(/\s+/g, ' ');
 const savedCfg = process.env.CLAUDE_CONFIG_DIR;
-// children run as from a plain shell, never with the session's own plugin variables, project or config
-const clean = { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(NoDefaultCurrentDirectoryInExePath|CLAUDE_PLUGIN_DATA|CLAUDE_PLUGIN_ROOT|CLAUDE_PROJECT_DIR|CLAUDE_CONFIG_DIR)$/i.test(k))), TEMP: ostemp, TMP: ostemp, TMPDIR: ostemp };
-let n = 0;
-// a repo with files committed, then the uncommitted ones appended
-const repoWith = (files, uncommitted = {}) => {
-  const r = path.join(tmp, `r${++n}`);
-  const g = (...a) => { const x = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd: r, encoding: 'utf8' }); if (x.status) throw new Error(x.stderr); return x.stdout; };
-  const put = (f, t, how = 'writeFileSync') => { fs.mkdirSync(path.dirname(path.join(r, f)), { recursive: true }); fs[how](path.join(r, f), t); };
-  fs.mkdirSync(r, { recursive: true });
-  g('init', '-q');
-  g('config', 'core.autocrlf', 'false');
-  for (const [f, t] of Object.entries(files)) put(f, t);
-  g('add', '-A');
-  g('commit', '-qm', 'base');
-  for (const [f, t] of Object.entries(uncommitted)) put(f, t, 'appendFileSync');
-  return { r, g };
-};
 console.log(`node ${process.version}; children run on ${spawnSync(NODE, ['-p', 'process.version'], { encoding: 'utf8' }).stdout.trim()}`);
-
-// 1. D14 on Windows and for Grep: a PowerShell command that names the map, and a Grep whose path or glob names it, take
-// the Bash route (hooks.json's entry, run as written there) and get its labels; a Grep's pattern alone names nothing
-const MAPF = '.project-map/decisions.md';
-const entry = (h, q) => `### ${h}\n> ${q}\n\n- source: the lead developer, 2026-11-08\n- when: ["work"]\n`;
-const hookRepo = () => repoWith({ [MAPF]: entry('dates', 'Dates show as DD.MM.YYYY across the app.'), 'src/a.js': 'x\n' }, { [MAPF]: `\n${entry('pricing', 'Prices round half up to whole cents.')}` }).r;
-const { hooks } = JSON.parse(text('hooks/hooks.json') || '{"hooks":{}}');
-const route = (event, tool) => (hooks[event] ?? []).filter((m) => m.matcher === tool).flatMap((m) => m.hooks);
-const run = (h, repo, input) => {
-  const x = spawnSync(NODE, h.args.map((a) => a.replace('${CLAUDE_PLUGIN_ROOT}', PLUGIN)), { input: JSON.stringify({ cwd: repo, session_id: 'fix8o', ...input }), encoding: 'utf8', env: { ...clean, CLAUDE_PROJECT_DIR: repo, BRAIN_DIR: path.join(tmp, 'no-v1') }, timeout: 60_000 });
-  return x.stdout ? JSON.parse(x.stdout).hookSpecificOutput?.additionalContext ?? '' : '';
-};
-// the uncommitted entry's label, and the committed one's that the output shows
-const labelled = (o) => o.includes('pricing: unreviewed, not yet committed') && o.includes('unverified quote, committed: entries 1 ');
-const want = (arg, rule) => ({ type: 'command', ...(rule && { if: rule }), command: 'node', args: ['${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs', arg], timeout: 10 });
-await tryCheck('1 PowerShell takes the Bash route', () => {
-  const r = hookRepo();
-  const shown = '### dates\n> Dates show as DD.MM.YYYY across the app.\r\n';
-  const [ok, fail] = [route('PostToolUse', 'PowerShell'), route('PostToolUseFailure', 'PowerShell')];
-  const pin = JSON.stringify([ok, fail]) === JSON.stringify([[want('bash', 'PowerShell(*.project-map*)')], [want('bash-failure', 'PowerShell(*.project-map*)')]]);
-  const a = ok[0] ? run(ok[0], r, { tool_name: 'PowerShell', tool_input: { command: "Get-Content '.Project-Map\\decisions.md'" }, tool_response: { stdout: shown, stderr: '', interrupted: false } }) : '';
-  const b = fail[0] ? run(fail[0], r, { tool_name: 'PowerShell', tool_input: { command: 'Get-Content .project-map/decisions.md; exit 1' }, error: `Exit code 1\n${shown}` }) : '';
-  const c = ok[0] ? run(ok[0], r, { tool_name: 'PowerShell', tool_input: { command: 'Get-Content src/a.js' }, tool_response: { stdout: shown, stderr: '' } }) : 'no route';
-  check('1 PowerShell takes the Bash route', pin && [a, b].every(labelled) && c === '', JSON.stringify({ ok, fail, a: a.slice(0, 120), b: b.slice(0, 120), c: c.slice(0, 80) }));
-});
-await tryCheck('1 Grep by its path or glob', () => {
-  const r = hookRepo();
-  const [h] = route('PostToolUse', 'Grep');
-  // no if field: Claude Code matches a Grep(...) rule against the pattern only (2.1.332's bundle), so a filter there
-  // would skip a Grep that names the map by its path or glob
-  const pin = JSON.stringify(route('PostToolUse', 'Grep')) === JSON.stringify([want('bash')]);
-  const res = { mode: 'content', numFiles: 1, filenames: [], content: '.project-map/decisions.md:2:> Dates show as DD.MM.YYYY across the app.', numLines: 1 };
-  const grep = (input) => (h ? run(h, r, { tool_name: 'Grep', tool_input: { pattern: 'Dates', output_mode: 'content', ...input }, tool_response: res }) : '');
-  const named = [{ path: '.project-map' }, { glob: '.project-map/*.md' }, { path: path.join(r, '.project-map', 'decisions.md') }, { path: '.', glob: '**/.PROJECT-MAP/**' }].map(grep);
-  // its pattern alone names nothing, and a Grep elsewhere gets nothing
-  const not = [{ pattern: '.project-map', path: 'src' }, { path: 'src' }, {}].map(grep);
-  check('1 Grep by its path or glob', pin && named.every(labelled) && not.every((o) => o === ''), JSON.stringify({ h, named: named.map((o) => o.slice(0, 80)), not }));
-});
 
 // 3. map-review: each proposal and draft waits for the person's answer before any edit; before the commit, a change in
 // the files to commit that the review did not make is shown, and committed only on a yes. The template's 2.6.0 text is
@@ -92,21 +36,6 @@ await tryCheck("3 the template's 2.6.0 text for setup", () => {
   const kept = text('test/earlier/2.6.0/claude/skills/map-review/SKILL.md');
   const sum = crypto.createHash('sha256').update(kept.replace(/\r\n/g, '\n')).digest('hex').slice(0, 16);
   check("3 the template's 2.6.0 text for setup", sum === '2c564cbd2d263dac' && (row?.[2] ?? []).includes(sum), `${sum} ${JSON.stringify(row)}`);
-});
-
-// 4. show: a case that lists bare Bash says its sessions may run any command as the person, outside the copy too; one
-// that lists Bash(...) with a pattern, or no Bash, does not
-await tryCheck('4 show warns of bare Bash', () => {
-  const spec = { artifact: '.claude/skills/pricing/SKILL.md.draft', runs: 3, cases: [
-    { id: 'bare', prompt: 'Price the cart.', tools: ['Read', 'Skill', 'Bash'], check: '.project-map/evals/checks/ok.mjs' },
-    { id: 'pattern', prompt: 'Price the order.', tools: ['Read', 'Skill', 'Bash(git status)'], check: '.project-map/evals/checks/ok.mjs' },
-    { id: 'other', prompt: 'An unrelated task.', tools: ['Read', 'Skill'], use: false, check: '.project-map/evals/checks/ok.mjs' },
-  ] };
-  const { r } = repoWith({ 'README.md': '# r\n', '.project-map/evals/checks/ok.mjs': 'process.exit(0);\n', '.project-map/evals/pricing.json': JSON.stringify(spec, null, 1) },
-    { '.claude/skills/pricing/SKILL.md.draft': '---\nname: pricing\ndescription: Prices the cart. Use when asked to price it.\n---\nPrice it.\n' });
-  const out = T.show(r, 'pricing');
-  const line = '  Bash with no pattern: its sessions may run any command as you, outside the copy too.';
-  check('4 show warns of bare Bash', out.split(line).length === 2 && out.includes(`tools: Read, Skill, Bash\n${line}\n  check:`), out.split('\n').filter((l) => /case|tools|Bash/.test(l)).join(' | '));
 });
 
 if (savedCfg === undefined) delete process.env.CLAUDE_CONFIG_DIR; else process.env.CLAUDE_CONFIG_DIR = savedCfg;

@@ -1,0 +1,32 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0ba386a..62bf653 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,7 @@
+ 
+ ## Unreleased
+ - Orders can be fetched by id.
++- The product endpoint returns `inStock`.
+ 
+ ## 1.8.0
+ - Product search.
+diff --git a/README.md b/README.md
+index 84a12a9..19feba7 100644
+--- a/README.md
++++ b/README.md
+@@ -4,3 +4,4 @@ The web shop and its back office.
+ 
+ - `src/api/` holds the HTTP handlers, `src/components/` the UI, `src/jobs/` what runs at night.
+ - `src/db.ts` is a thin layer over the database.
++- The product endpoint says whether an item is in stock.
+diff --git a/src/api/products.ts b/src/api/products.ts
+index a048267..ae112a2 100644
+--- a/src/api/products.ts
++++ b/src/api/products.ts
+@@ -3,5 +3,5 @@ import { fail, ok, type Reply } from './http';
+ 
+ export async function getProduct(db: Db, id: string): Promise<Reply> {
+   const p = await db.products.get(id);
+-  return p ? ok({ id: p.id, title: p.title, priceCents: p.priceCents }) : fail(404, 'product_not_found', 'This product does not exist.');
++  return p ? ok({ id: p.id, title: p.title, priceCents: p.priceCents, inStock: p.stock > 0 }) : fail(404, 'product_not_found', 'This product does not exist.');
+ }

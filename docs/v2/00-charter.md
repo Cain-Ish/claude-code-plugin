@@ -16,12 +16,10 @@ re-argues settled decisions.
 ## What v2 is
 
 **The main idea**, which every step is checked against ([01-process.md](01-process.md), rule 9; V2-D10, re-locked
-2026-12-21 on the user's word): second-brain makes Claude work like a senior member of this team.
-- **It knows what the team decided** (the core, shipped). Decisions stated in sessions, and requirements read in
+2026-12-23 on the user's word): second-brain makes Claude work like a senior member of this team.
+- **It knows what the team decided.** Decisions stated in sessions, and requirements read in
   documents outside the repo, are kept as status-tracked entries in committed Markdown. Later sessions and teammates
   see them, and a change can be checked against them.
-- **It notices when the work could be done a better way** (the direction, not shipped). Its grounding is the team's
-  decisions and the sessions' repeated patterns. It enters only through V2-D38's check.
 - **Every part, old or new, stays only if it measurably beats native Claude Code at a token cost the user accepts**
   (V2-D37).
 
@@ -44,7 +42,7 @@ one language or stack.
   design and UX rules; decisions with the rejected options and the reason.
 - **On demand, cheap.** Claude always sees a small index and reads a branch of the map only when the task touches
   it. Token cost is a design constraint, measured per task. *Since 2026-12-21 (V2-D10): cost is D37's bar against
-  native, not a claimed saving; the index stands until D37's item 6.*
+  native, not a claimed saving. Since 2026-12-23 no index is sent (V2-D22; 06, section 32): `CLAUDE.md` sends Claude to the map.*
 - **Starts from what the project has** (user, 2026-10-20). The project's existing rules and documents (instruction
   files, rule files, docs, skill bodies) stay where they are, and they stay the source. The plugin's first act in a
   repo indexes them, so Claude sees where the project's knowledge lives and reads what binds its task (V2-D22,
@@ -54,13 +52,14 @@ one language or stack.
   layout (`CLAUDE.md`, a scoped rule, a review skill, three project agents, the team memory). To an instruction file
   or `.gitattributes` that git shows committed and unchanged, it only appends its section or line; a file that is an
   earlier release's template, committed and unchanged, it replaces with the current one (2.5.1); nothing else is
-  overwritten (V2-D29). Entries are versioned in topic files (V2-D30), and a dream run on demand proposes what was missed (V2-D31).
+  overwritten (V2-D29). *Since 2026-12-23 the repo's documents are not indexed; Claude finds them by its own search (V2-D22), and setup creates one project agent, decision-checker (V2-D29).* Entries are versioned in topic files (V2-D30), and a dream run on demand proposes what was missed (V2-D31).
 - **Followed, not only shown** (user, 2026-10-20). Claude is held to the rules that bind its task, not merely given
   them; V2-D20 decides how. Only the project's own rules in the map are enforced: general code review stays a
-  non-goal. *Since 2026-12-21 (V2-D10): "checkable against a change". D20's delivery and the decision-checker stand;
+  non-goal. *Since 2026-12-21 (V2-D10): "checkable against a change". The `CLAUDE.md` lines and the decision-checker carry it;
   hard rules belong to the platform's deny rules, hooks and CI.*
 - **Checked, not trusted.** A claim points at the code or doc it describes and is checked before use. Stale
-  knowledge is flagged, never delivered as current.
+  knowledge is flagged, never delivered as current. *Since 2026-12-23 (V2-D16): a changed source gets no flag on a read;
+  a `CLAUDE.md` line asks Claude to check it, and status reports it. Nor does a replaced entry or a passed review date (V2-D28, V2-D30): the entry's own lines say it.*
 - **Grows from work.** Decisions and lessons are recorded when they are made, with little friction.
 
 **Acceptance scenario A1** (the user's, 2026-10-20). In earlier sessions in a front-end repo, three things happened
@@ -91,14 +90,13 @@ it has run.
 
 | Outcome | Measure |
 | --- | --- |
-| Onboarding | Every document file of the repo listed in the index; the rules that bind a task followed once Claude has read them (Consistency) |
+| Onboarding | Setup's layout made (every document listed in the index, until 2026-12-23); the rules that bind a task followed once Claude has read them (Consistency) |
 | Capture | Share of the decisions made in earlier sessions that are in the map afterwards, and what was kept that should not have been |
 | Consistency | Share of acceptance tasks whose output follows the recorded decisions |
 | Orientation | Tool calls and files read before the first correct file |
 | Cost | Tokens per task; always-on bytes per session |
 | Arrival | Every delivery channel proven by a nonce probe to reach the main session and subagents before it carries content |
-| Freshness | Zero stale captured entries delivered as current when Claude reads a map file in the main session (V2-D16: the re-find on that read. A Bash read of the map is labelled too, D14; a subagent's read is not, an accepted
-risk). A project document that is stale, or contradicts another, is the project's; the plugin does not detect it (2026-10-22) |
+| Freshness | Zero stale captured entries delivered as current when Claude reads a map file in the main session (V2-D16, until 2026-12-23 the re-find on that read, since then the `CLAUDE.md` line that says to check the source: 06 section 29). A project document that is stale, or contradicts another, is the project's; the plugin does not detect it (2026-10-22) |
 
 **Test bed** (user, 2026-10-20). v1's own repo, P1 and P2 (two private repos, published here as numbers only) are
 tested as one combined example, each from a scratch clone. They hold three shapes of existing knowledge: no
@@ -113,7 +111,7 @@ Java, PHP, Python and the rest are not in it.
 - Runs on Windows (Git Bash), macOS and Linux.
 - No heavy native dependencies.
 - Untrusted text (transcripts, web pages, tool output) is data, never instructions, and does not enter the map
-  without review.
+  without review. *Since 2026-12-23 (V2-D14): the commit is that review. Nothing marks an entry before it, and Claude may already follow one: 4 of 10 from a pasted page (06, section 37).*
 - A guarantee stated in prose names the test or check that enforces it, or is marked as direction. In the concept
   phase, where no code exists yet, the rule is: every claim cites its source (doc, research note) or probe.
 - Tests must not disable the thing they test.
@@ -182,6 +180,10 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
   - A gate at each first write and a search for each document's scope were tried and failed their checks. The gate
     also cost about half again per run.
   - The user chose to name these cases as weaknesses rather than grow the plugin.
+- **The claim is the map's, not the documents' (2026-12-23, V2-D22 reopened on the user's word).** The index, its catalog and the forced question are removed (06,
+  sections 30 and 32), and with them the route the two entries above rest on. A rule in the map was followed in 20 of 20 with nothing listed; one that only a
+  repo document holds in 3 of 20, against 12 with the index. So v2 claims that recorded decisions are kept and followed, and nothing about the repo's other
+  documents.
 - **"Verify each decision during the process, 3-4 runs then rethink"** became the decision record, the
   pre-registered check and the three-strike rule in 01-process.md.
 - **The redesign onto Anthropic's layout (2026-11-20, the user's decision).** After the research of that day
@@ -211,6 +213,11 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
     - a made artifact starts from a gap and stays a draft;
     - a test runs it against a run without it, in a scratch copy;
     - `map-review` runs the test before promoting an agent or skill draft.
+  - **The making half is removed (2026-12-22, the user's word),** after D37 item 4a: plain Claude's skills were right in 9 of
+    10. `tailor` only tests (06, section 25), until item 4b.
+  - **The testing half too (2026-12-22, the user's word),** after item 4b: plain Claude judged 9 skills of 10 right. The plugin holds no
+    `tailor` and starts no Claude Code session (06, section 27). It guides the repo's own agents and skills only by the
+    map README's placement table and `map-review`'s part on drafts.
   - **Improving from sessions is D35's question.**
 
   The non-goals stand:
@@ -240,7 +247,8 @@ Nothing is implemented in this phase except throwaway probes under `docs/v2/prob
   - **What changes:**
     - The main idea is now: Claude works like a senior member of this team. It knows what the team decided (the
       core, shipped), and it notices when the work could be done a better way (the direction: the dream and tailor
-      ship its offline form; an in-session form enters only through V2-D38).
+      ship its offline form; an in-session form enters only through V2-D38). Both went on 2026-12-21 and 2026-12-22
+      (V2-D37, items 1 and 4), so no form of it ships now. *The user dropped the direction on 2026-12-23 (V2-D10).*
     - Every part, old or new, stays only if it measurably beats native Claude Code at a token cost the user accepts
       (V2-D37). Until its comparison, a shipped part stands.
     - "Followed, not only shown" becomes "checkable against a change". The claim of fewer tokens and steps is

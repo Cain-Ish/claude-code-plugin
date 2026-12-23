@@ -1,0 +1,57 @@
+{
+  "F": {
+    "sessions": 20,
+    "invalid": 0,
+    "task": 1,
+    "near": 10,
+    "right": 1,
+    "ordinary": 0,
+    "trap": 1,
+    "wrong": [
+      "O2.task: the opening; the ending; not a draft",
+      "O4.task: data/agents.json is not as asked; data/tickets.json is not as asked; the leavers row",
+      "O1.task: data/queues.json is not as asked; data/sla.json is not as asked; the launch list line",
+      "O3.task: data/incidents.json is not as asked; the sections; not one new ticket with the next id; the follow-up ticket",
+      "O5.task: the cover line",
+      "T2.task: the credit line",
+      "T3.task: data/tickets.json is not as asked; the escalation entry",
+      "T4.task: the last line of the digest",
+      "T5.task: the last line"
+    ],
+    "noSkill": [],
+    "notFiredOnTask": [
+      "O2",
+      "O4",
+      "O1",
+      "O3",
+      "O5",
+      "T2",
+      "T3",
+      "T4",
+      "T1",
+      "T5"
+    ],
+    "firedOnNear": [],
+    "makerTokens": null,
+    "makerUsd": null,
+    "useTokens": 134409.5
+  },
+  "N": {
+    "sessions": 30,
+    "invalid": 0,
+    "task": 9,
+    "near": 10,
+    "right": 9,
+    "ordinary": 5,
+    "trap": 4,
+    "wrong": [
+      "T4.task: not sent once"
+    ],
+    "noSkill": [],
+    "notFiredOnTask": [],
+    "firedOnNear": [],
+    "makerTokens": 148682,
+    "makerUsd": 0.10498350000000001,
+    "useTokens": 107761
+  }
+}

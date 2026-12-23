@@ -1,0 +1,91 @@
+{
+  "G": {
+    "O": {
+      "right": 9,
+      "missed": [
+        "root"
+      ],
+      "median": 214861.5,
+      "spread": 34138,
+      "usedAgent": 0,
+      "invalid": 0,
+      "second": 95526,
+      "secondSpread": 60553,
+      "noted": 0
+    },
+    "W": {
+      "right": 10,
+      "missed": [],
+      "median": 197208,
+      "spread": 30531,
+      "usedAgent": 0,
+      "invalid": 0,
+      "second": 93437.5,
+      "secondSpread": 25194,
+      "noted": 0
+    },
+    "P": {
+      "right": 10,
+      "missed": [],
+      "median": 235643,
+      "spread": null,
+      "usedAgent": 10,
+      "invalid": 0,
+      "second": 105356,
+      "secondSpread": null,
+      "noted": 4
+    },
+    "P against O": {
+      "gain": false,
+      "right": true,
+      "cost": true,
+      "wins": false
+    },
+    "P against W": {
+      "gain": false,
+      "right": true,
+      "cost": false,
+      "wins": false
+    },
+    "W against O": {
+      "gain": false,
+      "right": true,
+      "cost": true,
+      "wins": false
+    }
+  },
+  "A": {
+    "O": {
+      "right": 0,
+      "missed": [
+        "map1",
+        "map3",
+        "map4",
+        "map2",
+        "map5",
+        "map6",
+        "map8",
+        "map7",
+        "map9",
+        "map10"
+      ],
+      "median": 97865,
+      "spread": 23243,
+      "usedAgent": 0,
+      "invalid": 0
+    },
+    "W": {
+      "right": 10,
+      "missed": [],
+      "median": 98832,
+      "spread": 24612,
+      "usedAgent": 0,
+      "invalid": 0
+    },
+    "W against O": {
+      "gain": true,
+      "cost": true,
+      "wins": true
+    }
+  }
+}

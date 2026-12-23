@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "billing",
+    "name": "Billing",
+    "owner": "mia",
+    "paused": false
+  },
+  {
+    "slug": "orders",
+    "name": "Orders",
+    "owner": "priya",
+    "paused": false
+  },
+  {
+    "slug": "accounts",
+    "name": "Accounts",
+    "owner": "lea",
+    "paused": false
+  }
+]

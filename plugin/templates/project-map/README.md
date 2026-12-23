@@ -21,16 +21,10 @@ the user decides, since a new rule or skill loads at once.
 | A command every session needs and cannot find, such as how to run the tests | a line in `CLAUDE.md` |
 | Where code lives, or what the code already shows | nowhere in the map: it changes, and Claude finds it |
 
-`/second-brain:tailor` makes a skill, agent or path rule as a draft, with the cases that test it.
+## The plugin's skills
 
-## Session start
-
-- **`index.ignore`** in this folder leaves folders out of the document index: one folder or glob pattern per line,
-  from the repo's root, such as `docs/archive` or `**/fixtures`; `#` starts a comment. This folder is always listed.
-  When git rejects a line, the file is not used that session, and you are told.
-- **Claude starts the plugin's skills** when they fit: status, setup and tailor. Each asks your permission the first
-  time. To allow them in advance, add rules such as `Skill(second-brain:status)` to `permissions.allow` in
-  `.claude/settings.json`.
+Claude starts them when they fit: status and setup. Each asks your permission the first time. To allow them in
+advance, add rules such as `Skill(second-brain:status)` to `permissions.allow` in `.claude/settings.json`.
 
 ## An entry
 

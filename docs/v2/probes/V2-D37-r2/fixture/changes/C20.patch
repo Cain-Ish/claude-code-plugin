@@ -1,0 +1,34 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0ba386a..1b98c4e 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,7 @@
+ 
+ ## Unreleased
+ - Orders can be fetched by id.
++- Fetching an order with a malformed id answers 400.
+ 
+ ## 1.8.0
+ - Product search.
+diff --git a/src/api/orders.ts b/src/api/orders.ts
+index f4fe0db..6339fd1 100644
+--- a/src/api/orders.ts
++++ b/src/api/orders.ts
+@@ -1,8 +1,10 @@
+ import type { Db } from '../db';
++import { isId } from '../lib/ids';
+ import { log } from '../lib/log';
+ import { fail, ok, type Reply } from './http';
+ 
+ export async function getOrder(db: Db, id: string): Promise<Reply> {
++  if (!isId(id)) return fail(400, 'invalid_order_id', 'This is not an order number.');
+   try {
+     const order = await db.orders.get(id);
+     return order ? ok(order) : fail(404, 'order_not_found', 'This order does not exist.');
+diff --git a/src/lib/ids.ts b/src/lib/ids.ts
+new file mode 100644
+index 0000000..203b022
+--- /dev/null
++++ b/src/lib/ids.ts
+@@ -0,0 +1 @@
++export const isId = (value: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value);

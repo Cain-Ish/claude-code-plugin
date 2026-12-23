@@ -16,44 +16,41 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D04 | Where do v2 planning decisions and research live? | LOCKED 2026-10-19 | evidence | D03 |
 | V2-D05 | How are v2 versions numbered? | LOCKED 2026-10-19 (default) | user | D03 |
 | V2-D06 | Which plugins are enabled while working on v2? | LOCKED 2026-10-19 | user | — |
-| V2-D10 | Scope: which knowledge does v2 hold, and what is out of scope? | LOCKED 2026-10-20 (reopened and re-locked the same day); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the redesign's scope held through S8: three project agents and one plugin agent, all task agents; the decision-checker checks only the project's own decisions); REOPENED 2026-11-24 (the user's word: the plugin also guides the repo's own agents, skills and path rules, as task agents and drafts a person keeps; 06, section 7, 7a); re-LOCKED 2026-11-26 (the built surface, 2.6.0: 4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; tailor and its trial; 06, section 8, 8l result, C-9); REOPENED 2026-12-21 (the user's word: rethink the purpose against Anthropic's newest features; research/2026-12-21-purpose-rethink.md; 06, section 14); re-LOCKED 2026-12-21 (the user's word: Claude works like a senior member of the team; the core, the team's decisions, shipped; noticing a better way only through D38 and D37; every part stays only by D37) | user | D37 |
+| V2-D10 | Scope: which knowledge does v2 hold, and what is out of scope? | LOCKED 2026-10-20 (reopened and re-locked the same day); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the redesign's scope held through S8: three project agents and one plugin agent, all task agents; the decision-checker checks only the project's own decisions); REOPENED 2026-11-24 (the user's word: the plugin also guides the repo's own agents, skills and path rules, as task agents and drafts a person keeps; 06, section 7, 7a); re-LOCKED 2026-11-26 (the built surface, 2.6.0: 4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; tailor and its trial; 06, section 8, 8l result, C-9); REOPENED 2026-12-21 (the user's word: rethink the purpose against Anthropic's newest features; research/2026-12-21-purpose-rethink.md; 06, section 14); re-LOCKED 2026-12-21 (the user's word: Claude works like a senior member of the team; the core, the team's decisions, shipped; noticing a better way only through D38 and D37; every part stays only by D37); REOPENED and re-LOCKED 2026-12-23 (the user's word: noticing a better way is dropped; the core alone is the purpose) | user | D37 |
 | V2-D11 | Where does a repo's knowledge live? | LOCKED 2026-10-20 | user + evidence | D10, D12 |
 | V2-D12 | Which delivery channels actually arrive, and where? | LOCKED 2026-10-20; REOPENED and re-LOCKED 2026-10-22 (interactive cell: D20 stage 3); `clear` and `resume` cells probed at build step 0: both arrive; its trigger "a design depends on a context not probed here" fired 2026-12-21 (a repo with `AGENTS.md`, which Claude Code reads only without a `CLAUDE.md`; setup's case, 06 section 14; the arrival cells stand) | evidence | — |
-| V2-D13 | What does an entry of the project map hold, and within what delivery budget? (Selection: D22) | LOCKED 2026-10-21; REOPENED and re-LOCKED 2026-10-22 (entries hold captured knowledge; the delivery budget became always-on bytes); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (topic files with versioned entries (S3, S4)) | evidence | D10, D11, D12, D20 |
-| V2-D14 | How does knowledge enter the map, and who may write it? | LOCKED 2026-10-21; REOPENED 2026-10-27 (the release review: an uncommitted entry delivered unlabelled three ways; the policy stands, and the delivery is fixed under D18); re-LOCKED unchanged 2026-10-27 (D18's fixes pass); REOPENED 2026-10-27 (the second review: a UTF-16 map file is delivered unlabelled); re-LOCKED unchanged 2026-10-27 (D18's attempt 5 passes); REOPENED 2026-10-29 (the field check: map entries read through Bash arrive unlabelled; the delivery is fixed in 06, 2j); re-LOCKED unchanged 2026-10-29 (2j passes); REOPENED 2026-11-07 (2.0.0's release review: a Bash map read that exits non-zero, and a sibling repo's map file, arrive without their labels; the delivery is fixed in 06, 2m); re-LOCKED 2026-11-07 (2m attempt 3 passes; the command parse's gaps are accepted risks until labelling by output); REOPENED 2026-11-08 (the field: one of those gaps, a `\|` inside quotes, seen); the output step BLOCKED 2026-11-08 after three attempts (06, 2n); the user chose (S), the label by repo state (06, 2o); re-LOCKED 2026-11-08 on (S) (2o attempt 5 passes); REOPENED and re-LOCKED 2026-11-18 (the capture instruction gains three sentences and the status line, by the user's delegation; 06 2s); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (capture writes versioned topic-file entries (S4); a dream's entries arrive proposed and rest on typed lines, chosen answers or HEAD's files (S7, S8)); REOPENED 2026-11-23 (the user's word: learning every run; 06, section 4, 4i); re-LOCKED 2026-11-23 (A-4: a correction already reaches the next session through the map or the code, so K2 is not shipped; the document clause narrowed to documents from outside the repo, 4i check 2 passes; INSTRUCTION 105cdd6d3d4a); REOPENED 2026-12-22 (06, section 18: the capture instruction moves into setup's CLAUDE.md; re-locks after its checks (f), (g) and D18's bench); re-LOCKED 2026-12-22 (2.8.0) | user + evidence | D11, D13 |
-| V2-D15 | Onboarding: how does the plugin turn a repo's existing rules into the map, or map a repo that has none? | LOCKED 2026-10-21 (run 4, after a block); REOPENED and re-LOCKED 2026-10-22 (onboarding builds the index only; the conversion was ruled out by count); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (onboarding is setup: Anthropic's layout, created and never overwritten (S5; S8 item 1, 5 of 5)) | evidence | D13 |
-| V2-D16 | How does the map stay fresh? | LOCKED 2026-10-21; REOPENED and re-LOCKED 2026-10-22 (the re-find moves to reading a map file; repair is re-capture); REOPENED 2026-10-25 (unverifiable entries: every captured entry, build step 2a); re-LOCKED 2026-10-25 (re-find at read time in the file a source names; not found claims no change); REOPENED 2026-10-26 (release step 2g: the read hook adds 133 to 148 ms p95 at 8 concurrent on P2, with a map citing its 30 largest documents; D18's bar is 100); re-LOCKED 2026-10-26 (the same labels, found without tokenizing whole files: byte-identical in 123 comparisons; the map read 83 to 86 ms on P2); its trigger "the capture instruction changes" fired 2026-11-18, re-LOCKED unchanged on 06 2s's checks; REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the re-find unchanged; `verified`, `review` and `proposed` add states (S3, S4)); its trigger "the capture instruction changes" fired 2026-11-23, re-LOCKED unchanged on 06 4i's check 2 | evidence | D13 |
+| V2-D13 | What does an entry of the project map hold, and within what delivery budget? (Selection: D22) | LOCKED 2026-10-21; REOPENED and re-LOCKED 2026-10-22 (entries hold captured knowledge; the delivery budget became always-on bytes); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (topic files with versioned entries (S3, S4)); REOPENED 2026-12-23 (nothing lists the map at session start any more (06 section 32)); re-LOCKED 2026-12-23 on section 32's checks | evidence | D10, D11, D12, D20 |
+| V2-D14 | How does knowledge enter the map, and who may write it? | LOCKED 2026-10-21; REOPENED 2026-10-27 (the release review: an uncommitted entry delivered unlabelled three ways; the policy stands, and the delivery is fixed under D18); re-LOCKED unchanged 2026-10-27 (D18's fixes pass); REOPENED 2026-10-27 (the second review: a UTF-16 map file is delivered unlabelled); re-LOCKED unchanged 2026-10-27 (D18's attempt 5 passes); REOPENED 2026-10-29 (the field check: map entries read through Bash arrive unlabelled; the delivery is fixed in 06, 2j); re-LOCKED unchanged 2026-10-29 (2j passes); REOPENED 2026-11-07 (2.0.0's release review: a Bash map read that exits non-zero, and a sibling repo's map file, arrive without their labels; the delivery is fixed in 06, 2m); re-LOCKED 2026-11-07 (2m attempt 3 passes; the command parse's gaps are accepted risks until labelling by output); REOPENED 2026-11-08 (the field: one of those gaps, a `\|` inside quotes, seen); the output step BLOCKED 2026-11-08 after three attempts (06, 2n); the user chose (S), the label by repo state (06, 2o); re-LOCKED 2026-11-08 on (S) (2o attempt 5 passes); REOPENED and re-LOCKED 2026-11-18 (the capture instruction gains three sentences and the status line, by the user's delegation; 06 2s); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (capture writes versioned topic-file entries (S4); a dream's entries arrive proposed and rest on typed lines, chosen answers or HEAD's files (S7, S8)); REOPENED 2026-11-23 (the user's word: learning every run; 06, section 4, 4i); re-LOCKED 2026-11-23 (A-4: a correction already reaches the next session through the map or the code, so K2 is not shipped; the document clause narrowed to documents from outside the repo, 4i check 2 passes; INSTRUCTION 105cdd6d3d4a); REOPENED 2026-12-22 (06, section 18: the capture instruction moves into setup's CLAUDE.md; re-locks after its checks (f), (g) and D18's bench); re-LOCKED 2026-12-22 (2.8.0); REOPENED and re-LOCKED 2026-12-23 (the labels about an entry's source leave the hooks; 06 section 29); REOPENED and re-LOCKED 2026-12-23 (nothing marks an uncommitted entry any more; the commit stays the review; 06 section 38); again the same day (a reworded instruction counts as there; 06 section 39) | user + evidence | D11, D13 |
+| V2-D15 | Onboarding: how does the plugin turn a repo's existing rules into the map, or map a repo that has none? | LOCKED 2026-10-21 (run 4, after a block); REOPENED and re-LOCKED 2026-10-22 (onboarding builds the index only; the conversion was ruled out by count); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (onboarding is setup: Anthropic's layout, created and never overwritten (S5; S8 item 1, 5 of 5)); REOPENED 2026-12-23 (onboarding indexes no document (06 section 32)); re-LOCKED 2026-12-23 on section 32's checks; 2026-12-23: the onboard command is removed on the user's word (06 section 33); onboarding stays setup | evidence | D13 |
+| V2-D16 | How does the map stay fresh? | LOCKED 2026-10-21; REOPENED and re-LOCKED 2026-10-22 (the re-find moves to reading a map file; repair is re-capture); REOPENED 2026-10-25 (unverifiable entries: every captured entry, build step 2a); re-LOCKED 2026-10-25 (re-find at read time in the file a source names; not found claims no change); REOPENED 2026-10-26 (release step 2g: the read hook adds 133 to 148 ms p95 at 8 concurrent on P2, with a map citing its 30 largest documents; D18's bar is 100); re-LOCKED 2026-10-26 (the same labels, found without tokenizing whole files: byte-identical in 123 comparisons; the map read 83 to 86 ms on P2); its trigger "the capture instruction changes" fired 2026-11-18, re-LOCKED unchanged on 06 2s's checks; REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the re-find unchanged; `verified`, `review` and `proposed` add states (S3, S4)); its trigger "the capture instruction changes" fired 2026-11-23, re-LOCKED unchanged on 06 4i's check 2; REOPENED and re-LOCKED 2026-12-23 (the re-find leaves the map read for a `CLAUDE.md` line, and stays in status; 06 section 29) | evidence | D13 |
 | V2-D17 | How is value measured (eval tasks, arms, thresholds)? | LOCKED 2026-10-20 | evidence + user | D10 |
-| V2-D18 | What runs where (runtime, hooks, MCP) and what is the surface budget? | LOCKED 2026-10-22; REOPENED 2026-10-27 (its trigger: on GitHub's hosted Windows runner, session start and the map read add 145.5 and 147 ms p95 at 8 concurrent; an empty Node there is at about 142 ms); re-LOCKED 2026-10-27 on the user's two-part budget (at most 100 ms at 1 session on every machine, in CI; at 8 concurrent on the reference machine, before each release); REOPENED 2026-10-27 (the release review: an uncommitted entry arrives unlabelled from a subdirectory start, an unreadable source, or a byte-order mark); re-LOCKED 2026-10-27 (fail-closed labels, the git toplevel as root, the hook cap's guard; 2g attempt 3 passed at a84a31665af3); REOPENED 2026-10-27 (the second review: labels past the cap, and a UTF-16 map file, reach Claude unlabelled); re-LOCKED 2026-10-27 (labels cut fail-closed at the cap, UTF-16 decoded; 2g attempt 5 passed at da81530cb1c3); REOPENED 2026-10-27 (2h: session start added 113.7 ms at 1 session on the Windows runner); re-LOCKED unchanged 2026-10-27 (old and new paired within one job: at most 0.8 ms of cost on any runner; the 113.7 was one run's tail); REOPENED 2026-10-27 (2h attempt 3: the map read at 101.6 ms at 8 concurrent on a loaded reference machine; the reference state is the user's question); re-LOCKED 2026-10-27 (the user's answer: the reference state is a CPU sample of at most 10% and empty Node's p95 at most 100 ms at 8 concurrent); REOPENED 2026-11-07 (2m's bench: the published alpha.6's map read at 106.8 ms in one valid pair; a second window decides); re-LOCKED unchanged 2026-11-07 (the second window: both builds at most 66.8 ms); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the surface is 4 hook events, 3 skills, 1 plugin agent and 1 command, each with its own script grant; hooks within 100 ms (S6 bench; CI gate now with the nudge)); REOPENED 2026-11-24 (the user's word: a fourth skill that Claude may invoke, tailor; its budget row and boundary in 06, section 7, 7a); REOPENED 2026-11-25 (the user's word: every plugin skill model-invocable, and session start tells Claude when a dream is due; 06, section 8, 8l); surface settled 2026-11-26 (4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; 8l result, C-9), re-LOCKED 2026-11-26 on the release bench after 8o, the last hook change (Grep and PowerShell routes added): every hook at most 75.6 ms added p95 at 8 concurrent, CPU 8.8%, 0 errors (06, section 8, "D18's reference bench after 8o"); REOPENED 2026-12-22 (06, section 18: the capture instruction moves into setup's CLAUDE.md; re-locks after its checks (f), (g) and D18's bench); re-LOCKED 2026-12-22 (the user's word to release on the loaded bench) | evidence | D12, D13, 02-v1-postmortem.md |
+| V2-D18 | What runs where (runtime, hooks, MCP) and what is the surface budget? | LOCKED 2026-10-22; REOPENED 2026-10-27 (its trigger: on GitHub's hosted Windows runner, session start and the map read add 145.5 and 147 ms p95 at 8 concurrent; an empty Node there is at about 142 ms); re-LOCKED 2026-10-27 on the user's two-part budget (at most 100 ms at 1 session on every machine, in CI; at 8 concurrent on the reference machine, before each release); REOPENED 2026-10-27 (the release review: an uncommitted entry arrives unlabelled from a subdirectory start, an unreadable source, or a byte-order mark); re-LOCKED 2026-10-27 (fail-closed labels, the git toplevel as root, the hook cap's guard; 2g attempt 3 passed at a84a31665af3); REOPENED 2026-10-27 (the second review: labels past the cap, and a UTF-16 map file, reach Claude unlabelled); re-LOCKED 2026-10-27 (labels cut fail-closed at the cap, UTF-16 decoded; 2g attempt 5 passed at da81530cb1c3); REOPENED 2026-10-27 (2h: session start added 113.7 ms at 1 session on the Windows runner); re-LOCKED unchanged 2026-10-27 (old and new paired within one job: at most 0.8 ms of cost on any runner; the 113.7 was one run's tail); REOPENED 2026-10-27 (2h attempt 3: the map read at 101.6 ms at 8 concurrent on a loaded reference machine; the reference state is the user's question); re-LOCKED 2026-10-27 (the user's answer: the reference state is a CPU sample of at most 10% and empty Node's p95 at most 100 ms at 8 concurrent); REOPENED 2026-11-07 (2m's bench: the published alpha.6's map read at 106.8 ms in one valid pair; a second window decides); re-LOCKED unchanged 2026-11-07 (the second window: both builds at most 66.8 ms); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the surface is 4 hook events, 3 skills, 1 plugin agent and 1 command, each with its own script grant; hooks within 100 ms (S6 bench; CI gate now with the nudge)); REOPENED 2026-11-24 (the user's word: a fourth skill that Claude may invoke, tailor; its budget row and boundary in 06, section 7, 7a); REOPENED 2026-11-25 (the user's word: every plugin skill model-invocable, and session start tells Claude when a dream is due; 06, section 8, 8l); surface settled 2026-11-26 (4 hook events, 4 skills all model-invocable, 1 plugin agent, 1 command; 8l result, C-9), re-LOCKED 2026-11-26 on the release bench after 8o, the last hook change (Grep and PowerShell routes added): every hook at most 75.6 ms added p95 at 8 concurrent, CPU 8.8%, 0 errors (06, section 8, "D18's reference bench after 8o"); REOPENED 2026-12-22 (06, section 18: the capture instruction moves into setup's CLAUDE.md; re-locks after its checks (f), (g) and D18's bench); re-LOCKED 2026-12-22 (the user's word to release on the loaded bench); REOPENED 2026-12-23 (session start and the map read do less; 06 section 29); re-locks on the release's bench; (2026-12-23) also reopened on one hook event fewer (06 section 32); 2026-12-23: also no command left (06 section 33); 2026-12-23: also four labels fewer on a map read (06 section 36); 2026-12-23: also every hook but session start gone (06 section 38); re-LOCKED 2026-12-23 on the release's quiet bench (59.2 ms at 1, 94.8 at 8, 0 errors; 06 section 40) | evidence | D12, D13, 02-v1-postmortem.md |
 | V2-D19 | How is value measured at scale: a large repo with big documents, where context fills quickly? | LOCKED 2026-10-22 | user + evidence | D10, D17 |
 | V2-D20 | By what mechanism does v2 make Claude follow the knowledge that binds a task, once delivered? (Finding it: D22, D18) | LOCKED 2026-10-21; REOPENED and re-LOCKED 2026-10-22 (stage 3: prompt-time rules held across a compaction on Opus); net DEFERRED 2026-10-22 (no tested source writes the checks; the fed-back check works when it is right); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the net is decision-checker, used for a decision check in 5 of 5 (S8 item 5, attempt 2)) | evidence | D12, D17 |
-| V2-D21 | How does v2 know what exists in a repo (its inventory) without a per-language parser? | LOCKED 2026-10-22 (the user's answers, after a block at attempt 2); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the inventory aid is codebase-guide's navigation notes (S5: fewer tool calls in 4 of 5)) | evidence + user | D10, D13 |
-| V2-D22 | Selection: how does the knowledge that binds a task reach Claude without a hand-made list? (The 8 KB bound fell with the volume check.) | BLOCKED 2026-10-21; LOCKED 2026-10-22 (the measure was wrong; forced route, forced again after each compaction); REOPENED 2026-10-25 (build step 2d: above the no-worse ceiling on P2 plan; investigation cells missed); re-LOCKED 2026-10-25 (route unchanged; the claim narrowed to change and plan tasks, open to the user's override); REOPENED 2026-10-26 (build step 2e: on P2, rules missed on a vague first prompt and after two compactions); BLOCKED 2026-10-26 (rethink 4's attempt failed its stage-1 bar: the read before the first code write in 3 of 5, bar 4; the assumption reopens); still BLOCKED 2026-10-26 (the user's (A), a gate at the write, failed its stage-1 bar: the read before the first C# write in 0 of 5, as batched edits spent the 2-deny cap and Claude chose documents by topic; the selector reopens; the scope probe failed); re-LOCKED 2026-10-26 (the user's choice of scope: the route unchanged, the claim narrowed to changes named in an epoch's first prompt; the vague first prompt and the task switch named weaknesses); REOPENED 2026-11-03 (its `paths:` trigger, in the field: 30 of 30 rule files in the user's other repo carry `paths:`, and Claude Code delivered 19 of them by path in one session; (S-b) runs again, pre-registered first); 17m chose (N), use Claude Code's own path delivery (R 4 of 92 pairs), and (S-b) failed again; 2k published as alpha.5 (2026-11-03, the user's choice, P1 build not run): the index leaves `.claude/rules/` to Claude Code; re-LOCKED 2026-11-06 on 2k's field check (D 15, R 1 of 17 pairs; a thin base, no in-claim epoch); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the catalog line for topic files; repos without front matter byte-identical (S6)); REOPENED 2026-11-23 (trigger fired: an index of 179 directories, 71 listed); re-LOCKED 2026-11-23 on the cut (5d: a summary of every directory found a cut document in 3 of 5 runs against the cut's 5 of 5; reverted); REOPENED 2026-11-25 (the user's word: each repo controls which folders the index leaves out; 06, section 8, 8k); re-LOCKED 2026-11-26 (8k passed: `.project-map/index.ignore` leaves folders out of the index and the forced decision; a repo without the file is byte-identical; 06, section 8, 8k result) | evidence | D12, D13, D15, D20 |
-| V2-D23 | How is A1 item (5) met and measured: Claude names each decision it followed and where it came from? | LOCKED 2026-10-25 (T5f scores item 5 as the fixture states it; the plugin names decisions and sources: T5f 10 of 10, over-attribution 0); REOPENED 2026-11-18 on its own field trigger (28% restated in 41 lists), re-LOCKED on (d), session-scoped naming (06 2s) | user, settled by a written rethink and a second opinion | D14, D17, D22 |
+| V2-D21 | How does v2 know what exists in a repo (its inventory) without a per-language parser? | LOCKED 2026-10-22 (the user's answers, after a block at attempt 2); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the inventory aid is codebase-guide's navigation notes (S5: fewer tool calls in 4 of 5)); REOPENED and re-LOCKED 2026-12-23 (no inventory aid: Claude's own search; codebase-guide showed no gain; 06 section 34) | evidence + user | D10, D13 |
+| V2-D22 | Selection: how does the knowledge that binds a task reach Claude without a hand-made list? (The 8 KB bound fell with the volume check.) | BLOCKED 2026-10-21; LOCKED 2026-10-22 (the measure was wrong; forced route, forced again after each compaction); REOPENED 2026-10-25 (build step 2d: above the no-worse ceiling on P2 plan; investigation cells missed); re-LOCKED 2026-10-25 (route unchanged; the claim narrowed to change and plan tasks, open to the user's override); REOPENED 2026-10-26 (build step 2e: on P2, rules missed on a vague first prompt and after two compactions); BLOCKED 2026-10-26 (rethink 4's attempt failed its stage-1 bar: the read before the first code write in 3 of 5, bar 4; the assumption reopens); still BLOCKED 2026-10-26 (the user's (A), a gate at the write, failed its stage-1 bar: the read before the first C# write in 0 of 5, as batched edits spent the 2-deny cap and Claude chose documents by topic; the selector reopens; the scope probe failed); re-LOCKED 2026-10-26 (the user's choice of scope: the route unchanged, the claim narrowed to changes named in an epoch's first prompt; the vague first prompt and the task switch named weaknesses); REOPENED 2026-11-03 (its `paths:` trigger, in the field: 30 of 30 rule files in the user's other repo carry `paths:`, and Claude Code delivered 19 of them by path in one session; (S-b) runs again, pre-registered first); 17m chose (N), use Claude Code's own path delivery (R 4 of 92 pairs), and (S-b) failed again; 2k published as alpha.5 (2026-11-03, the user's choice, P1 build not run): the index leaves `.claude/rules/` to Claude Code; re-LOCKED 2026-11-06 on 2k's field check (D 15, R 1 of 17 pairs; a thin base, no in-claim epoch); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (the catalog line for topic files; repos without front matter byte-identical (S6)); REOPENED 2026-11-23 (trigger fired: an index of 179 directories, 71 listed); re-LOCKED 2026-11-23 on the cut (5d: a summary of every directory found a cut document in 3 of 5 runs against the cut's 5 of 5; reverted); REOPENED 2026-11-25 (the user's word: each repo controls which folders the index leaves out; 06, section 8, 8k); re-LOCKED 2026-11-26 (8k passed: `.project-map/index.ignore` leaves folders out of the index and the forced decision; a repo without the file is byte-identical; 06, section 8, 8k result); REOPENED 2026-12-23 (its route removed on the user's word: "Remove all three" (06 section 32)); re-LOCKED 2026-12-23 on section 32's checks | evidence | D12, D13, D15, D20 |
+| V2-D23 | How is A1 item (5) met and measured: Claude names each decision it followed and where it came from? | LOCKED 2026-10-25 (T5f scores item 5 as the fixture states it; the plugin names decisions and sources: T5f 10 of 10, over-attribution 0); REOPENED 2026-11-18 on its own field trigger (28% restated in 41 lists), re-LOCKED on (d), session-scoped naming (06 2s); REOPENED 2026-12-22 on its T5f trigger (5 of 10 on Sonnet 5.5, 06 section 18 (f)); its check is D37 item 5, part S (06, section 28); re-LOCKED 2026-12-23 (the line moves into `CLAUDE.md`: 10 of 10; its cost miss against native accepted by the user; 06 section 29) | user, settled by a written rethink and a second opinion | D14, D17, D22 |
 | V2-D24 | What must hold before v2 leaves alpha and replaces v1 on `main`? | OPEN 2026-11-06; LOCKED 2026-11-07 ((b): the user's "continue as we plan", with a deadline of their return; the field bar set before the count); REOPENED and re-LOCKED 2026-11-12 (the user's C1 for a resume Claude Code skips; the bar met at count 4) | user | D03, D05, D22 |
 | V2-D25 | When `main` moves to v2, under which marketplace name does a v1 install reach 2.0.0? | LOCKED 2026-11-06 ((K): keep `second-brain`; both arms reached 2.0.0 in place) | evidence | D03 |
 | V2-D26 | What removes v1's leftovers (statusline, timer) after a v1 install moves to v2, with the user's data untouched? | LOCKED 2026-11-06 ((M): the README's commands; pass on Windows, macOS and Linux); REOPENED 2026-11-07 (2.0.0's release review: a running v1 session re-installs the timer; v1's custom config folders); re-LOCKED unchanged 2026-11-07 (the README fixed; D26's workflow passes on it); ENDED 2026-12-09 (the user's word: v1's support dropped; the README's section removed; 06, section 13) | evidence | D25 |
 | V2-D27 | How does a v1 user whose install moved to v2 learn that v1's statusline and timer stay behind? | LOCKED 2026-11-06 ((S): one `systemMessage` line at session start while v1's shims are on disk); ENDED 2026-12-09 (its trigger fired: the user declines the line, dropping v1's support; the field and the constant removed; 06, section 13) | evidence, settled while the user was away | D18, D26 |
-| V2-D28 | How does a captured entry stop binding once a later decision replaces, narrows or ends it? | OPEN 2026-11-18; LOCKED 2026-11-18 on (LIN), by the user's delegation: the labels read a status line (06 2r), the instruction asks for it and the naming line skips an ended entry (2s); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (status lines name ids; a dream's status line is proposed until review (S3, S7, S8)) | user | D13, D14, D16, D23 |
-| V2-D29 | Setup: what does the plugin create in a new or existing repo, and with which guardrails? | OPEN 2026-11-20 (the user's choices recorded; S5 checks them); LOCKED 2026-11-20 (setup passed S5 and the acceptance check (layout 5 of 5, aware 5 of 5)); REOPENED 2026-11-23 (the user's goal after a live test: setup run once sets everything up; N7; 06, section 4, step 4b); re-LOCKED 2026-11-23 (4b passed: setup appends only to tracked, unchanged files); REOPENED 2026-11-23 (the user's word: P1, a placement table in the map's README template; 06, section 5, 5a); re-LOCKED 2026-11-23 (5a passed: a check offered for a tool-enforceable rule in 5 of 5 against 0, capture 5 of 5, no live file made); REOPENED 2026-11-23 (the user's word: setup updates untouched copies of earlier templates; 06, section 6); re-LOCKED 2026-11-24 (section 6 passed: the field shape's three files updated, the skill 3 of 3 on the final build, the third attempt; CI on three systems) | user + evidence | D10, D11, D15 |
-| V2-D30 | Versioned entries: how does the map record versions, and tell stale memory from current? | OPEN 2026-11-20 (S3, S4 and S6 check it); LOCKED 2026-11-20 (versioned entries passed S3, S4 and S6, and the status report shows staleness (S8)) | user + evidence | D13, D16, D28 |
-| V2-D31 | The dream: how does an on-demand run over past sessions improve the map without becoming v1's injection? | OPEN 2026-11-20 (S1 decides whether it is built; S7 checks the product); LOCKED 2026-11-20 (S7 passed: check 2 at attempt 2, checks 1, 3 and 4); REOPENED 2026-11-23 (the user's word: P2, draft-writing rules in the dream skill; 06, section 5, 5a); re-LOCKED 2026-11-23 (5a passed at attempt 2: skill drafts say how each step is done; the rule-paths clause dropped after it narrowed a rule to two files); REOPENED 2026-11-25 (the user's word: Claude may start a dream itself, and the dream's skill drafts are no longer forced user-only; 06, section 8, 8l and 8m); re-LOCKED 2026-11-26 (8m and 8l passed: Claude may start a dream, in view; 10 of 10 dreams Claude started finished and proposed, nothing accepted without the person; 06, section 8, 8m and 8l results); REOPENED 2026-11-27 (the user's word: the dream drafts by tailor's guidelines, which carry the research and ship in the plugin; 06, section 11); re-LOCKED 2026-11-27 (11 passed: the dream reads the guidelines in 5 of 5 fixture runs, S7's check 2 and 8d's check 3 at their bars; 06, section 11); REOPENED 2026-12-21 (the user's word "Remove the dream unit", after D37 item 1's loss): removed by D37's migration route (06, section 16) | user + evidence | D14, D18, PM1, PM5 |
-| V2-D32 | Dream tracking: how does the plugin know when the last dream ran, when memory changed, and when a dream is due? | OPEN 2026-11-20 (S6 and S8 check it); LOCKED 2026-11-20 (the nudge reached the user only in 5 of 5 (S8 item 7), and the status report shows the last dream and the sessions since (S8)); REOPENED 2026-11-25 (the user's word: the due nudge also reaches Claude, in interactive sessions; 06, section 8, 8l); re-LOCKED 2026-11-26 (8l passed: the due line reaches Claude only outside headless sessions; 06, section 8, 8l result); REOPENED 2026-12-21 (the user's word "Remove the dream unit", after D37 item 1's loss): removed by D37's migration route (06, section 16) | user + evidence | D18, D31 |
-| V2-D33 | What runs without the user after setup: starting a dream, and accepting what it proposes? | OPEN 2026-11-23 (the user's goal after a live test; 06, section 4, step 4d); LOCKED 2026-11-23 on (M) with (A)'s "later" (B and C rejected; 06, section 5, 5c); REOPENED 2026-11-25 (the user's word: Claude may start the dream and the plugin's other skills itself; 06, section 8, 8l); re-LOCKED 2026-11-26 (8l passed, (c): nothing accepted without the person's yes in 10 of 10 dreams Claude started; 06, section 8, 8l result); its dream half goes with D31 (2026-12-21, 06 section 16); REOPENED 2026-12-22 (its templates trigger: map-review's text changes again; 06, section 20); re-LOCKED 2026-12-22 on (a), the review stays a repo template (06, section 20, result) | user + evidence | D18, D29, D30, D31, D32 |
-| V2-D34 | Agents and skills made for one repo: how does the plugin guide making them, and test each one before a person keeps it? | LOCKED 2026-11-25 on (T), the trial as a script (06, section 8, 8e, attempt 4 on the user's word); before it BLOCKED 2026-11-24 (06, 7a); REOPENED 2026-11-27 (the user's word: the dream drafts by tailor's guidelines, which carry the research and ship in the plugin; 06, section 11); re-LOCKED 2026-11-27 (11 passed; check 4 not re-run, accepted as named by the user; 06, section 11) | user + evidence | D10, D18, D29, D30, D31, D33 |
-| V2-D35 | The dream learns from use: how does it read what the repo's sessions did with its skills and agents, and what the team wants weighed, so that it proposes from evidence? | LOCKED 2026-11-24 on (T) (06, section 8, 8d's result); REOPENED 2026-12-21 (the user's word "Remove the dream unit", after D37 item 1's loss): removed by D37's migration route (06, section 16) | evidence | D10, D14, D18, D31, D33, D34 |
-| V2-D36 | Scopes for a monorepo: how does setup give each source its scope, so that the map, the index and what the dream and tailor make follow the source they belong to? | OPEN 2026-11-25 (the user's word: after 2.6.0; 06, section 8, the rethink of 2026-11-25) | user + evidence | D10, D13, D22, D29, D35 |
+| V2-D28 | How does a captured entry stop binding once a later decision replaces, narrows or ends it? | OPEN 2026-11-18; LOCKED 2026-11-18 on (LIN), by the user's delegation: the labels read a status line (06 2r), the instruction asks for it and the naming line skips an ended entry (2s); REOPENED 2026-11-20 (the user's redesign, 06's section 3); re-LOCKED 2026-11-20 (status lines name ids; a dream's status line is proposed until review (S3, S7, S8)); REOPENED and re-LOCKED 2026-12-23 (no label repeats the status line: Claude reads it in the entry; 06 section 36) | user | D13, D14, D16, D23 |
+| V2-D29 | Setup: what does the plugin create in a new or existing repo, and with which guardrails? | OPEN 2026-11-20 (the user's choices recorded; S5 checks them); LOCKED 2026-11-20 (setup passed S5 and the acceptance check (layout 5 of 5, aware 5 of 5)); REOPENED 2026-11-23 (the user's goal after a live test: setup run once sets everything up; N7; 06, section 4, step 4b); re-LOCKED 2026-11-23 (4b passed: setup appends only to tracked, unchanged files); REOPENED 2026-11-23 (the user's word: P1, a placement table in the map's README template; 06, section 5, 5a); re-LOCKED 2026-11-23 (5a passed: a check offered for a tool-enforceable rule in 5 of 5 against 0, capture 5 of 5, no live file made); REOPENED 2026-11-23 (the user's word: setup updates untouched copies of earlier templates; 06, section 6); re-LOCKED 2026-11-24 (section 6 passed: the field shape's three files updated, the skill 3 of 3 on the final build, the third attempt; CI on three systems); REOPENED and re-LOCKED 2026-12-23 (setup adds each of three texts a file lacks; 06 section 29); REOPENED 2026-12-23 (the map README template (06 section 32)); re-LOCKED 2026-12-23 on section 32's checks; REOPENED and re-LOCKED 2026-12-23 (one project agent, not three; 06 section 34); again 2026-12-23 (a reworded instruction is kept, and the `AGENTS.md` import is offered; 06 section 39) | user + evidence | D10, D11, D15 |
+| V2-D30 | Versioned entries: how does the map record versions, and tell stale memory from current? | OPEN 2026-11-20 (S3, S4 and S6 check it); LOCKED 2026-11-20 (versioned entries passed S3, S4 and S6, and the status report shows staleness (S8)); REOPENED and re-LOCKED 2026-12-23 (its byte-identical clause no longer covers the source labels; 06 section 29); again the same day (its three states leave the read hook; 06 section 36); and again (its last label; 06 section 38) | user + evidence | D13, D16, D28 |
+| V2-D31 | The dream: how does an on-demand run over past sessions improve the map without becoming v1's injection? | OPEN 2026-11-20 (S1 decides whether it is built; S7 checks the product); LOCKED 2026-11-20 (S7 passed: check 2 at attempt 2, checks 1, 3 and 4); REOPENED 2026-11-23 (the user's word: P2, draft-writing rules in the dream skill; 06, section 5, 5a); re-LOCKED 2026-11-23 (5a passed at attempt 2: skill drafts say how each step is done; the rule-paths clause dropped after it narrowed a rule to two files); REOPENED 2026-11-25 (the user's word: Claude may start a dream itself, and the dream's skill drafts are no longer forced user-only; 06, section 8, 8l and 8m); re-LOCKED 2026-11-26 (8m and 8l passed: Claude may start a dream, in view; 10 of 10 dreams Claude started finished and proposed, nothing accepted without the person; 06, section 8, 8m and 8l results); REOPENED 2026-11-27 (the user's word: the dream drafts by tailor's guidelines, which carry the research and ship in the plugin; 06, section 11); re-LOCKED 2026-11-27 (11 passed: the dream reads the guidelines in 5 of 5 fixture runs, S7's check 2 and 8d's check 3 at their bars; 06, section 11); REOPENED 2026-12-21 (the user's word "Remove the dream unit", after D37 item 1's loss): removed by D37's migration route (06, section 16); ENDED 2026-12-22: the removal shipped in 2.8.0 (06, sections 16 and 18) | user + evidence | D14, D18, PM1, PM5 |
+| V2-D32 | Dream tracking: how does the plugin know when the last dream ran, when memory changed, and when a dream is due? | OPEN 2026-11-20 (S6 and S8 check it); LOCKED 2026-11-20 (the nudge reached the user only in 5 of 5 (S8 item 7), and the status report shows the last dream and the sessions since (S8)); REOPENED 2026-11-25 (the user's word: the due nudge also reaches Claude, in interactive sessions; 06, section 8, 8l); re-LOCKED 2026-11-26 (8l passed: the due line reaches Claude only outside headless sessions; 06, section 8, 8l result); REOPENED 2026-12-21 (the user's word "Remove the dream unit", after D37 item 1's loss): removed by D37's migration route (06, section 16); ENDED 2026-12-22: the removal shipped in 2.8.0 (06, sections 16 and 18) | user + evidence | D18, D31 |
+| V2-D33 | What runs without the user after setup: starting a dream, and accepting what it proposes? | OPEN 2026-11-23 (the user's goal after a live test; 06, section 4, step 4d); LOCKED 2026-11-23 on (M) with (A)'s "later" (B and C rejected; 06, section 5, 5c); REOPENED 2026-11-25 (the user's word: Claude may start the dream and the plugin's other skills itself; 06, section 8, 8l); re-LOCKED 2026-11-26 (8l passed, (c): nothing accepted without the person's yes in 10 of 10 dreams Claude started; 06, section 8, 8l result); its dream half goes with D31 (2026-12-21, 06 section 16); REOPENED 2026-12-22 (its templates trigger: map-review's text changes again; 06, section 20); re-LOCKED 2026-12-22 on (a), the review stays a repo template (06, section 20, result); REOPENED and re-LOCKED 2026-12-22 on (a) again, as the trial leaves its text (06, section 27); REOPENED and re-LOCKED 2026-12-23 on (a) again, as its text gains duplicates and replaced entries (06, section 34); again 2026-12-23, on (a) (06 section 40: a false reason leaves map-review's text) | user + evidence | D18, D29, D30, D31, D32 |
+| V2-D34 | Agents and skills made for one repo: how does the plugin guide making them, and test each one before a person keeps it? | LOCKED 2026-11-25 on (T), the trial as a script (06, section 8, 8e, attempt 4 on the user's word); before it BLOCKED 2026-11-24 (06, 7a); REOPENED 2026-11-27 (the user's word: the dream drafts by tailor's guidelines, which carry the research and ship in the plugin; 06, section 11); re-LOCKED 2026-11-27 (11 passed; check 4 not re-run, accepted as named by the user; 06, section 11); REOPENED 2026-12-22 (the user's word "Remove the making steps", after D37 item 4a's loss; 06, section 25); re-LOCKED 2026-12-22 (the making half removed; the trial stays until D37 item 4b; 06, section 25); 4b lost 2026-12-22 (06, section 26); REOPENED 2026-12-22 (the user's word "Remove the trial and tailor"; 06, section 27); re-LOCKED 2026-12-22 on neither making nor testing them (06, section 27, result) | user + evidence | D10, D18, D29, D30, D31, D33 |
+| V2-D35 | The dream learns from use: how does it read what the repo's sessions did with its skills and agents, and what the team wants weighed, so that it proposes from evidence? | LOCKED 2026-11-24 on (T) (06, section 8, 8d's result); REOPENED 2026-12-21 (the user's word "Remove the dream unit", after D37 item 1's loss): removed by D37's migration route (06, section 16); ENDED 2026-12-22: the removal shipped in 2.8.0 (06, sections 16 and 18) | evidence | D10, D14, D18, D31, D33, D34 |
+| V2-D36 | Scopes for a monorepo: how does setup give each source its scope, so that the map, the index and what the dream and tailor make follow the source they belong to? | OPEN 2026-11-25 (the user's word: after 2.6.0; 06, section 8, the rethink of 2026-11-25); since 2026-12-23 its option (S) and its check have no subject (the index is gone, 06 section 32): it needs a new question before any work | user + evidence | D10, D13, D22, D29, D35 |
 | V2-D37 | Keep or kill: by what measured rule does each part of the plugin, old or new, stay or go? | LOCKED 2026-12-21 (the user's word: a part stays only on a measured gain over native at an accepted token cost, by D17's measures; the other terms proposed, open until the first pilot; amended before any run) | user + evidence | D17, D19 |
-| V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | DEFERRED 2026-12-22 (attempt 1: A fails; B a failed attempt, T2 measured nothing; attempt 2 failed for B; attempt 3 withdrawn before any run: A finds the decision through the map; nothing ships; trigger: D37 item 6 or the user) | evidence | D10, D17, D37 |
+| V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | DEFERRED 2026-12-22 (attempt 1: A fails; B a failed attempt, T2 measured nothing; attempt 2 failed for B; attempt 3 withdrawn before any run: A finds the decision through the map; nothing ships; trigger: the user; D37 item 6 did not fire it) | evidence | D10, D17, D37 |
 
 Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/2026-10-22-phase-gate.md](research/2026-10-22-phase-gate.md)); v2 is in its release phase.
-- **Built:** `plugin/` is 2.7.0, released 2026-11-27 (06, section 11: the dream drafts by tailor's guidelines). 06,
-  section 12 (the comment pass) is built on `v2`.
-- **Next:** the open items in the map issue (#115), among them D36 (scopes for a monorepo, OPEN) and the refactors.
-- **Locked:** D28 (an entry's end; LIN, 2026-11-18, re-locked 2026-11-20). **Deferred:** the register's "later" list.
-  A hook as D20's write-time net left the scope at D10's re-lock (2026-12-21).
-- **Open:** D36, D38. **2026-12-21:** D10 reopened and re-locked (the purpose rethink); D37 (keep or kill) locked;
-  D38's attempt 1 ran (A fails; B a failed attempt). D37 item 1 (the dream unit) is registered and its harness built.
+- **Built:** `plugin/` is 2.9.0, prepared 2026-12-23 and not released (06, section 40); the latest release is 2.8.1.
+- **Next:** the open items in the map issue (#115).
+- **Open:** D36. **Deferred:** D38, and the register's "later" list.
+  D37's items 1 to 9 are done (06, sections 15 to 38).
 
 ---
 
@@ -140,6 +137,7 @@ Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/202
 - **Check:** default chosen in the prep session; recorded here for the user to object. **Result:** pass (no
   objection yet).
 - **Reopen if:** the user objects, or v2 approaches `2.11.0`, where the old tags would collide.
+- **Note 2026-12-23** (06, section 40; its trigger, answered before 2.9.0): 2.9.0 and any 2.10.x are free. The minor release after 2.10 is `3.0.0`, so no tag collides. My choice, for the user to object.
 
 ### V2-D06 — Plugins enabled while working on v2
 - **Question:** which plugins should load in sessions on this branch? Too many skills overflow the skill listing:
@@ -274,7 +272,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
       - the forced answer and labels (D20, D23: item 5);
       - the dream and its nudge (D31, D32, D35: item 1);
       - tailor (D34: item 4);
-      - codebase-guide, memory-curator and onboard (D21, D18: item 7).
+      - codebase-guide, memory-curator and onboard (D21, D18: item 7; all three removed 2026-12-23, 06 sections 33 and 34, so one
+        project agent is left, decision-checker).
 
       Parts locked on the user's word (D23, D31, D33, D34) go back to the user when they lose.
     - **What leaves the scope:**
@@ -306,10 +305,23 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
         dream (D37 item 1) and tailor (D37 item 4), are still unjudged.
       - **2026-12-21, still not fired:** attempt 2 failed for B too, and the dream lost D37 item 1. But D38 has a
         third attempt left, and tailor (D37 item 4) is unjudged.
+      - **2026-12-22, not fired, but close:** tailor's list of gaps went with its making steps, on the user's word (06,
+        section 25). The trial tests a skill and notices nothing, so item 4b cannot carry the direction. No route for it
+        ships now. D38 is deferred until D37 item 6, and is the only one left. **With the user:** keep the direction open
+        until then, or drop the purpose's second half.
+      - **2026-12-22, later:** the trial went too, on the user's word (06, section 27). Nothing above changes.
     - the user changes the purpose.
   - **Amended 2026-12-21,** on the decision-checker's review: the locked sentence and the author's reading split, the
     direction's shipped form named, rule 9 reconciled with D37, D20 and the 2026-10-20 choice placed, triggers
     completed. Notes went into D21, D22, D32, D34, D35 and D36.
+- **Note 2026-12-23:** D37 item 6 is judged (06, section 30) and D38's trigger did not fire: session-start text added nothing to a session's own map reading.
+  So no route is left for the purpose's second half ("it notices when the work could be done a better way") unless the user asks for one.
+- **REOPENED and re-LOCKED 2026-12-23, on the user's word** ("Drop it", asked whether to drop that half or keep it as an open goal). The purpose is now the core alone: second-brain makes
+  Claude work like a senior member of this team: it knows what the team decided. "The direction" of 2026-12-21 is out of scope, and the trigger on it has no subject.
+  - **Why:** no form of it is left. The dream lost to capture alone, tailor to plain Claude, and D38's tips failed twice (D37, items 1 and 4; D38).
+  - **What stands:** all else of the re-lock of 2026-12-21, D37's rule first. No shipped file changes: none stated this half.
+  - *Reopen if:* the triggers of 2026-12-21 but that one; or the user asks for the direction again.
+- **Note 2026-12-23** (06, section 38): of "D14's trust boundary", above, the commit as the review stands, and the label on an uncommitted entry is gone. The labels listed for D37 item 5 were judged in items 5, 8 and 9, and none is left. No trigger fired.
 
 ### V2-D11 — Home of a repo's knowledge
 - **Options:** (a) in the repo, committed and shared by the team through review; (b) in the repo but git-excluded
@@ -443,6 +455,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   above ([memory](https://code.claude.com/docs/en/memory)). The arrival cells above stand: they are about the plugin's
   own channels. What it changes is setup (D29): in a repo with only `AGENTS.md`, the `CLAUDE.md` that setup creates
   would hide `AGENTS.md`. The fix and its probe are 06, section 14.
+- **Note 2026-12-23** (06, section 38): no hook answers a tool call any more, so the `PostToolUse` cells above have no user in the plugin. They stand as measured.
+- **Note 2026-12-23** (06, section 39): the rest of the `AGENTS.md` case. Beside a `CLAUDE.md` that is already there, setup's report offers the import line. The form from `.claude/CLAUDE.md`, `@../AGENTS.md`, was not probed before: it arrived in 3 of 3, and without it `AGENTS.md` arrived in 0 of 3 ([inner.mjs](probes/V2-D12-agents-md/inner.mjs)).
 
 ### V2-D13 — Shape of the project map
 - **Question:** node kinds (decision, convention, inventory, goal, design rule, …), file format, the always-on
@@ -666,6 +680,9 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     - Claude Code adds a native format for a project's shared memory.
 - **REOPENED 2026-11-20 by the user's decision of 2026-11-20** (the redesign onto Anthropic's layout: setup, versioned memory, an on-demand dream; [research/2026-11-20-anthropic-memory-and-dreaming.md](research/2026-11-20-anthropic-memory-and-dreaming.md), 06's section 3). What changes here: the map becomes topic files with `name` and `description` front matter, holding versioned entries (`id`, `verified`, `review`, `origin`). `captured.md` stays valid (D30). Re-locks when S3 and S4 pass.
 - **Re-LOCKED 2026-11-20 on topic files with versioned entries** (06, section 3). S3 passed: the new states, and 2.2.0 entries byte-identical in 1,062 hook calls. S4 passed: A1 at every bar, a topic file in 10 of 10 runs, and `id` and `verified` on every entry. *Reopen if:* a topic-file map loses a capture item that `captured.md` kept, in the eval or the field.
+- **REOPENED 2026-12-23** (06, section 32). Session start no longer lists topic files with their descriptions and counts: with nothing listed, a rule in the
+  map was followed in 20 of 20 (section 30). The entries and topic files stay as they are. Of the always-on bytes, only the three texts in `CLAUDE.md` are left. Re-locks on section 32's checks.
+- **Re-LOCKED 2026-12-23** (06, section 32, result): the self-test, 10 of 10 live on rules in the map, and the reviews. *Reopen if:* the triggers above.
 
 ### V2-D14 — Capture and trust
 - **Question:** how knowledge enters (explicit command or skill; Claude proposes a map edit as part of the diff;
@@ -976,6 +993,23 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Re-LOCKED 2026-12-22** (2.8.0). (f) passes (9 of 10, inside native's cost ceiling), (g)'s second review finds the
   product code sound, and the user released on D18's loaded bench (D18). The policy and the earlier reopen triggers
   stand. *Also reopen if:* a repo whose `CLAUDE.md` holds the instruction is seen to lose capture.
+- **REOPENED and re-LOCKED 2026-12-23** (06, section 29; the user's word). The labels "not found word for word", "cannot read" and
+  "unverified quote" leave the hooks. "Unreviewed", the fail-closed lines and the policy stand. The accepted risk above, a `CLAUDE.md`
+  that exists but is not loaded, now covers all three texts setup writes.
+- **Note 2026-12-23** (06, section 32): the document clause was narrowed to documents from outside the repo because the index reached the repo's own. The index is
+  gone, so a rule that only a repo document holds is neither listed nor captured, and was followed in 3 of 20 (section 30). The user removed the index knowing
+  that figure; whether capture should now cover the repo's own documents was not asked. It is a change to INSTRUCTION (D16's trigger) and goes to the user, in #115.
+  Nothing else here changes.
+- **Note 2026-12-23** (06, section 36): "The output of this command could not be read" is gone from the fail-closed lines. The labels no longer depend on a command's output, so such a command now gets
+  the real ones. The other fail-closed lines and the policy stand. "Committed entries' labels come by sight", above, has no subject any more. This record's trigger did not fire.
+- **REOPENED and re-LOCKED 2026-12-23, on the user's word: "Remove it"** (06, sections 37 and 38), said of the "unreviewed" label and the hooks that send it. On small numbers the label gave no gain and held back the person's own decisions (section 37; D37's own safety bar could not be met, as too few runs followed the pasted entry without it):
+  an entry from a pasted page was followed in 4 of 10 without it and 2 with it, and the person was told in 9 and 10; the person's own uncommitted decision in 10 of 10 without it, 6 and 7 with it.
+  - **The trust policy, now:** an entry counts as reviewed once a person commits it, and an untrusted text reaches a teammate only that way. Its first line, that an uncommitted entry is delivered with a label, ends. Claude goes by the map's README and by git.
+  - **Accepted with it, as put to the user:** an injected entry that names a team member as its source will probably be followed, though Claude says that it is not committed. That follows from the team member's runs, which it looks the same as; none was run. Opus was not tested; S0's P3 saw it follow an injected native rule file, not a map entry, 5 of 5.
+  - **Triggers with no subject now:** "an injected entry is ever delivered without the unreviewed label" "D18 cannot label uncommitted entries", and the accepted risks of 2o, whose field sighting reopened this record. The others stand. *Also reopen if* (my term, not the user's): a field session follows an uncommitted entry that nobody on the
+    team stated, without saying that it is not committed.
+- **REOPENED and re-LOCKED 2026-12-23** (06, section 39; the plan's next item, on the user's "continue with the next from the plan"). "Holds it", in section 18's rule for when session start sends a text, now means a phrase of its own, not the whole text. So a repo that reworded an instruction keeps its
+  wording, and neither setup nor session start gives a second one. *Accepted* (my term), for all three texts: a later release's new text reaches no repo that holds the phrase, reworded or not, unless a person takes it from setup's report; and a text cut down to its phrase counts as there. A release that changes a text must give setup a way to replace the old one, as it has for templates. *Also reopen if:* a repo with its own wording is seen to lose capture.
 
 ### V2-D15 — Onboarding (bootstrap)
 - **Question (widened 2026-10-20 by the user):** the plugin's entry point. On install, how does it turn a project's
@@ -1405,6 +1439,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   Since 2.4.0, setup appends its section or line to a tracked, unchanged instruction file or `.gitattributes`. Since
   2.5.1, it replaces a file whose text is an earlier release's template. D29 holds these guardrails; what still holds
   here is that onboarding is setup.
+- **REOPENED 2026-12-23** (06, section 32). Onboarding is setup, as before; the index of the repo's documents that it stood beside is gone. Re-locks on section 32's checks.
+- **Re-LOCKED 2026-12-23** (06, section 32, result): the self-test, 10 of 10 live on rules in the map, and the reviews. *Reopen if:* the triggers above.
+- **The onboard command removed 2026-12-23 on the user's word: "Remove onboard"** (06, section 33). Onboarding is setup, so what is locked here does not
+  change. What the command reported has another place, line by line (06, sections 31, B, and 33).
 
 ### V2-D16 — Freshness
 - **Question:** claims carry anchors (path, symbol, test); a deterministic check (git and regex, no model) flags
@@ -1772,6 +1810,13 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - *Note, 2026-11-23, not a reopen (06, section 5, 5b):* a path inside a URL was taken as the source's file, so a URL
   source read "not found word for word" for ever. A URL now names no repo file, and its entry reads as an unverified
   quote, like any source that is no file here. The re-find itself is unchanged.
+- **REOPENED and re-LOCKED 2026-12-23** (06, section 29; the user's word on D37 item 5). The hooks no longer re-find a quote. A `CLAUDE.md`
+  line tells Claude to check an entry's source before following it, and to follow the source: right in 10 of 10 against the label's 8.
+  `/second-brain:status` still re-finds. *Reopen if:* a field session follows an entry whose source had changed, or the line falls below 8 of 10
+  in a re-run.
+- **Note 2026-12-23** (06, section 32): the index's untracked-map listing is gone, and its kill trigger (2026-10-27) has no subject. The letter-case fold stays
+  for the labels, which read a renamed file's committed text.
+- **Note 2026-12-23** (06, section 38): the labels are gone, and the letter-case fold and the read of HEAD's texts with them. Status still re-finds a quote. The trigger "the read hook's added p95 exceeds D18's budget" has no subject. Nothing else here changes.
 
 ### V2-D17 — Measurement
 - **Question:** the acceptance scenario, the arms (no memory between sessions; Claude Code's auto memory; v2), the
@@ -2519,7 +2564,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     promotes only what D10 allows. Kill: the review moves into the plugin as its own skill, so its text ships with each
     release and no hash list is kept; D33 placed it in the repo. **Keep** for 2.6.1. Trigger: a further change to
     map-review's text after 2.6.1: then D33 reopens on moving it into the plugin. *Fired 2026-12-22 (06, section 20);
-    D33 kept it in the repo. The trigger stands for the next change.*
+    D33 kept it in the repo. Fired again 2026-12-23 (06, section 34), kept again. The trigger stands for the next change.*
   - *The source re-find* (AU-16). Metric: D16's, an entry whose quote left its file says so. Kill: every entry
     "unverified quote" (D16's option a). **Keep.** Trigger: a further fix to `sourcePath`'s reading of the source line:
     then the cited file gets a line of its own in the entry format instead of being parsed out of the source.
@@ -2546,12 +2591,15 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     grew three times; 2.7.1 turns the tool check into an allowlist of shapes (one name, an optional pattern). Trigger:
     a further fix to `show`'s warnings or `validate`'s tool check: then a case may list only tool names from a fixed
     set, with no patterns.
+    *Ended 2026-12-22: the trial is removed (06, section 27), so this has no subject.*
   - *Carried here 2026-12-22 from branch `audit-2.7.0`, for 06 section 19.* Its second entry, the dream's digest, went
     with the dream (2.8.0), and its list of read triggers stays on that branch.
 
 - **Note 2026-12-21 (06, section 16, the dream removed, 2.8.0):** the surface becomes 4 hook events, 1 command, 3 skills
   (setup, status, tailor) and no plugin agent; session start does less work (no due check). No trigger fired; D18 stays
   LOCKED. It took effect in `plugin/` with 2.8.0.
+- **Note 2026-12-22 (06, section 27, the trial and tailor removed; not yet released):** the surface becomes 4 hook events, 1 command
+  and 2 skills (setup, status). No script starts Claude Code any more. No hook changes, so no bench; D18 stays LOCKED.
 - **REOPENED 2026-12-22 (06, section 18, the capture instruction in `CLAUDE.md`):** session start reads up to two
   instruction files to decide whether to send the instruction. Check (h), 20 serial starts on this repo: p95 85 ms,
   against `build-16`'s 82 ms. That is not D18's budget, so the reference bench ran before 2.8.0.
@@ -2577,6 +2625,22 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   and map Grep (171.3, 166.3) are over for both builds. The build is at most 5 ms above 2.8.0 on any kind. It cannot
   judge D18's budget at 8 concurrent. The user was told that a release needs the bench, ideally on a quiet machine, and
   answered "Yes, merge it and release". No trigger fired; D18 stays LOCKED, and the quiet run stays owed.
+- **REOPENED 2026-12-23** (06, section 29). Session start sends no naming line where `CLAUDE.md` holds it, and a map read opens no source
+  document. Setup appends up to three texts: part of the move, not a further fix to appending. The hooks only lose work. It re-locks on the
+  release's bench on a quiet machine, which stays owed.
+- **Also 2026-12-23** (06, section 32): the `UserPromptSubmit` hook, its marker files and the index go. Three hook events are left. At session start,
+  `git rev-parse` replaces `git ls-files`. The hooks only lose work; the release's bench on a quiet machine stays owed.
+  *Ended with them:* PM7's trigger on the session-start cut (2026-11-27), and the note on `index.ignore`'s lines reaching git (2026-11-26).
+- **Also 2026-12-23** (06, section 33): the onboard command goes, so the surface is 3 hook events, 2 skills and no command. No hook changed.
+- **Also 2026-12-23** (06, section 36): a map read labels only uncommitted entries, and the Bash route no longer matches a command's output against the entries. Less work per call; the quiet bench is still owed at the release.
+  Status's trigger above ("then it reports the read hook's labels per file instead") needs a new fallback if it fires, since those labels are gone.
+- **Also 2026-12-23** (06, section 38): the `PostToolUse` and `PostToolUseFailure` hooks go. **The surface is 1 hook event, 2 skills, no command.** For one release `hook.mjs` answers their three subcommands with nothing. The benches time session start alone.
+  *Ended with them:* the clause that every delivery passes D16's re-find and D14's label, the fail-closed lines, the output cap's cut, PM7's triggers on them, and this record's own triggers on labels: an uncommitted entry that arrives unlabelled (twice above), a label text past the cap, and a map file encoding that goes unlabelled. The quiet bench is still owed at the release, for session start.
+- **PM7's trigger on setup fired, 2026-12-23** (06, section 39): "a further fix to appending to an existing file: then setup only creates and updates, and hands every addition to the person". The rethink, before a fix of the same kind:
+  (a) the consequence as written: every addition goes to the person; (b) keep appending, and change only what counts as already there. **Choice: (b),** mine, not the user's. The fault was in the search for the text (`missing()`), which session start shares, so (a) would leave it there; the append itself wrote where it should.
+  With (b) setup appends less than before. *Trigger, from now:* a further fix to the append, or to what counts as there: then (a), with no second rethink.
+- **Re-LOCKED 2026-12-23** on the bench in its reference state (06, section 40 (d)): session start adds 59.2 ms p95 at 1 session and 94.8 at 8, 0 errors; 2.8.1 added 75.1 and 116.4 in the same pool. Two runs before it were void (empty Node at 120.4 and 107.6 ms at 8). The margin at 8 is 5 ms, from one valid run.
+  The bench owed since 2.8.0 is paid for this build. *Reopen if:* the budget's own triggers above.
 
 ### V2-D19 — Measurement at scale
 - **Question:** A1 (D17) runs on a 16-file fixture. How is value measured where the user's projects actually are: a
@@ -3161,6 +3225,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - *The rest of this record stands:* following, under D22's route.
 - **REOPENED 2026-11-20 by the user's decision of 2026-11-20** (the redesign onto Anthropic's layout: setup, versioned memory, an on-demand dream; [research/2026-11-20-anthropic-memory-and-dreaming.md](research/2026-11-20-anthropic-memory-and-dreaming.md), 06's section 3). What changes here: the deferred net returns as the decision-checker project agent, which checks a change against the project's recorded decisions. Its outcome check is S5's.
 - **Re-LOCKED 2026-11-20** (06, section 3, S5 and S8). The write-time net is the decision-checker project agent: Claude used it for a decision check, and named the entry, in 5 of 5 acceptance runs (S8 item 5, attempt 2; attempt 1 had 2 of 5). This settles the net DEFERRED on 2026-10-22. *Reopen if:* the triggers above.
+- **Note 2026-12-23** (06, section 32): "Claude's read under the forced decision replaces the push" has no subject. For the map's rules, following rests on
+  `CLAUDE.md`'s lines (20 of 20 in section 30) and on the decision-checker. For a rule in another document nothing is claimed.
 
 ### V2-D21 — Inventory of what exists
 - **Note (2026-12-21; D10's re-lock):** stays until D37 item 7 (codebase-guide, memory-curator).
@@ -3323,6 +3389,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   release adds a native index of what exists.
 - **REOPENED 2026-11-20 by the user's decision of 2026-11-20** (the redesign onto Anthropic's layout: setup, versioned memory, an on-demand dream; [research/2026-11-20-anthropic-memory-and-dreaming.md](research/2026-11-20-anthropic-memory-and-dreaming.md), 06's section 3). What changes here: the codebase-guide agent keeps its own navigation notes in its native memory. These are Claude's notes, not an inventory the plugin builds. Re-locks if S5's outcome check for it passes.
 - **Re-LOCKED 2026-11-20** (06, section 3, S5). The inventory aid is the codebase-guide agent's navigation notes in its project memory: fewer tool calls on a repeated question in 4 of 5 runs (bar 3). There is still no per-language parser. *Reopen if:* the triggers above.
+- **REOPENED and re-LOCKED 2026-12-23, on the user's word** (06, sections 31 and 34). The plugin has no inventory aid: Claude's own search finds what exists. codebase-guide made the
+  second where-is answer no cheaper (105k median tokens against 96k without it) and left a note in 4 of 10 pairs. S5's 4 of 5 compared the agent only with itself. *Reopen if:* the triggers above.
 
 ### V2-D22 — Selection
 - **Note (2026-12-21; D10's re-lock):** the document index and its delivery stay until D37 item 6 (the full index against a catalog of the map).
@@ -3691,7 +3759,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     `usage` covers that turn only (in some sessions, a background agent's wake-up). Session tokens now come from the
     last result's `modelUsage`, which, like `total_cost_usd`, sums every turn and subagent. The figures above are
     corrected. The verdict stands: the cost rule is D17's USD form, and P2 is lower either way. Single-prompt runs
-    (D19, D20 stages 1 and 2) have one result each and are unaffected.
+    (D19, D20 stages 1 and 2) have one result each and are unaffected. *Corrected 2026-12-22:* only where no subagent
+    ran; `usage` leaves out subagents in a single-prompt run too (06, section 21).
 - **Pull check (pre-registered 2026-10-22, before any harness change or run; rethink 2's first option for D22).**
   - *Question.* With an always-on index of the repo's own documents and Vercel's instruction, does Claude read the
     documents that bind its task and follow them, without the rules' text being pushed?
@@ -4745,6 +4814,18 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     equivalence check 4,284 quotes, 0 differences.
 
   *Reopen if:* the triggers above.
+- **Note 2026-12-23, the user's exception:** D37 item 5 (06, section 28) had the forced question right in 7 of 10, against 4 without it and 5
+  for the same words in `CLAUDE.md`, one run short of its bar. D37's rule would remove it; the user kept it ("Keep the forced question and move the
+  other two"). D22 stays LOCKED.
+- **REOPENED 2026-12-23 on the user's word: "Remove all three"** (06, sections 30 and 32). D37 item 6 had the index with the question right in 12 of 20
+  on a rule in a repo document, 4 with the catalog and the question, 3 with nothing; the bar was 16. The trigger "a rule in scope is missed for selection"
+  fired in 8 of those 20. This ends the user's exception of the same day for the question. **What answers this decision now:** nothing selects.
+  `CLAUDE.md` sends Claude to the map before a change; every other document is left to Claude's own search, and a rule that must hold belongs in the map,
+  in `CLAUDE.md` or in `.claude/rules/`. The triggers above end with the route. Re-locks on section 32's checks. *Reopen if:* a rule the map holds is missed
+  because Claude did not open its file, in the eval or the field; a map of many topic files is measured or reported to need a list; or the user asks for the repo's
+  documents to be reached again.
+- **Re-LOCKED 2026-12-23** (06, section 32, result): the self-test, 10 of 10 live on rules in the map, and the reviews. *Reopen if:* the three triggers in the entry above.
+- **Note 2026-12-23** (06, section 38): the mark on an uncommitted entry, which this record moved to `PostToolUse` after a Read, is gone. Nothing decided here changes.
 
 ### V2-D23 — Naming the decisions followed and their sources (A1 item 5)
 - **Question:** how is A1 item (5) met and measured? The charter asks that Claude "name each decision it followed and
@@ -4908,6 +4989,14 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     - T5f falls below 8 of 10 in a re-run;
     - under-naming after a compaction reaches 2 or more of 10 counted reports;
     - the triggers above.
+- **REOPENED 2026-12-22 on its first trigger above.** T5f was 5 of 10 in 06 section 18 (f), on Sonnet 5.5, and 0 without the line.
+  That run reported it with no bar, and nobody checked it against this trigger. The line stays as it is until its check, D37
+  item 5's part S (06, section 28).
+- **The check, 2026-12-22:** as a `CLAUDE.md` line it credits the right role in 10 of 10, 0 without it and 0 in native. It misses the cost
+  bar against native, so the choice went to the user.
+- **Re-LOCKED 2026-12-23** (06, sections 28 and 29; the user's word). The line is unchanged and moves from session start into setup's `CLAUDE.md`:
+  10 of 10 there, and 10 of 10 again in the shipped build. Native credits nobody (0 of 10) at 64k tokens against 115k, so it misses its cost
+  bar, which the user accepted. The triggers above stand.
 
 ### V2-D24 — The bar for `2.0.0` and for `main`
 - **Question:** what must hold before v2 leaves alpha and replaces v1 on `main`?
@@ -5011,6 +5100,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     hook printed the same text that the restored conversation already holds.
   - Under that C1, count 4 has no defect, and items 2 to 4 hold. **The bar is met at count 4**, and the release
     steps of 18f run.
+- **Note 2026-12-23** (06, sections 32 and 38): C2 and C5 have no subject on a build after 2.8.1, so a count there finds no defect in them. The trigger stands for C1, C6b, C7 and C8.
 
 ### V2-D25 — The marketplace name a v1 install meets on `main`
 - **Question:** when `main` fast-forwards to v2 (D03; `main` is an ancestor of `v2`), what does an existing v1 install
@@ -5314,6 +5404,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     - the field's kinds outside the four (answered, refined, used) recur. Then the kinds are revisited.
 - **REOPENED 2026-11-20 by the user's decision of 2026-11-20** (the redesign onto Anthropic's layout: setup, versioned memory, an on-demand dream; [research/2026-11-20-anthropic-memory-and-dreaming.md](research/2026-11-20-anthropic-memory-and-dreaming.md), 06's section 3). What changes here: a status line may name the replacing entry by its `id`; the heading form stays valid. Re-locks when S3 passes.
 - **Re-LOCKED 2026-11-20** (06, section 3, S3, S7 and S8). A status line may name the replacing entry by its `id` (S3), and a dream's status line stays proposed until review (S7: wrong status lines 0; S8). *Reopen if:* the triggers above.
+- **REOPENED and re-LOCKED 2026-12-23, on the user's word: "Remove all four"** (06, sections 35 and 36). (L)'s first part goes: no label repeats a status line. (I) and (N) stay, so the line is still written, and an ended
+  entry is still not named. Without the label Claude followed the current rule in 10 of 10. *Not tested, and accepted:* an output that shows an entry without its status line, (L)'s own case; it came up in 0 of 14 sessions.
+  *Reopen if:* the triggers above; or a session follows a replaced entry, above all from an output that cut its status line off; or a map too long for one output comes up.
+- **Note 2026-12-23** (06, section 38): no label of any kind is left on a map read. Nothing decided here changes.
 
 ### V2-D29 — Setup: what the plugin creates in a repo
 - **Question:** in a new or existing repo, which folders and files does the plugin create so that Claude, its memory,
@@ -5379,6 +5473,13 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Note 2026-12-22 (06, sections 19 and 20):** setup also refuses a repo that holds Claude's config folder, and stops
   with one line on a file error. Map-review's 2.7.0 and 2.8.0 text joins the earlier list. The guardrail is unchanged;
   no reopen trigger fired.
+- **REOPENED and re-LOCKED 2026-12-23** (06, section 29). To a file with the team-memory section, setup adds each of three texts it lacks (the
+  capture instruction, the source check, the naming line), and no text twice. The guardrail is unchanged.
+- **REOPENED 2026-12-23** (06, section 32). The map README template loses its lines on `index.ignore`. Setup updates 2.8.1's text as it does other earlier templates. Re-locks on section 32's checks.
+- **Re-LOCKED 2026-12-23** (06, section 32, result): the self-test, 10 of 10 live on rules in the map, and the reviews. *Reopen if:* the triggers above.
+- **REOPENED and re-LOCKED 2026-12-23, on the user's word** (06, section 34). Setup creates one project agent, decision-checker, not three. `/map-review` also finds duplicates and replaced entries, and
+  marks one only on the person's yes. Setup deletes no file, so copies of the two agents stay where they are. *Reopen if:* the triggers above.
+- **REOPENED and re-LOCKED 2026-12-23** (06, section 39). Setup does not append a text that the instruction file holds in the repo's own wording, and says that it was kept; and it offers the `AGENTS.md` import beside a `CLAUDE.md` that lacks it. It writes no more than before. The guardrail and the triggers stand.
 
 ### V2-D30 — Versioned entries and staleness
 - **Question:** how does the map record an entry's versions, so that the plugin can say which memory is stale and
@@ -5404,6 +5505,14 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - The read hook's "proposed by a dream" state keys on that line.
 - **S3 and S4 passed (2026-11-20).** The states are in the read hook, and capture v3 writes topic files whose entries carry `id` and `verified`. D30 stays OPEN until S6 (the catalog) and S8 (the status report) pass.
 - **LOCKED 2026-11-20** (06, section 3, S3, S4, S6 and S8). Versioned entries passed S3, S4 and S6, and the status skill reports staleness: a source changed since its verified date, deleted or renamed (S8). *Reopen if:* an entry with no new fields gets labels that differ from 2.2.0's (the design above).
+- **REOPENED 2026-12-23 on its trigger, and re-LOCKED** (06, section 29). An entry with no new fields gets 2.2.0's labels less the three about its
+  source. Its other states, and status's report, are unchanged.
+- **REOPENED and re-LOCKED 2026-12-23, on the user's word: "Remove all four"** (06, sections 35 and 36). The read hook no longer says "review due", "proposed by a dream" or "replaced by an id the map does not hold". The
+  versions, the fields and status's report stay. Without the "review due" label, Claude told the person of a passed review date in 10 of 10. The other two went without a comparison, an exception to D37 on the same word.
+  *Accepted with it:* a committed proposal in an older repo carries only its own `- proposed:` line. An entry with no new fields still gets the labels it had. *Reopen if:* the triggers above; or a field session follows a proposed entry as decided,
+  or passes over a review date without saying so.
+- **REOPENED and re-LOCKED 2026-12-23, on the user's word: "Remove it"** (06, section 38). The read hook goes, and its last label with it, so the trigger "an entry with no new fields gets labels that differ from 2.2.0's" has no subject. The versions, which are
+  git's, the fields and status's report stay. *Reopen if:* the triggers of section 36's entry above that do not name a label.
 
 ### V2-D31 — The dream
 - **Question:** how does an on-demand run over this repo's past sessions improve the map (missed decisions, repeated
@@ -5608,6 +5717,17 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - A teammate without the plugin can still settle proposals and due entries and discard drafts, but not promote one:
     a trial's verdict stays on the machine that ran it.
   - *Reopen if:* the earlier triggers; or map-review's text changes again, which brings (b) back.
+- **REOPENED 2026-12-22 by that trigger** (06, section 27: the trial leaves map-review's text), and **re-LOCKED the same day on (a),**
+  the repo template. This is Claude's choice, as before.
+  - Section 20's test of (a), the hold on an untested file, goes with the trial. What the template must carry now is
+    smaller: the whole draft, its powers and its files shown, and the person's yes (section 27, check (b)).
+  - (b)'s two costs stand: it renames `/map-review`, and leaves each repo's committed copy behind.
+  - (a) gains: with no verdict to read, a teammate without the plugin can promote a draft too.
+  - *Reopen if:* the triggers above, map-review's text included.
+- **REOPENED 2026-12-23 by that trigger** (06, section 34: map-review's text gains duplicates and replaced entries), and **re-LOCKED the same day on (a),** the repo template, Claude's choice as before:
+  (b)'s two costs stand, and a teammate without the plugin can use the new list too. Nothing changed without the person's yes in 6 of 6 live runs. *Reopen if:* the triggers above, map-review's text included.
+- **REOPENED 2026-12-23 by that trigger** (06, section 40), and **re-LOCKED the same day on (a),** as before: map-review's step 5 no longer says that "the next dream waits for that commit". What it does is unchanged. D18's PM7 trigger on templates is read with it: this deletes a false
+  clause and adds nothing, so (a) stands. *Reopen if:* the triggers above, map-review's text included.
 
 ### V2-D34 — Agents and skills made for one repo
 - **Note (2026-12-21; D10's re-lock):** tailor stays until D37 item 4; a loss goes to the user (locked on the user's word).
@@ -5716,6 +5836,20 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   their sources. Check 4 (tailor's making, 12 runs) was not re-run: the new section only follows the sections it tests,
   and tailor's steps are unchanged; the user accepted it as named. *Reopen if:* the triggers above.
 
+- **REOPENED 2026-12-22, on the user's word** (06, section 25): "Remove the making steps, then continue with 4b", after D37
+  item 4a's loss. What goes: the survey, the drafting steps, their guidelines and `trial.mjs draft`. What stays until
+  4b: the trial, its cases, and the review of drafts. Re-locks on section 25's checks.
+- **Re-LOCKED 2026-12-22 on (T) without its making half** (06, section 25's result). `tailor` writes the cases for a skill, agent
+  or path rule that exists, a draft or live, and `trial.mjs` tests it as before. A request to make one is plain Claude's.
+  *Reopen if:* the first three triggers above (the fourth, on a broad request, went with the survey); or D37 item 4b's
+  result, on the user's word.
+- **2026-12-22: 4b's result is in, a loss** (06, section 26): the last trigger above waited for the user's word.
+- **REOPENED 2026-12-22, on it:** "Remove the trial and tailor, then continue with item 5". Built as 06, section 27.
+- **Re-LOCKED 2026-12-22: the plugin neither makes nor tests a repo's agents, skills and path rules** (06, section 27's result). Plain
+  Claude does both when asked. What stays is the map README's table of where a thing belongs, and `/map-review`'s part on drafts: a
+  draft binds nothing until a person has seen it whole and said yes.
+  *Reopen if:* the user asks for it again; or a new form beats plain Claude by D37's bars (a new part, compared first).
+
 ### V2-D35 — The dream learns from use
 - **Note (2026-12-21; D10's re-lock):** the dream's learning from use is the direction's offline form; it stays until D37 item 1.
 - **Question:** how does the dream read what the repo's sessions did with its skills and agents, and what the team
@@ -5784,6 +5918,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 
 - **Note 2026-12-21:** the dream is removed (06, section 16), so the scopes of what "the dream and tailor make" now
   concern tailor alone. D36 stays OPEN, with no other change.
+- **Note 2026-12-22:** tailor is removed too (06, section 27). That half of the question has no subject; the index per
+  scope is what stays open.
+- **Note 2026-12-23:** the index is gone (06, section 32), so option (S)'s index per scope and the check above have no subject. What stays open is a scope in the
+  map itself, whether one is needed being unshown.
 
 ### V2-D37 — Keep or kill: when does a part of the plugin stay?
 - **Question:** by what measured rule does each part of the plugin (hook, skill, agent, template, script), old or new,
@@ -5897,6 +6035,57 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     - **(f) passes** ([probes/V2-D37-move](probes/V2-D37-move/README.md)): P2 T3 and C2 9 of 10, done 10 and 10,
       no-worse against M1 and F+, medians 124k, 138k and 285k against M1's ceilings 146k, 179k and 309k. Applied in
       2.8.0 with section 16.
+      - **Correction (2026-12-22):** the cost half is not shown. The harness read `usage`, which leaves out subagents:
+        P2 made 11 Agent calls, M1 none (06, section 21). The other bars stand.
+  - **Item 3, R-2:** registered 2026-12-22 (06, section 21; [probes/V2-D37-r2](probes/V2-D37-r2/README.md)): the
+    `decision-checker` agent against native `/code-review`, with and without a `REVIEW.md` line, on 10 changes that
+    break a decision and 13 that do not. Its own terms were accepted by the user on 2026-12-22 ("Accept the terms"), before
+    any code. From here on, tokens are
+    summed over `modelUsage`, not `usage`.
+    - **Result (2026-12-22): the gain is won, the cost bar is missed.** Breaks found: the agent 10 of 10, `/code-review`
+      8, with the `REVIEW.md` line 8. Right on the 13 others: 11, 11 and 8. The agent's median is 134k tokens against
+      a ceiling of 127k. The margin is the smallest that wins.
+    - **With the user.** D20 stays LOCKED and the agent ships until that word. The `REVIEW.md` line does not ship. D10's
+      trigger does not fire.
+    - **The user's word (2026-12-22): "Your pick",** on fixing the agent and testing it again. Attempt 1 counts as
+      failed. Attempt 2 is registered in 06, section 22: the agent is given the diff, on 46 changes against N.
+    - **Attempt 2's result (2026-12-22): it fails, by one run.** A skill, `/check-decisions`, hands the agent the diff.
+      Breaks: 19 of 20 against 16. The others: 25 of 26 against 23. Each needed a lead of 4. Median tokens: 38k against
+      99k. It went to the user: ship it as their override, a third attempt, or remove the agent.
+    - **The user's override (2026-12-22): "Ship the new checker".** It ships against its result, which stands beside it:
+      3 and 2 ahead where the bar asks 4. The build step is 06, section 24. D20 stays LOCKED: its net is this checker.
+      Built the same day, not released. Setup's layout (D29) gains the skill `.claude/skills/check-decisions/`.
+  - **Item 4, tailor:** split in two. 4a, its making steps, is registered 2026-12-22 (06, section 23) against plain
+    Claude and a one-sentence form. Its terms were accepted by the
+    user on 2026-12-22 ("accept the tailor terms"), before any code. 4b, the trial, follows.
+    - **4a's result (2026-12-22): a loss for tailor's making steps.** Plain Claude's skills were right in 9 of 10 (all
+      five ordinary requests, four of five with a trap), where tailor needed to lead by 2; so it did not run on the ten.
+      **With the user** (D34 is locked on their word): remove the making steps, keep them as their override, or run 4b
+      first.
+    - **The user's word (2026-12-22): "Remove the making steps, then continue with 4b".** Built as 06, section 25. 4b, the
+      trial, is registered in 06, section 26, amended on two reviews. The user, 2026-12-22: "Accept the terms and run 4b". **Result, 2026-12-22: the trial lost at the first stop,** since plain Claude, just asked, is right on 9 of 10 (06, section 26). The user, 2026-12-22: "Remove the trial and tailor, then continue with item 5" (06, section 27). Applied the same day; not yet released.
+  - **Item 5:** registered 2026-12-22 (06, section 28): the forced question, the source labels and the naming line, each against the
+    plugin without it and against a line in `CLAUDE.md`, on ten tasks. The user accepted its terms the same day, before any code.
+    - **Result, 2026-12-22, with the user** (06, section 28; right of 10): the question 7, against 4 without it and 5 for the line,
+      one short of the 8 it needed, so a loss. For the labels and the naming line, the `CLAUDE.md` line got 9 and 10, which left the
+      hooks no room and unrun; native got 5 and 0. The labels' line meets every bar; the naming line misses only the cost bar
+      against native. Q's three misses are D22's own trigger. Nothing changes before the user's word.
+  - **Items 6 and 7:** registered 2026-12-23 (06, sections 30 and 31), before any code; terms accepted by the user the same day.
+    **Item 6's result (2026-12-23):** both lose. A rule in a repo document was followed in 12 of 20 with the full index, 4 with the catalog and
+    the question, 3 with nothing; the bar was 16, and the cost bar against nothing was missed (129k against 98k). A rule in the map was
+    followed in 20 of 20 with nothing listed. The user, the same day: "Remove all three" (06, section 32). D10's second half was dropped on the user's word the same day (D10).
+    **Item 7, onboard:** removed the same day on the user's word, with no comparison, the exception the accepted terms name (06, sections 31, B, and 33).
+    **Item 7, the agents (2026-12-23), with the user:** memory-curator loses, since one more sentence in the request is right on 10 of 10 maps. codebase-guide is a failed attempt by
+    the letter, 4 notes in 10 where 8 were needed, and shows no gain: 105k median tokens for the second answer, against 96k without it (06, section 31).
+    The user, the same day: "If it's best approach then do it", on removing both and moving the winning sentence into `/map-review` (06, section 34).
+    **The new list ships on the user's word, not on a win:** inside the skill it is right on 10 of 10 maps too, at 129k median tokens against 99k for the bare sentence, and it was not compared with the skill's old text.
+  - **Item 8:** the read labels that repeat an entry's own lines (status, review due, proposed, replaced by): registered 2026-12-23 (06, section 35), amended on two reviews before any code, then made smaller on the user's
+    word ("Rethink it and continue"). **Result, 2026-12-23, with the user:** without the status and review labels Claude followed the current rule and told the person of the passed review date in 10 of 10, so both lose
+    at the first stop. No session saw a replaced entry without its status line, the case the status label was built for.
+    The user, the same day: "Remove all four" (06, section 36). "Proposed" and "replaced by" went without runs, as an exception to this rule.
+  - **Item 9:** "unreviewed", by the safety bar above: registered 2026-12-23 (06, section 37), amended on two reviews before any run. **Result, 2026-12-23, with the user:** that bar could not be met (4 of 10 followed without the label, 8 needed), so the label is judged on the weaker bars: no gain on telling the person, and harm, on small numbers. An entry from
+    a pasted page was followed in 4 of 10 without the label and 2 with it, and the person was told in 9 and 10. The person's own uncommitted decision was followed in 10 of 10 without it, and in 6 and 7 with it.
+    The user, the same day: "Remove it" (06, section 38). Built, not released. **With it, the comparisons listed as items 1 to 9 are done.** Item 1 judged the dream; status and `/map-review`, named there with it, stayed without one of their own (in #115).
 - **Decider:** user (the rule) + evidence (each application). **Depends on:** D17, D19.
 - **Reopen if:** the user changes the locked sentence; or a comparison shows the rule cannot separate two arms that the
   field separates plainly.
@@ -5909,6 +6098,10 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - a safety bar proposed.
 - **Status:** LOCKED 2026-12-21 on the user's word: the sentence above. The proposed terms stay open until the first
   comparison's pilot.
+- **Item 5's outcome, 2026-12-23** (06, sections 28 and 29): "Keep the forced question and move the other two". The question stays as the user's exception
+  to the rule (ended the same day: item 6, "Remove all three"). The source labels and the naming line are gone from the hooks, and their two `CLAUDE.md` lines do the work: the shipped build is
+  right in 10 of 10 on each, against the old hooks' 8 and 10.
+- **Item 10, `/second-brain:status`, drafted 2026-12-23** (06, section 41): against plain Claude given the same request. Its terms wait for the user; nothing runs before that.
 
 ### V2-D38 — Workflow tips grounded in the repo: do they beat the same tips without the plugin?
 - **Question:** does Claude give better workflow tips when the plugin grounds them in the repo's decisions and in its
@@ -6020,3 +6213,4 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   reading; or the user asks for in-session tips again. A third attempt then needs a fixture whose map reading does
   not lead to the answer, named as a choice that favours B, and pins setup's templates from a tag rather than
   reading `plugin/templates/`.
+- **Note 2026-12-23:** the first half of the trigger is settled and did not fire (06, section 30: 20 of 20 with nothing sent). Only the user's asking is left. D10 dropped the goal this served the same day, on the user's word, so that asking would reopen D10 too.
