@@ -13514,3 +13514,16 @@ the text above, this holds:
 - **A map of 40 entries in four files,** with nothing listed at session start, was read whole and followed in 14 of 14. That is a first figure for the open item in #115.
 - **Not shown:** a map too long for one output. Claude Code shortens a long command output, and there the status label could still earn its place. Nor a second model.
 - **With the user:** whether the four labels go: the status and review labels on this result, "proposed" and "replaced by … not held" without runs (term 2). "Unreviewed" and its hook stay.
+
+## 36: the labels that repeat an entry's lines removed (registered 2026-12-23, before the code)
+**The user's word (2026-12-23):** "Remove all four, then continue with the next from the plan", on section 35's result. It grants D37's exception for "proposed" and "replaced by … not held".
+
+- **What goes:** the four labels on a map read; with them, the code that works out which entries a command's output showed, since only committed entries needed it; their tests; their words in the README and
+  `04-architecture.md`. **What stays:** "unreviewed, not yet committed" on every uncommitted entry of every file read; every line that says a file's labels are missing or not shown;
+  `/second-brain:status`, which reports the due, proposed and broken-chain entries to the person; session start's waiting line; the lines in the entries.
+- **What reopens:** D30 (its labels), D28 (the status label), D18 (what the hook sends; its bench is owed already). D14 does not: its label and its fail-closed lines are unchanged.
+- **The checks:**
+  - **(a)** The self-test, `claude plugin validate`, the comment baseline.
+  - **(b)** Old against new, by script, on one repo of each shape the self-test has for labels (committed, uncommitted, a new file, two files, UTF-16, a cut output, a failed command, over 10,000 characters): the new hook names
+    exactly the entries the old one called unreviewed, and sends each fail-closed line the old one sent.
+  - **(c)** The decision-checker and Gemini (agy) review the change. No live run: section 35's O was this hook, with "unreviewed" left as it was.
