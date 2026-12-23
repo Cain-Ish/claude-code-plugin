@@ -13705,8 +13705,8 @@ with the real wording too. OM is at 10 with the more doubtful wording, so it is 
   - **(g)** The status check the project's rule asks for before a release: each of the sections above against what is in `plugin/` and the README, then a lean pass on the product (what can be deleted).
 - **From a copy:** this worktree, as before.
 
-### 40: result (2026-12-23): every check that needs no push passes; the release waits for the user's word
-The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). Nothing is pushed.
+### 40: result (2026-12-23): every check passes; 2.9.0 is released
+The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). The points below were written before the push; the release itself is at the end.
 - **(a)** The self-test, `claude plugin validate` and the comment baseline (325) pass on Windows.
   *One failure, not explained:* on the commit that recorded the bench, with `plugin/` unchanged, one self-test run stopped because a `hook.mjs` process for a retired subcommand ended with Windows code 0xC0000005, an access violation in the Node process. It did not come back: the self-test passed 5 of 5 after it, and 1,900 calls of the hook (400 session starts, 500 of each
   retired subcommand) all ended with 0. The event log of 14 days names no crash of Node or git. The hook has no native code, so the cause is most likely outside the plugin; that is not shown.
@@ -13730,6 +13730,8 @@ The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). N
   and `when:`, never compared. **The lean pass:** status's unused argument, gone; nothing else to delete was found but two needless `export` words.
 - **What is left for the release, each on the user's word or after it:** push the branch and open the pull request into `v2`; CI on three systems; merge; `product.mjs`'s tree to `main` by its own pull request; the tag on that merge commit, and `check1.mjs` on its archive; the GitHub release with [the notes](probes/V2-release-290/notes.md); an install from `main` in a throwaway
   config; then the version in `.claude/CLAUDE.md`, the charter and `04-architecture.md`, and this repo's own setup (its checker is still 2.8.1's). D14's duty on changed `CLAUDE.md` texts does not bind: the capture instruction is 2.8.1's, and the other two are new there.
+- **Released 2026-12-23,** on the user's words "Yes for both" (the push) and "Merge and release 2.9.0, then remove status". CI on `dd64f0fc`: all seven jobs passed on Windows, macOS and Linux. PR #147 merged into `v2` (`dd1244a5`), its tree equal to the tested one. PR #148: `validate` and GitGuardian passed, and an install from that tree through a local marketplace worked before the merge; merged into `main`
+  (`57da815d`). The tag `v2.9.0` is on that merge commit; check 1 passes on its archive (19 files). GitHub release `v2.9.0`. In a throwaway config, an install from GitHub is 2.9.0, file for file the product; its setup wrote 7 files, and session start and status ran. Then the version lines and this repo's own setup. *Not done:* the user's installs and main checkout were not moved.
 
 ## 41: D37 item 10: `/second-brain:status` (registered 2026-12-23, before any code)
 **The user's word (2026-12-23):** "then continue with the next from the plan"; then "Yes for both", to the push of the 2.9.0 branch and to the four terms at the end. Nothing was built or run before that. Nothing in `plugin/` changes here.

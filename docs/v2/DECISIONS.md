@@ -47,7 +47,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | DEFERRED 2026-12-22 (attempt 1: A fails; B a failed attempt, T2 measured nothing; attempt 2 failed for B; attempt 3 withdrawn before any run: A finds the decision through the map; nothing ships; trigger: the user; D37 item 6 did not fire it) | evidence | D10, D17, D37 |
 
 Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/2026-10-22-phase-gate.md](research/2026-10-22-phase-gate.md)); v2 is in its release phase.
-- **Built:** `plugin/` is 2.9.0, prepared 2026-12-23 and not released (06, section 40); the latest release is 2.8.1.
+- **Built:** `plugin/` is 2.9.0, released 2026-12-23 (06, section 40).
 - **Next:** the open items in the map issue (#115).
 - **Open:** D36. **Deferred:** D38, and the register's "later" list.
   D37's items 1 to 10 are run (06, sections 15 to 41); what follows from item 10 is with the user.
