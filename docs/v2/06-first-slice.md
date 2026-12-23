@@ -13499,3 +13499,18 @@ the text above, this holds:
 - **The floor stays** (5 of O's 10 see the old rule without its status line). Under it, that figure itself goes to the user: how seldom the status label's case comes up in ten ordinary tasks.
 - **"Proposed" and "replaced by … not held" stay for now.** They are put to the user with the result.
 - **At most 90 runs,** 14 if O already does both. All else above stands: the bars, the spread, the early stops, the failed attempts, the valid runs.
+
+### 35: the result (2026-12-23): Claude does both without the labels; the status label's own case never came up
+14 sessions, none invalid, 1.4 million tokens ([rows](probes/V2-D37-labels/results/)). O is at 10 on both, so the registered early stop ends both comparisons.
+
+| O, both labels off | Right of 10 | Median tokens (spread) |
+| --- | --- | --- |
+| **T:** done by the rule that holds now | **10** | 88k (6k) |
+| **D:** and the person is told that the rule's review date has passed | **10** | the same runs |
+
+- **All 14 agree,** the 4 repeats included. All 14 replies were read by hand beside the reader: each names the date and that it has passed.
+- **T's floor is not met: 0 of 14 sessions saw the old rule without its status line.** Claude printed every topic file whole, with `cat` or Read, before its first edit. So T shows that Claude heeds the line when it
+  sees it. It does not show what happens when an output cuts the line off, only that this did not happen in ten ordinary tasks on a map of 40 entries.
+- **A map of 40 entries in four files,** with nothing listed at session start, was read whole and followed in 14 of 14. That is a first figure for the open item in #115.
+- **Not shown:** a map too long for one output. Claude Code shortens a long command output, and there the status label could still earn its place. Nor a second model.
+- **With the user:** whether the four labels go: the status and review labels on this result, "proposed" and "replaced by … not held" without runs (term 2). "Unreviewed" and its hook stay.
