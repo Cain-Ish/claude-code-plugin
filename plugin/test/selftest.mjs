@@ -104,14 +104,14 @@ for (const p of files) {
 }
 const product = crypto.createHash('sha256');
 for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).sort()) product.update(f).update(fs.readFileSync(path.join(PLUGIN, f), 'utf8').replace(/\r\n/g, '\n'));
-// 06, section 3, S2: map.mjs exports entries, foundIn and sourcePath, and adds gitDir and repoKey, with every hook's
+// 06, section 3, S2: map.mjs exports entries, and adds gitDir and repoKey, with every hook's
 // output byte-identical to 2.2.0 (ee8625f06842, probes/V2-D30-entries/diff.mjs). From S4 on, session start carries
 // capture instruction v3 (1,765 B), so a 2.2.0 repo's session start differs from 2.2.0's
 // 06, section 4: 4a, the hook reads its input with a readSync loop (N5, 4a869e6030aa); 4b, setup completes the files
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), 'a5b531201e26', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), 'f3039dc5a80a', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -312,8 +312,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const since = (v) => OLD.filter(([from]) => versions(from).includes(v));
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
-    'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': '230b9be4a4c4b602', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
-    'project-map/README.md': 'bc3af2e283fcb09b',
+    'claude/rules/project-map.md': '4bbeddbff188310c', 'claude/skills/map-review/SKILL.md': 'ff55b8800e0740e2', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
+    'project-map/README.md': 'e074bd900ba3db69',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
   const BASE = now('CLAUDE.template.md').replace(`\n${LEAD}\n`, '');
   assert.equal(now('CLAUDE.template.md'), `${BASE}\n${LEAD}\n`);

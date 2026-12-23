@@ -58,8 +58,8 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
 
   When git cannot run in the repo, a line says so at every start.
 
-  Claude's first start of each of the plugin's skills asks your permission; to allow them in advance, add rules such
-  as `Skill(second-brain:setup)` to your settings.
+  Claude's first start of `/second-brain:setup` asks your permission; to allow it in advance, add
+  `Skill(second-brain:setup)` to your settings.
 - **When someone states a decision or rule in passing**, or Claude reads a document of requirements from outside the repo, Claude is told
   to add it to the topic file in `.project-map/` that covers its area, or to start one with `name` and `description`
   front matter (an older `captured.md` stays valid). Each entry is versioned:
@@ -342,8 +342,8 @@ either ten (V2-D37, items 4a and 4b).
 ## From 2.9.0
 
 **`/second-brain:status` is gone.** On ten made-up maps of 14 entries (Sonnet 5.5; V2-D37, item 10), it and Claude without it both named the stale entries
-rightly in 10 of 10. It used 76k tokens against 97k, short of the lead its bar asked for, at the same price and in the same time: Claude read the map
-again to check the report. Larger maps were not tested. What you can do instead:
+rightly in 10 of 10, when the request spelled out the five reasons. It used 76k tokens against 97k, short of the lead its bar asked for, at about the same price and in
+the same time: in 9 of 10 sessions Claude read the map again to check the report. A short question without the reasons, and larger maps, were not tested. What you can do instead:
 - *stale entries:* `/map-review` now looks for them itself, by the five reasons listed above. **Run `/second-brain:setup` again** to get that text; an
   edited copy is kept, and setup shows you the difference;
 - *what waits for review:* session start says it;

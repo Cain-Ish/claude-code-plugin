@@ -21,10 +21,10 @@ the user decides, since a new rule or skill loads at once.
 | A command every session needs and cannot find, such as how to run the tests | a line in `CLAUDE.md` |
 | Where code lives, or what the code already shows | nowhere in the map: it changes, and Claude finds it |
 
-## The plugin's skills
+## The plugin's skill
 
-Claude starts them when they fit: status and setup. Each asks your permission the first time. To allow them in
-advance, add rules such as `Skill(second-brain:setup)` to `permissions.allow` in `.claude/settings.json`.
+Claude starts `/second-brain:setup` when it fits. It asks your permission the first time. To allow it in advance, add
+`Skill(second-brain:setup)` to `permissions.allow` in `.claude/settings.json`.
 
 ## An entry
 

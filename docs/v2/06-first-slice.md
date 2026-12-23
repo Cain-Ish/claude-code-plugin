@@ -13804,3 +13804,12 @@ The product is commit `043636cf` (`e15cc358ee14` by the self-test, 713 lines). T
   - **(c)** Live, 3 of section 41's maps (map3, map7 and map10), CLI 2.1.353, Sonnet 5.5, on the built plugin: `/map-review`, asked to list step 3's entries, change nothing and end with section 41's `ATTENTION:` lines. *Pass, 3 of 3:* the five with their reasons, no decoy, no file changed. One miss is read and reported; two are a failed attempt. This shows only that the step works: whether `/map-review` earns its place is the next item.
   - **(d)** The decision-checker and Gemini (agy) review the change.
 - **From a copy:** this worktree, as before. **Not here:** a push, a version line, a release.
+
+### 42: result (2026-12-23): built, and every check passes
+- **(a)** The self-test (product `f3039dc5a80a`, 565 lines, from 713), `claude plugin validate` and the comment baseline (298, from 325) pass on Windows; CI has not run on it. The halves moved as registered. The case of a linked map *file* is skipped on this machine, which allows no file links; it runs on CI's Linux and macOS.
+- **(b)** Against 2.9.0, `hook.mjs` has no change, `map.mjs` loses 69 lines and gains none, and `setup.mjs` changes only its two lists of earlier templates.
+- **(c)** 3 of 3 ([rows](probes/V2-D37-status/results/cut.jsonl), 78k tokens each): the five with their reasons, no decoy, nothing changed. An earlier build passed 3 of 3 too (78k to 135k), before the reviews changed the text, so there are six rows. *Seen and not scored:* both replies on map3 open with "six entries" and then list the right five.
+- **(d)** Two reviews, both acted on. **The decision-checker:** the map README still said that Claude starts "status and setup", which the new test could not see; 04 still counted two skills; D10 and D18's PM7 entries had no note; the README and the ledger gave section 41's 10 of 10 without its condition, that the request spelled out the reasons.
+  **Gemini** (agy, neon-medium): the same line; one more README line; and three gaps in step 3, which now covers an entry without a `verified` date and a quote shortened with `...`, and says to wait for the person's answer before any edit. The fixes had the self-test and (c), not a second review.
+- **Beyond the registration:** map-review's description says "due or stale".
+- **Nothing is pushed or released.** Users of 2.9.0 still have the skill.

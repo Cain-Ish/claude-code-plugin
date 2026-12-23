@@ -8,7 +8,7 @@ history. One page by design (charter, definition of done item 3).
 
 ## What runs
 
-A Claude Code plugin with 1 hook event and 2 skills. It has no MCP server and
+A Claude Code plugin with 1 hook event and 1 skill. It has no MCP server and
 makes no model call in a hook (V2-D18). Setup puts Anthropic's layout into the repo: `CLAUDE.md`, a path-scoped rule,
 a review skill, a skill that checks a change, the project agent it runs, and the team memory in `.project-map/` (V2-D29). The repo's own documents and
 that memory stay the source of its knowledge.
@@ -66,7 +66,7 @@ may start each, and its first start by Claude asks the person for permission onc
 
 - Always on, per session: 1,794 B of instruction, 110 B of source check and 304 B of naming, in `CLAUDE.md`.
 - Hooks: added p95 at most 100 ms (V2-D18). 2.3.0's release bench: at most 62.7 ms at 8 concurrent (06, S8).
-- Surface: 1 hook event, 2 skills, 0 commands, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
+- Surface: 1 hook event, 1 skill, 0 commands, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
   (`claude plugin details`); its hook bench is due at the release (D18).
 
 ## Known weaknesses, each with its trigger

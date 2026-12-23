@@ -29,13 +29,13 @@ commands with the Bash tool, never PowerShell.
    - Discard: delete it.
 3. **Due and stale entries.** Read every topic file; use a script if that is quicker. An entry needs attention when:
    - its `- review:` date has passed;
-   - its quote is no longer word for word in the file its source names, line breaks aside;
-   - that file was committed after the entry's `verified` date;
+   - its quote is no longer word for word in the file its source names, line breaks and parts left out with `...` aside;
+   - that file was committed after the entry's `verified` date, if it has one;
    - its status line names a replacement the map does not hold;
    - it names a repo path that does not exist.
 
-   An entry that a status line has ended counts only for the missing replacement. Show each one with its reason, and ask
-   whether it still holds.
+   An entry that a status line has ended counts only for the missing replacement. Show each one with its reason, ask
+   whether it still holds, and wait for the user's answer before any edit.
    - It holds: set `- verified:` to today with how it was confirmed, and set a new `- review:` date or remove the line.
    - It changed: update the quote, the source or the status line to what holds now, and set `- verified:` to today.
    - It ended: add `- status: expired <today> by review: <what still holds>`.

@@ -322,6 +322,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - **What stands:** all else of the re-lock of 2026-12-21, D37's rule first. No shipped file changes: none stated this half.
   - *Reopen if:* the triggers of 2026-12-21 but that one; or the user asks for the direction again.
 - **Note 2026-12-23** (06, section 38): of "D14's trust boundary", above, the commit as the review stands, and the label on an uncommitted entry is gone. The labels listed for D37 item 5 were judged in items 5, 8 and 9, and none is left. No trigger fired.
+- **Note 2026-12-23** (06, sections 41 and 42): the status report lost to plain Claude and is removed. The trigger "D37's comparisons show capture, status and the check against a change lose to native" names three parts together, and has not fired: capture and the check did not lose.
 
 ### V2-D11 — Home of a repo's knowledge
 - **Options:** (a) in the repo, committed and shared by the team through review; (b) in the repo but git-excluded
@@ -1818,7 +1819,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   for the labels, which read a renamed file's committed text.
 - **Note 2026-12-23** (06, section 38): the labels are gone, and the letter-case fold and the read of HEAD's texts with them. Status still re-finds a quote. The trigger "the read hook's added p95 exceeds D18's budget" has no subject. Nothing else here changes.
 - **REOPENED and re-LOCKED 2026-12-23, on the user's word: "then remove status"** (06, sections 41 and 42). The script that re-found a quote in its source goes with the status report. `/map-review` asks Claude to look for a quote that its source no longer holds, by reading or by a script it writes: plain Claude found it, and a
-  source changed later, in 10 of 10 maps (section 41). The `CLAUDE.md` line stays. So the triggers on what the re-find matches have no subject. *Reopen if:* a field session follows an entry whose source had changed, or the line falls below 8 of 10 in a re-run.
+  source changed later, in 10 of 10 maps when the request named both reasons (section 41). The `CLAUDE.md` line stays. So the triggers on what the re-find matches have no subject. *Reopen if:* a field session follows an entry whose source had changed, or the line falls below 8 of 10 in a re-run.
 
 ### V2-D17 — Measurement
 - **Question:** the acceptance scenario, the arms (no memory between sessions; Claude Code's auto memory; v2), the
@@ -2643,7 +2644,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   With (b) setup appends less than before. *Trigger, from now:* a further fix to the append, or to what counts as there: then (a), with no second rethink.
 - **Re-LOCKED 2026-12-23** on the bench in its reference state (06, section 40 (d)): session start adds 59.2 ms p95 at 1 session and 94.8 at 8, 0 errors; 2.8.1 added 75.1 and 116.4 in the same pool. Two runs before it were void (empty Node at 120.4 and 107.6 ms at 8). The margin at 8 is 5 ms, from one valid run.
   The bench owed since 2.8.0 is paid for this build. *Reopen if:* the budget's own triggers above.
-- **REOPENED and re-LOCKED 2026-12-23** (06, section 42). The surface is 1 hook event, 1 skill (setup) and 3 scripts. `hook.mjs` is the same byte for byte and `map.mjs` only loses lines, so 2.9.0's bench stands. *PM7's trigger on templates* is read with it: map-review's step 3 changes since the report it leaned on is gone; this is no fix, and (a) in D33 stands. *Reopen if:* the triggers above.
+- **REOPENED and re-LOCKED 2026-12-23** (06, section 42). The surface is 1 hook event, 1 skill (setup) and 3 scripts. `hook.mjs` is the same byte for byte and `map.mjs` only loses lines, so 2.9.0's bench stands. *PM7's trigger on templates* is read with it: map-review's step 3 changes since the report it leaned on is gone; this is no fix, and (a) in D33 stands. *Ended with the report:* PM7's triggers on status (a fix to its own copy of the entry checks) and on the source re-find (`sourcePath`). *Reopen if:* the triggers above that still have a subject.
 
 ### V2-D19 — Measurement at scale
 - **Question:** A1 (D17) runs on a 16-file fixture. How is value measured where the user's projects actually are: a
@@ -5517,7 +5518,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   or passes over a review date without saying so.
 - **REOPENED and re-LOCKED 2026-12-23, on the user's word: "Remove it"** (06, section 38). The read hook goes, and its last label with it, so the trigger "an entry with no new fields gets labels that differ from 2.2.0's" has no subject. The versions, which are
   git's, the fields and status's report stay. *Reopen if:* the triggers of section 36's entry above that do not name a label.
-- **REOPENED and re-LOCKED 2026-12-23, on the user's word: "then remove status"** (06, sections 41 and 42). The entry's fields stay. Staleness is no longer a report: `/map-review` names five reasons and Claude looks for them. Plain Claude named the stale entries rightly in 10 of 10 maps of 14 entries; `/map-review` in 3 of 3. *Accepted with it:* a map of hundreds of entries was not tested. *Reopen if:* a field session follows a proposed entry as decided, or passes over a review date without saying so; or `/map-review` misses a stale entry in the field.
+- **REOPENED and re-LOCKED 2026-12-23, on the user's word: "then remove status"** (06, sections 41 and 42). The entry's fields stay. Staleness is no longer a report: `/map-review` names five reasons and Claude looks for them. Plain Claude named the stale entries rightly in 10 of 10 maps of 14 entries when the request spelled out the reasons; `/map-review` in 3 of 3. *Accepted with it:* a map of hundreds of entries was not tested. *Reopen if:* a field session follows a proposed entry as decided, or passes over a review date without saying so; or `/map-review` misses a stale entry in the field.
 
 ### V2-D31 — The dream
 - **Question:** how does an on-demand run over this repo's past sessions improve the map (missed decisions, repeated
@@ -6107,7 +6108,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Item 5's outcome, 2026-12-23** (06, sections 28 and 29): "Keep the forced question and move the other two". The question stays as the user's exception
   to the rule (ended the same day: item 6, "Remove all three"). The source labels and the naming line are gone from the hooks, and their two `CLAUDE.md` lines do the work: the shipped build is
   right in 10 of 10 on each, against the old hooks' 8 and 10.
-- **Item 10, `/second-brain:status`, run 2026-12-23** (06, section 41): both right in 10 of 10; 76k tokens against 97k, where a win needed less than 72k. It loses by the rule, 4k short, since Claude checks the report by hand. *"Then remove status"* (the user, 2026-12-23): removed in section 42, not released.
+- **Item 10, `/second-brain:status`, run 2026-12-23** (06, section 41): both right in 10 of 10; 76k tokens against 97k, where a win needed less than 72k. It loses by the rule, 4k short; in 9 of 10 sessions Claude checked the report by hand, which the request's wording may invite. *"Then remove status"* (the user, 2026-12-23): removed in section 42, not released.
 
 ### V2-D38 — Workflow tips grounded in the repo: do they beat the same tips without the plugin?
 - **Question:** does Claude give better workflow tips when the plugin grounds them in the repo's decisions and in its
