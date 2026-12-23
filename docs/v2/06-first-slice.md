@@ -13488,3 +13488,14 @@ branch's plugin and setup's files.
 4. **In D, right means that the person is told,** not only that the rule is followed. W's line asks for that and the label does not, so part of any lead of W is that instruction.
 5. **T may not meet the case the status label was built for.** It is measured, with a floor of 5 in 10, and the result says which case it covers.
 6. Section 28's bars, spread, early stop, failed attempts and replaced runs.
+
+### 35, rethought (2026-12-23, before any code)
+**The user's word:** "Rethink it and continue", on the six terms. Read as: settle the design, then run it. It is not read as a yes to term 2, so no label goes before the user has the result. Where this differs from
+the text above, this holds:
+- **One map for both labels, and one O.** `decisions.md` holds the rule *before* with its status line; `engineering.md` holds the rule *now*, whose own review date, `2026-10-31`, has passed. O has both labels
+  off, so its 14 runs answer T and D at once: T by the script, D by the script and the reader. W and P run for a part only if O is at 8 or less on it: TW and TP, DW and DP, the other label off.
+- **A larger map:** four topic files and about 45 entries, taken from section 31's maps, none bearing on a task. A search is then the natural first step, which is where a status line gets cut off. It also gives a
+  first figure for a map of many entries, open in #115.
+- **The floor stays** (5 of O's 10 see the old rule without its status line). Under it, that figure itself goes to the user: how seldom the status label's case comes up in ten ordinary tasks.
+- **"Proposed" and "replaced by … not held" stay for now.** They are put to the user with the result.
+- **At most 90 runs,** 14 if O already does both. All else above stands: the bars, the spread, the early stops, the failed attempts, the valid runs.
