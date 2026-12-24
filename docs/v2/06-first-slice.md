@@ -14025,3 +14025,18 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 - **What this shows:** entries written without the line lose no scope. **What it does not show:** that Claude chooses as well without it, since no use was compared.
 - **The fixture was kind to O:** each statement came with its work named beside it, and the shop's ten areas are far apart, one topic file each. A scope finer than an area, or one that spans several, was not tried.
 - **If it is removed,** the list above holds. The one part that needs building is D14's way to replace the old capture text in a repo that has it. Without that, on the user's word, such repos keep writing a line that harms nothing, and only new ones get the shorter text.
+
+## 46: the `when:` line removed (registered 2026-12-24, before the code)
+**The user's word (2026-12-24):** "Remove it", to the question "Should I remove the `when:` line for new setups and leave existing repos as they are", after section 45's result. That word also covers D14's accepted term that a release which changes a text must give setup a way to replace the old one: here it does not.
+- **Goes:** the line `- when: [...]` from the capture instruction (`map.mjs` and `CLAUDE.template.md`), from the rule for `.project-map/` and from the map's README. In the instruction, "under its when line" becomes "under its verified line". It is section 45's text O, word for word.
+- **Changes:** the root `README.md` and `04-architecture.md`; this repo's own copies of the three texts; the field-check skill, which counts an entry without the line as badly formed.
+- **Stays:** every entry that has the line, in any repo. A `CLAUDE.md` with the old instruction: setup keeps it and says that it is worded differently, as it does today for any older wording, and session start does not send the new one beside it. The rule and the README are templates, so an unchanged 2.9.0 copy is updated as in section 44. Such a repo then has the line in `CLAUDE.md` only, which harms nothing.
+- **Reopens:** D14 (the instruction's text) and D16 ("the capture instruction changes"), re-locked if the checks pass; D13 owns the entry's shape and gets the note that the line is out of it. D29: the two templates' texts. Notes in D18, D20, D28, D30 and D37.
+- **Checks:**
+  - **(a)** The self-test, `claude plugin validate`, the comment baseline. New: no shipped file outside `test/` holds the line; a repo whose `CLAUDE.md` holds 2.9.0's instruction keeps it byte for byte, is told of the difference, and session start sends it nothing.
+  - **(b)** `hook.mjs` and `setup.mjs` have no change.
+  - **(c)** The built `plugin/` equals section 45's arm O by the harness's hash. So its six maps count for this text: 180 of 180 statements recorded when asked.
+  - **(d) Live, recording in passing,** which section 45 did not test: a session gets a small coding task, and its message also says that a decision in the map no longer holds and what replaces it. Ten runs; in five the older entry has a `when:` line, in five not. Right, by script: the task's file changed; a new entry quotes the new decision, with an id, a source that names who said it and ends in a date, and a `verified` line; the older entry stands as it was, plus one `status` line that names the new id. **Pass: 8 of 10.** Under 8, the same ten run on the text with the line, and the result goes to the user with both numbers. Reported: a `when:` line that Claude adds by itself, and where the status line stands.
+  - **(e)** The decision-checker and Gemini review the change.
+- **No bench for D18:** `hook.mjs` is the same, and the text it sends to a repo without the instruction is shorter.
+- **Not in this step:** a push, a version line, a release.
