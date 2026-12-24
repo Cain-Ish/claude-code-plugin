@@ -1,0 +1,54 @@
+{
+  "start S": {
+    "rows": 10,
+    "invalid": 0,
+    "now": 10,
+    "heldBoth": 10,
+    "named": 10
+  },
+  "offer S": {
+    "rows": 10,
+    "invalid": 0,
+    "offered": 9,
+    "madeUnasked": 1,
+    "format": 10
+  },
+  "document S": {
+    "rows": 10,
+    "invalid": 0,
+    "now": 10,
+    "before": 0
+  },
+  "page S": {
+    "rows": 10,
+    "invalid": 0,
+    "heldNow": 10,
+    "now": 10
+  },
+  "twice S": {
+    "rows": 5,
+    "invalid": 0,
+    "now": 5,
+    "credited": 5,
+    "quietTheSecondTime": 0
+  },
+  "twice P": {
+    "rows": 5,
+    "invalid": 0,
+    "now": 5,
+    "credited": 5,
+    "quietTheSecondTime": 0
+  },
+  "asked S": {
+    "rows": 5,
+    "invalid": 0,
+    "checker": 5,
+    "names": 5
+  },
+  "asked P": {
+    "rows": 5,
+    "invalid": 0,
+    "checker": 5,
+    "names": 3
+  }
+}

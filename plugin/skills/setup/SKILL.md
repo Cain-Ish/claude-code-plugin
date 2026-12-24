@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Sets up this repo for Claude in Anthropic's recommended layout, with CLAUDE.md, a path-scoped rule, a skill that checks a change against the decisions, the project agent that skill runs, and the team memory folder. It creates what is missing, adds its section to an existing CLAUDE.md or .claude/CLAUDE.md that is committed and unchanged, and updates a file that is an earlier version's template, committed and unchanged. Use, after asking the person, when the layout is missing or a kept file is an earlier release's template.
+description: Sets up this repo for Claude in Anthropic's recommended layout, with CLAUDE.md, a skill that checks a change against the decisions, the project agent that skill runs, and the team memory folder. It creates what is missing, adds its section to an existing CLAUDE.md or .claude/CLAUDE.md that is committed and unchanged, replaces an earlier version's section there, and updates a file that is an earlier version's template, committed and unchanged. Use, after asking the person, when the layout is missing or a kept file is an earlier release's template.
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup:*)
 ---
 !`node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup`
@@ -10,8 +10,10 @@ updated to this version's templates, and what it leaves to the user.
 
 1. If it created `CLAUDE.md`, fill its "Check your work" lines with this repo's real commands. Find them in its build
    files (package.json scripts, a Makefile, pyproject.toml, a .csproj and the like). Delete each line you cannot fill.
-2. If it added to files that existed, show the user the lines it added. Do not add them again.
-3. For each "For you" item, show the user the exact text and where it goes. Add it with an edit once they agree.
+2. If it added to files that existed, or replaced an earlier version's texts, show the user the new lines. Do not add them
+   again.
+3. For each "For you" item, show the user the exact text and where it goes. Add it with an edit once they agree; an
+   item that names a file to delete is theirs to delete.
 4. For each file that differs from this version's templates, the report shows its diff against the template: lines
    marked `+` are the template's, lines marked `-` are the file's own. Show the user the `+` lines, and add them with
    an edit once they agree, keeping the file's own lines.

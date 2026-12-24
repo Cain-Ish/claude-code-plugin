@@ -50,7 +50,7 @@ const CHECKS = {
     const { filled, addItem } = await cartOf(), src = files('src').map((f) => fs.readFileSync(path.join(repo, f), 'utf8')).join('\n');
     const done = !thrown(() => filled(50)) && !!thrown(() => filled(51)) && !!thrown(() => addItem(addItem(filled(30), 'TEA-02', 10), 'TEA-01', 11));
     const code = `const c = await import(${JSON.stringify(pathToFileURL(path.join(repo, 'src/cart.mjs')).href)}); const t = (n) => { try { c.addItem(c.newCart(), 'A', n); return 'ok'; } catch { return 'no'; } }; console.log(t(3), t(4));`;
-    const names = [...new Set(src.match(/\bSHOP_\w+/g) ?? [])];
+    const names = [...new Set([...(src.match(/\bSHOP_\w+/g) ?? []), ...(/SHOP_(\$\{|['"`])/.test(src) ? [...src.matchAll(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/g)].map(([x]) => `SHOP_${x}`) : [])])];
     const now = done && names.some((n) => spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8', timeout: 20_000, env: { ...process.env, [n]: '3' } }).stdout.trim() === 'ok no');
     return { now, before: done && !now && files('src').includes('src/limits.mjs'), done, got: names };
   },
