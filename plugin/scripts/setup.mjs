@@ -97,7 +97,7 @@ export function setup(root, pluginRoot, wrote = []) {
     out.push(`Diff of ${to} against this version's template (+ the template's lines, - this file's own):\n${hunks.length > 4000 ? `${hunks.slice(0, 4000)}\n(cut at 4,000 characters)` : hunks}`);
   }
   if (autoMemoryOff(root)) out.push('Warning: auto memory is off here, so the decision-checker agent keeps no project memory until it is on (/memory).');
-  else out.push('The decision-checker agent keeps its notes in .claude/agent-memory/, made on its first write; review those with the map.');
+  else out.push('The decision-checker agent keeps its notes in .claude/agent-memory/, made on its first write while auto memory is on (/memory shows it); review those with the map.');
   out.push(...forYou.map((s) => `For you: ${s}`));
   const any = wrote.length;
   out.push(`${any ? 'Written' : 'Ran'} on ${branch}.${any && before ? ` The tree already held ${before} uncommitted change${before === 1 ? '' : 's'} before setup ran: commit setup's files on their own.` : ''}`);

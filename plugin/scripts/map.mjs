@@ -110,7 +110,7 @@ export function waiting(root) {
   const d = drafts(root).length;
   if (!proposed && !d) return '';
   const parts = [proposed ? `${proposed} proposed ${proposed === 1 ? 'entry' : 'entries'}` : '', d ? `${d} draft${d === 1 ? '' : 's'}` : ''].filter(Boolean);
-  return `second-brain: waiting for review: ${parts.join(' and ')}. Ask Claude to review the team memory.`;
+  return `second-brain: waiting for review: ${parts.join(' and ')}. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /second-brain:setup first.`;
 }
 export function dreamLeft(root, data) {
   const f = path.join(stateDir(root, data), 'dream.lock');

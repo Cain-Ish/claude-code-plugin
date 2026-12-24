@@ -114,7 +114,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), '4ec8c0e4584a', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '50ceea8ecbaa', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -217,6 +217,20 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   at('.claude/CLAUDE.md', `${INSTRUCTION}\n\n${NAME}\n`);
   at('CLAUDE.md', `${SOURCE}\n`);
   assert.equal(hook('session-start', { session_id: `${sid}-all` }, ins), '');
+  const trace = path.join(tmp, 'git-trace.txt');
+  const traced = spawnSync('node', [HOOK, 'session-start'], { input: JSON.stringify({ cwd: ins, session_id: `${sid}-git`, source: 'startup' }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: ins, GIT_TRACE: trace } });
+  assert.equal(traced.status, 0, traced.stderr);
+  assert.deepEqual([...fs.readFileSync(trace, 'utf8').matchAll(/trace: built-in: (.*)/g)].map((m) => m[1].trim()), ['git rev-parse --git-dir']);
+  at('CLAUDE.md', `${leadOf(TEXTS)}\n${' '.repeat(4 << 20)}`);
+  fs.rmSync(path.join(ins, '.claude', 'CLAUDE.md'));
+  assert.equal(hook('session-start', { session_id: `${sid}-big` }, ins), LEAD);
+  fs.rmSync(path.join(ins, 'CLAUDE.md'));
+  const outside = path.join(tmp, 'outside');
+  fs.mkdirSync(outside);
+  fs.writeFileSync(path.join(outside, 'CLAUDE.md'), `${leadOf(TEXTS)}\n`);
+  fs.rmSync(path.join(ins, '.claude'), { recursive: true });
+  fs.symlinkSync(outside, path.join(ins, '.claude'), 'junction');
+  assert.equal(hook('session-start', { session_id: `${sid}-out` }, ins), LEAD);
 }
 // 06, section 3, S2: one key per repo for the per-machine state, the same from a linked worktree; another repo differs
 {
@@ -332,7 +346,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
     // 06, section 29: a file set up by 2.8.1 gains the two sentences it lacks, once
     { name: 'claude2.8.1', pre: (r) => w(r, 'CLAUDE.md', `${BASE}\n${INSTRUCTION}\n`), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: 'CLAUDE.md (the source check, the naming line)', not: 'capture instruction' },
     { name: 'textsNoHeading', pre: (r) => w(r, 'CLAUDE.md', `# Mine\n\n${INSTRUCTION}\n\n${NAME}\n`), want: { 'CLAUDE.md': `# Mine\n\n${INSTRUCTION}\n\n${NAME}\n\n${SECTION.replace(LEAD, SOURCE)}\n` }, says: 'CLAUDE.md (the team-memory section)' },
-    { name: 'agentsGone', pre: (r) => { for (const a of ['codebase-guide', 'memory-curator']) w(r, `.claude/agents/${a}.md`, `---\nname: ${a}\n---\nx\n`); w(r, 'CLAUDE.md', now('CLAUDE.template.md').replace('earlier checks missed.', 'earlier checks missed. For where-is questions, use the `codebase-guide` agent.')); }, want: {}, not: 'codebase-guide' },
+    { name: 'agentsGone', pre: (r) => { for (const a of ['codebase-guide', 'memory-curator']) w(r, `.claude/agents/${a}.md`, `---\nname: ${a}\n---\nx\n`); w(r, 'CLAUDE.md', now('CLAUDE.template.md').replace('the breaks that recur.', 'the breaks that recur. For where-is questions, use the `codebase-guide` agent.')); }, want: {}, not: 'codebase-guide' },
     { name: 'instr2.9.0', pre: (r) => w(r, 'CLAUDE.md', now('CLAUDE.template.md').replace(INSTRUCTION, INSTRUCTION290)), want: { 'CLAUDE.md': now('CLAUDE.template.md').replace(INSTRUCTION, INSTRUCTION290) }, says: 'so kept and not added again (1): the capture instruction.' },
     { name: 'claudeNoName', pre: (r) => w(r, 'CLAUDE.md', `${BASE}\n${INSTRUCTION}\n\n${SOURCE}\n`), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: 'CLAUDE.md (the naming line)', not: 'source check' },
     { name: 'dotClaudeOnly', pre: (r) => w(r, '.claude/CLAUDE.md', '# Mine\n'), want: { '.claude/CLAUDE.md': `# Mine\n\n${SECTION}\n` }, absent: ['CLAUDE.md'], says: 'Added to files that existed (1): .claude/CLAUDE.md (the team-memory section)' },
@@ -519,7 +533,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const tp = path.join(tdir, 'now.jsonl');
   let o = run({ session_id: 's6a', cwd: r, source: 'startup', transcript_path: tp });
   assert.equal(o.hookSpecificOutput.additionalContext, LEAD);
-  assert.equal(o.systemMessage, 'second-brain: waiting for review: 1 proposed entry. Ask Claude to review the team memory.');
+  assert.equal(o.systemMessage, 'second-brain: waiting for review: 1 proposed entry. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /second-brain:setup first.');
   assert.ok(!o.hookSpecificOutput.additionalContext.includes('second-brain:'));
   const sd = path.join(data, 'repos', repoKey(r));
   run({ session_id: 's6b', cwd: r, source: 'startup', transcript_path: tp });
@@ -527,7 +541,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   // a draft rule counts too; resume and compact say nothing
   fs.mkdirSync(path.join(r, '.claude', 'rules'), { recursive: true });
   fs.writeFileSync(path.join(r, '.claude', 'rules', 'x.md.draft'), '---\npaths: ["src/**"]\n---\nx\n');
-  assert.equal(run({ session_id: 's6c', cwd: r, source: 'startup', transcript_path: tp }).systemMessage, 'second-brain: waiting for review: 1 proposed entry and 1 draft. Ask Claude to review the team memory.');
+  assert.equal(run({ session_id: 's6c', cwd: r, source: 'startup', transcript_path: tp }).systemMessage, 'second-brain: waiting for review: 1 proposed entry and 1 draft. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /second-brain:setup first.');
   assert.equal(run({ session_id: 's6d', cwd: r, source: 'resume', transcript_path: tp }).systemMessage, undefined);
   fs.rmSync(path.join(r, '.claude'), { recursive: true });
   fs.writeFileSync(path.join(r, '.project-map', 'ui.md'), `---\nname: ui\ndescription: Layout.\n---\n${e('c', '- id: c-1\n')}`);
