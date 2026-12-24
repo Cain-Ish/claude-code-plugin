@@ -32,7 +32,7 @@ plugin off, for a teammate who does not have it (PM4).
 | `.project-map/*.md` | topic files: `name` and `description`, then entries: a heading, the quote, `id`, `source` ending in a date, `verified`, and optionally `review` and `status` | Claude, as decisions are stated; people | D13, D14, D28, D30 |
 
 **Left by earlier versions, and still handled:** entries with `- proposed: dream <date>` and files ending in `.draft` under `.claude/` wait for a
-review; an entry's `when:` line is kept. Nothing reads `.project-map/dreams.md`, `evals/` or `drafts/`. Per machine, a 2.7 dream that stopped
+review; an entry's `when:` line is kept. `.project-map/dreams.md`, `evals/` and `drafts/` have no use any more. Per machine, a 2.7 dream that stopped
 leaves `dream.lock` or `undone.txt` in the plugin's data folder, and session start says so.
 
 **Setup never commits.** It creates a file only when it is missing. It replaces one only when its text is an earlier version's template (listed by
@@ -45,7 +45,7 @@ report names the branch, the work that was already uncommitted, and the diff of 
 
 | What it sends | To whom | When |
 | --- | --- | --- |
-| each of the three texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: up to 2.2 KB, and nothing once setup has run | Claude | every start |
+| each of the three texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: up to 2.2 KB, and nothing once one of them holds all three | Claude | every start |
 | what waits for review (proposals, drafts); a 2.7 dream that stopped, and what it put back | the person | `startup` and `clear` |
 | that git is missing, or does not trust the folder | the person | every start |
 

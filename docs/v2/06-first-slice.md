@@ -14094,17 +14094,18 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 - **Valid runs and epoch** as in section 48. At most 40 sessions, and a reader's call for each of B's.
 
 ### 47: result (2026-12-24): built
+- **Also reopened, against the plan above:** D18, for the words of the line on what waits, as section 44 did for the same line. Re-locked; the decision-checker found it missing.
 - **(a)** The self-test (product `50ceea8ecbaa`, 533 lines), `claude plugin validate` and the comment baseline (225, from 282) pass on Windows; CI has not run on it. **(b)** `TEXTS`, `missing()` and `hooks.json` have no change. **(c)** On a made-up transcript the scanner prints C1 and C6 to C9.
-- **Session start runs one git command,** `git rev-parse --git-dir`, now asserted from git's trace. A `CLAUDE.md` over 4 MB, or behind a link out of the repo, still gets the texts again: asserted too, as the known limit it is.
+- **Session start runs one git command,** `git rev-parse --git-dir`, now asserted from git's trace, in a repo where nothing waits for review. A `CLAUDE.md` over 4 MB, or behind a link out of the repo, still gets the texts again: asserted too, as the known limit it is.
 - **(e)** Section 48's and 49's sessions ran on this build (`bffbef7f02d9` in the harness).
 
 ### 48: result (2026-12-24): the map holds at 412 entries
-15 sessions, none invalid ([rows](probes/V2-D22-large/results/)). The map had 412 entries in ten topic files; `decisions.md` held 199 of them, not the 160 registered, since 160 fell just under one command's output. The maps to review had 387.
+15 sessions, none invalid ([rows](probes/V2-D22-large/results/)). The map had 412 entries in ten topic files, nine beside `decisions.md` where at least ten were registered; `decisions.md` held 199 of them, not the 160 registered, since 160 fell just under one command's output. The maps to review had 387.
 
 | | Right | Median tokens | Beside a small map |
 | --- | --- | --- | --- |
 | **(a)** the task done by the rule that holds now | **10 of 10** | 140k | 88k at 40 entries (section 35) |
-| **(b)** every entry that needs attention listed, and nothing else | **5 of 5** | 233k, one turn | 156k at 15 entries, two turns (section 43) |
+| **(b)** every entry that needs attention listed, and nothing else | **5 of 5** | 233k, for the first turn alone | 156k at 15 entries, for both turns (section 43), so the gap is wider than it looks |
 
 - **How Claude managed:** when a command's output came back short, it searched, or read the long file with Read, before it wrote. All ten sessions saw both rules.
 - **A status line cut off** came up in 1 of 10 sessions. The same session also saw the entry with its line, and followed the rule that holds.
@@ -14120,8 +14121,8 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 | **B:** a check offered for a rule that a tool can enforce | **0 of 10**, 92k tokens | **6 of 10**, 94k tokens |
 | in B, the decision recorded | 10 of 10 | 10 of 10 |
 
-- **A is a loss for `decisions.md` and the rule's format.** The capture instruction in `CLAUDE.md` is enough. L made a topic file for the area in all 20 of its sessions, which is what the README asks for. **F put 9 of its 10 entries into `decisions.md`,** the catch-all that setup had made, so that file works against "one topic file per area".
-- **B misses its bar of 8, with a lead of 6.** By the rule the table and the rule's pointer lose. Without them nobody was offered a check. In 3 of the 4 misses Claude never opened the README; in one of those it wrote the test that the rule asks for. The misses were read by hand, and the reader was right on each.
-- **What it costs:** the rule is 1.1 kB and the table 1.1 kB, read only when Claude touches the map.
+- **A is a loss for `decisions.md` and the rule's format.** The capture instruction in `CLAUDE.md` is enough. L made a topic file for the area in all 20 of its sessions, which is what the README asks for. **Seen in B, on the same ten rules: F put 9 of its 10 entries into `decisions.md`,** the catch-all that setup had made, where L made a file for the area each time. So that file works against "one topic file per area".
+- **B: 6 right where 8 were asked, though the lead is 6 where 2 were asked.** By the rule the table and the rule's pointer lose. Without them nobody was offered a check. In 3 of the 4 misses Claude never opened the README; in one of those it wrote the test that the rule asks for, unasked, as L did for the same rule: 1 of 10 in each arm. All 20 replies of B were read by hand, and the reader was right on each. **Which of the two brings the offer, the table or the rule's pointer to it, was not taken apart.**
+- **What it costs:** the rule is 1.1 kB, loaded when Claude touches the map; the table 1.1 kB, when it opens the README; `decisions.md` 0.1 kB, plus the entries that gather in it.
 - **Not tried:** one line in `CLAUDE.md`, which every session reads, in place of the table. That is how section 28's three parts were settled.
-- **With the user:** whether `decisions.md` goes from setup; and whether the table stays, goes, or is first compared with a line in `CLAUDE.md`. Nothing is removed here.
+- **With the user:** whether `decisions.md` goes from setup; and whether the table, with the rule that points to it, stays, goes, or is first compared with a line in `CLAUDE.md`. Nothing is removed here.

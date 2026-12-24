@@ -259,8 +259,8 @@ does not depend on the choice.
 - *Why:* the user asked for the plugin in their other active repo too. Its name stays out of tracked files, as the
   first one's does.
 - The plugin is installed there at local scope, at the release the first repo runs, and moves with it.
-- Its main-session transcripts from the install on are counted by the loop above, with `field.mjs` and
-  `field-scope.mjs`, and reported apart. They are not D24's corpus, which names the first repo's sessions. A defect
+- Its main-session transcripts from the install on are counted by the loop above, with `field.mjs`,
+  and reported apart. They are not D24's corpus, which names the first repo's sessions. A defect
   there is fixed under the same consequences.
 
 ## The field read of 2026-11-25 (registered 2026-11-25, before the scan)
