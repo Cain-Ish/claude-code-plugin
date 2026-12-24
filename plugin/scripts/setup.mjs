@@ -7,7 +7,7 @@ import { git, gitWhy, inRepo, configDir, utf16, decode, missing, leadOf, TEXTS }
 export const FILES = [
   ['CLAUDE.template.md', 'CLAUDE.md'],
   ['claude/rules/project-map.md', '.claude/rules/project-map.md', ['ee1a057e8299bc76', 'a35728b3712e83a5', '4bbeddbff188310c']],
-  ['claude/skills/check-decisions/SKILL.md', '.claude/skills/check-decisions/SKILL.md'],
+  ['claude/skills/check-decisions/SKILL.md', '.claude/skills/check-decisions/SKILL.md', ['21c1853a83102a9c']],
   ['claude/agents/decision-checker.md', '.claude/agents/decision-checker.md', ['f0eeade059f64cce']],
   ['project-map/README.md', '.project-map/README.md', ['4a02743e2f4bc9d4', '293b97c319f11bf8', '15a4bb133893f00e', 'e2ebd48478e808f3', 'cbccf642101340f3', '9e06afcbd6df7b90']],
 ];

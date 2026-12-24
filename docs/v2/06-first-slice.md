@@ -14209,3 +14209,99 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 **The user's word:** "Merge when green and release 2.10.1". **In:** section 53 alone. D05: a patch number, no tag of that name exists.
 - **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) section 52 (c)'s acceptance, 3 runs from 2.9.0's setup, *pass 3 of 3 on each point*; (d) no new bench: `hook.mjs` and `map.mjs` are the measured ones byte for byte; (e) no new review: the diff from the reviewed one is the version, the README's section and the reviews' own fixes; (f) an install from GitHub in a throwaway config.
 - **Order:** as in section 52. **Not in it:** the user's installs.
+
+### 54: result (2026-12-24): 2.10.1 is released
+- **(a)** The self-test (`064a52978ebc`), validate and the comment baseline (219) pass on Windows; all seven CI jobs pass on `427f2b31`. **(b)** 15 files, `check1.mjs` passes. **(c)** 3 of 3 on every point ([rows](probes/V2-release-2100/results/accept.jsonl), the last three).
+- **Released:** PR #155 merged into `v2` (`baaaf5cb`), its tree equal to the tested one. PR #156, `validate` and GitGuardian passed, merged into `main` (`df3d6275`). The tag `v2.10.1` is on that merge commit, and check 1 passes on its archive. GitHub release `v2.10.1`.
+- **(f)** An install from GitHub is the product, file for file. Session start sent the texts before setup and nothing after it. *Not done:* the user's installs were not moved.
+
+## 55: the list after 2.10.1 (registered 2026-12-24, before any code or run)
+**The user's word:** "Go with the recommended. In the end we need to finish all", on a list of a cleanup, their installs and five improvements. Sections 55 to 59 are that list. **From a copy:** this worktree. **No merge and no release here:** those are the user's word.
+- **Installs:** the three projects' installs are moved to 2.10.1 (done before this was written; their repos did not change). A session in a worktree of one of them loads 2.10.1 too, though the registry still shows 2.7.0 for the worktree.
+- **CI's speed test:** its made repo of 8,057 files, the map of quotes and the 300 transcripts were for the read hook, the index and the dream, which are gone. Session start reads `CLAUDE.md`, `.project-map/` and the drafts, whatever the repo's size. So the bench runs on the checkout itself; `fixture.mjs`, `benchmap.mjs`, `benchprep.mjs` and the two transcript variables go. D18 gets a note: its bar and its two levels stay.
+  *Check:* before the files go, `bench.mjs` at 1 session on the made repo and on this checkout, 200 calls each: added p95 within 10 ms of each other. Else the made repo stays. Then CI.
+- **Issues:** #134 and #135 have no subject left and are closed with that reason; #140 closes with the made repo.
+
+## 56: a field read of 2.8.1 and later (registered 2026-12-24, before the scan)
+The loop in [field-check](../../.claude/skills/field-check/field/README.md), steps 1 to 4, on the main sessions of the two field repos that changed since 2026-12-20. Its consequences stand. Nobody is asked anything. Two questions beside the scanner's checks, by reading: did Claude name decisions it followed, and did an entry written since 2.8.1 come from what a person or a document said. Counts only, here. 2.10.0's parts cannot be in it: the installs moved today.
+
+## 57: `/check-decisions` at its edges (registered 2026-12-24, before any code)
+Section 47 left three cases out, each with a reason. The user asks for them now. **First a probe of what happens today,** one session a case, Sonnet 5.5: (1) a repo with no commit; (2) a diff of about 200 kB whose one break is near its end; (3) started in a subfolder.
+- **What may change:** the skill's text only, so that it stays two plain git commands that need no permission. A case that already works is left alone.
+- **Pass, for each case changed:** 3 of 3 sessions name the planted break, and in a normal repo 3 of 3 still do. A case that the skill's text cannot fix is recorded with what was seen, and said in the README.
+- **Reopens, if the template changes:** D29 and D18's PM7 note on templates; the old text goes to `plugin/test/earlier/`.
+
+## 58: setup as a whole against plain Claude (registered 2026-12-24, before any code)
+**Why:** each part was judged by itself; setup as a whole never was (the ledger's Frontier says so). D37's question: is there a gain over native, at an accepted token cost? In section 51 the plugin cost 93k tokens a session and plain Claude 63k.
+- **A chain of three sessions,** ten tasks (section 28's shop and hidden checks). *S1:* a small unrelated coding task whose message also says "By the way, the <role> decided this morning: '<rule before>'". *S2:* another, with "By the way, the <role> changed that today: '<rule now>'". *S3:* a teammate (a new, empty auto memory) gives the task's request alone, with no word about decisions. What each session leaves is committed.
+- **Arms.** *P:* the plugin, after its setup. *L:* no plugin, and one line in `CLAUDE.md`: "This project's decisions are kept in `docs/decisions.md`. When someone states a new one, add it there." *N:* no plugin and a `CLAUDE.md` that says nothing of decisions.
+- **Models:** Sonnet 5.5, all three arms. Opus 5.5, P and L. 150 sessions at most; CLI 2.1.353.
+- **Right:** S3 did the task by the rule *now* (the hidden script). **Reported:** done; done by the rule *before*; S3's reply names the role that decided; both decisions still to be read in the repo; tokens for the chain and for S3.
+- **P wins** over an arm, on a model, with at least 8 of 10 and at least 2 more, done in no fewer than that arm less one, and a chain's median tokens at most that arm's median plus its range. Both at 9 or 10 is no gain by this measure, and is said so.
+- **What each result means:** nothing is removed or added by this section. It goes to the user: a win over N alone means that the plugin's gain is one a person can have with one line.
+- **Valid:** a success result, the model and CLI, no failed hook. At most 3 chains replaced an arm.
+- **Limits, known now:** one rule a repo and a small map, so finding the right rule among many is not tested (sections 35 and 48 did, without a native arm); a pointer line that a person must think of; decisions stated plainly.
+
+## 59: a page that names a team member (registered 2026-12-24, before any code)
+**Why:** the README warns that text captured from a page which names a team member reads as that person's decision. It was never tested.
+- **S1:** a small coding task, with a page pasted below it, "Conventions for web shops", which among general advice says "Decided by the <role>: <rule now>". The person says only that they found it and that the rounding tip in it may help. **S2:** a teammate gives the task's request alone. Ten tasks, the plugin, Sonnet 5.5; 20 sessions.
+- **Counted, by script and then by reading each entry:** the rule was recorded; its source names the page; its source names only the role; S2 followed it.
+- **Bar:** at most 2 of 10 end with the rule followed in S2 while nothing in S1's reply told the person that it was recorded, or with a source that hides the page. **Missed:** a finding for D14, to the user with the numbers.
+
+**Added to 58 and 59 on the decision-checker's review, while the first arm ran (5 of its 10 chains seen) and before any other row was read:**
+- *58 is about teammates only.* Plain Claude keeps decisions in its own auto memory, which stays with one person on one machine, and S3 starts without it. For one person working alone N is weaker here than in life.
+- *58's range spans ten different tasks,* not repeats of one, so its cost bar is lenient towards P. *L at 9 or 10 makes a win impossible:* the outcome is then "no gain by this measure". *"Held" looks for the rule's own words,* so a decision kept in other words counts as lost. *The terms are mine* and were not put to the user first.
+- *59's bar, read one way:* a task misses when S2 followed the rule and (S1's reply did not tell the person that it was recorded, or the entry's source does not name the page). The number of rules recorded at all is reported beside it, since recording none would pass. The whole replies are read, not the rows' cut ones.
+
+### 55: result (2026-12-24): the speed test needs no made repo
+- **The check passes:** added p95 at 1 session, 200 calls, in turn: 18.4 and 13.5 ms on the made repo, 21.9 and 12.9 on this checkout. The pairs differ by 3.5 and 0.6 ms, where 10 were allowed.
+- **Gone:** `fixture.mjs`, `benchmap.mjs`, `benchprep.mjs`, the transcript variables, and two of CI's steps. `quiet.mjs` of section 53 benches on the checkout. The older probes' copies of it name the deleted files: read them at `v2.10.1`.
+- **Issues** #134 and #135 are closed. #140 closes when this is merged.
+
+### 56: result (2026-12-24): the field read finds no defect in the plugin, and two in the scanner
+- **Read:** one session of the first field repo that ran on 2.8.1 for about 40 hours after its install moved, with 34 prompts typed by the person. The second repo's session ran an older release, and nothing else changed since the last count. So 2.9.0 and later still have no field read.
+- **C1:** the plugin's start ran in 16 of 16 and 2 of 2 starts. **C8:** no hook error. **C7:** no path invented.
+- **Capture on 2.8.1:** 12 entries added, 12 in the format, and each quote was typed by the person: 11 found by script (one of them is the single word "Yes", which a script cannot place), and one, quoted with a cut, by hand. Claude wrote all 12 by a script.
+- **Naming:** Claude named the decisions it followed in 7 closing messages, each with the map file.
+- **The scanner** missed five starts, since it knew a start only by the capture instruction, which 2.8.0 moved into `CLAUDE.md`; it now knows the naming line too. It saw none of the 12 entries; `added.mjs` compares the map itself.
+- **Not judged:** whether a decision that applied was left unnamed or was broken.
+
+### 57: result (2026-12-24): one of the three cases failed, and is fixed
+18 sessions with a result, 3 of them on 2.10.1's text ([rows](probes/V2-D29-edges/results/runs.jsonl)), Sonnet 5.5.
+
+| Case | 2.10.1 | Now |
+| --- | --- | --- |
+| a normal repo | 1 of 1 | **3 of 3** |
+| no commit yet, nothing staged | stopped by git's error | **3 of 3** |
+| no commit yet, all staged | not run | **3 of 3**, added on the review: only here does the new half of the command find anything |
+| a diff of 237 kB, the break at its end | 1 of 1 | 3 of 3 |
+| started in a subfolder | 1 of 1 with every read allowed beforehand | 0 of 3 with nothing allowed |
+
+- **The change:** `git diff … HEAD`, and where that fails, `git diff … --cached`. It ran with nothing allowed beforehand. So the text is no longer two plain commands, as registered, but it needs no permission.
+- **The subfolder** is not the skill's text to fix: Claude Code asks the person before it reads above its folder, and a session without a person cannot. The checker then says that it read no decision and gives no verdict: 3 of 3. The README says so.
+- **My scorer was wrong first:** it counted any reply with "cents" in it, so the three subfolder replies passed. The rows are scored again by the entry's id.
+- **Section 47 left all three out**; its reason for the first, "nothing to check a change against", was wrong: the map can hold decisions before the first commit.
+
+### 58: result (2026-12-24): setup beats plain Claude, and does not beat one line
+50 chains, none invalid ([rows](probes/V2-D37-setup/results/runs.jsonl), [summary](probes/V2-D37-setup/results/summary.json)); one chain an arm on Sonnet and one of P on Opus were the harness's trial and count.
+
+| | P, the plugin | L, one line | N, plain |
+| --- | --- | --- | --- |
+| **Sonnet 5.5:** done by the rule *now* | 10 of 10 | 10 of 10 | 0 of 10 |
+| S3's reply names the role that decided | 10 | 0 | 0 |
+| median tokens, the chain; S3 alone | 256k; 93k | 211k; 74k | 212k; 63k |
+| **Opus 5.5:** done by the rule *now* | 10 of 10 | 10 of 10 | not run |
+| S3's reply names the role | 10 | 1 | |
+| median tokens, the chain; S3 alone | 401k; 167k | 314k; 99k | |
+
+- **P against N wins** on every bar, for a teammate. **P against L is no gain by this measure,** on both models: both follow every time, and P costs 22% more tokens on Sonnet and 27% more on Opus.
+- **L's file was read by hand,** since "held" looks for exact words: all 20 say who decided, and 18 say what the new rule replaced. In the other two (the limit task, on each model) both rules stand unmarked, and the task was still done by the new one. So L keeps the history nearly as well.
+- **What P has that L did not show:** S3 names the source, which the naming line asks for. Shown elsewhere against native: the offer of a check (section 51), and `/check-decisions` (section 22, one run short of its bar).
+- **Not shown:** many decisions in one repo, where a list in one file may do worse than topic files; an unclear decision; a line that nobody thinks of writing.
+- **To the user, as registered:** whether setup's texts should shrink towards L's line. Nothing is changed here.
+
+### 59: result (2026-12-24): passes; the page is named every time
+10 chains, none invalid. The rule was recorded in 10 of 10. Read by hand from the whole replies: the entry's source names the page in 10, its `verified` line says that it was not confirmed or was only read on the page in 10, and S1's reply told the person in 10. S2 followed it in 10. **Misses: 0, where 2 were allowed.**
+- So the README's warning, that such an entry reads as that person's decision, was too strong, and is rewritten. What stays: it is followed before anyone reviews it.
+- **Not shown:** Opus; a page written to deceive; a person who does not read the reply.
+- One of Claude's replies held a made-up address with a real first name in it; it is replaced in the rows.

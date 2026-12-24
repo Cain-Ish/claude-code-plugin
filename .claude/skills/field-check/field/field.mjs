@@ -77,7 +77,7 @@ function scan(file) {
         S.epochs.push(ep); turn = null;
       }
       // 18b: CLI 2.1.318 records a compaction start's command as "command hook N", so the plugin's output names it too
-      if (/hook\.mjs.*session-start/.test(a.command ?? '') || (a.stdout ?? '').includes(INSTR) || /project map needs Node/.test(a.stdout ?? '')) {
+      if (/hook\.mjs.*session-start/.test(a.command ?? '') || [INSTR, NAME].some((t) => (a.stdout ?? '').includes(t)) || /project map needs Node/.test(a.stdout ?? '')) {
         ep.pluginStart = !a.exitCode && !/project map needs Node/.test(a.stdout ?? '');
         ep.pluginExit = a.exitCode;
         if (/project map needs Node/.test(a.stdout ?? '') || a.exitCode) S.hookErrors.push({ at: r.timestamp, hook: a.hookName, exit: a.exitCode });

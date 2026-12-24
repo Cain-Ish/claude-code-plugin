@@ -8,12 +8,9 @@ import { fileURLToPath } from 'node:url';
 const HOOK = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'hook.mjs');
 const [repo, calls = '200'] = process.argv.slice(2);
 const N = Number(calls);
-// 06, section 3, S6: BENCH_DATA (the plugin's data folder) and BENCH_TRANSCRIPTS (a transcript folder) put the
-// dream-due nudge's work into session start (benchprep.mjs in probes/V2-D30-entries makes both)
-const TDIR = process.env.BENCH_TRANSCRIPTS;
 const env = { ...process.env, CLAUDE_PROJECT_DIR: repo, ...(process.env.BENCH_DATA ? { CLAUDE_PLUGIN_DATA: process.env.BENCH_DATA } : {}) };
 const KINDS = {
-  'session-start': (i) => ['session-start', { session_id: `bench-${i}`, source: 'startup', ...(TDIR ? { transcript_path: path.join(TDIR, `bench-${i}.jsonl`) } : {}) }],
+  'session-start': (i) => ['session-start', { session_id: `bench-${i}`, source: 'startup' }],
 };
 
 const time = (args, input) => new Promise((resolve) => {

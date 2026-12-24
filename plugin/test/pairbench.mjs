@@ -1,18 +1,16 @@
 // 06, section 3, S6, check 3 (attempt 2): D18's bar measured fairly. Empty Node, the control's hook and the
 // candidate's hook are interleaved call by call in ONE pool, at 1 and at 8 concurrent, so all three see the same load
 // (a sequential candidate-then-control bench drifts with the machine). Added p95 = a build's p95 minus empty Node's.
-//   BENCH_DATA=<data> BENCH_TRANSCRIPTS=<dir> node pairbench.mjs <repo> <control plugin> <candidate plugin> [calls]
-// The candidate gets the plugin data folder (the nudge's work); the control, 2.2.0, ignores it.
+//   BENCH_DATA=<data> node pairbench.mjs <repo> <control plugin> <candidate plugin> [calls]
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 
 const [repo, ctl, cand, calls = '200'] = process.argv.slice(2).map((a, i) => (i < 3 ? path.resolve(a) : a));
 const N = Number(calls);
-const TDIR = process.env.BENCH_TRANSCRIPTS;
 const envOf = (data) => ({ ...process.env, CLAUDE_PROJECT_DIR: repo, ...(data ? { CLAUDE_PLUGIN_DATA: data } : {}) });
 const KINDS = {
-  'session-start': (i) => ['session-start', { session_id: `pb-${i}`, source: 'startup', ...(TDIR ? { transcript_path: path.join(TDIR, `pb-${i}.jsonl`) } : {}) }],
+  'session-start': (i) => ['session-start', { session_id: `pb-${i}`, source: 'startup' }],
 };
 const time = (args, input, env) => new Promise((resolve) => {
   const t = performance.now();
