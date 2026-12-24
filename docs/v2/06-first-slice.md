@@ -14204,3 +14204,8 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 
   55 ms less at 8, where 40 were asked. 2.10.0 is under the bar here and over it in section 52's run: that is how far one run moves. The measured build is the one before the reviews' fix below, which is in setup alone.
 - **(c)** The decision-checker and Gemini (agy, neon-medium) found the same two faults. *Setup's new line could be false,* with a git older than 2.22 or a HEAD outside `refs/heads/`: it now shows only when setup changed no file that existed. *The Mac placeholder* is named above and in the README. Gemini also found that the trace case could pass on an early exit: it now asks for the text too.
+
+## 54: 2.10.1 (registered 2026-12-24, before the version line moves)
+**The user's word:** "Merge when green and release 2.10.1". **In:** section 53 alone. D05: a patch number, no tag of that name exists.
+- **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) section 52 (c)'s acceptance, 3 runs from 2.9.0's setup, *pass 3 of 3 on each point*; (d) no new bench: `hook.mjs` and `map.mjs` are the measured ones byte for byte; (e) no new review: the diff from the reviewed one is the version, the README's section and the reviews' own fixes; (f) an install from GitHub in a throwaway config.
+- **Order:** as in section 52. **Not in it:** the user's installs.

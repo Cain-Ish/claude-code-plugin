@@ -13,7 +13,7 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
 `/second-brain:setup` adds what this needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`,
 `/check-decisions` with the project agent it runs, and `.project-map/`.
 
-**Status:** `2.10.0` is the latest release; From 2.9.0 says what it removed and what to do. Work goes on in branch `v2`.
+**Status:** `2.10.1` is the latest release; From 2.9.0 says what 2.10.0 removed and what to do. Work goes on in branch `v2`.
 - It has been tested in live Claude Code sessions on Windows only.
 - On macOS and Linux, only its self-test has run, in CI. Windows and macOS are the targets; Linux is skipped for now.
 
@@ -168,7 +168,7 @@ claude plugin install second-brain@second-brain --scope project
 ```
 
 - `--scope project` writes `.claude/settings.json`, which your team shares once it is committed.
-- To pin a release, add its tag to the repo in the first command, such as `Cain-Ish/claude-code-plugin#v2.10.0`. From
+- To pin a release, add its tag to the repo in the first command, such as `Cain-Ish/claude-code-plugin#v2.10.1`. From
   `v2.6.1` on, a release tag holds only the plugin; an earlier tag holds the whole repo, its tests and notes included.
   Without a tag, `claude plugin marketplace update second-brain`, then `claude plugin update second-brain@second-brain`,
   bring the latest release.
@@ -368,6 +368,10 @@ entry's id, and mostly in its heading. Whether Claude picks the right decisions 
 
 **Setup no longer creates `.project-map/decisions.md`,** the file for what fits no other. In 10 sessions each (Sonnet 5.5; V2-D37, item 13), a decision was recorded rightly in 10 of 10 without it, in a file for its own area. With it, 9 of 10
 entries went into that file instead. Yours stays, and Claude goes on using it: move its entries to files for their areas if you like, or leave it.
+
+## From 2.10.0
+
+2.10.1 changes no file that setup writes, so there is no need to run setup again. Session start no longer runs `git`, and is faster for it: see What it costs your machine. When git does not trust the folder or cannot read the repo, `/second-brain:setup` now says so, not session start.
 
 ## Uninstall
 

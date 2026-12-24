@@ -2,7 +2,7 @@
 
 **Status:** rewritten 2026-12-24 for the code on branch `v2`: 2.10.0, that is 2.9.0 less `/second-brain:status`, `/map-review`, the `when:` line,
 `decisions.md` and the map README's table, plus the offer line (06, sections 42, 44, 46, 50 and 51);
-and, not released, session start without a git call (section 53). Why each removed part went: the README's "From" sections, and D37 in
+and, from 2.10.1, session start without a git call (section 53). Why each removed part went: the README's "From" sections, and D37 in
 [DECISIONS.md](DECISIONS.md). Earlier versions of this page are in git history. One page by design (charter, definition of done item 3).
 
 ## What runs
