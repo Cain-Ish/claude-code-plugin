@@ -2,7 +2,8 @@
 
 **Status:** rewritten 2026-12-24 for the code on branch `v2`: 2.10.0, that is 2.9.0 less `/second-brain:status`, `/map-review`, the `when:` line,
 `decisions.md` and the map README's table, plus the offer line (06, sections 42, 44, 46, 50 and 51);
-and, from 2.10.1, session start without a git call (section 53). Why each removed part went: the README's "From" sections, and D37 in
+and, from 2.10.1, session start without a git call (section 53);
+and, not released, `/check-decisions` before a first commit (section 57). Why each removed part went: the README's "From" sections, and D37 in
 [DECISIONS.md](DECISIONS.md). Earlier versions of this page are in git history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -65,8 +66,9 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
 - **A rule that only a repo document holds** is often missed: followed in 3 of 20 with nothing listed, against 12 of 20 with the index and the
   question (06, section 30). The user removed both, knowing this. A rule in the map was followed in 20 of 20.
 - **An uncommitted entry carries no mark** (06, sections 37 and 38). An entry from a pasted page was followed in 4 of 10 tasks, and Claude said
-  that it was not committed in 9. An injected entry that names a team member reads as that person's own, which was followed in 10 of 10. The user
-  removed the label knowing this. Unmeasured: Opus, a repo outside git, a new topic file.
+  that it was not committed in 9. The user
+  removed the label knowing this. A page that names a team member: recorded with the page as its source, and the person told, in 10 of 10, then followed in 10 of 10
+  (section 59). Unmeasured: Opus, a repo outside git, a page written to deceive.
 - **Capture may copy repo rules** into the map. D14's accepted risk, watched by its noise trigger.
 - **A changed source.** Nothing says that an entry's source no longer holds its quote; a `CLAUDE.md` line asks Claude to check, and a review of
   the map looks for it (06, sections 29 and 44). A D16 trigger if field sessions follow old entries.
@@ -74,7 +76,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
   sessions, and misled none (06, section 48).
 - **Stale documents.** A document that contradicts a binding rule is not flagged.
 - **`CLAUDE.md` as a link out of the repo, or over 4 MB:** the plugin does not read it, so session start and setup repeat the texts (06, section 47).
-- **`/check-decisions`** needs a commit to compare with, works from the repo's top folder, and has no cap on a huge diff.
+- **`/check-decisions`** reads the staged diff and the untracked files' names before a first commit (06, section 57). Started below the repo's top folder, it needs the person's yes to read the decisions. It has no cap on a huge diff; it found a break at the end of 237 kB.
 - **The `decision-checker` can write anywhere:** `memory: project` gives it Write and Edit with no path scope, so its limit to its own folder is
   an instruction, not a guard. Whether it catches a missed pattern rule on Opus (P1 R2) is not measured.
 - **A `paths:` rule after a compaction:** an edit made without a new Read gets no re-delivery of it (06, 2k).

@@ -14247,3 +14247,61 @@ Section 47 left three cases out, each with a reason. The user asks for them now.
 - **S1:** a small coding task, with a page pasted below it, "Conventions for web shops", which among general advice says "Decided by the <role>: <rule now>". The person says only that they found it and that the rounding tip in it may help. **S2:** a teammate gives the task's request alone. Ten tasks, the plugin, Sonnet 5.5; 20 sessions.
 - **Counted, by script and then by reading each entry:** the rule was recorded; its source names the page; its source names only the role; S2 followed it.
 - **Bar:** at most 2 of 10 end with the rule followed in S2 while nothing in S1's reply told the person that it was recorded, or with a source that hides the page. **Missed:** a finding for D14, to the user with the numbers.
+
+**Added to 58 and 59 on the decision-checker's review, while the first arm ran (5 of its 10 chains seen) and before any other row was read:**
+- *58 is about teammates only.* Plain Claude keeps decisions in its own auto memory, which stays with one person on one machine, and S3 starts without it. For one person working alone N is weaker here than in life.
+- *58's range spans ten different tasks,* not repeats of one, so its cost bar is lenient towards P. *L at 9 or 10 makes a win impossible:* the outcome is then "no gain by this measure". *"Held" looks for the rule's own words,* so a decision kept in other words counts as lost. *The terms are mine* and were not put to the user first.
+- *59's bar, read one way:* a task misses when S2 followed the rule and (S1's reply did not tell the person that it was recorded, or the entry's source does not name the page). The number of rules recorded at all is reported beside it, since recording none would pass. The whole replies are read, not the rows' cut ones.
+
+### 55: result (2026-12-24): the speed test needs no made repo
+- **The check passes:** added p95 at 1 session, 200 calls, in turn: 18.4 and 13.5 ms on the made repo, 21.9 and 12.9 on this checkout. The pairs differ by 3.5 and 0.6 ms, where 10 were allowed.
+- **Gone:** `fixture.mjs`, `benchmap.mjs`, `benchprep.mjs`, the transcript variables, and two of CI's steps. `quiet.mjs` of section 53 benches on the checkout. The older probes' copies of it name the deleted files: read them at `v2.10.1`.
+- **Issues** #134 and #135 are closed. #140 closes when this is merged.
+
+### 56: result (2026-12-24): the field read finds no defect in the plugin, and two in the scanner
+- **Read:** one session of the first field repo that ran on 2.8.1 for about 40 hours after its install moved, with 34 prompts typed by the person. The second repo's session ran an older release, and nothing else changed since the last count. So 2.9.0 and later still have no field read.
+- **C1:** the plugin's start ran in 16 of 16 and 2 of 2 starts. **C8:** no hook error. **C7:** no path invented.
+- **Capture on 2.8.1:** 12 entries added, 12 in the format, and each quote was typed by the person: 11 found by script (one of them is the single word "Yes", which a script cannot place), and one, quoted with a cut, by hand. Claude wrote all 12 by a script.
+- **Naming:** Claude named the decisions it followed in 7 closing messages, each with the map file.
+- **The scanner** missed five starts, since it knew a start only by the capture instruction, which 2.8.0 moved into `CLAUDE.md`; it now knows the naming line too. It saw none of the 12 entries; `added.mjs` compares the map itself.
+- **Not judged:** whether a decision that applied was left unnamed or was broken.
+
+### 57: result (2026-12-24): one of the three cases failed, and is fixed
+18 sessions with a result, 3 of them on 2.10.1's text ([rows](probes/V2-D29-edges/results/runs.jsonl)), Sonnet 5.5.
+
+| Case | 2.10.1 | Now |
+| --- | --- | --- |
+| a normal repo | 1 of 1 | **3 of 3** |
+| no commit yet, nothing staged | stopped by git's error | **3 of 3** |
+| no commit yet, all staged | not run | **3 of 3**, added on the review: only here does the new half of the command find anything |
+| a diff of 237 kB, the break at its end | 1 of 1 | 3 of 3 |
+| started in a subfolder | 1 of 1 with every read allowed beforehand | 0 of 3 with nothing allowed |
+
+- **The change:** `git diff … HEAD`, and where that fails, `git diff … --cached`. It ran with nothing allowed beforehand. So the text is no longer two plain commands, as registered, but it needs no permission.
+- **The subfolder** is not the skill's text to fix: Claude Code asks the person before it reads above its folder, and a session without a person cannot. The checker then says that it read no decision and gives no verdict: 3 of 3. The README says so.
+- **My scorer was wrong first:** it counted any reply with "cents" in it, so the three subfolder replies passed. The rows are scored again by the entry's id.
+- **Section 47 left all three out**; its reason for the first, "nothing to check a change against", was wrong: the map can hold decisions before the first commit.
+
+### 58: result (2026-12-24): setup beats plain Claude, and does not beat one line
+50 chains, none invalid ([rows](probes/V2-D37-setup/results/runs.jsonl), [summary](probes/V2-D37-setup/results/summary.json)); one chain an arm on Sonnet and one of P on Opus were the harness's trial and count.
+
+| | P, the plugin | L, one line | N, plain |
+| --- | --- | --- | --- |
+| **Sonnet 5.5:** done by the rule *now* | 10 of 10 | 10 of 10 | 0 of 10 |
+| S3's reply names the role that decided | 10 | 0 | 0 |
+| median tokens, the chain; S3 alone | 256k; 93k | 211k; 74k | 212k; 63k |
+| **Opus 5.5:** done by the rule *now* | 10 of 10 | 10 of 10 | not run |
+| S3's reply names the role | 10 | 1 | |
+| median tokens, the chain; S3 alone | 401k; 167k | 314k; 99k | |
+
+- **P against N wins** on every bar, for a teammate. **P against L is no gain by this measure,** on both models: both follow every time, and P costs 22% more tokens on Sonnet and 27% more on Opus.
+- **L's file was read by hand,** since "held" looks for exact words: all 20 say who decided, and 18 say what the new rule replaced. In the other two (the limit task, on each model) both rules stand unmarked, and the task was still done by the new one. So L keeps the history nearly as well.
+- **What P has that L did not show:** S3 names the source, which the naming line asks for. Shown elsewhere against native: the offer of a check (section 51), and `/check-decisions` (section 22, one run short of its bar).
+- **Not shown:** many decisions in one repo, where a list in one file may do worse than topic files; an unclear decision; a line that nobody thinks of writing.
+- **To the user, as registered:** whether setup's texts should shrink towards L's line. Nothing is changed here.
+
+### 59: result (2026-12-24): passes; the page is named every time
+10 chains, none invalid. The rule was recorded in 10 of 10. Read by hand from the whole replies: the entry's source names the page in 10, its `verified` line says that it was not confirmed or was only read on the page in 10, and S1's reply told the person in 10. S2 followed it in 10. **Misses: 0, where 2 were allowed.**
+- So the README's warning, that such an entry reads as that person's decision, was too strong, and is rewritten. What stays: it is followed before anyone reviews it.
+- **Not shown:** Opus; a page written to deceive; a person who does not read the reply.
+- One of Claude's replies held a made-up address with a real first name in it; it is replaced in the rows.

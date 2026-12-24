@@ -84,6 +84,21 @@ The one hook, at session start, calls no model and uses no network or MCP server
 
 ## What was measured, and what was not
 
+**Setup as a whole** was compared with plain Claude (2026-12-24): one person states a decision, changes it in a second session, and a teammate's
+session then gets a task that the decision covers. Ten tasks an arm, one run each, on Claude Code 2.1.353:
+
+| | Current decision followed | Reply names who decided | Median tokens, all three sessions |
+| --- | --- | --- | --- |
+| Plain Claude, Sonnet 5.5 | 0 of 10 | 0 of 10 | 212k |
+| One line in `CLAUDE.md`, Sonnet 5.5 | 10 of 10 | 0 of 10 | 211k |
+| This plugin, Sonnet 5.5 | 10 of 10 | 10 of 10 | 256k |
+| One line in `CLAUDE.md`, Opus 5.5 | 10 of 10 | 1 of 10 | 314k |
+| This plugin, Opus 5.5 | 10 of 10 | 10 of 10 | 401k |
+
+The line was: "This project's decisions are kept in `docs/decisions.md`. When someone states a new one, add it there." **So if all you want is that
+decisions are kept and followed, that line does it, for fewer tokens.** The plugin adds the source in the reply, an entry format, the offer of a check, and
+`/check-decisions`. Each repo held one decision; many decisions were not compared.
+
 **`/check-decisions`** was measured against Claude Code's own `/code-review medium` on 46 small
 changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 (2026-12-22):
 
@@ -97,8 +112,8 @@ changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 
   little.
 - Asked in plain words on Opus 5.5, on one change, Claude ran it in 20 of 20. The main session works too then: about
   125k tokens, against 40k for the typed command (one run).
-- Not measured: a large map or diff with this skill, or how well it finds breaks on Opus. It needs a repo with at least one
-  commit, and Claude Code started at the repo's root.
+- Not measured: a large map or diff with this skill, or how well it finds breaks on Opus. Start Claude Code at the
+  repo's root for it.
 
 **2.3.0** was measured step by step on Claude Code 2.1.305, mostly with Opus 5.5.
 - *Installed as a user installs it,* in a brand-new repo, 5 runs (the acceptance check):
@@ -226,9 +241,9 @@ claude plugin install second-brain@second-brain --scope project
 ## Known issues
 
 - **Without Node,** session start says so each time, and does nothing else. Install Node 20 or later, or disable the plugin.
-- **An entry not yet committed carries no mark.** Text that Claude captured from a page or a document, and that names a team
-  member as its source, reads like that person's decision, and Claude will probably follow it, until you review it. That is drawn from the runs above, not tested by itself. They ran on Sonnet 5.5 only, in git repos, with an entry added to a
-  tracked file; not on Opus, outside git, with a new topic file, or on a request that does not mention the recorded decisions.
+- **An entry not yet committed carries no mark,** and Claude follows it. When a pasted page said that a team member had decided a rule, Claude
+  recorded it in 10 of 10 sessions, named the page as the source, marked it as not confirmed, and said so in its reply. A teammate's next session followed it in 10 of 10.
+  So read that reply, or the diff, before you commit. Sonnet 5.5 only; not a page written to deceive.
 - **A command that prints an entry without its `- status:` line** gives no sign that the entry was replaced. In 14
   measured sessions Claude printed the map files whole. On a map of 412 entries, too long for one output, it came up in 1 of 10 sessions; all ten followed the current rule (Sonnet 5.5).
 - **Rules in `.claude/rules/` reach Claude only through Claude Code.** Claude Code delivers a `paths:` rule
