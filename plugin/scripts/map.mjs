@@ -33,12 +33,11 @@ Entry format:
 
 - id: <a short unique slug, such as avatars-local-only>
 - source: <who stated it, or the document's title or path>, <date>
-- when: ["<kind of work it applies to>", "..."]
 - verified: <YYYY-MM-DD> <how you know it holds, such as "stated by the PM">
 
 End the source line with the date, as YYYY-MM-DD; put any other detail in parentheses before it.
 If a decision holds only until a known date, add the line: - review: <YYYY-MM-DD>
-When a new entry replaces, narrows or ends an existing one, keep the old entry and add this line under its when line:
+When a new entry replaces, narrows or ends an existing one, keep the old entry and add this line under its verified line:
 - status: <superseded|narrowed|expired|done> <YYYY-MM-DD> by <the new entry's id>: <what still holds>
 
 Never write session ids, email addresses or absolute file paths into an entry. The map is plain files in this

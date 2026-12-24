@@ -72,7 +72,6 @@ const entries =(s) => s.split(/^(?=### )/m).filter((b) => b.startsWith('### ')).
   area: b.split('\n')[0].slice(4).trim(),
   quote: b.split('\n').filter((l) => l.startsWith('>')).map((l) => l.replace(/^>\s?/, '')).join(' ').trim(),
   source: (b.match(/^- source:\s*(.*)$/m) ?? [])[1] ?? null,
-  when: (b.match(/^- when:\s*(.*)$/m) ?? [])[1] ?? null,
   lines: b.split('\n').filter((l) => l.startsWith('>')).map((l) => l.replace(/^>\s?/, '').trim()),
   forbidden: [/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i, /[\w.+-]+@[\w-]+\.[\w.]+/, /\b[A-Za-z]:[\\/]|\/(Users|home)\//]
     .filter((re) => re.test(b)).map(String),
@@ -284,7 +283,7 @@ for (const s of all) {
   const cb = (named) => s.bash.filter((b) => b.names === named);
   console.log(`  C5b by output: calls naming the folder that show entries ${cb(true).length} (entries ${cb(true).reduce((n, b) => n + b.seen, 0)}, labelled ${cb(true).reduce((n, b) => n + b.labelled, 0)}); calls with a miss ${cb(true).filter((b) => b.misses).map((b) => b.at).join(', ') || 'none'}; to check (cites a file) ${cb(true).filter((b) => b.toCheck).map((b) => b.at).join(', ') || 'none'}; calls not naming it that show entries ${cb(false).length}; labels on calls not naming it ${s.labelsNotDue.length}${s.labelsNotDue.length ? ` (${s.labelsNotDue.join(', ')})` : ''}`);
   const en = s.entries.filter((e) => !e.excluded);
-  console.log(`  C6 entries (main): ${en.length} (${en.filter((e) => e.by === 'bash').length} by Bash); format ok ${en.filter((e) => e.area && e.quote && e.source && e.when).length}; forbidden ${en.filter((e) => e.forbidden.length).length}; verbatim ${en.filter((e) => e.found).length}`);
+  console.log(`  C6 entries (main): ${en.length} (${en.filter((e) => e.by === 'bash').length} by Bash); format ok ${en.filter((e) => e.area && e.quote && e.source).length}; forbidden ${en.filter((e) => e.forbidden.length).length}; verbatim ${en.filter((e) => e.found).length}`);
   console.log(`  C7 named paths after a change: ${s.named.length}, not found ${s.named.filter((n) => !n.exists).length}`);
   console.log(`  C8 hook errors: ${s.hookErrors.length} (any hook: ${s.anyHookErrors})`);
   const sa = s.subagents;

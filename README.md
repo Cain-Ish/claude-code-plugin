@@ -62,7 +62,6 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   front matter (an older `captured.md` stays valid). Each entry is versioned:
   - `id`: a short slug other entries can point to;
   - `source`: who stated it or which document, ending with the date;
-  - `when`: the kinds of work it applies to;
   - `verified`: when and how it was last confirmed;
   - optionally `review`: a date by which it should be checked again.
 
@@ -71,7 +70,7 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   - to end the source line with the date, putting other detail in parentheses before it;
   - when a new decision replaces, narrows or ends an entry, to keep the old one and add
     `- status: <superseded|narrowed|expired|done> <date> by <the new entry's id>: <what still holds>` under its
-    when line.
+    verified line.
 
   The versions themselves are git's: an entry is reviewed once its file is committed with it.
 - **No hook runs when Claude reads the map.** Claude sees the file as it is, its `status`, `review` and `proposed` lines
@@ -355,6 +354,11 @@ one item at a time, and its longer steps on drafts, went without a test.
 - **Run `/second-brain:setup` again** to get the section. A README that you edited is kept, and setup shows you what it lacks.
 - Then delete the skill, which setup leaves alone: `git rm -r .claude/skills/map-review`. If you keep it, Claude may start it instead of using the section, and it is not updated any more: 2.9.0's text
   still speaks of the status report.
+
+**An entry no longer has a `when:` line.** No part of the plugin read it. Claude wrote five maps of 30 made-up decisions without it (Sonnet 5.5; V2-D37, item 12), and all 75 scopes that a quote left out still stood in the
+entry's id, and mostly in its heading. Whether Claude picks the right decisions as well without the line was not compared.
+- Entries that have the line can keep it: it harms nothing. Claude tends to copy it: in 4 of 5 runs a new entry got the line because the one it replaced had it.
+- A `CLAUDE.md` that setup wrote before keeps its text, so Claude goes on adding the line there. Setup says that the text differs. To stop that, delete the `- when:` line from that text, and change "under its when line" to "under its verified line".
 
 ## Uninstall
 
