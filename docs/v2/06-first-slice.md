@@ -14452,5 +14452,6 @@ Built in this worktree, which stands apart from the installed plugin; the live r
 - **Order:** as in section 52. **Not in it:** the user's installs.
 
 ### 62: result (2026-12-24)
-- **(a)** The self-test (`1b4aaf79c3dc`), validate and the comment baseline (201) pass on Windows. **(b)** 15 files, `check1.mjs` passes; the tree equals the one the acceptance ran on.
+- **(a)** The self-test (`89ac44c01b18`), validate and the comment baseline (201) pass on Windows. **(b)** 14 files, `check1.mjs` passes.
+- **A leftover found here:** `templates/claude/rules/project-map.md`, which setup has not used since section 61, was still in the tree. No script read it. It is deleted, and the self-test now fails on a template that setup does not use. The acceptance ran before this; its tree differs by that one file.
 - **(c) Passes, 3 of 3 on every point** ([rows](probes/V2-release-2120/results/accept.jsonl)), Sonnet 5.5.
