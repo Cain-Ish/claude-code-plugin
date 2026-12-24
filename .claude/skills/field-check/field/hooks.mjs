@@ -6,7 +6,7 @@
 // or whose context is ours; a context is ours by its text: the map instruction, the forced decision, or a label.
 import fs from 'node:fs';
 
-const OURS = /^(This project keeps a map of its knowledge|Before you start: for each directory)|\[project map\]/;
+const OURS = /^(This project keeps a map of its knowledge|This project's decisions are kept in|Before you start: for each directory)|\[project map\]/;
 const [since, ...files] = process.argv.slice(2);
 if (!since || !files.length) throw new Error('usage: node hooks.mjs <since ISO> <session.jsonl>...');
 const from = Date.parse(since);

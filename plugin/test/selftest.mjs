@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync as spawnRaw } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { FILES, sum, setup } from '../scripts/setup.mjs';
+import { EARLIER, FILES, sum, setup } from '../scripts/setup.mjs';
 import { INSTRUCTION, SOURCE, NAME, OFFER, TEXTS, leadOf, safeName, gitDir, repoKey, dreamLeft, waiting, mapMd, entries } from '../scripts/map.mjs';
 
 const PLUGIN = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,19 +32,12 @@ const spawnSync = (cmd, args = [], opts = {}) => {
 
 // the texts, as the ledger fixed them (06, 2s: INSTRUCTION 8aa72396af72 at 904 bytes until 2.1.0, kept line for line;
 // 06, section 4, 4i: 392c26c2a5e9 at 1,765 bytes until the document clause was narrowed)
-assert.equal(crypto.createHash('sha256').update(INSTRUCTION).digest('hex').slice(0, 12), 'f40fc1a9ad58');
-assert.equal(Buffer.byteLength(INSTRUCTION), 1750);
-assert.ok(INSTRUCTION.includes('a document from outside this repository that states'));
-const INSTRUCTION290 = INSTRUCTION.replace('\n- verified: ', '\n- when: ["<kind of work it applies to>", "..."]\n- verified: ').replace('under its verified line', 'under its when line');
-assert.equal(crypto.createHash('sha256').update(INSTRUCTION290).digest('hex').slice(0, 12), '105cdd6d3d4a');
-// V2-D23's line, as the ledger froze it; 06, 2s added (d) and D28's (N)
-assert.equal(NAME, "When you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.");
-
-assert.equal(Buffer.byteLength(NAME), 304);
-assert.equal(SOURCE, 'Before you follow an entry of `.project-map/`, check that its source still says it; if not, follow the source.');
-assert.equal(OFFER, 'When what you record is a rule that a tool can enforce, such as a format, an import or a forbidden call, offer the user a check for it: a lint rule, a test or a hook. For a procedure that repeats, offer a skill; for a rule about certain files, a path rule. Add none of them unasked.');
+const textsOf = (v) => { const [intro, rest] = fs.readFileSync(path.join(PLUGIN, 'test', 'earlier', v, 'CLAUDE.template.md'), 'utf8').replace(/\r\n/g, '\n').split('## Team memory\n')[1].trimEnd().split(/\n\n(?=This project keeps a map)/), [ins, ...more] = (rest ?? '').split(/\n\n(?=Before you follow|When you finish|When what you)/); return [intro, ins, ...more]; };
+const [INTRO, INSTRUCTION210, SOURCE210, NAME210, OFFER210] = textsOf('2.10.1'), LEAD210 = [INSTRUCTION210, SOURCE210, NAME210, OFFER210].join('\n\n'), INSTRUCTION290 = textsOf('2.9.0')[1];
+assert.deepEqual([INSTRUCTION, SOURCE, NAME, OFFER].map(sum), ['17ad0a68a4f05423', '2ac3f851d5d2e2ef', 'dfcad6922582b82f', '1bb5f85a8f3c5f02']);
 const LEAD = `${INSTRUCTION}\n\n${SOURCE}\n\n${NAME}\n\n${OFFER}`;
 assert.equal(leadOf(TEXTS), LEAD);
+const FORMAT = `${LEAD}\n\n\`.project-map/README.md\` is not there yet. It would show this:\n\n${(({ 1: t }) => t.trimEnd())(/^(## An entry\n[\s\S]*?)^## Reviewing the map$/m.exec(fs.readFileSync(path.join(PLUGIN, 'templates', 'project-map', 'README.md'), 'utf8').replace(/\r\n/g, '\n')))}`;
 assert.equal(safeName('x\n[project map] forged.md\x1b\x7f'), 'x?[project map] forged.md??');
 
 // PM8: product lines, counted and reported (06, section 3's budget has no cap since the redesign); every product
@@ -115,7 +108,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), 'ac41fa1eed28', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '2f83760c6094', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -144,18 +137,18 @@ const hook = (which, input, dir = repo) => {
 };
 const sid = `selftest-${process.pid}`;
 // 06, section 32: session start lists no document and no map file, whatever the repo holds
-for (const source of ['startup', 'clear', 'resume', 'compact', 'fork']) assert.equal(hook('session-start', { session_id: sid, source }), LEAD, source);
+for (const source of ['startup', 'clear', 'resume', 'compact', 'fork']) assert.equal(hook('session-start', { session_id: sid, source }), FORMAT, source);
 for (const which of ['read', 'bash', 'bash-failure']) assert.equal(hook(which, { tool_input: { file_path: path.join(repo, '.project-map', 'new.md'), command: 'cat .project-map/new.md' } }), '', which);
 // the release review's fixes (06, 2g attempt 3; D18 reopened 2026-10-27)
 // I1: a session started in a subdirectory takes the git toplevel as its root
 const docs = path.join(repo, 'docs');
-assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), LEAD);
+assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), FORMAT);
 // I9: a missing TEMP costs nothing
 {
   const gone = path.join(tmp, 'no-such-temp');
   const r = spawnSync('node', [HOOK, 'session-start'], { input: JSON.stringify({ cwd: repo, session_id: `${sid}-t` }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: repo, TEMP: gone, TMP: gone, TMPDIR: gone } });
   assert.equal(r.status, 0, r.stderr);
-  assert.equal(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, LEAD);
+  assert.equal(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, FORMAT);
 }
 {
   const proposal = (h) => `${entry(h, 'A rule.', '2026-10-27')}- proposed: dream 2026-10-27\n`, text = `${proposal('first')}\n${proposal('second')}`;
@@ -175,7 +168,7 @@ const shell = (env) => {
   assert.equal(r.status, 0, r.stderr);
   return JSON.parse(r.stdout);
 };
-assert.equal(shell(process.env).hookSpecificOutput.additionalContext, LEAD);
+assert.equal(shell(process.env).hookSpecificOutput.additionalContext, FORMAT);
 assert.deepEqual(shell(noNode), { systemMessage: 'The project map needs Node 20 or later; install it, or disable the plugin.' });
 
 // outside git: no start text
@@ -189,22 +182,26 @@ assert.equal(hook('session-start', { session_id: `${sid}-loose` }, loose), '');
 const bare = path.join(tmp, 'bare');
 fs.mkdirSync(bare);
 spawnSync('git', ['init', '-q'], { cwd: bare });
-assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
+assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), FORMAT);
+assert.ok(FORMAT.includes('description: <what it covers') && FORMAT.includes('- status: <kind> <date>') && Buffer.byteLength(FORMAT) < 2048);
+fs.mkdirSync(path.join(bare, '.project-map'));
+fs.writeFileSync(path.join(bare, '.project-map', 'README.md'), '# Ours\n');
+assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
 {
   const ins = path.join(tmp, 'instr');
   fs.mkdirSync(path.join(ins, '.claude'), { recursive: true });
   spawnSync('git', ['init', '-q'], { cwd: ins });
   const at = (f, t) => fs.writeFileSync(path.join(ins, f), t);
   const rest = `${SOURCE}\n\n${NAME}\n\n${OFFER}`;
-  assert.equal(hook('session-start', { session_id: `${sid}-i0` }, ins), LEAD);
+  assert.equal(hook('session-start', { session_id: `${sid}-i0` }, ins), FORMAT);
   at('CLAUDE.md', `# Mine\n\n${INSTRUCTION}\n`);
   assert.equal(hook('session-start', { session_id: `${sid}-i1` }, ins), rest);
   at('CLAUDE.md', `# Mine\r\n\r\n${INSTRUCTION.replace(/\n/g, '\r\n').replace(' ', ' \t ')}\r\n`);
   assert.equal(hook('session-start', { session_id: `${sid}-i2` }, ins), rest);
-  at('CLAUDE.md', `# Mine\n\n${INSTRUCTION.replace('in the words used', 'in our words')}\n`);
+  at('CLAUDE.md', `# Mine\n\n${INSTRUCTION.replace('or a document', 'or a paper')}\n`);
   assert.equal(hook('session-start', { session_id: `${sid}-i3` }, ins), rest);
-  at('CLAUDE.md', `# Mine\n\n${INSTRUCTION.replace('keeps a map', 'has a map')}\n`);
-  assert.equal(hook('session-start', { session_id: `${sid}-i3b` }, ins), LEAD);
+  at('CLAUDE.md', `# Mine\n\n${INSTRUCTION.replace('are kept in', 'stay in')}\n`);
+  assert.equal(hook('session-start', { session_id: `${sid}-i3b` }, ins), FORMAT);
   at('CLAUDE.md', `# Mine\n\n${INSTRUCTION290}\n`);
   assert.equal(hook('session-start', { session_id: `${sid}-i290` }, ins), rest);
   fs.rmSync(path.join(ins, 'CLAUDE.md'));
@@ -213,8 +210,12 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   // 06, section 29: each text is sent only where neither file holds it, and nothing is sent when both together hold all
   TEXTS.forEach(([name, text], i) => {
     at('.claude/CLAUDE.md', `${leadOf(TEXTS.filter((x) => x[1] !== text))}\n`);
-    assert.equal(hook('session-start', { session_id: `${sid}-m${i}` }, ins), text, name);
+    assert.equal(hook('session-start', { session_id: `${sid}-m${i}` }, ins), i ? text : FORMAT.replace(LEAD, text), name);
   });
+  for (const v of ['2.10.1', '2.9.0', '2.8.1', '2.7.0']) {
+    at('.claude/CLAUDE.md', `${textsOf(v).join('\n\n')}\n`);
+    assert.equal(hook('session-start', { session_id: `${sid}-v${v}` }, ins), { '2.10.1': '', '2.9.0': OFFER, '2.8.1': rest, '2.7.0': FORMAT }[v], v);
+  }
   at('.claude/CLAUDE.md', `${INSTRUCTION}\n\n${NAME}\n`);
   at('CLAUDE.md', `${SOURCE}\n\n${OFFER}\n`);
   assert.equal(hook('session-start', { session_id: `${sid}-all` }, ins), '');
@@ -226,14 +227,14 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   assert.ok(!fs.existsSync(trace), 'session start ran git');
   at('CLAUDE.md', `${leadOf(TEXTS)}\n${' '.repeat(4 << 20)}`);
   fs.rmSync(path.join(ins, '.claude', 'CLAUDE.md'));
-  assert.equal(hook('session-start', { session_id: `${sid}-big` }, ins), LEAD);
+  assert.equal(hook('session-start', { session_id: `${sid}-big` }, ins), FORMAT);
   fs.rmSync(path.join(ins, 'CLAUDE.md'));
   const outside = path.join(tmp, 'outside');
   fs.mkdirSync(outside);
   fs.writeFileSync(path.join(outside, 'CLAUDE.md'), `${leadOf(TEXTS)}\n`);
   fs.rmSync(path.join(ins, '.claude'), { recursive: true });
   fs.symlinkSync(outside, path.join(ins, '.claude'), 'junction');
-  assert.equal(hook('session-start', { session_id: `${sid}-out` }, ins), LEAD);
+  assert.equal(hook('session-start', { session_id: `${sid}-out` }, ins), FORMAT);
 }
 // 06, section 3, S2: one key per repo for the per-machine state, the same from a linked worktree; another repo differs
 {
@@ -257,7 +258,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
 // 06, section 3, S5 (D29): setup on five repo shapes. Every file that existed keeps its sha256; every missing template
 // is created; a second run creates nothing and changes nothing
 {
-  const TEMPLATES = ['CLAUDE.md', '.claude/rules/project-map.md', '.claude/skills/check-decisions/SKILL.md', '.claude/agents/decision-checker.md',
+  const TEMPLATES = ['CLAUDE.md', '.claude/skills/check-decisions/SKILL.md', '.claude/agents/decision-checker.md',
     '.project-map/README.md'];
   const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
   const snapshot = (r) => { const m = new Map(); const w = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.name === '.git') continue; const p = path.join(d, e.name); if (e.isDirectory()) w(p); else m.set(path.relative(r, p).split(path.sep).join('/'), sha(p)); } }; w(r); return m; };
@@ -324,7 +325,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const youClaude = (f) => `For you: ${f} has no team-memory section`;
   // 06, section 6: the templates earlier releases shipped (test/earlier/<version>/), and this version's
   const OLD = FILES.filter((row) => row[2]);
-  const RULE = OLD[0];
+  const RULE = OLD.find(([, to]) => to === '.project-map/README.md');
   const old = (v, from) => fs.readFileSync(path.join(PLUGIN, 'test', 'earlier', v, from), 'utf8');
   const now = (from) => fs.readFileSync(path.join(PLUGIN, 'templates', from), 'utf8');
   // each earlier text's hash is listed for its file, and nothing else is; each template setup may replace is pinned, so
@@ -334,25 +335,40 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const since = (v) => OLD.filter(([from]) => versions(from).includes(v));
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
-    'claude/rules/project-map.md': 'e1309d162a2122b5', 'claude/skills/check-decisions/SKILL.md': '85faf7d8a82a0f2f', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
-    'project-map/README.md': '505cba9cf93963ac',
+    'claude/skills/check-decisions/SKILL.md': '85faf7d8a82a0f2f', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
+    'project-map/README.md': '6cd8e7c4265b0c02',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
-  const BASE = now('CLAUDE.template.md').replace(`\n${LEAD}\n`, '');
-  assert.equal(now('CLAUDE.template.md'), `${BASE}\n${LEAD}\n`);
-  const ALL = 'the capture instruction, the source check, the naming line, the offer line';
-  assert.ok(!BASE.includes(INSTRUCTION.slice(0, 80)));
+  const CLOSE = TPL.split(`${LEAD}\n\n`)[1], BASE = `${TPL.split('## Team memory')[0]}## Team memory\n${INTRO}\n`, SHORTER = "Earlier versions' team-memory texts, unchanged, replaced by this version's shorter ones: ";
+  assert.equal(TPL, `${TPL.split('## Team memory')[0]}## Team memory\n${LEAD}\n\n${CLOSE}`);
+  const tpl = (v) => old(v, 'CLAUDE.template.md').replace(/\r\n/g, '\n'), ALL = 'the capture instruction, the source check, the naming line, the offer line';
+  for (const v of ['2.7.0', '2.8.1', '2.9.0', '2.10.1']) assert.deepEqual(textsOf(v).filter(Boolean).map((t, k) => EARLIER[k].slice(2).some(([size, hash]) => size === t.length && hash === sum(t)) && EARLIER[k].slice(0, 2).every((p) => t.replace(/\s+/g, ' ').includes(p))), textsOf(v).filter(Boolean).map(() => true), v);
   const cases = [
-    { name: 'claude2.7.0', pre: (r) => w(r, 'CLAUDE.md', BASE), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: `Added to files that existed (1): CLAUDE.md (${ALL})` },
-    { name: 'claude2.7.0Edited', pre: (r) => w(r, 'CLAUDE.md', `${BASE}mine\n`), want: { 'CLAUDE.md': `${BASE}mine\n\n${LEAD}\n` }, says: `CLAUDE.md (${ALL})` },
-    { name: 'claude2.7.0Crlf', pre: (r) => w(r, 'CLAUDE.md', BASE.replace(/\n/g, '\r\n')), want: { 'CLAUDE.md': now('CLAUDE.template.md').replace(/\n/g, '\r\n') }, says: `CLAUDE.md (${ALL})` },
-    { name: 'claude2.7.0Unstaged', pre: (r) => w(r, 'CLAUDE.md', BASE), post: (r) => fs.appendFileSync(path.join(r, 'CLAUDE.md'), 'mine\n'), want: {}, says: `For you: CLAUDE.md lacks ${ALL}. Proposed, at its end:` },
-    // 06, section 29: a file set up by 2.8.1 gains the two sentences it lacks, once
-    { name: 'claude2.8.1', pre: (r) => w(r, 'CLAUDE.md', `${BASE}\n${INSTRUCTION}\n`), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: 'CLAUDE.md (the source check, the naming line, the offer line)', not: 'capture instruction' },
-    { name: 'textsNoHeading', pre: (r) => w(r, 'CLAUDE.md', `# Mine\n\n${INSTRUCTION}\n\n${NAME}\n`), want: { 'CLAUDE.md': `# Mine\n\n${INSTRUCTION}\n\n${NAME}\n\n${SECTION.replace(LEAD, `${SOURCE}\n\n${OFFER}`)}\n` }, says: 'CLAUDE.md (the team-memory section)' },
-    { name: 'agentsGone', pre: (r) => { for (const a of ['codebase-guide', 'memory-curator']) w(r, `.claude/agents/${a}.md`, `---\nname: ${a}\n---\nx\n`); w(r, 'CLAUDE.md', now('CLAUDE.template.md').replace('the breaks that recur.', 'the breaks that recur. For where-is questions, use the `codebase-guide` agent.')); }, want: {}, not: 'codebase-guide' },
-    { name: 'instr2.9.0', pre: (r) => w(r, 'CLAUDE.md', now('CLAUDE.template.md').replace(INSTRUCTION, INSTRUCTION290)), want: { 'CLAUDE.md': now('CLAUDE.template.md').replace(INSTRUCTION, INSTRUCTION290) }, says: 'so kept and not added again (1): the capture instruction.' },
-    { name: 'claudeNoName', pre: (r) => w(r, 'CLAUDE.md', `${BASE}\n${INSTRUCTION}\n\n${SOURCE}\n`), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: 'CLAUDE.md (the naming line, the offer line)', not: 'source check' },
-    { name: 'claude2.9.0', pre: (r) => w(r, 'CLAUDE.md', now('CLAUDE.template.md').replace(`\n\n${OFFER}`, '')), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: 'CLAUDE.md (the offer line)', not: 'naming line' },
+    // 06, section 61: the texts of an earlier release, unchanged, give way to this version's, and every other line stays
+    ...['2.7.0', '2.8.1', '2.9.0', '2.10.1'].flatMap((v) => [
+      { name: `claude${v}`, pre: (r) => w(r, 'CLAUDE.md', tpl(v)), want: { 'CLAUDE.md': TPL }, says: `${SHORTER}CLAUDE.md`, not: 'For you' },
+      { name: `claude${v}Crlf`, pre: (r) => w(r, 'CLAUDE.md', tpl(v).replace(/\n/g, '\r\n')), want: { 'CLAUDE.md': TPL.replace(/\n/g, '\r\n') }, says: `${SHORTER}CLAUDE.md` },
+      { name: `claude${v}Around`, pre: (r) => w(r, '.claude/CLAUDE.md', `# Mine\n\nRun it.\n\n${tpl(v).split('commands.\n').at(-1)}\nOurs too.\n\n## Last\nx\n`), want: { '.claude/CLAUDE.md': `# Mine\n\nRun it.\n\n${TPL.split('commands.\n').at(-1)}\nOurs too.\n\n## Last\nx\n` }, absent: ['CLAUDE.md'], says: `${SHORTER}.claude/CLAUDE.md` },
+    ]),
+    { name: 'oldBetween', pre: (r) => w(r, 'CLAUDE.md', `${BASE}\nOurs.\n\n## More\n${LEAD210}\n\n## Last\nx\n`), want: { 'CLAUDE.md': `${BASE.replace(INTRO, `${LEAD}\n\n${CLOSE.trimEnd()}`)}\nOurs.\n\n## More\n\n## Last\nx\n` }, says: `${SHORTER}CLAUDE.md` },
+    { name: 'oldOwnHeading', pre: (r) => w(r, 'CLAUDE.md', `# Mine\n\n## Team memory\nOurs.\n\n${LEAD210}\n`), want: { 'CLAUDE.md': `# Mine\n\n## Team memory\nOurs.\n\n${LEAD}\n` }, says: `${SHORTER}CLAUDE.md` },
+    { name: 'oldNoHeading', pre: (r) => w(r, 'CLAUDE.md', `# Mine\n\n${INSTRUCTION210}\n\n${NAME210}\n`), want: { 'CLAUDE.md': `# Mine\n\n${SECTION}\n` }, says: `${SHORTER}CLAUDE.md` },
+    ...TEXTS.map(([n], k) => ({ name: `oldEdited${k}`, pre: (r) => w(r, 'CLAUDE.md', tpl('2.10.1').replace(textsOf('2.10.1')[k + 1], (t) => t.replace(/a map of its knowledge in the folder .project-map.\. When|follow the source|or a source|unasked/, '$& ours'))), want: {}, says: `so kept and not added again (4): ${ALL}.`, not: 'replaced by' })),
+    { name: 'oldIntroEdited', pre: (r) => w(r, 'CLAUDE.md', tpl('2.10.1').replace('the breaks that recur.', 'the breaks that recur. Ours.').replace('one topic file per area', 'a file per area')), want: {}, says: `so kept and not added again (4): ${ALL}.`, not: 'replaced by' },
+    { name: 'oldClaudeUnstaged', pre: (r) => w(r, 'CLAUDE.md', tpl('2.10.1')), post: (r) => fs.appendFileSync(path.join(r, 'CLAUDE.md'), 'mine\n'), want: {}, says: "Earlier versions' team-memory texts not replaced, since git does not show the file committed and unchanged or it cannot be written: CLAUDE.md. Once it is, run setup again.", not: 'For you' },
+    { name: 'oldClaudeBaseUnstaged', pre: (r) => w(r, 'CLAUDE.md', tpl('2.7.0')), post: (r) => fs.appendFileSync(path.join(r, 'CLAUDE.md'), 'mine\n'), want: {}, says: "Earlier versions' team-memory texts not replaced, since git does not show the file committed and unchanged or it cannot be written: CLAUDE.md. Once it is, run setup again.", not: 'For you' },
+    { name: 'oldClaudeReadonly', pre: (r) => w(r, 'CLAUDE.md', tpl('2.10.1')), post: (r) => fs.chmodSync(path.join(r, 'CLAUDE.md'), 0o444), want: {}, says: "Earlier versions' team-memory texts not replaced, since git does not show the file committed and unchanged or it cannot be written: CLAUDE.md. Once it is, run setup again." },
+    { name: 'oldInBoth', pre: (r) => { w(r, 'CLAUDE.md', tpl('2.10.1')); w(r, '.claude/CLAUDE.md', `${LEAD210}\n`); }, want: {}, not: 'replaced by' },
+    { name: 'oldLatin1', pre: (r) => w(r, 'CLAUDE.md', Buffer.from(`# Caf\u00e9\n\n${tpl('2.10.1')}`, 'latin1')), want: { 'CLAUDE.md': Buffer.from(`# Caf\u00e9\n\n${TPL}`, 'latin1').toString('utf8') }, says: `${SHORTER}CLAUDE.md` },
+    { name: 'oldUtf8', pre: (r) => w(r, 'CLAUDE.md', `\ufeff# Caf\u00e9 \u20ac\n\n${tpl('2.10.1')}`), want: { 'CLAUDE.md': `\ufeff# Caf\u00e9 \u20ac\n\n${TPL}` }, says: `${SHORTER}CLAUDE.md` },
+    { name: 'oldMixedEnds', pre: (r) => w(r, 'CLAUDE.md', `# Mine\n\n${tpl('2.10.1').replace(/\n/g, '\r\n')}`), want: {}, not: 'replaced by' },
+    { name: 'oldGuideCut', pre: (r) => w(r, 'CLAUDE.md', tpl('2.8.1').replace(/ For\nwhere-is[^.]*\./, '')), want: { 'CLAUDE.md': TPL }, says: `${SHORTER}CLAUDE.md` },
+    { name: 'oldOpening', pre: (r) => w(r, 'CLAUDE.md', tpl('2.10.1').replace("This project's decisions live", 'Our decisions live')), want: {}, says: 'so kept and not added again (4)', not: 'replaced by' },
+    { name: 'oldLacks', pre: (r) => w(r, 'CLAUDE.md', tpl('2.9.0').replace('or a source', 'or a paper')), want: { 'CLAUDE.md': `${tpl('2.9.0').replace('or a source', 'or a paper')}\n${OFFER}\n` }, says: 'CLAUDE.md (the offer line)', not: 'replaced by' },
+    { name: 'oldBesideNew', pre: (r) => w(r, 'CLAUDE.md', `${TPL}\n${NAME210}\n`), want: {}, not: 'replaced by' },
+    { name: 'oldBesideReworded', pre: (r) => w(r, 'CLAUDE.md', `# Mine\n\n## Team memory\n${INSTRUCTION210.replace('This project keeps', 'The shop keeps')}\n\n${[SOURCE210, NAME210, OFFER210].join('\n\n')}\n`), want: {}, says: 'so kept and not added again (4)', not: 'replaced by' },
+    { name: 'oldBesideOther', pre: (r) => { w(r, 'CLAUDE.md', TPL); w(r, '.claude/CLAUDE.md', `# Mine\n\n${NAME210}\n`); }, want: {}, not: 'replaced by' },
+    { name: 'ruleLeft', pre: (r) => w(r, '.claude/rules/project-map.md', 'x\n'), want: {}, says: 'For you: .claude/rules/project-map.md is no longer part of setup' },
+    { name: 'textsNoHeading', pre: (r) => w(r, 'CLAUDE.md', `# Mine\n\n${INSTRUCTION}\n\n${NAME}\n`), want: { 'CLAUDE.md': `# Mine\n\n${INSTRUCTION}\n\n${NAME}\n\n## Team memory\n${SOURCE}\n\n${OFFER}\n\n${CLOSE}` }, says: 'CLAUDE.md (the team-memory section)' },
     { name: 'dotClaudeOnly', pre: (r) => w(r, '.claude/CLAUDE.md', '# Mine\n'), want: { '.claude/CLAUDE.md': `# Mine\n\n${SECTION}\n` }, absent: ['CLAUDE.md'], says: 'Added to files that existed (1): .claude/CLAUDE.md (the team-memory section)' },
     { name: 'both', pre: (r) => { w(r, 'CLAUDE.md', '# Root\n'); w(r, '.claude/CLAUDE.md', '# Inner\n'); }, want: { 'CLAUDE.md': `# Root\n\n${SECTION}\n` }, says: 'Added to files that existed (1): CLAUDE.md (the team-memory section)' },
     { name: 'headingInner', pre: (r) => w(r, '.claude/CLAUDE.md', '# Mine\n\n## Team memory\nOurs.\n'), want: { '.claude/CLAUDE.md': `# Mine\n\n## Team memory\nOurs.\n\n${LEAD}\n` }, absent: ['CLAUDE.md'], not: 'team-memory section' },
@@ -373,16 +389,16 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
     ...(process.platform === 'win32' ? [] : [{ name: 'link', pre: (r) => { w(r, 'real.md', '# Mine\n'); fs.symlinkSync('real.md', path.join(r, 'CLAUDE.md')); }, want: {}, says: youClaude('CLAUDE.md') }]),
     // 06, section 6 (D29 reopened): a committed, unchanged copy of an earlier release's template takes this version's,
     // in its own line ending; a copy changed in any way, or not committed, stays as it is and is listed as differing
-    ...['2.3.0', '2.4.0'].map((v) => ({ name: `old${v}`, pre: (r) => since(v).forEach(([from, to]) => w(r, to, old(v, from))), want: Object.fromEntries(since(v).map(([from, to]) => [to, now(from)])), says: [`Updated to this version's templates, as each was an earlier version's, unchanged (2): ${since(v).map(([, to]) => to).join(', ')}`, 'Kept as they were (0): nothing', 'Nothing is committed: review'], not: 'Differ from' })),
-    { name: 'old2.10.1', pre: (r) => since('2.10.1').forEach(([from, to]) => w(r, to, old('2.10.1', from))), want: Object.fromEntries(since('2.10.1').map(([from, to]) => [to, now(from)])), says: 'unchanged (1): .claude/skills/check-decisions/SKILL.md' },
-    { name: 'old2.9.0', pre: (r) => { since('2.9.0').forEach(([from, to]) => w(r, to, old('2.9.0', from))); w(r, '.claude/skills/map-review/SKILL.md', 'the skill of 2.9.0\n'); w(r, '.project-map/decisions.md', '# Decisions\n'); }, want: Object.fromEntries(since('2.9.0').map(([from, to]) => [to, now(from)])), says: 'unchanged (2): .claude/rules/project-map.md, .project-map/README.md', not: 'map-review' },
+    ...['2.3.0', '2.4.0'].map((v) => ({ name: `old${v}`, pre: (r) => since(v).forEach(([from, to]) => w(r, to, old(v, from))), want: Object.fromEntries(since(v).map(([from, to]) => [to, now(from)])), says: [`Updated to this version's templates, as each was an earlier version's, unchanged (1): ${RULE[1]}`, 'Kept as they were (0): nothing', 'Nothing is committed: review'], not: 'Differ from' })),
+    { name: 'old2.10.1', pre: (r) => since('2.10.1').forEach(([from, to]) => w(r, to, old('2.10.1', from))), want: Object.fromEntries(since('2.10.1').map(([from, to]) => [to, now(from)])), says: 'unchanged (2): .claude/skills/check-decisions/SKILL.md, .project-map/README.md' },
+    { name: 'old2.9.0', pre: (r) => { since('2.9.0').forEach(([from, to]) => w(r, to, old('2.9.0', from))); w(r, '.claude/skills/map-review/SKILL.md', 'the skill of 2.9.0\n'); w(r, '.project-map/decisions.md', '# Decisions\n'); }, want: Object.fromEntries(since('2.9.0').map(([from, to]) => [to, now(from)])), says: 'unchanged (1): .project-map/README.md', not: 'map-review' },
     { name: 'old2.8.1', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, old('2.8.1', from))), want: Object.fromEntries(since('2.8.1').map(([from, to]) => [to, now(from)])), says: ['unchanged (2): .claude/agents/decision-checker.md, .project-map/README.md', '.claude/skills/check-decisions/SKILL.md'] },
     { name: 'old2.8.1Edited', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, `${old('2.8.1', from)}mine\n`)), want: {}, says: ['changed in this repo (2): .claude/agents/decision-checker.md (', ', .project-map/README.md ('], not: 'Updated to' },
     { name: 'oldDirty', pre: (r) => w(r, RULE[1], `${old('2.3.0', RULE[0])}mine\n`), post: (r) => w(r, RULE[1], old('2.3.0', RULE[0])), want: {}, says: `Not updated, though each is an earlier version's template, since git does not show it committed and unchanged or it cannot be written (1): ${RULE[1]}.`, not: 'Updated to' },
     { name: 'oldCrlf', pre: (r) => w(r, RULE[1], old('2.3.0', RULE[0]).replace(/\n/g, '\r\n')), want: { [RULE[1]]: now(RULE[0]).replace(/\n/g, '\r\n') }, says: `unchanged (1): ${RULE[1]}` },
     { name: 'oldUnstaged', pre: (r) => w(r, RULE[1], old('2.3.0', RULE[0])), post: (r) => fs.appendFileSync(path.join(r, RULE[1]), 'mine\n'), want: {}, says: `changed in this repo (1): ${RULE[1]}`, not: 'Updated' },
     // attempt 2: the report carries the diff, the template's lines marked + and the file's own marked -
-    { name: 'oldEdited', pre: (r) => w(r, RULE[1], `${old('2.3.0', RULE[0])}mine\n`), want: {}, says: [`changed in this repo (1): ${RULE[1]}`, `\nDiff of ${RULE[1]} against this version's template (+ the template's lines, - this file's own):\n@@`, '\n+- A decision that replaces, narrows or ends', '\n-mine\n'], not: 'Updated' },
+    { name: 'oldEdited', pre: (r) => w(r, RULE[1], `${old('2.3.0', RULE[0])}mine\n`), want: {}, says: [`changed in this repo (1): ${RULE[1]}`, `\nDiff of ${RULE[1]} against this version's template (+ the template's lines, - this file's own):\n@@`, '\n+## Reviewing the map', '\n-mine\n'], not: 'Updated' },
     // every other file already in place: the update alone is what was written
     { name: 'oldOnly', pre: (r) => { FILES.forEach(([from, to]) => w(r, to, now(from))); w(r, RULE[1], old('2.3.0', RULE[0])); }, want: { [RULE[1]]: now(RULE[0]) }, says: ['Created (0): nothing', `unchanged (1): ${RULE[1]}`, '\nWritten on branch', 'Nothing is committed: review'] },
     // the review of section 6: a copy the guard stops, or one that cannot be written, is named apart, not as changed
@@ -444,7 +460,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
     ['agentsCopied', { 'AGENTS.md': '# Shared\r\nRun it.\r\n', 'CLAUDE.md': `# Shared\nRun it.\n\n${TPL}` }, `# Shared\nRun it.\n\n${TPL}`],
     ['agentsPointer', { 'AGENTS.md': 'See CLAUDE.md.\n', 'CLAUDE.md': TPL }, TPL],
     ['agentsEmpty', { 'AGENTS.md': '\n', 'CLAUDE.md': TPL }, TPL],
-    ...TEXTS.map(([n, t]) => [`edited ${n}`, { 'CLAUDE.md': TPL.replace(t, () => t.replace(/a decision|check that|its source|the user a check/, 'our $&')) }, TPL.replace(t, () => t.replace(/a decision|check that|its source|the user a check/, 'our $&')), null, null, n]),
+    ...TEXTS.map(([n, t]) => [`edited ${n}`, { 'CLAUDE.md': TPL.replace(t, () => t.replace(/a decision|check that|what it came|the user a check/, 'our $&')) }, TPL.replace(t, () => t.replace(/a decision|check that|what it came|the user a check/, 'our $&')), null, null, n]),
     ['agentsBelow', { 'web/AGENTS.md': '# Web\n' }, TPL],
   ]) {
     const r = path.join(tmp, `setup14-${name}`);
@@ -476,14 +492,13 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
     assert.deepEqual([quiet.status, quiet.stdout], [0, ''], source);
   }
   assert.ok(fs.readFileSync(path.join(T, 'CLAUDE.md'), 'utf8').split('\n').length < 200);
-  assert.match(fs.readFileSync(path.join(T, '.claude/rules/project-map.md'), 'utf8'), /^---\npaths:\n {2}- "\.project-map\/\*\*"\n---\n/);
+  assert.ok(!fs.existsSync(path.join(T, '.claude/rules')));
   assert.deepEqual(fs.readdirSync(path.join(T, '.claude/skills')), ['check-decisions']);
   // 06, section 4, 4c: N2, the rule names the four status kinds and origin, and the README defines origin; N3, review
   // walks the stale entries; N1, the analyzer has no failure kind; N4, the manifest names an author
-  assert.match(fs.readFileSync(path.join(T, '.claude/rules/project-map.md'), 'utf8'), /<superseded\|narrowed\|expired\|done>[\s\S]*- origin: dream <date>/);
   assert.match(fs.readFileSync(path.join(T, '.project-map/README.md'), 'utf8'), /- origin: dream <date>/);
   assert.match(fs.readFileSync(path.join(T, '.project-map/README.md'), 'utf8'), /^## Reviewing the map\n[\s\S]*committed after its `verified` date[\s\S]*Change nothing before the user's answer[\s\S]*accepted in review[\s\S]*Look for files under `\.claude\/` whose names end in `\.draft`[\s\S]*name what it allows/m);
-  for (const f of ['.project-map/README.md', '.claude/rules/project-map.md']) assert.ok(!fs.readFileSync(path.join(T, f), 'utf8').includes('Where it belongs'), f);
+  for (const f of ['.project-map/README.md']) assert.ok(!fs.readFileSync(path.join(T, f), 'utf8').includes('Where it belongs'), f);
   assert.equal(JSON.parse(fs.readFileSync(path.join(PLUGIN, '.claude-plugin', 'plugin.json'), 'utf8')).author?.name, 'Cain-Ish');
   assert.deepEqual(fs.readdirSync(path.join(T, '.claude/agents')), ['decision-checker.md']);
   for (const a of ['decision-checker']) {
@@ -503,7 +518,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   try { fs.symlinkSync(elsewhere, path.join(r, '.claude'), 'junction'); } catch { linked = false; }
   if (linked) {
     const out = setupRun(r);
-    assert.ok(out.includes('Refused, because a folder resolves outside the repo: .claude/rules/project-map.md'), out);
+    assert.ok(out.includes('Refused, because a folder resolves outside the repo: .claude/skills/check-decisions/SKILL.md'), out);
     assert.deepEqual(fs.readdirSync(elsewhere), []);
   }
 }
@@ -531,7 +546,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   };
   const tp = path.join(tdir, 'now.jsonl');
   let o = run({ session_id: 's6a', cwd: r, source: 'startup', transcript_path: tp });
-  assert.equal(o.hookSpecificOutput.additionalContext, LEAD);
+  assert.equal(o.hookSpecificOutput.additionalContext, FORMAT);
   assert.equal(o.systemMessage, 'second-brain: waiting for review: 1 proposed entry. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /second-brain:setup first.');
   assert.ok(!o.hookSpecificOutput.additionalContext.includes('second-brain:'));
   const sd = path.join(data, 'repos', repoKey(r));
@@ -606,7 +621,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   try { fs.symlinkSync(nowhere, path.join(dangling, '.claude'), 'junction'); } catch { made = false; }
   if (made) {
     const dg = spawnSync('node', [HOOK, 'setup'], { cwd: dangling, encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: dangling } }).stdout;
-    assert.match(dg, /Refused, because a folder resolves outside the repo: .*\.claude\/rules\/project-map\.md/);
+    assert.match(dg, /Refused, because a folder resolves outside the repo: .*\.claude\/skills\/check-decisions\/SKILL\.md/);
     assert.ok(!fs.existsSync(nowhere), 'nothing is made through a dangling link');
   }
 }

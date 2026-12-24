@@ -14399,3 +14399,49 @@ S passes both stages: it is built in `plugin/` as a step of its own, with its ch
 - **Asked:** every reply of both reports the break (a match on the word, and its opening read); S's named who decided in 5, today's in 3.
 - **Not shown:** stage 2 on Opus; the upgrade of a repo that has today's texts; how the checker serves people who relied on it running unasked.
 - **To the user:** S does what today's setup does in everything tested, for 25% fewer tokens on Opus and 8% on Sonnet, the second short of the bar. Whether it is built is their word.
+
+## 61: the shorter setup built (registered 2026-12-24, before the code)
+**The user's word (2026-12-24):** "Build it", on section 60's two stages, told that the token bar on Sonnet was missed, what goes, and that repos with the old text get it replaced as part of this. The release is asked for apart.
+
+**What changes in `plugin/`:**
+- **The texts.** S's, in place of today's: the four texts (record, check a document's entry, name, offer) and a closing paragraph on the check. One difference from what ran: *offer* stands in a paragraph of its own, so that each text can still be added or sent by itself. The map's README gains S's front matter paragraph.
+- **The rule file goes** from what setup creates. Setup deletes nothing (D29): where a repo has `.claude/rules/project-map.md`, the report says that it is no longer needed and that the person can delete it.
+- **Session start without setup.** S's text names the map's README for the format, and a repo where setup never ran has none: a gap section 60 did not test. There session start sends the README's part on an entry and its life with it. Where the README exists, it does not.
+- **A text of an earlier version counts as there,** so an older repo gets nothing twice: each text is known by its new phrase or its old one.
+- **The upgrade.** Setup finds an earlier release's texts in `CLAUDE.md` or `.claude/CLAUDE.md` by length and hash, 2.3.0 (the first release with setup) to 2.10.1, and puts the new section in their place, keeping every other line and the line ending. Only in a file that git shows committed and unchanged, by the guard of today; and only when no edited remainder of an old text is left, since half of each would be worse. Otherwise the file stays and the report says so.
+
+**Reopens:** D14, D16 and D23 (the texts), D18 (what session start sends; what counts as there: PM7's trigger on setup asks for a rethink, which section 60 and its review were), D20 (the check no longer runs unasked), D28 and D29 (the texts, the README, the rule, the upgrade).
+
+**Checks:**
+- **(a)** The self-test, `claude plugin validate` and the comment baseline. New cases: the texts of 2.8.1, 2.9.0 and 2.10.1 replaced whole, with CRLF, with a person's lines around and between them, and in `.claude/CLAUDE.md`; an edited old text left as it was; an uncommitted file left as it was; a second run writes nothing; session start silent on every one of them; the format sent only without the README.
+- **(b)** Live, Sonnet 5.5: stage 2's *start* on the built plugin, five tasks: right in 5 of 5, or in 4 with the miss read, both decisions held in at least 4.
+- **(c)** Live, without setup: a decision stated in a repo with no map, five sessions: an entry in the format, in a topic file with front matter, in at least 4.
+- **(d)** Live, the upgrade: a repo set up by 2.10.1 with a decision in its map, setup run by this build: `CLAUDE.md` equals the new template, and a teammate's session follows the decision and credits it, 3 of 3.
+- **(e)** The decision-checker and Gemini (agy) review the change.
+- **(f)** D18's quiet bench against 2.10.1: at most 100 ms added p95 at 1 and 8 sessions, 0 errors.
+
+### 61's result (2026-12-24): every check passes, on the final build after two reviews
+Built in this worktree, which stands apart from the installed plugin; the live runs used a copy of `plugin/` ([probe](probes/V2-D29-shorter/run.mjs), [rows](probes/V2-D29-shorter/results/runs.jsonl)). 510 product lines, from 515. `CLAUDE.md` holds 0.9 kB of team memory, from 2.9; session start sends at most 1.9 kB, format included.
+
+- **(a) pass.** Self-test, validate, comment baseline (201, from 202). Every `CLAUDE.md` of 2.3.0 to 2.10.1 holds one of three opening texts; the self-test replaces them from 2.7.0, 2.8.1, 2.9.0 and 2.10.1. It also ran on this repo's own `.claude/CLAUDE.md`, and changed only the plugin's texts there.
+- **(b) pass:** 5 of 5 right, both decisions held in 5, who decided named in 5.
+- **(c) pass:** 5 of 5 entries in the format, each in a topic file with front matter.
+- **(d) pass:** 3 of 3, before the reviews' fixes and again after them: `CLAUDE.md` and the map's README equal the new templates, a second run writes nothing, the decision followed and credited.
+- **(e)** Gemini (through agy) and the decision-checker each found real defects; below.
+- **(f) pass:** 19.2 and 31.8 ms added p95 at 1 and 8 sessions, 0 errors, where 2.10.1 added 22.0 and 42.5 in the same run. An earlier run at 22.5 and 41.2 did not count: the machine's empty Node was over its limit.
+
+(b), (c) and (f) ran before the reviews' fixes. Those changed `setup.mjs` and one line of setup's skill; the templates and what session start runs stayed as they were.
+
+**Fixed from the reviews:**
+- A `CLAUDE.md` that is not UTF-8 lost its accented letters in the rewrite. It is now handled as bytes; a file with mixed line endings is left alone.
+- New texts could be doubled beside old ones, in one file or across the two. Setup now replaces nothing where any of these texts, old or new, would remain.
+- An edit to an old text's opening words hid it. Each old text is now also known by a later phrase.
+- The opening text with its `codebase-guide` sentence taken out, as the README asked people to do, is known too.
+- The report called a person's `CLAUDE.md` "an earlier version's template".
+- `field-check` looks for the new text as well; stale lines in the README, `04-architecture.md` and the ledger.
+
+**Departures and what is left:**
+- *"The file stays" is not whole:* where an old text was edited, setup still appends a text that the file lacks, as before (a 2.9.0 file gets the offer line).
+- *D18's PM7 term is set aside, not met.* It said that a further change to what counts as there sends every addition to the person. The user had not been told of it; it goes to them with the release.
+- *Accepted:* a repo whose `## Team memory` was renamed gets that heading again; an uncommitted file is only named, and gets its texts on the next run; the format is not sent where `CLAUDE.md` holds the text and the map's README was deleted (setup makes it again).
+- *Not tested:* Opus on the final build; macOS and Linux before CI runs.

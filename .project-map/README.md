@@ -22,6 +22,18 @@ Claude starts `/second-brain:setup` when it fits. It asks your permission the fi
   - verified: <YYYY-MM-DD> <how you know it holds>
 ```
 
+A new topic file starts with this front matter:
+
+```
+  ---
+  name: <the area>
+  description: <what it covers, and when to read it>
+  ---
+```
+
+A decision that holds only until a known date gets `- review: <YYYY-MM-DD>`. Session ids, email addresses and absolute
+file paths stay out of an entry.
+
 ## Its life
 
 - **Captured in a session:** it shows in the working-tree diff until someone commits it.

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const INSTR = 'This project keeps a map of its knowledge in the folder .project-map/.';
+const INSTR = /This project keeps a map of its knowledge in the folder \.project-map\/\.|This project's decisions are kept in `\.project-map\/`/;
 const NAME = "When you finish, name each of this project's recorded decisions";
 const WRITES = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 const EXCLUDE = [Date.parse('2026-10-26T11:35:00Z'), Date.parse('2026-10-26T12:31:00Z')]; // D22 rethink 4, unreleased
@@ -77,7 +77,7 @@ function scan(file) {
         S.epochs.push(ep); turn = null;
       }
       // 18b: CLI 2.1.318 records a compaction start's command as "command hook N", so the plugin's output names it too
-      if (/hook\.mjs.*session-start/.test(a.command ?? '') || [INSTR, NAME].some((t) => (a.stdout ?? '').includes(t)) || /project map needs Node/.test(a.stdout ?? '')) {
+      if (/hook\.mjs.*session-start/.test(a.command ?? '') || INSTR.test(a.stdout ?? '') || (a.stdout ?? '').includes(NAME) || /project map needs Node/.test(a.stdout ?? '')) {
         ep.pluginStart = !a.exitCode && !/project map needs Node/.test(a.stdout ?? '');
         ep.pluginExit = a.exitCode;
         if (/project map needs Node/.test(a.stdout ?? '') || a.exitCode) S.hookErrors.push({ at: r.timestamp, hook: a.hookName, exit: a.exitCode });
@@ -88,7 +88,7 @@ function scan(file) {
     if (a?.type === 'hook_additional_context') {
       const c = (a.content ?? []).join('\n');
       corpus.push([ms, norm(c)]);
-      if (a.hookEvent === 'SessionStart' && c.includes(INSTR) && ep) {
+      if (a.hookEvent === 'SessionStart' && INSTR.test(c) && ep) {
         ep.ctx = true;
       }
       continue;
