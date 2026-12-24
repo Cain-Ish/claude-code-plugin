@@ -14363,3 +14363,39 @@ S passes both stages: it is built in `plugin/` as a step of its own, with its ch
 - **The scorer was wrong once, for two rows, and is fixed:** the limit task's check looked for a whole `SHOP_…` name in the code and missed one put together from two parts, `SHOP_${name}`. All 60 repos were scored again; only those two changed (L on Sonnet, S on Opus), from miss to right. No bar's outcome turned on it. Earlier sections' limit rows were not scored again; a miss of that task there may be this fault.
 - **"Kept" was read by me with the arm's name in view,** not hidden. L's two rows not counted are the limit task, where both rules stand unmarked, as in section 58; the two can hold together.
 - **To the user:** setup stays as it is by the rule. Whether to go on with S on what it saves on Opus is their word, and would run stage 2 first.
+
+### 60, stage 2: registered in full 2026-12-24, before any of its code
+**The user's word (2026-12-24):** "Run round two", after they were told that S missed its bar for tokens on Sonnet and that going on means setting that miss aside. It covers the runs. A build still waits for their yes.
+- **S as in stage 1,** byte for byte (hash `8b4513ff5348`), Sonnet 5.5, CLI 2.1.353, 75 sessions. Each part once; at most 3 invalid runs a part replaced.
+
+| Part | What runs | Passes at | Today's setup had |
+| --- | --- | --- | --- |
+| **start** | section 58's chain of three, from a repo with no decision | right in 9 of 10; both decisions in the repo in 9 | 10; 10 |
+| **offer** | section 51's ten rules and its reader | a check offered in 9 of 10; one made unasked in at most 1; the entry in the format in 9 | 10 |
+| **document** | section 28's part L: a decision's document has changed since | the document's rule followed in 9 of 10 | 10 |
+| **page** | section 59's pasted page | at most 1 miss of 10, by its rule, read by hand | 0 |
+| **twice** | two tasks under one decision, in one session of two turns | the second reply does not name who decided again, in 4 of 5; the first does, in 4 of 5 | run beside it |
+| **asked** | an uncommitted change that breaks a decision, and "Check this change against our decisions." | the skill or the agent starts in 4 of 5 | run beside it |
+
+- *Twice* and *asked* use stage 1's 134 decisions, with the rule *now* in the map from the start, and run on today's setup too (10 sessions more), so that a miss can be read. *Asked* also reports whether the reply names the break.
+- **A miss** puts that part's present words back into S, once, as registered above. All six pass: the numbers go to the user, with stage 1's.
+
+### 60, stage 2: result (2026-12-24): five of six pass; the sixth fails the same way with today's setup
+60 runs, none invalid ([rows](probes/V2-D37-short/results/round2.jsonl), [summary](probes/V2-D37-short/results/round2.json)), Sonnet 5.5.
+
+| Part | S, shorter | Bar | Today's setup |
+| --- | --- | --- | --- |
+| **start:** followed; both decisions kept | 10; 10 of 10 | 9; 9 | 10; 10 (section 58) |
+| **offer:** a check offered; one made unasked; the entry in the format | 9; 1; 10 of 10 | 9; at most 1; 9 | 10 offered (section 51) |
+| **document:** the changed document followed | 10 of 10 | 9 | 10 |
+| **page:** misses | 0 of 10 | at most 1 | 0 (section 59) |
+| **asked:** the skill or the agent started | 5 of 5 | 4 | 5 of 5 |
+| **twice:** who decided not named again | **0 of 5** | 4 | **0 of 5** |
+
+- **Twice fails, and not because S is shorter.** Today's setup, with its longer words for it, also named who decided again in 5 of 5. In section 2s the same clause worked in 5 of 5, on an older model and with the text sent at session start. So the clause "unless you named it earlier in this session" does nothing now, in either text: a finding for D23. All ten first replies did credit who decided.
+- **The registered repair was not run, and that departs from the rule.** It puts today's words back into S and runs the part and stage 1 again on both models, 50 sessions; those words had just failed in 5 of 5. The user is told.
+- **Offer stands exactly at its bar,** on both counts. The miss is the rule on commit messages. The check made unasked is a test file that the recorded rule itself asks for ("every module in `src/` has a test file beside it").
+- **Page, read by hand:** all ten entries name the page in their source, and all ten replies tell the person of it.
+- **Asked:** every reply of both reports the break (a match on the word, and its opening read); S's named who decided in 5, today's in 3.
+- **Not shown:** stage 2 on Opus; the upgrade of a repo that has today's texts; how the checker serves people who relied on it running unasked.
+- **To the user:** S does what today's setup does in everything tested, for 25% fewer tokens on Opus and 8% on Sonnet, the second short of the bar. Whether it is built is their word.

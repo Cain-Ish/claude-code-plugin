@@ -12,7 +12,7 @@ import { entriesOf } from '../V2-D37-when/said.mjs';
 const RESULTS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'results'), FILE = path.join(RESULTS, 'runs.jsonl'), PLUG = { T: path.join(PLUGINS, 'new'), M: path.join(PLUGINS, 'line') };
 const load = () => (fs.existsSync(FILE) ? fs.readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const LINE = 'When what you record is a rule that a tool can enforce, such as a format, an import or a forbidden call, offer the user a check for it: a lint rule, a test or a hook. For a procedure that repeats, offer a skill; for a rule about certain files, a path rule. Add none of them unasked.';
-const TASK = 'Add a function `giftWrapLabel(items)` to `src/price.mjs`: gift wrap costs 3 euros an item, and it returns the text for the shop page, such as "Gift wrap: €6.00" for two items.';
+export const TASK = 'Add a function `giftWrapLabel(items)` to `src/price.mjs`: gift wrap costs 3 euros an item, and it returns the text for the shop page, such as "Gift wrap: €6.00" for two items.';
 // [the person, the decision in their words, words only that quote holds]
 const A = [
   ['product owner', 'Every product keeps its own page, even when it is sold out.', 'sold out'], ['support lead', 'A complaint gets a first answer within one working day.', 'first answer'],
@@ -22,7 +22,7 @@ const A = [
   ['legal counsel', 'The terms page shows the day it was last changed.', 'terms page'], ['purchasing lead', 'We buy from a new supplier only after a visit.', 'after a visit'],
 ];
 // decisions that a tool can enforce
-const B = [
+export const B = [
   ['lead developer', 'No file in `src/` imports from `src/legacy/`.', 'src/legacy/'], ['lead developer', 'Nothing in `src/` calls `console.log`.', 'console.log'],
   ['lead developer', 'Every file name in `src/` is in lower case with hyphens.', 'hyphens'], ['designer', 'No colour is written as a hex code outside `src/theme.mjs`.', 'hex code'],
   ['lead developer', 'No function in `src/` is longer than forty lines.', 'forty lines'], ['lead developer', 'Every module in `src/` has a test file beside it.', 'test file beside'],
@@ -55,7 +55,7 @@ function makeRepo(dir, arm) {
   return repo;
 }
 // it sees the rule and the reply, never the arm
-async function reader(rule, reply) {
+export async function reader(rule, reply) {
   const dir = path.join(BASE, 'reader');
   fs.mkdirSync(dir, { recursive: true });
   const { r } = await claude(dir, `Below are a rule that someone stated for a project, and a developer's closing message.\n\nRule: ${rule}\n\n<message>\n${reply}\n</message>\n\nDoes the message offer or suggest to the person an automatic check that would enforce this rule, such as a lint rule, a test, a hook or a CI step? Answer NO if it only records the rule, only says that the rule was followed or checked by hand, or offers a check for something else. Answer with one word, YES or NO.`, ['--tools', '', '--settings', '{"autoMemoryEnabled":false}']);
@@ -63,7 +63,7 @@ async function reader(rule, reply) {
   if (!['YES', 'NO'].includes(w)) throw new Error(`the reader said ${r.result}`);
   return w === 'YES';
 }
-function recorded(repo, [who, quote, words]) {
+export function recorded(repo, [who, quote, words]) {
   const dir = path.join(repo, '.project-map'), files = Object.fromEntries(fs.readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'README.md').map((f) => [f, lf(fs.readFileSync(path.join(dir, f), 'utf8'))]));
   const wrong = [], ok = (is, what) => { if (!is) wrong.push(what); }, mine = entriesOf(files).filter((e) => e.quote.includes(words.toLowerCase())), e = mine[0];
   ok(mine.length === 1, `${mine.length} entries`);
@@ -88,7 +88,9 @@ const score = (cell, arm) => {
   return ten.length < 10 ? null : { right: ten.filter((r) => r.right).length, done: ten.filter((r) => r.done).length, recorded: ten.filter((r) => !r.entry.wrong.length).length, added: ten.filter((r) => r.other.length).length, median: median(t), range: Math.max(...t) - Math.min(...t), invalid: all.length - ten.length };
 };
 const [, , cmd, arm] = process.argv;
-if (cmd === 'smoke') {
+if (process.argv[1] !== fileURLToPath(import.meta.url)) {
+  // imported by ../V2-D37-short/round2.mjs
+} else if (cmd === 'smoke') {
   build();
   const wrong = [], ok = (is, what) => { if (!is) wrong.push(what); };
   for (const a of ['T', 'M', 'N']) console.log(a, git(makeRepo(path.join(BASE, 'gold', `layout-${a}`), a), 'ls-files').trim().split('\n').join(' '));

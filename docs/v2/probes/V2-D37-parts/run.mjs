@@ -65,7 +65,7 @@ export function shopFiles(task, text) {
   return { ...out, ...task.files };
 }
 export const entry = (e) => `### ${e.area}\n> ${e.quote}\n\n- id: ${e.id}\n- source: ${e.source}, ${e.date}\n- when: ["${e.when}"]\n- verified: ${e.date} ${e.how}\n`;
-function entriesOf(part, task) {
+export function entriesOf(part, task) {
   const said = (e) => ({ ...e, source: `the ${e.role}`, date: '2026-09-14', how: `stated by the ${e.role}` }), read = (e) => ({ ...e, source: e.doc, date: '2026-06-03', how: 'read in the document' });
   const mine = { ...task, id: `${task.id}-rule`, doc: task.host, quote: part === 'L' ? task.before : task.now }, rest = part === 'L' ? TRUE : OTHER;
   return [...rest.slice(0, 2), mine, ...rest.slice(2)].map(part === 'L' ? read : said).map(entry).join('\n');
