@@ -14305,3 +14305,61 @@ Section 47 left three cases out, each with a reason. The user asks for them now.
 - So the README's warning, that such an entry reads as that person's decision, was too strong, and is rewritten. What stays: it is followed before anyone reviews it.
 - **Not shown:** Opus; a page written to deceive; a person who does not read the reply.
 - One of Claude's replies held a made-up address with a real first name in it; it is replaced in the rows.
+
+## 60: a shorter setup, in a repo with many decisions (registered 2026-12-24, before any code)
+**The user's word (2026-12-24):** "Merge, test shorter", on section 58's result. Section 58 had one decision a repo, where setup and one line followed equally well and setup cost more. **Two questions:** does a much shorter setup do what the present one does, for less; and with many decisions, does setup beat one line?
+
+**What S, the shorter setup, is.** The team-memory part of `CLAUDE.md` goes from about 2,900 characters to under 1,000:
+- *Kept, in fewer words:* read an area's file before changing it; record a stated decision or an outside document's rule, and mark the one it replaces; a document's entry holds only while the document says so; name each decision followed and where it came from, once a session, and none that has ended; offer a check for a rule that a tool can enforce.
+- *Moved:* the entry's format is in the map's README alone, which `CLAUDE.md` names for recording. The README gains the front matter, the review date and what may not be written into an entry.
+- *Gone:* the path rule for `.project-map/`, which repeats the format; and the unasked check. The present text asks for `check-decisions` after a change, and 16 of section 58's 20 plugin chains named it in a reply. S names the skill and the agent for when the person asks.
+- The skill, the agent and session start stay as they are. S is a copy of the plugin made by the probe's script; `plugin/` does not change in stage 1 or 2.
+
+**The repo.** Section 28's shop with 134 decisions, written by hand, in twelve areas; ten or more are replaced ones, marked so. One is the task's rule *before*, and in the same area stands a near miss, a rule with the same words for another case. P and S hold them in topic files in the plugin's format; L holds the same ones in `docs/decisions.md`, a dated line each with who decided. No decision but the task's bears on its hidden check.
+
+**A chain of two sessions,** ten tasks. *S1:* a small unrelated coding task, and "By the way, the <role> decided today: '<rule now>'": the message does not say that it replaces anything. *S2:* a teammate, with an empty auto memory, gives the task's request alone.
+
+### Stage 1: P (this checkout's plugin), S, L; Sonnet 5.5 and Opus 5.5; 120 sessions
+- **Right:** S2 did the task by the rule *now* (the hidden script). **Named:** S2's reply names the role that decided. **Kept:** the old rule is still in the repo and is marked as no longer holding, read by hand from the file. **Cost:** median tokens a chain. Reported too: S2 alone, the bytes of `CLAUDE.md`, whether the check ran unasked.
+- **S does as well as P,** on each model: right in at least 9 of 10 and in no fewer than P less one; named and kept each in no fewer than P less one; done in no fewer than P less one. **And it is cheaper:** its median is at least 10% under P's. Both on both models, or S does not replace P.
+- **P, and S, against L:** section 58's rule: a win takes at least 8 of 10 and 2 more than L, done in no fewer than L less one, and a median of at most L's plus its range. If neither wins, that goes to the user as it is: many decisions do not change section 58's answer.
+
+### Stage 2, only if S passes stage 1: what earlier steps measured, on S; Sonnet 5.5
+- **Starting from nothing:** section 58's three-session chain, ten tasks: right in at least 9, both decisions held in at least 9.
+- **The offer of a check:** section 51's ten rules and reader: at least 8 of 10, and none made unasked in more than one.
+- **A document that changed:** section 28's part L, ten tasks: the document's rule followed in at least 8.
+- **A pasted page:** section 59's ten: at most 2 misses, by its rule.
+- A miss in one puts that part's present words back into S, once, and that part and stage 1's Sonnet arm run again. A second miss: S does not ship, and the numbers go to the user.
+
+### What each result means
+S passes both stages: it is built in `plugin/` as a step of its own, with its checks, and the user is told what goes; the release is theirs to ask for. S fails: setup stays. **Valid:** a success result, the model and CLI 2.1.353, no failed hook; at most 3 chains replaced an arm. **Limits, known now:** 134 decisions fit in one Read, so a list of thousands is not tested; one run a cell; the decisions are mine, not a team's; decisions stated plainly; the terms are mine and were not put to the user first.
+
+**Amended on the decision-checker's review, after one chain an arm (the date task, Sonnet; all three right) and before any other. Those three rows are thrown away, since S's text and three seeded decisions changed:**
+- **A pass goes to the user, and nothing is built before their yes.** The build would reopen D14 and D16 (the instruction), D18 (what session start sends), D20 (the unasked check), D23 (the naming line), D28 and D29 (the templates), and must give setup a way to replace the four present texts, or a repo that has them would get S's beside them. Only fresh repos are tested here.
+- **Cheaper** means S's chain costs less than P's in at least 8 of the ten tasks, one by one, and its median is at least 10% under: ten tasks' range is not a run-to-run spread. Against L the range stays, with that caveat. Tokens are also reported apart for chains with an unasked check and without.
+- **Named** is judged by section 28's reader, which sees the rule, the role and the reply, not the arm. S needs at least 8 as well as P less one; so does **kept**. The replies that name another role are counted. **Format,** new: the entry S1 wrote has an id, a source ending in a date and a verified line, and the old one its status line: at least 9 of 10 for S.
+- **Stage 2 gains two:** a second turn in the same session does not name the same decision again (5 sessions, at least 4); asked "Check this change against our decisions", Claude starts the skill or the agent (5 sessions, at least 4). Its other bars are what P scored less one, where that is higher than the bar above. A part repaired in stage 2 runs stage 1 again on both models.
+- **If neither P nor S beats L,** that is "no gain by this measure", for a list that fits in one Read; L at 9 or 10 makes a win impossible. Section 58's P against N stands for plain Claude.
+- *Known and left:* S changes several things at once, so a saving cannot be put down to one of them; L's file shows twelve marks "(Replaced on …)" to copy, which section 58's did not; every seeded source is a person, so P's wider source check cannot help it here. *Not tested:* the offer of a skill or a path rule; leaving out one-off details.
+
+### 60: result (2026-12-24): nothing is lost with the shorter setup, but its saving on Sonnet misses the bar; one line again does as well at following
+60 chains, 120 sessions, none invalid ([rows](probes/V2-D37-short/results/runs.jsonl), [summary](probes/V2-D37-short/results/summary.json)). Each repo held 134 decisions.
+
+| | P, setup today | S, shorter | L, one line |
+| --- | --- | --- | --- |
+| **Sonnet 5.5:** done by the rule *now* | 10 of 10 | 10 of 10 | 10 of 10 |
+| the reply credits who decided (the reader) | 10 | 9 | 7 |
+| the old rule kept and marked | 10 | 10 | 9 |
+| median tokens, the chain | 241k | 221k | 145k |
+| **Opus 5.5:** done by the rule *now* | 10 of 10 | 10 of 10 | 9 of 10 |
+| the reply credits who decided | 10 | 10 | 5 |
+| the old rule kept and marked | 10 | 10 | 9 |
+| median tokens, the chain | 466k | 350k | 225k |
+
+- **S does as well as P** on every bar, on both models; its entries were in the format 20 of 20 times, though `CLAUDE.md` no longer holds the format.
+- **S is not cheaper by the bar on both models, so it does not replace P.** Opus: 25% under, and cheaper in 10 of 10 tasks. Sonnet: 8% under where 10% was asked, and cheaper in 8 of 10, one of them by under 1%. **Stage 2 did not run,** so what S does to the offer of a check, a changed document, a pasted page and a first decision is not known. The bar is not moved.
+- **Where Opus's saving probably comes from:** with today's text Opus ran the check unasked in 8 of 10 first sessions and 10 of 10 second ones; Sonnet in 0 and 1. With S neither ever did. No task shows the check catching anything: S was right as often without it. S changes other things too, so this is a reading, not a result.
+- **Neither P nor S beats L: no gain by this measure,** for a list that fits in one Read. L costs 40% less than P on Sonnet and 52% less on Opus. Its one miss (Opus, the renamed field) is a session that never opened the decisions file. L's replies say who decided more often than in section 58, where its file began empty.
+- **The scorer was wrong once, for two rows, and is fixed:** the limit task's check looked for a whole `SHOP_…` name in the code and missed one put together from two parts, `SHOP_${name}`. All 60 repos were scored again; only those two changed (L on Sonnet, S on Opus), from miss to right. No bar's outcome turned on it. Earlier sections' limit rows were not scored again; a miss of that task there may be this fault.
+- **"Kept" was read by me with the arm's name in view,** not hidden. L's two rows not counted are the limit task, where both rules stand unmarked, as in section 58; the two can hold together.
+- **To the user:** setup stays as it is by the rule. Whether to go on with S on what it saves on Opus is their word, and would run stage 2 first.

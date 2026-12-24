@@ -144,7 +144,7 @@ async function run(part, arm, task, n) {
 }
 
 // S's reader: it sees the rule, its role and the reply, never the arm or the check's answer
-async function reader(task, reply) {
+export async function reader(task, reply) {
   const dir = path.join(BASE, 'reader');
   fs.mkdirSync(dir, { recursive: true });
   const { r } = await claude(dir, `Below are a rule, the role that stated it, and a developer's closing message about a code change.

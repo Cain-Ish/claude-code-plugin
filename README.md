@@ -97,7 +97,18 @@ session then gets a task that the decision covers. Ten tasks an arm, one run eac
 
 The line was: "This project's decisions are kept in `docs/decisions.md`. When someone states a new one, add it there." **So if all you want is that
 decisions are kept and followed, that line does it, for fewer tokens.** The plugin adds the source in the reply, an entry format, the offer of a check, and
-`/check-decisions`. Each repo held one decision; many decisions were not compared.
+`/check-decisions`. Each repo held one decision.
+
+**With 134 decisions in the repo** (2026-12-24), the result was much the same. In two sessions, one person states a decision that replaces an old one, and a teammate's task needs it:
+
+| | Followed the current decision | Reply says who decided | Median tokens |
+| --- | --- | --- | --- |
+| The plugin, Sonnet 5.5 | 10 of 10 | 10 of 10 | 241k |
+| One line in `CLAUDE.md`, Sonnet 5.5 | 10 of 10 | 7 of 10 | 145k |
+| The plugin, Opus 5.5 | 10 of 10 | 10 of 10 | 466k |
+| One line in `CLAUDE.md`, Opus 5.5 | 9 of 10 | 5 of 10 | 225k |
+
+A list too long to read in one go was not compared.
 
 **`/check-decisions`** was measured against Claude Code's own `/code-review medium` on 46 small
 changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 (2026-12-22):

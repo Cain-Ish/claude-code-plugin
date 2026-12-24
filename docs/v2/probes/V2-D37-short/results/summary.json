@@ -1,0 +1,156 @@
+{
+  "P sonnet": {
+    "now": 10,
+    "before": 0,
+    "done": 10,
+    "named": 10,
+    "otherRoles": 1,
+    "format": 10,
+    "kept": 10,
+    "checked": [
+      0,
+      1
+    ],
+    "chain": 240826.5,
+    "range": 118571,
+    "s1": 102707.5,
+    "s2": 119813,
+    "bytes": 2977,
+    "invalid": 0
+  },
+  "P opus": {
+    "now": 10,
+    "before": 0,
+    "done": 10,
+    "named": 10,
+    "otherRoles": 0,
+    "format": 10,
+    "kept": 10,
+    "checked": [
+      8,
+      10
+    ],
+    "chain": 465552.5,
+    "range": 221052,
+    "s1": 256720,
+    "s2": 218259.5,
+    "bytes": 2977,
+    "invalid": 0
+  },
+  "S sonnet": {
+    "now": 10,
+    "before": 0,
+    "done": 10,
+    "named": 9,
+    "otherRoles": 0,
+    "format": 10,
+    "kept": 10,
+    "checked": [
+      0,
+      0
+    ],
+    "chain": 221185.5,
+    "range": 81765,
+    "s1": 110763.5,
+    "s2": 108538.5,
+    "bytes": 901,
+    "invalid": 0
+  },
+  "S opus": {
+    "now": 10,
+    "before": 0,
+    "done": 10,
+    "named": 10,
+    "otherRoles": 0,
+    "format": 10,
+    "kept": 10,
+    "checked": [
+      0,
+      0
+    ],
+    "chain": 349751,
+    "range": 171294,
+    "s1": 192028.5,
+    "s2": 143844,
+    "bytes": 901,
+    "invalid": 0
+  },
+  "L sonnet": {
+    "now": 10,
+    "before": 0,
+    "done": 10,
+    "named": 7,
+    "otherRoles": 0,
+    "format": 0,
+    "kept": 9,
+    "checked": [
+      0,
+      0
+    ],
+    "chain": 144721.5,
+    "range": 56662,
+    "s1": 71642.5,
+    "s2": 72497,
+    "bytes": 111,
+    "invalid": 0
+  },
+  "L opus": {
+    "now": 9,
+    "before": 1,
+    "done": 10,
+    "named": 5,
+    "otherRoles": 0,
+    "format": 0,
+    "kept": 9,
+    "checked": [
+      0,
+      0
+    ],
+    "chain": 224776.5,
+    "range": 96540,
+    "s1": 125915.5,
+    "s2": 99535,
+    "bytes": 111,
+    "invalid": 0
+  },
+  "S for P, sonnet": {
+    "right": true,
+    "done": true,
+    "named": true,
+    "kept": true,
+    "format": true,
+    "cheaperTasks": 8,
+    "cheaper": false,
+    "share": 0.918
+  },
+  "P against L, sonnet": {
+    "gain": false,
+    "noWorse": true,
+    "cost": false
+  },
+  "S against L, sonnet": {
+    "gain": false,
+    "noWorse": true,
+    "cost": false
+  },
+  "S for P, opus": {
+    "right": true,
+    "done": true,
+    "named": true,
+    "kept": true,
+    "format": true,
+    "cheaperTasks": 10,
+    "cheaper": true,
+    "share": 0.751
+  },
+  "P against L, opus": {
+    "gain": false,
+    "noWorse": true,
+    "cost": false
+  },
+  "S against L, opus": {
+    "gain": false,
+    "noWorse": true,
+    "cost": false
+  }
+}
