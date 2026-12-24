@@ -34,7 +34,6 @@ Claude starts `/second-brain:setup` when it fits. It asks your permission the fi
 
   - id: <a short unique slug>
   - source: <who stated it, or the document>, <YYYY-MM-DD>
-  - when: ["<kind of work it applies to>"]
   - verified: <YYYY-MM-DD> <how you know it holds>
 ```
 
