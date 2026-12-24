@@ -14450,3 +14450,7 @@ Built in this worktree, which stands apart from the installed plugin; the live r
 **The user's word:** "Release", to the question whether to release the shorter setup as 2.12.0. **In:** sections 57 and 61. D05: 2.11 is skipped, since tags of that name exist; its note of 2026-12-23, `3.0.0` next, is replaced.
 - **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) the release used as a user would, from 2.10.1's setup, 3 runs ([accept.mjs](probes/V2-release-2120/accept.mjs)): the upgrade gives the new `CLAUDE.md`, checker, skill and map README, and a second run writes nothing; a rule said in passing is kept in the format; a new session follows it; `/check-decisions` names its break. *Pass: 3 of 3 on each point;* a miss is read and reported; (d) no new bench: `hook.mjs` and `map.mjs` are the ones section 61 measured, byte for byte; (e) no new review: beside the version and the README's words, the diff is the one section 61's reviews read, with their fixes; (f) an install from GitHub in a throwaway config.
 - **Order:** as in section 52. **Not in it:** the user's installs.
+
+### 62: result (2026-12-24)
+- **(a)** The self-test (`1b4aaf79c3dc`), validate and the comment baseline (201) pass on Windows. **(b)** 15 files, `check1.mjs` passes; the tree equals the one the acceptance ran on.
+- **(c) Passes, 3 of 3 on every point** ([rows](probes/V2-release-2120/results/accept.jsonl)), Sonnet 5.5.
