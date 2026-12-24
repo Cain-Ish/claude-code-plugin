@@ -14209,3 +14209,8 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 **The user's word:** "Merge when green and release 2.10.1". **In:** section 53 alone. D05: a patch number, no tag of that name exists.
 - **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) section 52 (c)'s acceptance, 3 runs from 2.9.0's setup, *pass 3 of 3 on each point*; (d) no new bench: `hook.mjs` and `map.mjs` are the measured ones byte for byte; (e) no new review: the diff from the reviewed one is the version, the README's section and the reviews' own fixes; (f) an install from GitHub in a throwaway config.
 - **Order:** as in section 52. **Not in it:** the user's installs.
+
+### 54: result (2026-12-24): 2.10.1 is released
+- **(a)** The self-test (`064a52978ebc`), validate and the comment baseline (219) pass on Windows; all seven CI jobs pass on `427f2b31`. **(b)** 15 files, `check1.mjs` passes. **(c)** 3 of 3 on every point ([rows](probes/V2-release-2100/results/accept.jsonl), the last three).
+- **Released:** PR #155 merged into `v2` (`baaaf5cb`), its tree equal to the tested one. PR #156, `validate` and GitGuardian passed, merged into `main` (`df3d6275`). The tag `v2.10.1` is on that merge commit, and check 1 passes on its archive. GitHub release `v2.10.1`.
+- **(f)** An install from GitHub is the product, file for file. Session start sent the texts before setup and nothing after it. *Not done:* the user's installs were not moved.
