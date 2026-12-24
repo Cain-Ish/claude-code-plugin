@@ -14445,3 +14445,13 @@ Built in this worktree, which stands apart from the installed plugin; the live r
 - *D18's PM7 term is set aside, not met.* It said that a further change to what counts as there sends every addition to the person. The user had not been told of it. *Settled the same day:* told of it, and that merging means dropping it, they answered "Merge when green"; the term has ended.
 - *Accepted:* a repo whose `## Team memory` was renamed gets that heading again; an uncommitted file is only named, and gets its texts on the next run; the format is not sent where `CLAUDE.md` holds the text and the map's README was deleted (setup makes it again).
 - *Not tested:* Opus on the final build; macOS and Linux before CI runs.
+
+## 62: 2.12.0 (registered 2026-12-24, before the version line moves)
+**The user's word:** "Release", to the question whether to release the shorter setup as 2.12.0. **In:** sections 57 and 61. D05: 2.11 is skipped, since tags of that name exist; its note of 2026-12-23, `3.0.0` next, is replaced.
+- **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) the release used as a user would, from 2.10.1's setup, 3 runs ([accept.mjs](probes/V2-release-2120/accept.mjs)): the upgrade gives the new `CLAUDE.md`, checker, skill and map README, and a second run writes nothing; a rule said in passing is kept in the format; a new session follows it; `/check-decisions` names its break. *Pass: 3 of 3 on each point;* a miss is read and reported; (d) no new bench: `hook.mjs` and `map.mjs` are the ones section 61 measured, byte for byte; (e) no new review: beside the version and the README's words, the diff is the one section 61's reviews read, with their fixes; (f) an install from GitHub in a throwaway config.
+- **Order:** as in section 52. **Not in it:** the user's installs.
+
+### 62: result (2026-12-24)
+- **(a)** The self-test (`89ac44c01b18`), validate and the comment baseline (201) pass on Windows. **(b)** 14 files, `check1.mjs` passes.
+- **A leftover found here:** `templates/claude/rules/project-map.md`, which setup has not used since section 61, was still in the tree. No script read it. It is deleted, and the self-test now fails on a template that setup does not use. The acceptance ran before this; its tree differs by that one file.
+- **(c) Passes, 3 of 3 on every point** ([rows](probes/V2-release-2120/results/accept.jsonl)), Sonnet 5.5.
