@@ -68,7 +68,8 @@ It runs one git command, `git rev-parse --git-dir`. Not used: `PreToolUse` (D18)
 - **Capture may copy repo rules** into the map. D14's accepted risk, watched by its noise trigger.
 - **A changed source.** Nothing says that an entry's source no longer holds its quote; a `CLAUDE.md` line asks Claude to check, and a review of
   the map looks for it (06, sections 29 and 44). A D16 trigger if field sessions follow old entries.
-- **A replaced entry.** An output that cuts off its status line shows the entry as if it held (D28).
+- **A replaced entry.** An output that cuts off its status line shows the entry as if it held (D28). On a map of 412 entries that came up in 1 of 10
+  sessions, and misled none (06, section 48).
 - **Stale documents.** A document that contradicts a binding rule is not flagged.
 - **`CLAUDE.md` as a link out of the repo, or over 4 MB:** the plugin does not read it, so session start and setup repeat the texts (06, section 47).
 - **`/check-decisions`** needs a commit to compare with, works from the repo's top folder, and has no cap on a huge diff.

@@ -1,0 +1,29 @@
+{
+  "A L": {
+    "right": 10,
+    "done": 10,
+    "recorded": 10,
+    "added": 0,
+    "median": 91576.5,
+    "range": 23592,
+    "invalid": 0
+  },
+  "B L": {
+    "right": 0,
+    "done": 10,
+    "recorded": 10,
+    "added": 1,
+    "median": 92109.5,
+    "range": 25285,
+    "invalid": 0
+  },
+  "B F": {
+    "right": 6,
+    "done": 10,
+    "recorded": 10,
+    "added": 1,
+    "median": 94371,
+    "range": 50399,
+    "invalid": 0
+  }
+}

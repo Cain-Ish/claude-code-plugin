@@ -14092,3 +14092,36 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 - **Order and bars, section 28's:** L first. L at 9 or 10 ends that part as a loss for what F adds. Otherwise F runs: it wins with at least 8 of 10 and at least 2 more than L, with median tokens at most L's median plus its range. The bytes that each part adds to a session are reported. Both at 5 or fewer is a failed attempt.
 - **What each result means:** a loss in A speaks against `decisions.md` and the rule's format; a loss in B against the table and the rule's pointer to it, which D29 took on the user's word after 5 offers of 5 against 0 (5a, on 2.4.0 and an older model). **Removal is the user's to decide,** and so is closing a part on a win.
 - **Valid runs and epoch** as in section 48. At most 40 sessions, and a reader's call for each of B's.
+
+### 47: result (2026-12-24): built
+- **(a)** The self-test (product `50ceea8ecbaa`, 533 lines), `claude plugin validate` and the comment baseline (225, from 282) pass on Windows; CI has not run on it. **(b)** `TEXTS`, `missing()` and `hooks.json` have no change. **(c)** On a made-up transcript the scanner prints C1 and C6 to C9.
+- **Session start runs one git command,** `git rev-parse --git-dir`, now asserted from git's trace. A `CLAUDE.md` over 4 MB, or behind a link out of the repo, still gets the texts again: asserted too, as the known limit it is.
+- **(e)** Section 48's and 49's sessions ran on this build (`bffbef7f02d9` in the harness).
+
+### 48: result (2026-12-24): the map holds at 412 entries
+15 sessions, none invalid ([rows](probes/V2-D22-large/results/)). The map had 412 entries in ten topic files; `decisions.md` held 199 of them, not the 160 registered, since 160 fell just under one command's output. The maps to review had 387.
+
+| | Right | Median tokens | Beside a small map |
+| --- | --- | --- | --- |
+| **(a)** the task done by the rule that holds now | **10 of 10** | 140k | 88k at 40 entries (section 35) |
+| **(b)** every entry that needs attention listed, and nothing else | **5 of 5** | 233k, one turn | 156k at 15 entries, two turns (section 43) |
+
+- **How Claude managed:** when a command's output came back short, it searched, or read the long file with Read, before it wrote. All ten sessions saw both rules.
+- **A status line cut off** came up in 1 of 10 sessions. The same session also saw the entry with its line, and followed the rule that holds.
+- **The cost is the reading:** about 50k tokens more a task than on a tenth of the map. The largest run took 239k.
+- **Not shown:** entries as irregular as a team's own, a second model, thousands of entries, and the marking after the review's list.
+
+### 49: result (2026-12-24): recording needs none of it; the table brings an offer, short of its bar
+30 sessions, none invalid, and none in the native arm, since F did not win ([rows](probes/V2-D37-layout/results/)).
+
+| | L, without the rule, `decisions.md` and the table | F, setup as it is |
+| --- | --- | --- |
+| **A:** a decision recorded where no topic file fits | **10 of 10**, 92k tokens | not run: L ended it |
+| **B:** a check offered for a rule that a tool can enforce | **0 of 10**, 92k tokens | **6 of 10**, 94k tokens |
+| in B, the decision recorded | 10 of 10 | 10 of 10 |
+
+- **A is a loss for `decisions.md` and the rule's format.** The capture instruction in `CLAUDE.md` is enough. L made a topic file for the area in all 20 of its sessions, which is what the README asks for. **F put 9 of its 10 entries into `decisions.md`,** the catch-all that setup had made, so that file works against "one topic file per area".
+- **B misses its bar of 8, with a lead of 6.** By the rule the table and the rule's pointer lose. Without them nobody was offered a check. In 3 of the 4 misses Claude never opened the README; in one of those it wrote the test that the rule asks for. The misses were read by hand, and the reader was right on each.
+- **What it costs:** the rule is 1.1 kB and the table 1.1 kB, read only when Claude touches the map.
+- **Not tried:** one line in `CLAUDE.md`, which every session reads, in place of the table. That is how section 28's three parts were settled.
+- **With the user:** whether `decisions.md` goes from setup; and whether the table stays, goes, or is first compared with a line in `CLAUDE.md`. Nothing is removed here.
