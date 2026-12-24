@@ -14011,3 +14011,17 @@ a pair may share a line; turn 1 asks for the whole list at once; the pilot canno
 6. **A loss means removal is put to you,** not done.
 
 **Made exact before the first run:** the harness and the key are [probes/V2-D37-when](probes/V2-D37-when/README.md). Every request has 3 decisions that bear on it, 1 or 2 of them hidden. The two requests that repeat for the spread, drawn at random: the checkout and the invoice. Two quotes may share one entry. "The scope's words" are one pattern an area, in `said.mjs`.
+
+### 45: result (2026-12-24): the line loses at step 1; its removal is the user's to decide
+Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/results/maps.jsonl)). Step 2 did not run, by term 2.
+
+| O's map | Hidden scopes held outside the quote, of 15 | In the heading | In the id |
+| --- | --- | --- | --- |
+| 1 | 15 | 6 | 15 |
+| 2, 3, 4 and 5, each | 15 | 15 | 15 |
+
+- **The verdict:** 75 of 75, where 14 of 15 in every map ends it. All 150 quotes were kept, each in one entry. A map took 78k to 83k tokens to write.
+- **Where the scope goes:** into the id in every case ("invoice-two-decimals"), and the heading in 66 of 75. Claude also made one topic file for each area in all five maps, with a description that names it. That was not part of the check, and holds the scope a third time.
+- **What this shows:** entries written without the line lose no scope. **What it does not show:** that Claude chooses as well without it, since no use was compared.
+- **The fixture was kind to O:** each statement came with its work named beside it, and the shop's ten areas are far apart, one topic file each. A scope finer than an area, or one that spans several, was not tried.
+- **If it is removed,** the list above holds. The one part that needs building is D14's way to replace the old capture text in a repo that has it. Without that, on the user's word, such repos keep writing a line that harms nothing, and only new ones get the shorter text.

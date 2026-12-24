@@ -50,7 +50,7 @@ Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/202
 - **Built:** `plugin/` is 2.9.0, released 2026-12-23 (06, section 40), less `/second-brain:status` and `/map-review` (06, sections 42 and 44; not released).
 - **Next:** the open items in the map issue (#115).
 - **Open:** D36. **Deferred:** D38, and the register's "later" list.
-  D37's items 1 to 11 are done (06, sections 15 to 44); `when:` is next.
+  D37's items 1 to 11 are done (06, sections 15 to 44). Item 12, `when:`, has lost (section 45); its removal is with the user.
 
 ---
 
@@ -6118,6 +6118,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   right in 10 of 10 on each, against the old hooks' 8 and 10.
 - **Item 10, `/second-brain:status`, run 2026-12-23** (06, section 41): both right in 10 of 10; 76k tokens against 97k, where a win needed less than 72k. It loses by the rule, 4k short; in 9 of 10 sessions Claude checked the report by hand, which the request's wording may invite. *"Then remove status"* (the user, 2026-12-23): removed in section 42, not released.
 - **Item 11, `/map-review`, run 2026-12-23** (06, section 43): the skill right in 8 of 10, a section of the map's README in 10 of 10, plain Claude in 0 of 10, which was not told the map's rules; 159k, 156k and 140k tokens. The skill does not stay by the rule, and the section may replace it. *"Replace it and merge"* (the user, 2026-12-23): replaced in section 44, not released.
+- **Item 12, the `when:` line, run 2026-12-24** (06, section 45; terms accepted the same day, no native arm as an exception): entries written without it held 75 of 75 scopes that the quotes leave out, in the id and mostly the heading. It loses at the first step, before any comparison of choices. **With the user;** nothing changes before that word.
 
 ### V2-D38 — Workflow tips grounded in the repo: do they beat the same tips without the plugin?
 - **Question:** does Claude give better workflow tips when the plugin grounds them in the repo's decisions and in its
