@@ -13948,8 +13948,8 @@ a pair may share a line; turn 1 asks for the whole list at once; the pilot canno
 - **Size:** the section is a third of the skill's length. In setup's files it is read when Claude reviews the map or opens its README, and costs nothing at session start; the skill's description did.
 - **Nothing is pushed or released.** Users of 2.9.0 still have the skill, and keep their copy after an update until they delete it.
 
-## 45: D37 item 12: the `when:` field (proposed 2026-12-24, before any code; not accepted yet)
-**The user's word (2026-12-24):** "Continue the plan". The terms at the end go to the user before any code. **Amended once** before that, on the decision-checker's review and Gemini's (agy). Nothing in `plugin/` changes here.
+## 45: D37 item 12: the `when:` field (registered 2026-12-24, before any code)
+**The user's word (2026-12-24):** "Continue the plan". Then **"Accept and run"**, to the six terms at the end, before any code. **Amended once** before that, on the decision-checker's review and Gemini's (agy). Nothing in `plugin/` changes here.
 - **What is judged:** the line `- when: ["<kind of work it applies to>", "..."]` that each entry of the map carries. Setup writes it into three texts: the capture instruction in `CLAUDE.md` (`map.mjs` holds it too), the rule for `.project-map/`, and the map's README.
 - **Still needed?** The job is: a later session finds the decisions that bear on its work, and leaves the others out. Whether the line helps is unknown. Nothing in `plugin/` reads it, no text tells Claude to choose by it, and a field session said on 2026-11-08 that it never surfaced. Claude does see it when it reads or searches a topic file.
 - **What it could add:** a scope that the quote does not hold. "Always two decimals", said during work on invoices, is a rule for invoices. An entry keeps the words used, so the scope must stand in the heading, in the source's brackets or in `when:`. The heading may be enough.
@@ -14009,3 +14009,5 @@ a pair may share a line; turn 1 asks for the whole list at once; the pilot canno
 4. **The tokens for writing are reported, not judged,** which favours the line.
 5. **No native arm,** an exception to D37's rule.
 6. **A loss means removal is put to you,** not done.
+
+**Made exact before the first run:** the harness and the key are [probes/V2-D37-when](probes/V2-D37-when/README.md). Every request has 3 decisions that bear on it, 1 or 2 of them hidden. The two requests that repeat for the spread, drawn at random: the checkout and the invoice. Two quotes may share one entry. "The scope's words" are one pattern an area, in `said.mjs`.
