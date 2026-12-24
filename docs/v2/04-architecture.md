@@ -1,7 +1,8 @@
 # v2 architecture
 
 **Status:** rewritten 2026-12-24 for the code on branch `v2`: 2.10.0, that is 2.9.0 less `/second-brain:status`, `/map-review`, the `when:` line,
-`decisions.md` and the map README's table, plus the offer line (06, sections 42, 44, 46, 50 and 51). Why each removed part went: the README's "From" sections, and D37 in
+`decisions.md` and the map README's table, plus the offer line (06, sections 42, 44, 46, 50 and 51);
+and, not released, session start without a git call (section 53). Why each removed part went: the README's "From" sections, and D37 in
 [DECISIONS.md](DECISIONS.md). Earlier versions of this page are in git history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -56,7 +57,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
 
 - **Always on, per session:** 2.5 KB of texts in `CLAUDE.md`, beside the rest of its section.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
-  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). 2.10.0's bench: 49 ms at 1 session and 117 at 8, over the bar (2.9.0 in the same pool: 50 and 119).
+  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Without the git call: 15 ms at 1 session and 31 at 8 (2.10.0 in the same pool: 49 and 86).
 - **Code:** 515 product lines.
 
 ## Known weaknesses, each with its trigger

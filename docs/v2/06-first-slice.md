@@ -14186,8 +14186,21 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 - **Now:** session start runs `git rev-parse --git-dir` only to tell the person that git cannot run, and why. That costs about 70 of its 100 ms at 8 sessions. Nothing else there needs git: no label is left that depends on a commit.
 - **Git missing from `PATH`:** still told, at every start. The plugin looks for the program's file on `PATH` already; that check starts nothing.
 - **A folder git does not trust, and a broken `.git`:** no longer told at session start. Setup says it instead, where it matters: it appends and updates only what git shows committed. Any git command tells the person too. Claude now gets the four texts in such a repo; they are the plugin's own words.
+- **Lost, found by the review:** on macOS without the Command Line Tools, `/usr/bin/git` is a placeholder that is there and does not work. Session start is silent about it; setup says that git could not read the repo.
 - **Rejected:** a cache of the last answer (a file to keep and to make stale); the call in the background (nobody would read its answer).
 - **Reopens:** D18 (what the hook runs; its bench). It is a changed option after the failed attempt of 52 (d), as rule 4 asks. Section 32's line "the person is still told when git cannot run" is narrowed as above.
 - **From a copy:** this worktree, as before. **No release here:** that is the user's word.
 - **Checks:** (a) the self-test on Windows and in CI: session start starts no git at all, by git's own trace; git missing is told, and Claude then gets nothing, as today; an untrusted folder and a broken `.git` get the texts and no error, and setup names the reason in each; validate; the comment baseline.
   (b) D18's bench in its reference state, against 2.10.0: at most 100 ms added p95 at 1 and at 8, 0 errors, *and* at least 40 ms less than 2.10.0 at 8. The first valid run counts. A fail is attempt 2. (c) The decision-checker and Gemini review the change.
+
+### 53: result (2026-12-24): session start takes about a third of the time it did
+- **(a)** The self-test (`2eb278b55526`, 515 lines), validate and the comment baseline (219) pass on Windows; CI runs on the pull request.
+- **(b) Passes on its first valid run** ([row](probes/V2-D18-start/results/bench.jsonl); CPU 7.0% before, empty Node's p95 at 8 at 84.2 ms). Added p95, 200 calls, 0 errors:
+
+  | | 2.10.0 | without the git call |
+  | --- | --- | --- |
+  | at 1 session | 48.9 ms | **14.9 ms** |
+  | at 8 | 86.0 ms | **31.0 ms** |
+
+  55 ms less at 8, where 40 were asked. 2.10.0 is under the bar here and over it in section 52's run: that is how far one run moves. The measured build is the one before the reviews' fix below, which is in setup alone.
+- **(c)** The decision-checker and Gemini (agy, neon-medium) found the same two faults. *Setup's new line could be false,* with a git older than 2.22 or a HEAD outside `refs/heads/`: it now shows only when setup changed no file that existed. *The Mac placeholder* is named above and in the README. Gemini also found that the trace case could pass on an early exit: it now asks for the text too.

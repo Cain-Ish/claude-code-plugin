@@ -166,7 +166,7 @@ for (const [why, extra, says, pre] of [
     pre?.(r);
     const x = hook(r, 'session-start', { source: 'startup' }, { extra });
     const s = node([HOOK, 'setup'], r, { extra });
-    check(`Q-8 a repo where git cannot run: ${why}`, x.status === 0 && x.out !== '' && !x.msg && s.status === 0 && s.stdout.includes(`Git cannot run here: ${says}. So setup only created files`), `${x.msg} | ${x.out.slice(0, 80)} | ${s.stdout}${s.stderr}`);
+    check(`Q-8 a repo where git cannot run: ${why}`, x.status === 0 && x.out !== '' && !x.msg && s.status === 0 && s.stdout.includes(`Git cannot run here: ${says}. So setup changed no file that existed.`), `${x.msg} | ${x.out.slice(0, 80)} | ${s.stdout}${s.stderr}`);
   });
 }
 

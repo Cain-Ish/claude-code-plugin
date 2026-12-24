@@ -95,7 +95,7 @@ export function setup(root, pluginRoot, wrote = []) {
     const hunks = d.slice(at + 1).trimEnd();
     out.push(`Diff of ${to} against this version's template (+ the template's lines, - this file's own):\n${hunks.length > 4000 ? `${hunks.slice(0, 4000)}\n(cut at 4,000 characters)` : hunks}`);
   }
-  if (head.status !== 0) out.push(`Git cannot run here: ${gitWhy(head)}. So setup only created files, and changed none that existed.`);
+  if (head.status !== 0 && !added.size && !updated.length) out.push(`Git cannot run here: ${gitWhy(head)}. So setup changed no file that existed.`);
   if (autoMemoryOff(root)) out.push('Warning: auto memory is off here, so the decision-checker agent keeps no project memory until it is on (/memory).');
   else out.push('The decision-checker agent keeps its notes in .claude/agent-memory/, made on its first write while auto memory is on (/memory shows it); review those with the map.');
   out.push(...forYou.map((s) => `For you: ${s}`));

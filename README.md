@@ -52,7 +52,7 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   - *waiting for review:* drafts, and entries marked `- proposed: dream`;
   - two lines that only 2.7.0's leftovers can cause: see From 2.7.
 
-  When git is not installed, a line says so at every start.
+  When git is not on your `PATH`, a line says so at every start. On a Mac without the Command Line Tools it does not: a placeholder named `git` is there.
 
   Claude's first start of `/second-brain:setup` asks your permission; to allow it in advance, add
   `Skill(second-brain:setup)` to your settings.
@@ -157,7 +157,7 @@ Claude Code. No hook error. Subagents never saw the index: 42 of 96 wrote files.
 
 - Claude Code: the evals ran on 2.1.305, and live checks on Windows on 2.1.305 to 2.1.353.
 - Node 20 or later.
-- git. The map is kept per git repo. Session start tells you when git is not installed, and setup when git cannot run in the repo.
+- git. The map is kept per git repo. Session start tells you when git is not on your `PATH`, and setup when git cannot run in the repo.
 - On Windows, Git Bash: the session-start hook runs through bash, as Claude Code itself needs on Windows.
 
 ## Install
@@ -215,8 +215,8 @@ claude plugin install second-brain@second-brain --scope project
 
 ## What it costs your machine
 
-- *Hook latency:* only session start runs a hook. On a 32-thread Windows machine it added 49 ms at 1 session and 117 ms at 8 at once, over our own bar of 100;
-  2.9.0 added 50 and 119 in the same run, and 59 and 95 in an earlier one. Most of it is starting `git`. CI holds it
+- *Hook latency:* only session start runs a hook. On a 32-thread Windows machine it added 15 ms at 1 session and 31 ms at 8 at once,
+  where 2.10.0, which still ran `git` there, added 49 and 86 in the same run (117 at 8 in an earlier one). CI holds it
   to 100 ms added p95 at 1 session, on every CI system. "Added" is the p95 over an empty Node process; the hook also
   pays Node's start. On a 3- or 4-core machine that runs many sessions at once, expect a session start to take a few tenths of a second.
 - *Context, always on:* about 3.1 KB in `CLAUDE.md` per session. The skills (setup, and the repo's check-decisions) each add
