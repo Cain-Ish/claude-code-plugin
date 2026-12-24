@@ -1,5 +1,3 @@
-// The map entries added since a time, whoever or whatever wrote them, and whether each quote was said in the session. field.mjs sees only
-// entries written by an edit tool or a heredoc. "typed": in a person's prompt; "in output": only in a tool's output, a question's answer included, to be read by hand.   node added.mjs <field repo> <since, ISO time> <session.jsonl>...   (prints extracts: keep them out of git)
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

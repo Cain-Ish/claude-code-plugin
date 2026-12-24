@@ -233,7 +233,8 @@ does not depend on the choice.
 1. *Freeze:* copy each main-session transcript of the field repo that changed since the last count, with its
    subagent folder, to `docs/v2/research/raw/2l-field/count<N>/`.
 2. *Scan:* `node count.mjs <frozen folder>` runs `field.mjs` on the copies. Then `node added.mjs <field repo> <since> <copies>`: the entries a script
-   wrote, which `field.mjs` cannot see (06, section 56). From 2.9.0 on, a filled repo's start prints nothing, and Claude Code records a compaction's
+   wrote, which `field.mjs` cannot see (06, section 56). It prints "typed" for a quote found in a person's prompt, and "in output" for one found only in a tool's
+   output, to be read by hand; its output holds extracts, so keep it out of git. From 2.9.0 on, a filled repo's start prints nothing, and Claude Code records a compaction's
    hook without its command: C1 then counts such a start as missing.
 3. *Read:* the first human prompt of each new epoch (in-claim or not), and each C6c entry not
    found verbatim.
