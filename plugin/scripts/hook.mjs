@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { exe, rel, toplevel, missing, leadOf, waiting, dreamLeft, safeName, stateDir } from './map.mjs';
+import { INSTRUCTION, exe, rel, toplevel, missing, leadOf, waiting, dreamLeft, safeName, stateDir } from './map.mjs';
 import { setup, there } from './setup.mjs';
 
 const emit = (ev, text, note) => { if (text || note) process.stdout.write(JSON.stringify({ ...(note && { systemMessage: note }), hookSpecificOutput: { hookEventName: ev, additionalContext: text } })); };
@@ -25,6 +25,13 @@ const noGit = () => {
   return there(exe('git')) ? null : { why: 'project map needs git, and git was not found on PATH.' };
 };
 
+const lead = (dir) => {
+  const texts = missing(dir), readme = '.project-map/README.md';
+  if (!texts.some(([, t]) => t === INSTRUCTION) || there(path.join(dir, readme))) return leadOf(texts);
+  const shown = fs.readFileSync(path.join(path.dirname(process.argv[1]), '..', 'templates', 'project-map', 'README.md'), 'utf8').replace(/\r\n/g, '\n');
+  return `${leadOf(texts)}\n\n\`${readme}\` is not there yet. It would show this:\n\n${shown.slice(shown.indexOf('## An entry'), shown.indexOf('## Reviewing the map')).trimEnd()}`;
+};
+
 if (old) {
   if (which === 'session-start') process.stdout.write(JSON.stringify({ systemMessage: 'The project map needs Node 20 or later; install it, or disable the plugin.' }));
 } else if (which === 'session-start') {
@@ -40,7 +47,7 @@ if (old) {
       if (person) try { const f = path.join(stateDir(root, data), 'undone.txt'); const u = fs.readFileSync(f, 'utf8').trim(); fs.rmSync(f); if (u) notes.push(u); } catch {}
     }
   }
-  emit('SessionStart', off ? '' : leadOf(missing(root)), notes.length ? notes.join('\n') : undefined);
+  emit('SessionStart', off ? '' : lead(root), notes.length ? notes.join('\n') : undefined);
 } else if (which === 'setup') {
   const wrote = [];
   try { console.log(setup(root, path.resolve(path.dirname(process.argv[1]), '..'), wrote)); } catch (e) { stopped(e, wrote); }
