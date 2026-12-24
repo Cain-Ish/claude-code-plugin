@@ -15,7 +15,6 @@ Each decision is one entry in the topic file for its area, in the words used:
 
 - id: <a short unique slug>
 - source: <who stated it, or the document>, <YYYY-MM-DD>
-- when: ["<kind of work it applies to>"]
 - verified: <YYYY-MM-DD> <how you know it holds>
 ```
 

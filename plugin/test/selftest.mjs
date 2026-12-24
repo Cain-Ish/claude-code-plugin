@@ -32,9 +32,11 @@ const spawnSync = (cmd, args = [], opts = {}) => {
 
 // the texts, as the ledger fixed them (06, 2s: INSTRUCTION 8aa72396af72 at 904 bytes until 2.1.0, kept line for line;
 // 06, section 4, 4i: 392c26c2a5e9 at 1,765 bytes until the document clause was narrowed)
-assert.equal(crypto.createHash('sha256').update(INSTRUCTION).digest('hex').slice(0, 12), '105cdd6d3d4a');
-assert.equal(Buffer.byteLength(INSTRUCTION), 1794);
+assert.equal(crypto.createHash('sha256').update(INSTRUCTION).digest('hex').slice(0, 12), 'f40fc1a9ad58');
+assert.equal(Buffer.byteLength(INSTRUCTION), 1750);
 assert.ok(INSTRUCTION.includes('a document from outside this repository that states'));
+const INSTRUCTION290 = INSTRUCTION.replace('\n- verified: ', '\n- when: ["<kind of work it applies to>", "..."]\n- verified: ').replace('under its verified line', 'under its when line');
+assert.equal(crypto.createHash('sha256').update(INSTRUCTION290).digest('hex').slice(0, 12), '105cdd6d3d4a');
 // V2-D23's line, as the ledger froze it; 06, 2s added (d) and D28's (N)
 assert.equal(NAME, "When you finish, name each of this project's recorded decisions you followed and its source, as the map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not follow, one whose status line says it no longer holds, or a source the record does not give.");
 
@@ -100,7 +102,7 @@ for (const p of files) {
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /docs\/(?:v2|agents)\/|research\/\d{4}-\d\d-\d\d-/, rel);
   assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /tailor|\btrial|evals\b|onboard|codebase-guide|memory-curator/i, rel);
   assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /index\.ignore|document index|by directory|UserPromptSubmit|PostToolUse|unreviewed, not yet committed|labelled unreviewed|second-brain:status|status\.mjs/i, rel);
-  if (!rel.startsWith('test/')) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /map-review/i, rel);
+  if (!rel.startsWith('test/')) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /map-review|- when: \[|when line/i, rel);
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /buddy-statusline|sb-extract-drain|BRAIN_DIR|coming-from-v1/i, rel);
 }
 const product = crypto.createHash('sha256');
@@ -112,7 +114,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), '8caa873ca42e', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '4ec8c0e4584a', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -202,6 +204,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   assert.equal(hook('session-start', { session_id: `${sid}-i3` }, ins), rest);
   at('CLAUDE.md', `# Mine\n\n${INSTRUCTION.replace('keeps a map', 'has a map')}\n`);
   assert.equal(hook('session-start', { session_id: `${sid}-i3b` }, ins), LEAD);
+  at('CLAUDE.md', `# Mine\n\n${INSTRUCTION290}\n`);
+  assert.equal(hook('session-start', { session_id: `${sid}-i290` }, ins), rest);
   fs.rmSync(path.join(ins, 'CLAUDE.md'));
   at('.claude/CLAUDE.md', `${INSTRUCTION}\n`);
   assert.equal(hook('session-start', { session_id: `${sid}-i4` }, ins), rest);
@@ -313,8 +317,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   const since = (v) => OLD.filter(([from]) => versions(from).includes(v));
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
-    'claude/rules/project-map.md': '5cbd2e886015adbd', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
-    'project-map/README.md': 'b4c21951f4dae8d0',
+    'claude/rules/project-map.md': '593301c3ce8c7486', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
+    'project-map/README.md': '2ff2335166f0eeae',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
   const BASE = now('CLAUDE.template.md').replace(`\n${LEAD}\n`, '');
   assert.equal(now('CLAUDE.template.md'), `${BASE}\n${LEAD}\n`);
@@ -329,6 +333,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
     { name: 'claude2.8.1', pre: (r) => w(r, 'CLAUDE.md', `${BASE}\n${INSTRUCTION}\n`), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: 'CLAUDE.md (the source check, the naming line)', not: 'capture instruction' },
     { name: 'textsNoHeading', pre: (r) => w(r, 'CLAUDE.md', `# Mine\n\n${INSTRUCTION}\n\n${NAME}\n`), want: { 'CLAUDE.md': `# Mine\n\n${INSTRUCTION}\n\n${NAME}\n\n${SECTION.replace(LEAD, SOURCE)}\n` }, says: 'CLAUDE.md (the team-memory section)' },
     { name: 'agentsGone', pre: (r) => { for (const a of ['codebase-guide', 'memory-curator']) w(r, `.claude/agents/${a}.md`, `---\nname: ${a}\n---\nx\n`); w(r, 'CLAUDE.md', now('CLAUDE.template.md').replace('earlier checks missed.', 'earlier checks missed. For where-is questions, use the `codebase-guide` agent.')); }, want: {}, not: 'codebase-guide' },
+    { name: 'instr2.9.0', pre: (r) => w(r, 'CLAUDE.md', now('CLAUDE.template.md').replace(INSTRUCTION, INSTRUCTION290)), want: { 'CLAUDE.md': now('CLAUDE.template.md').replace(INSTRUCTION, INSTRUCTION290) }, says: 'so kept and not added again (1): the capture instruction.' },
     { name: 'claudeNoName', pre: (r) => w(r, 'CLAUDE.md', `${BASE}\n${INSTRUCTION}\n\n${SOURCE}\n`), want: { 'CLAUDE.md': now('CLAUDE.template.md') }, says: 'CLAUDE.md (the naming line)', not: 'source check' },
     { name: 'dotClaudeOnly', pre: (r) => w(r, '.claude/CLAUDE.md', '# Mine\n'), want: { '.claude/CLAUDE.md': `# Mine\n\n${SECTION}\n` }, absent: ['CLAUDE.md'], says: 'Added to files that existed (1): .claude/CLAUDE.md (the team-memory section)' },
     { name: 'both', pre: (r) => { w(r, 'CLAUDE.md', '# Root\n'); w(r, '.claude/CLAUDE.md', '# Inner\n'); }, want: { 'CLAUDE.md': `# Root\n\n${SECTION}\n` }, says: 'Added to files that existed (1): CLAUDE.md (the team-memory section)' },
