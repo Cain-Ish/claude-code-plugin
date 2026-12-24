@@ -138,6 +138,7 @@ Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/202
   objection yet).
 - **Reopen if:** the user objects, or v2 approaches `2.11.0`, where the old tags would collide.
 - **Note 2026-12-23** (06, section 40; its trigger, answered before 2.9.0): 2.9.0 and any 2.10.x are free. The minor release after 2.10 is `3.0.0`, so no tag collides. My choice, for the user to object.
+- **Note 2026-12-24** (06, section 62; the trigger again): the release after 2.10.1 is `2.12.0`, not `3.0.0`. Asked whether to release the shorter setup as 2.12.0, the user answered "Release". It skips 2.11, so the old tags stay and nothing collides; it replaces the note above.
 
 ### V2-D06 — Plugins enabled while working on v2
 - **Question:** which plugins should load in sessions on this branch? Too many skills overflow the skill listing:
