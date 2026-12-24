@@ -4,7 +4,7 @@ This folder is the project's memory, for Claude and for people. It holds the dec
 the code does not show. It is plain Markdown, reviewed like code: an entry counts as reviewed once it is committed.
 
 - **One topic file per area,** such as `avatars.md` or `components.md`. Each starts with front matter: `name`, and a
-  `description` of what it covers and when to read it. `decisions.md` holds what fits no other area.
+  `description` of what it covers and when to read it. What no file covers gets a file of its own.
 
 ## Where it belongs
 

@@ -28,7 +28,7 @@ plugin off, for a teammate who does not have it (PM4).
 | `.claude/rules/project-map.md` | the entry format, loaded only with a map file (`paths: .project-map/**`) | setup | D29 |
 | `.claude/skills/check-decisions/`, `.claude/agents/decision-checker.md` | the check, and the agent that runs it | setup | D20, D29, D37 |
 | `.claude/agent-memory/decision-checker/` | the breaks that recur (`memory: project`; needs auto memory on) | the agent | D20 |
-| `.project-map/README.md`, `.project-map/decisions.md` | the format, where things belong, how to review; and a first topic file | setup | D11, D29 |
+| `.project-map/README.md` | the format, where things belong, how to review | setup | D11, D29 |
 | `.project-map/*.md` | topic files: `name` and `description`, then entries: a heading, the quote, `id`, `source` ending in a date, `verified`, and optionally `review` and `status` | Claude, as decisions are stated; people | D13, D14, D28, D30 |
 
 **Left by earlier versions, and still handled:** entries with `- proposed: dream <date>` and files ending in `.draft` under `.claude/` wait for a

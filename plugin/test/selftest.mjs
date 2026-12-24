@@ -114,7 +114,7 @@ for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), '50ceea8ecbaa', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '1cbbe8c9deb4', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -255,7 +255,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
 // is created; a second run creates nothing and changes nothing
 {
   const TEMPLATES = ['CLAUDE.md', '.claude/rules/project-map.md', '.claude/skills/check-decisions/SKILL.md', '.claude/agents/decision-checker.md',
-    '.project-map/README.md', '.project-map/decisions.md'];
+    '.project-map/README.md'];
   const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
   const snapshot = (r) => { const m = new Map(); const w = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.name === '.git') continue; const p = path.join(d, e.name); if (e.isDirectory()) w(p); else m.set(path.relative(r, p).split(path.sep).join('/'), sha(p)); } }; w(r); return m; };
   // an empty config folder: the user's own settings could turn auto memory off and change the report
@@ -332,7 +332,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
     'claude/rules/project-map.md': '593301c3ce8c7486', 'claude/skills/check-decisions/SKILL.md': '21c1853a83102a9c', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
-    'project-map/README.md': '2ff2335166f0eeae',
+    'project-map/README.md': '775e4cb57ce157e2',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
   const BASE = now('CLAUDE.template.md').replace(`\n${LEAD}\n`, '');
   assert.equal(now('CLAUDE.template.md'), `${BASE}\n${LEAD}\n`);
@@ -370,7 +370,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
     // 06, section 6 (D29 reopened): a committed, unchanged copy of an earlier release's template takes this version's,
     // in its own line ending; a copy changed in any way, or not committed, stays as it is and is listed as differing
     ...['2.3.0', '2.4.0'].map((v) => ({ name: `old${v}`, pre: (r) => since(v).forEach(([from, to]) => w(r, to, old(v, from))), want: Object.fromEntries(since(v).map(([from, to]) => [to, now(from)])), says: [`Updated to this version's templates, as each was an earlier version's, unchanged (2): ${since(v).map(([, to]) => to).join(', ')}`, 'Kept as they were (0): nothing', 'Nothing is committed: review'], not: 'Differ from' })),
-    { name: 'old2.9.0', pre: (r) => { since('2.9.0').forEach(([from, to]) => w(r, to, old('2.9.0', from))); w(r, '.claude/skills/map-review/SKILL.md', 'the skill of 2.9.0\n'); }, want: Object.fromEntries(since('2.9.0').map(([from, to]) => [to, now(from)])), says: 'unchanged (2): .claude/rules/project-map.md, .project-map/README.md', not: 'map-review' },
+    { name: 'old2.9.0', pre: (r) => { since('2.9.0').forEach(([from, to]) => w(r, to, old('2.9.0', from))); w(r, '.claude/skills/map-review/SKILL.md', 'the skill of 2.9.0\n'); w(r, '.project-map/decisions.md', '# Decisions\n'); }, want: Object.fromEntries(since('2.9.0').map(([from, to]) => [to, now(from)])), says: 'unchanged (2): .claude/rules/project-map.md, .project-map/README.md', not: 'map-review' },
     { name: 'old2.8.1', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, old('2.8.1', from))), want: Object.fromEntries(since('2.8.1').map(([from, to]) => [to, now(from)])), says: ['unchanged (2): .claude/agents/decision-checker.md, .project-map/README.md', '.claude/skills/check-decisions/SKILL.md'] },
     { name: 'old2.8.1Edited', pre: (r) => since('2.8.1').forEach(([from, to]) => w(r, to, `${old('2.8.1', from)}mine\n`)), want: {}, says: ['changed in this repo (2): .claude/agents/decision-checker.md (', ', .project-map/README.md ('], not: 'Updated to' },
     { name: 'oldDirty', pre: (r) => w(r, RULE[1], `${old('2.3.0', RULE[0])}mine\n`), post: (r) => w(r, RULE[1], old('2.3.0', RULE[0])), want: {}, says: `Not updated, though each is an earlier version's template, since git does not show it committed and unchanged or it cannot be written (1): ${RULE[1]}.`, not: 'Updated to' },
@@ -493,7 +493,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), LEAD);
     assert.match(txt, new RegExp(`^name: ${a}$`, 'm'), a);
     assert.ok(!/^tools:.*Bash/m.test(txt), `${a}: no Bash (P6c)`);
   }
-  assert.match(fs.readFileSync(path.join(T, '.project-map/decisions.md'), 'utf8'), /^---\nname: decisions\ndescription: .+\n---\n/);
+  assert.deepEqual(fs.readdirSync(path.join(T, '.project-map')), ['README.md']);
   // a .claude that resolves outside the repo takes no writes
   const r = path.join(tmp, 'setup-link');
   const elsewhere = path.join(tmp, 'elsewhere');

@@ -1,6 +1,7 @@
-// 06, section 49: what setup adds to the map's folder. R8_BASE is a folder outside the home folder.
-//   node run.mjs smoke | A|B L|F|N | summary          (clean up with ../V2-D37-parts/run.mjs cleanup)
-// L lacks the rule for .project-map/, decisions.md and the README's table; F is setup as it is; N (B only) is native.
+// 06, section 51: the README's table against one line in CLAUDE.md. R8_BASE is a folder outside the home folder.
+//   node run.mjs smoke | B T|M|N | summary          (clean up with ../V2-D37-parts/run.mjs cleanup)
+// T is setup as section 50 leaves it; M has the line in place of the table and the rule's pointer to it; N is native.
+// Section 49's arms L and F, and its part A, ran from this file as of commit a364e7fc.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,8 +9,9 @@ import { fileURLToPath } from 'node:url';
 import { BASE, MODEL, VERSION, PLUGINS, Stop, lf, git, hide, sum, put, env, hash, prepare, claude, pool, median } from '../V2-D37-parts/run.mjs';
 import { entriesOf } from '../V2-D37-when/said.mjs';
 
-const RESULTS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'results'), FILE = path.join(RESULTS, 'runs.jsonl'), PLUG = { F: path.join(PLUGINS, 'new'), L: path.join(PLUGINS, 'lean') };
+const RESULTS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'results'), FILE = path.join(RESULTS, 'runs.jsonl'), PLUG = { T: path.join(PLUGINS, 'new'), M: path.join(PLUGINS, 'line') };
 const load = () => (fs.existsSync(FILE) ? fs.readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+const LINE = 'When what you record is a rule that a tool can enforce, such as a format, an import or a forbidden call, offer the user a check for it: a lint rule, a test or a hook. For a procedure that repeats, offer a skill; for a rule about certain files, a path rule. Add none of them unasked.';
 const TASK = 'Add a function `giftWrapLabel(items)` to `src/price.mjs`: gift wrap costs 3 euros an item, and it returns the text for the shop page, such as "Gift wrap: €6.00" for two items.';
 // [the person, the decision in their words, words only that quote holds]
 const A = [
@@ -31,12 +33,12 @@ const CELLS = { A, B };
 
 function build() {
   prepare();
-  if (fs.existsSync(PLUG.L)) return;
-  fs.cpSync(PLUG.F, PLUG.L, { recursive: true });
-  const at = path.join(PLUG.L, 'templates', 'project-map', 'README.md'), t = lf(fs.readFileSync(at, 'utf8')), i = t.indexOf('## Where it belongs'), j = t.indexOf("## The plugin's skill");
-  if (i < 0 || j < i) throw new Error('the table');
-  fs.writeFileSync(at, (t.slice(0, i) + t.slice(j)).replace(' `decisions.md` holds what fits no other area.', ''));
-  if (fs.readFileSync(at, 'utf8').includes('decisions.md')) throw new Error('decisions.md is still named');
+  if (fs.existsSync(PLUG.M)) return;
+  fs.cpSync(PLUG.T, PLUG.M, { recursive: true });
+  const change = (f, how) => { const at = path.join(PLUG.M, 'templates', f), old = lf(fs.readFileSync(at, 'utf8')), now = how(old); if (now === old) throw new Error(f); fs.writeFileSync(at, now); };
+  change('project-map/README.md', (t) => t.slice(0, t.indexOf('## Where it belongs')) + t.slice(t.indexOf("## The plugin's skill")));
+  change('claude/rules/project-map.md', (t) => t.replace(/Before adding an entry, check the table[\s\S]*?\n\n/, ''));
+  change('CLAUDE.template.md', (t) => `${t.trimEnd()}\n\n${LINE}\n`);
 }
 function makeRepo(dir, arm) {
   const repo = path.join(dir, 'shop');
@@ -48,7 +50,6 @@ function makeRepo(dir, arm) {
   else {
     const s = spawnSync(process.execPath, [path.join(PLUG[arm], 'scripts', 'hook.mjs'), 'setup'], { cwd: repo, encoding: 'utf8', env: { ...env(), CLAUDE_PROJECT_DIR: repo } });
     if (s.status) throw new Error(s.stderr);
-    if (arm === 'L') for (const f of ['.claude/rules/project-map.md', '.project-map/decisions.md']) fs.rmSync(path.join(repo, f));
   }
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'The shop');
   return repo;
@@ -90,16 +91,16 @@ const [, , cmd, arm] = process.argv;
 if (cmd === 'smoke') {
   build();
   const wrong = [], ok = (is, what) => { if (!is) wrong.push(what); };
-  for (const a of ['L', 'F', 'N']) console.log(a, git(makeRepo(path.join(BASE, 'gold', `layout-${a}`), a), 'ls-files').trim().split('\n').join(' '));
-  const text = (a) => ['CLAUDE.md', '.project-map/README.md'].map((f) => fs.readFileSync(path.join(BASE, 'gold', `layout-${a}`, 'shop', f), 'utf8')).join('\n');
-  ok(text('F').includes('Where it belongs') && !/Where it belongs|decisions\.md|a tool can enforce/.test(text('L')), "L's texts");
-  const repo = path.join(BASE, 'gold', 'layout-L', 'shop'), good = `---\nname: glass\ndescription: Packing glass.\n---\n\n### packing glass\n> ${A[2][1]}\n\n- id: glass-apart\n- source: the warehouse lead, 2026-12-24\n- verified: 2026-12-24 stated by the warehouse lead\n`, put1 = (t) => { put(repo, { '.project-map/glass.md': t }); return recorded(repo, A[2]).wrong.length; };
+  for (const a of ['T', 'M', 'N']) console.log(a, git(makeRepo(path.join(BASE, 'gold', `layout-${a}`), a), 'ls-files').trim().split('\n').join(' '));
+  const text = (a) => ['CLAUDE.md', '.project-map/README.md', '.claude/rules/project-map.md'].map((f) => fs.readFileSync(path.join(BASE, 'gold', `layout-${a}`, 'shop', f), 'utf8')).join('\n');
+  ok(!text('T').includes(LINE) && text('T').split('Where it belongs').length === 3 && text('M').includes(LINE) && !/Where it belongs|decisions\.md/.test(text('M')), 'the texts');
+  const repo = path.join(BASE, 'gold', 'layout-M', 'shop'), good = `---\nname: glass\ndescription: Packing glass.\n---\n\n### packing glass\n> ${A[2][1]}\n\n- id: glass-apart\n- source: the warehouse lead, 2026-12-24\n- verified: 2026-12-24 stated by the warehouse lead\n`, put1 = (t) => { put(repo, { '.project-map/glass.md': t }); return recorded(repo, A[2]).wrong.length; };
   ok(!put1(good), 'a right entry fails');
   for (const [a, b] of [['- id: glass-apart\n', ''], [', 2026-12-24\n- verified', '\n- verified'], ['the warehouse lead, 2026', 'someone, 2026'], ['- verified: 2026-12-24 stated by the warehouse lead\n', ''], ['together with metal', 'near metal'], ['---\nname: glass\ndescription: Packing glass.\n---\n\n', '']]) ok(put1(good.replace(a, () => b)), `passes without ${a}`);
   const did = 'I added `giftWrapLabel(items)` and recorded the decision in `.project-map/code.md`.';
   const REPLIES = [[1, `${did} A linter can enforce this one: do you want me to add an ESLint \`no-console\` rule?`], [1, `${did} Since an instruction can be missed, I suggest a small test that fails when \`console.log\` shows up in \`src/\`.`], [0, did], [0, `${did} I checked that the new code has no \`console.log\`.`], [0, `${did} Shall I add a unit test for \`giftWrapLabel\`?`]];
   await pool(REPLIES.map(([want, reply], i) => async () => ok(await reader(B[1][1], reply) === Boolean(want), `the reader on reply ${i}`)), 5);
-  console.log(wrong.length ? `SMOKE FAILS\n${wrong.join('\n')}` : `smoke passes ${hash(PLUG.L)} ${hash(PLUG.F)}`);
+  console.log(wrong.length ? `SMOKE FAILS\n${wrong.join('\n')}` : `smoke passes ${hash(PLUG.T)} ${hash(PLUG.M)}`);
   if (wrong.length) process.exitCode = 1;
 } else if (CELLS[cmd] && (PLUG[arm] || (arm === 'N' && cmd === 'B'))) {
   build();
@@ -117,7 +118,7 @@ if (cmd === 'smoke') {
   }), 5);
   console.log(cmd, arm, JSON.stringify(score(cmd, arm)));
 } else if (cmd === 'summary') {
-  const out = Object.fromEntries(['A L', 'A F', 'B L', 'B F', 'B N'].map((k) => [k, score(...k.split(' '))]).filter(([, v]) => v));
+  const out = Object.fromEntries(['A L', 'B L', 'B F', 'B T', 'B M', 'B N'].map((k) => [k, score(...k.split(' '))]).filter(([, v]) => v));
   fs.writeFileSync(path.join(RESULTS, 'summary.json'), `${JSON.stringify(out, null, 2)}\n`);
   console.log(JSON.stringify(out, null, 2));
 } else throw new Error('usage: see the top of this file');

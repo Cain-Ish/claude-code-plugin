@@ -37,7 +37,7 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
     Claude also runs it when you ask, in your own words, whether a change fits the team's decisions.
   - `.claude/agents/decision-checker.md`, a project agent with `memory: project`, which checks a change or plan against
     the recorded decisions.
-  - `.project-map/README.md` and a first topic file `decisions.md`. The README's table "Where it belongs" tells Claude the home of each
+  - `.project-map/README.md`. Its table "Where it belongs" tells Claude the home of each
     kind of knowledge, and its section "Reviewing the map" tells Claude how to review it. A rule a tool can enforce, a repeated procedure, or a rule for certain paths still becomes an
     entry, and Claude also offers you a check, a skill or a path rule. It never makes one live by itself.
 
@@ -98,7 +98,7 @@ changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 
   little.
 - Asked in plain words on Opus 5.5, on one change, Claude ran it in 20 of 20. The main session works too then: about
   125k tokens, against 40k for the typed command (one run).
-- Not measured: a large map or diff, or how well it finds breaks on Opus. It needs a repo with at least one
+- Not measured: a large map or diff with this skill, or how well it finds breaks on Opus. It needs a repo with at least one
   commit, and Claude Code started at the repo's root.
 
 **2.3.0** was measured step by step on Claude Code 2.1.305, mostly with Opus 5.5.
@@ -231,7 +231,7 @@ claude plugin install second-brain@second-brain --scope project
   member as its source, reads like that person's decision, and Claude will probably follow it, until you review it. That is drawn from the runs above, not tested by itself. They ran on Sonnet 5.5 only, in git repos, with an entry added to a
   tracked file; not on Opus, outside git, with a new topic file, or on a request that does not mention the recorded decisions.
 - **A command that prints an entry without its `- status:` line** gives no sign that the entry was replaced. In 14
-  measured sessions Claude printed the map files whole; a map too long for one output is unmeasured.
+  measured sessions Claude printed the map files whole. On a map of 412 entries, too long for one output, it came up in 1 of 10 sessions; all ten followed the current rule (Sonnet 5.5).
 - **Rules in `.claude/rules/` reach Claude only through Claude Code.** Claude Code delivers a `paths:` rule
   when Claude reads, writes or edits a matching file. After a compaction, an edit made without a new read of the file
   gets no delivery: in the user's own sessions, 22 of 92 rule cases.
@@ -359,6 +359,9 @@ one item at a time, and its longer steps on drafts, went without a test.
 entry's id, and mostly in its heading. Whether Claude picks the right decisions as well without the line was not compared.
 - Entries that have the line can keep it: it harms nothing. Claude tends to copy it: in 4 of 5 runs a new entry got the line because the one it replaced had it.
 - A `CLAUDE.md` that setup wrote before keeps its text, so Claude goes on adding the line there. Setup says that the text differs. To stop that, delete the `- when:` line from that text, and change "under its when line" to "under its verified line".
+
+**Setup no longer creates `.project-map/decisions.md`,** the file for what fits no other. In 10 sessions each (Sonnet 5.5; V2-D37, item 13), a decision was recorded rightly in 10 of 10 without it, in a file for its own area. With it, 9 of 10
+entries went into that file instead. Yours stays, and Claude goes on using it: move its entries to files for their areas if you like, or leave it.
 
 ## Uninstall
 
