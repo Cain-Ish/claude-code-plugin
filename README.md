@@ -234,6 +234,7 @@ claude plugin install second-brain@second-brain --scope project
 - **Rules in `.claude/rules/` reach Claude only through Claude Code.** Claude Code delivers a `paths:` rule
   when Claude reads, writes or edits a matching file. After a compaction, an edit made without a new read of the file
   gets no delivery: in the user's own sessions, 22 of 92 rule cases.
+- **`/check-decisions` from a subfolder:** Claude Code asks before it reads files above the folder it was started in. Without your yes the checker says that it could not read the decisions, and gives no verdict. Start Claude at the repo's root.
 - **On a resume,** Claude Code does not attach session-start text identical to what the resumed conversation already
   holds. Claude still has it, from the earlier delivery. A transcript then shows the hook's run without its context.
 - **The closing line** about decisions followed appears even where nothing applies ("none").
