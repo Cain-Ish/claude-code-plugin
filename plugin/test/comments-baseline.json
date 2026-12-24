@@ -6,7 +6,7 @@
  "plugin/test/benchmap.mjs": 3,
  "plugin/test/benchprep.mjs": 4,
  "plugin/test/check1.mjs": 2,
- "plugin/test/fix261.mjs": 11,
+ "plugin/test/fix261.mjs": 9,
  "plugin/test/fix8k-hook.mjs": 27,
  "plugin/test/fix8l.mjs": 16,
  "plugin/test/fixture.mjs": 7,
