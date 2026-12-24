@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { git, inRepo, configDir, utf16, decode, missing, leadOf, TEXTS } from './map.mjs';
+import { git, gitWhy, inRepo, configDir, utf16, decode, missing, leadOf, TEXTS } from './map.mjs';
 
 export const FILES = [
   ['CLAUDE.template.md', 'CLAUDE.md'],
@@ -95,6 +95,7 @@ export function setup(root, pluginRoot, wrote = []) {
     const hunks = d.slice(at + 1).trimEnd();
     out.push(`Diff of ${to} against this version's template (+ the template's lines, - this file's own):\n${hunks.length > 4000 ? `${hunks.slice(0, 4000)}\n(cut at 4,000 characters)` : hunks}`);
   }
+  if (head.status !== 0 && !added.size && !updated.length) out.push(`Git cannot run here: ${gitWhy(head)}. So setup changed no file that existed.`);
   if (autoMemoryOff(root)) out.push('Warning: auto memory is off here, so the decision-checker agent keeps no project memory until it is on (/memory).');
   else out.push('The decision-checker agent keeps its notes in .claude/agent-memory/, made on its first write while auto memory is on (/memory shows it); review those with the map.');
   out.push(...forYou.map((s) => `For you: ${s}`));
