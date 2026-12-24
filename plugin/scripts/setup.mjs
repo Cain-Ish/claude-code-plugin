@@ -6,12 +6,10 @@ import { git, inRepo, configDir, utf16, decode, missing, leadOf, TEXTS } from '.
 
 export const FILES = [
   ['CLAUDE.template.md', 'CLAUDE.md'],
-  ['claude/rules/project-map.md', '.claude/rules/project-map.md', ['ee1a057e8299bc76', 'a35728b3712e83a5']],
-  ['claude/skills/map-review/SKILL.md', '.claude/skills/map-review/SKILL.md', ['3b63bc2d0cb5baa3', '744cac5ea8919e92', '7ff1c09c889ebe9c', '2c564cbd2d263dac', '6d3e35da1c6033c9', '7e5d413c03dfa3ea', 'd2e13952443549c2', 'da81cf1cd9c2d7cc', 'ea05440dba490fa0']],
+  ['claude/rules/project-map.md', '.claude/rules/project-map.md', ['ee1a057e8299bc76', 'a35728b3712e83a5', '4bbeddbff188310c']],
   ['claude/skills/check-decisions/SKILL.md', '.claude/skills/check-decisions/SKILL.md'],
   ['claude/agents/decision-checker.md', '.claude/agents/decision-checker.md', ['f0eeade059f64cce']],
-  ['project-map/README.md', '.project-map/README.md', ['4a02743e2f4bc9d4', '293b97c319f11bf8', '15a4bb133893f00e', 'e2ebd48478e808f3', 'cbccf642101340f3']],
-  ['project-map/decisions.md', '.project-map/decisions.md'],
+  ['project-map/README.md', '.project-map/README.md', ['4a02743e2f4bc9d4', '293b97c319f11bf8', '15a4bb133893f00e', 'e2ebd48478e808f3', 'cbccf642101340f3', '9e06afcbd6df7b90']],
 ];
 const POINTER = '## Team memory';
 export const sum = (text) => crypto.createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex').slice(0, 16);
@@ -98,7 +96,7 @@ export function setup(root, pluginRoot, wrote = []) {
     out.push(`Diff of ${to} against this version's template (+ the template's lines, - this file's own):\n${hunks.length > 4000 ? `${hunks.slice(0, 4000)}\n(cut at 4,000 characters)` : hunks}`);
   }
   if (autoMemoryOff(root)) out.push('Warning: auto memory is off here, so the decision-checker agent keeps no project memory until it is on (/memory).');
-  else out.push('The decision-checker agent keeps its notes in .claude/agent-memory/, made on its first write; review those with the map.');
+  else out.push('The decision-checker agent keeps its notes in .claude/agent-memory/, made on its first write while auto memory is on (/memory shows it); review those with the map.');
   out.push(...forYou.map((s) => `For you: ${s}`));
   const any = wrote.length;
   out.push(`${any ? 'Written' : 'Ran'} on ${branch}.${any && before ? ` The tree already held ${before} uncommitted change${before === 1 ? '' : 's'} before setup ran: commit setup's files on their own.` : ''}`);
