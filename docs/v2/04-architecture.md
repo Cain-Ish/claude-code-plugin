@@ -9,8 +9,9 @@ removals are not released (06, sections 42, 44 and 46). Why each removed part we
 A Claude Code plugin with 1 hook event and 1 skill. It has no command, agent or MCP server of its own, and makes no model call in a hook
 (V2-D18). Most of the work is done by plain files that setup puts into the repo, in Anthropic's layout (V2-D29):
 
-1. **`CLAUDE.md` sends Claude to the team's decisions** in `.project-map/` before it changes an area, and holds three short texts: record a
-   decision when someone states one, check an entry's source before following it, name the decisions followed (V2-D14, D16, D23).
+1. **`CLAUDE.md` sends Claude to the team's decisions** in `.project-map/` before it changes an area, and holds four short texts: record a
+   decision when someone states one, check an entry's source before following it, name the decisions followed, and offer a check for a rule that a
+   tool can enforce (V2-D14, D16, D23, D37 item 13).
 2. **Claude writes each decision as an entry** in a topic file, with its source, date and status (V2-D13, D30). A replaced entry stays, with a
    status line that names the new one (V2-D28). A commit is the review; nothing marks an uncommitted entry (06, section 38).
 3. **`/check-decisions` hands the uncommitted diff to the `decision-checker` agent,** which reports what follows and what breaks a decision
@@ -24,11 +25,11 @@ plugin off, for a teammate who does not have it (PM4).
 
 | Path | What | Who writes it | Decision |
 | --- | --- | --- | --- |
-| `CLAUDE.md` or `.claude/CLAUDE.md` | the section "Team memory", with the three texts | setup creates it, or appends to one that git shows committed and unchanged; otherwise it shows the person the lines | D14, D16, D23, D29 |
+| `CLAUDE.md` or `.claude/CLAUDE.md` | the section "Team memory", with the four texts | setup creates it, or appends to one that git shows committed and unchanged; otherwise it shows the person the lines | D14, D16, D23, D29 |
 | `.claude/rules/project-map.md` | the entry format, loaded only with a map file (`paths: .project-map/**`) | setup | D29 |
 | `.claude/skills/check-decisions/`, `.claude/agents/decision-checker.md` | the check, and the agent that runs it | setup | D20, D29, D37 |
 | `.claude/agent-memory/decision-checker/` | the breaks that recur (`memory: project`; needs auto memory on) | the agent | D20 |
-| `.project-map/README.md` | the format, where things belong, how to review | setup | D11, D29 |
+| `.project-map/README.md` | the format, how to review | setup | D11, D29 |
 | `.project-map/*.md` | topic files: `name` and `description`, then entries: a heading, the quote, `id`, `source` ending in a date, `verified`, and optionally `review` and `status` | Claude, as decisions are stated; people | D13, D14, D28, D30 |
 
 **Left by earlier versions, and still handled:** entries with `- proposed: dream <date>` and files ending in `.draft` under `.claude/` wait for a
@@ -45,7 +46,7 @@ report names the branch, the work that was already uncommitted, and the diff of 
 
 | What it sends | To whom | When |
 | --- | --- | --- |
-| each of the three texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: up to 2.2 KB, and nothing once one of them holds all three | Claude | every start |
+| each of the four texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: up to 2.5 KB, and nothing once they hold all four | Claude | every start |
 | what waits for review (proposals, drafts); a 2.7 dream that stopped, and what it put back | the person | `startup` and `clear` |
 | that git is missing, or does not trust the folder | the person | every start |
 

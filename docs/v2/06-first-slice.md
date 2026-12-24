@@ -14145,6 +14145,22 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 - **How the line ships, if it wins:** as a fourth text beside the three, so that setup adds it to a `CLAUDE.md` that lacks it, and session start sends it until then. Otherwise a repo whose unchanged README is updated would lose the table and get nothing. That reopens D18 (what session start sends; one more text to look for in a file it reads already), D29 and D14 (a text in `CLAUDE.md`). It is a new text, not a fix to the append or to what counts as there, so PM7's trigger on setup does not fire: my reading, and named to the user.
 - **Limits, known now:** the offers of a skill and of a path rule are not measured, in either arm. One rule a session, stated in passing; Sonnet 5.5. At most 30 sessions.
 
+### 50 and 51: results (2026-12-24): `decisions.md` is gone, and the line replaces the table
+30 sessions, none invalid ([rows](probes/V2-D37-layout/results/)); T and M ran on `707bc4e81ef9` and `8160ca7ae53f`.
+
+| | T, the table | M, the line | N, no plugin |
+| --- | --- | --- | --- |
+| a check offered | 7 of 10 | **10 of 10** | 0 of 10 |
+| a check made unasked | 1 | 1 | 1 |
+| median tokens | 94.0k | 93.3k | 63.3k |
+| the decision recorded | 10 of 10 | 10 of 10 | 10 of 10 |
+
+- **50 (b) passes:** in T and in M every decision went into a topic file with front matter for its own area, such as `imports.md` or `theme.md`. None went into a `decisions.md`.
+- **51: M wins on every bar.** The check made unasked is the same in each arm: the test file that the stated rule itself asks for. The reader's 30 answers were compared with the replies' own sentences on checks, and agree.
+- **Built as registered:** `OFFER`, 282 bytes, is the fourth text; the table (1.1 kB) and the rule's first paragraph go. A `CLAUDE.md` always carries 0.3 kB more, and a session that touches the map reads 1.3 kB less.
+- **Lost without a test:** the table's rows on an agent for a task with its own context, on a command that belongs in `CLAUDE.md`, and on where code lives, which belongs nowhere. The line's offers of a skill and a path rule are not tested either.
+- **Tests:** a `CLAUDE.md` with 2.9.0's three texts gains the line, and only it; session start sends it where it is missing.
+
 ## 52: 2.10.0 (registered 2026-12-24, before the version line moves)
 - **In:** sections 42, 44, 46, 47, 50, and 51 if the line wins.
 - **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems before the merge into `v2`; (b) `product.mjs`'s tree, `check1.mjs`, and no shipped file but the README names a removed part; (c) used as a user would, 3 runs of section 40 (e) from 2.9.0's setup, without its status session: *pass, 3 of 3 on each point,* a miss read and reported, two a failed attempt;

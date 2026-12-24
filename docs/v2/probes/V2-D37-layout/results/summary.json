@@ -25,5 +25,32 @@
     "median": 94371,
     "range": 50399,
     "invalid": 0
+  },
+  "B T": {
+    "right": 7,
+    "done": 10,
+    "recorded": 10,
+    "added": 1,
+    "median": 94013.5,
+    "range": 55970,
+    "invalid": 0
+  },
+  "B M": {
+    "right": 10,
+    "done": 10,
+    "recorded": 10,
+    "added": 1,
+    "median": 93338.5,
+    "range": 52350,
+    "invalid": 0
+  },
+  "B N": {
+    "right": 0,
+    "done": 10,
+    "recorded": 10,
+    "added": 1,
+    "median": 63260,
+    "range": 22733,
+    "invalid": 0
   }
 }

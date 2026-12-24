@@ -57,13 +57,10 @@ await tryCheck("5 setup's grant", () => {
   check("5 setup's grant", grant(SK.setup) === 'Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup:*)', grant(SK.setup));
 });
 
-// 13. R-c: the placement table's agent row;
-// the README's 2.5.1 text is listed for setup's update
-await tryCheck('13 R-c the placement table', () => {
-  const t = flat(text(README));
+// 13. R-c: the README's 2.5.1 text is listed for setup's update
+await tryCheck("13 R-c 2.5.1's README", () => {
   const row = FILES.find(([from]) => from === 'project-map/README.md');
-  check('13 R-c the placement table', t.includes('| A task that needs its own context, tools or notes | an entry here; offer the user an agent in `.claude/agents/` |')
-    && (row?.[2] ?? []).includes('15a4bb133893f00e'), JSON.stringify(row));
+  check("13 R-c 2.5.1's README", (row?.[2] ?? []).includes('15a4bb133893f00e'), JSON.stringify(row));
 });
 
 

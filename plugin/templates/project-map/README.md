@@ -6,21 +6,6 @@ the code does not show. It is plain Markdown, reviewed like code: an entry count
 - **One topic file per area,** such as `avatars.md` or `components.md`. Each starts with front matter: `name`, and a
   `description` of what it covers and when to read it. What no file covers gets a file of its own.
 
-## Where it belongs
-
-Not all that Claude learns is an entry. Before adding one, find its home here. Claude only offers the other homes;
-the user decides, since a new rule or skill loads at once.
-
-| What it is | Where it goes |
-| --- | --- |
-| A decision, rule or requirement for this project | an entry here |
-| A procedure repeated across sessions | an entry here; offer the user a skill in `.claude/skills/` |
-| A rule for certain paths that keeps being corrected | an entry here; offer the user a path rule in `.claude/rules/` |
-| A task that needs its own context, tools or notes | an entry here; offer the user an agent in `.claude/agents/` |
-| A rule a tool can enforce: a format, an import, a forbidden call | an entry here; offer the user a check (a lint rule, a test or a hook), since an instruction lowers the odds of a mistake and a check prevents it |
-| A command every session needs and cannot find, such as how to run the tests | a line in `CLAUDE.md` |
-| Where code lives, or what the code already shows | nowhere in the map: it changes, and Claude finds it |
-
 ## The plugin's skill
 
 Claude starts `/second-brain:setup` when it fits. It asks your permission the first time. To allow it in advance, add

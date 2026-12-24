@@ -49,6 +49,10 @@ export const NAME = 'When you finish, name each of this project\'s recorded deci
   + 'map entry or document gives it, unless you named it earlier in this session. Do not name a decision you did not '
   + 'follow, one whose status line says it no longer holds, or a source the record does not give.';
 
+export const OFFER = 'When what you record is a rule that a tool can enforce, such as a format, an import or a forbidden call, '
+  + 'offer the user a check for it: a lint rule, a test or a hook. For a procedure that repeats, offer a skill; for a '
+  + 'rule about certain files, a path rule. Add none of them unasked.';
+
 const bins = new Map();
 export const exe = (name) => {
   if (!bins.has(name)) {
@@ -122,6 +126,7 @@ export const TEXTS = [
   ['the capture instruction', INSTRUCTION, 'keeps a map of its knowledge in the folder .project-map/'],
   ['the source check', SOURCE, 'Before you follow an entry of `.project-map/`'],
   ['the naming line', NAME, "name each of this project's recorded decisions you followed"],
+  ['the offer line', OFFER, 'When what you record is a rule that a tool can enforce'],
 ];
 export function missing(root, whole) {
   const held = ['CLAUDE.md', '.claude/CLAUDE.md'].map((f) => { try { const b = readMapFile(root, f); return b ? same(decode(b)) : ''; } catch { return ''; } });
