@@ -30,5 +30,5 @@ The README's "From 2.9.0" says what you can delete, and what to change by hand i
 - The comparisons ran on Sonnet 5.5, in small made-up repos.
 - The plugin costs tokens: in the sessions above, a median of 93k against 63k for Claude Code without it.
 - On a map of 412 entries, Claude followed the current rule in 10 of 10 tasks, at 140k tokens a task against 88k at 40 entries.
-- BENCH
+- Hook timing: on a 32-thread Windows machine, session start added 49 ms with one session and 117 ms with 8 at once, over our own bar of 100. 2.9.0 added 50 and 119 in the same run. Most of it is starting `git`.
 - Fix commits in the last 30 days, by part: setup 6, session start and the removed hooks 5, the shared map code 5, templates 2, skills 2. None since 2.9.0.

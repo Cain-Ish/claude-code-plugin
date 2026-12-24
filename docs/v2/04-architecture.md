@@ -56,7 +56,7 @@ It runs one git command, `git rev-parse --git-dir`. Not used: `PreToolUse` (D18)
 
 - **Always on, per session:** 2.5 KB of texts in `CLAUDE.md`, beside the rest of its section.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
-  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). 2.9.0's release bench: 59 ms at 1 session, 95 ms at 8.
+  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). 2.10.0's bench: 49 ms at 1 session and 117 at 8, over the bar (2.9.0 in the same pool: 50 and 119).
 - **Code:** 515 product lines.
 
 ## Known weaknesses, each with its trigger

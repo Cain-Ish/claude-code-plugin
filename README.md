@@ -215,8 +215,8 @@ claude plugin install second-brain@second-brain --scope project
 
 ## What it costs your machine
 
-- *Hook latency:* only session start runs a hook. On a quiet 32-thread Windows machine it added 59 ms at 1 session and 95 ms at 8 at once
-  (2.8.1: 75 and 116). On a busier one it added up to 86 and 156 ms. CI holds it
+- *Hook latency:* only session start runs a hook. On a 32-thread Windows machine it added 49 ms at 1 session and 117 ms at 8 at once, over our own bar of 100;
+  2.9.0 added 50 and 119 in the same run, and 59 and 95 in an earlier one. Most of it is starting `git`. CI holds it
   to 100 ms added p95 at 1 session, on every CI system. "Added" is the p95 over an empty Node process; the hook also
   pays Node's start. On a 3- or 4-core machine that runs many sessions at once, expect a session start to take a few tenths of a second.
 - *Context, always on:* about 3.1 KB in `CLAUDE.md` per session. The skills (setup, and the repo's check-decisions) each add

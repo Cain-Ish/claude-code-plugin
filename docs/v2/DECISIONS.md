@@ -2660,6 +2660,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Note 2026-12-24** (06, section 46): `hook.mjs` is unchanged, and the instruction it sends to a repo without one is 44 bytes shorter. No bench. PM7's trigger on setup did not fire: `setup.mjs` is unchanged.
 - **REOPENED and re-LOCKED 2026-12-24** (06, section 47), as in section 44: the line on what waits, which goes to the person only, names `/second-brain:setup` for a map README without the review section. Session start reads and runs what it did before, so no bench is owed for it; the release's bench stands. *Reopen if:* the triggers above.
 - **REOPENED 2026-12-24** (06, sections 51 and 52): session start sends a fourth text, of 282 bytes, where `CLAUDE.md` lacks it. It is read for in the files it opens already. PM7's trigger on setup is read as not fired: a new text is no fix to the append, nor to what counts as there (my reading, for the user to object). Re-locks on section 52 (d)'s bench.
+- **The bench fails, 2026-12-24** (06, section 52 (d)): 116.6 ms added p95 at 8 concurrent in a valid state, against 100; 48.6 at 1. 2.9.0 added 119.2 in the same pool, so nothing got slower. About 70 ms of it is starting `git rev-parse`. D18 stays REOPENED. **With the user:** release on this number, or first take the git call out of session start.
 
 ### V2-D19 — Measurement at scale
 - **Question:** A1 (D17) runs on a 16-file fixture. How is value measured where the user's projects actually are: a
