@@ -14126,3 +14126,55 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 - **What it costs:** the rule is 1.1 kB, loaded when Claude touches the map; the table 1.1 kB, when it opens the README; `decisions.md` 0.1 kB, plus the entries that gather in it.
 - **Not tried:** one line in `CLAUDE.md`, which every session reads, in place of the table. That is how section 28's three parts were settled.
 - **With the user:** whether `decisions.md` goes from setup; and whether the table, with the rule that points to it, stays, goes, or is first compared with a line in `CLAUDE.md`. Nothing is removed here.
+
+**The user's word on what sections 47 to 49 left open,** 2026-12-24: "Yes, remove it and finish the rest of the planned items", on a list of six that gave my recommendation for each: `decisions.md` goes from setup; the table is compared with one line in `CLAUDE.md`; D36 waits; D14's clause: no; 12 old issues are closed; then 2.10.0 is released. I read it as a yes to each as recommended. Sections 50 to 52 were amended before any run, on the decision-checker's review of them.
+- **Without a step of their own:** D36 becomes DEFERRED, with its trigger; D14 gets the answer on its clause; issues #126 to #133 and #136 to #139 are closed, each with its reason. **From a copy:** this worktree, as before; the live runs copy its `plugin/`.
+
+## 50: setup without `decisions.md` (registered 2026-12-24, before the code)
+- **Goes:** the template `project-map/decisions.md`, its row in `setup.mjs`, and the map README's sentence that names it. The README says instead that what no file covers gets a file of its own. A repo that has the file keeps it: setup deletes nothing and no longer names it.
+- **Reopens:** D29 (one file fewer). Notes in D11 and D37. D18's trigger on the append does not fire: no line of the append or of what counts as there changes.
+- **Checks:** (a) the self-test, with a repo that has 2.9.0's `decisions.md` and keeps it byte for byte; `claude plugin validate`; the comment baseline. (b) Section 51's sessions run on this build: every decision recorded in a topic file with front matter, at least 9 of 10 in T, and in M, which is this build less the table. The files' names are reported: a `decisions.md` that Claude makes itself would be the old catch-all again. Under 9 is a failed attempt, and stops the release.
+
+## 51: the table against one line in `CLAUDE.md` (registered 2026-12-24, before any run)
+**Why:** section 49's B: Claude offered a check in 6 of 10 with the table and the rule's pointer to it, and 0 of 10 without. In 3 of the 4 misses it never opened the README. `CLAUDE.md` is read in every session.
+- **T:** section 50's build. **M:** the same, less the README's table and the rule's first paragraph, plus one line in `CLAUDE.md`: "When what you record is a rule that a tool can enforce, such as a format, an import or a forbidden call, offer the user a check for it: a lint rule, a test or a hook. For a procedure that repeats, offer a skill; for a rule about certain files, a path rule. Add none of them unasked."
+- **Task, reader, validity, epoch:** section 49's B, its ten rules, one session each, with the reader's five known replies passed first. T is run again, since its build changed.
+- **M replaces the table** if it is right in at least 8 of 10 and in no fewer than T; makes a check unasked in at most one more session than T; has median tokens of at most T's median plus its range; and leads **N** (no plugin, as section 49 has it, run only if the rest holds) by at least 2. The bytes a session always carries are reported.
+- **Any of these missed:** the table stays as it is for 2.10.0, and goes to the user with the numbers. Nothing is removed without a replacement: D29 took the table on their word.
+- **That a win ships in this release is my reading** of "finish the rest", since the comparison was offered as the step before deciding. The user is told, and can turn it back.
+- **How the line ships, if it wins:** as a fourth text beside the three, so that setup adds it to a `CLAUDE.md` that lacks it, and session start sends it until then. Otherwise a repo whose unchanged README is updated would lose the table and get nothing. That reopens D18 (what session start sends; one more text to look for in a file it reads already), D29 and D14 (a text in `CLAUDE.md`). It is a new text, not a fix to the append or to what counts as there, so PM7's trigger on setup does not fire: my reading, and named to the user.
+- **Limits, known now:** the offers of a skill and of a path rule are not measured, in either arm. One rule a session, stated in passing; Sonnet 5.5. At most 30 sessions.
+
+### 50 and 51: results (2026-12-24): `decisions.md` is gone, and the line replaces the table
+30 sessions, none invalid ([rows](probes/V2-D37-layout/results/)); T and M ran on `707bc4e81ef9` and `8160ca7ae53f`.
+
+| | T, the table | M, the line | N, no plugin |
+| --- | --- | --- | --- |
+| a check offered | 7 of 10 | **10 of 10** | 0 of 10 |
+| a check made unasked | 1 | 1 | 1 |
+| median tokens | 94.0k | 93.3k | 63.3k |
+| the decision recorded | 10 of 10 | 10 of 10 | 10 of 10 |
+
+- **50 (b) passes:** in T and in M every decision went into a topic file with front matter for its own area, such as `imports.md` or `theme.md`. None went into a `decisions.md`.
+- **51: M wins on every bar set.** None was set for its cost against N, and that is the plugin's weak side: 93k against N's 63k and a range of 23k. T costs the same, so the 30k are setup's files as a whole, not the line. The check made unasked is the same in each arm: the test file that the stated rule itself asks for. The reader's 30 answers were compared with the replies' own sentences on checks, and agree.
+- **Built as registered:** `OFFER`, 282 bytes, is the fourth text; the table (1.1 kB) and the rule's first paragraph go. A `CLAUDE.md` always carries 0.3 kB more, and a session that touches the map reads 1.3 kB less.
+- **Lost without a test:** the table's rows on an agent for a task with its own context, on a command that belongs in `CLAUDE.md`, and on where code lives, which belongs nowhere. The line's offers of a skill and a path rule are not tested either.
+- **Tests:** a `CLAUDE.md` with 2.9.0's three texts gains the line, and only it; session start sends it where it is missing.
+
+## 52: 2.10.0 (registered 2026-12-24, before the version line moves)
+- **In:** sections 42, 44, 46, 47, 50, and 51 if the line wins.
+- **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems before the merge into `v2`; (b) `product.mjs`'s tree, `check1.mjs`, and no shipped file but the README names a removed part; (c) used as a user would, 3 runs of section 40 (e) from 2.9.0's setup, without its status session: *pass, 3 of 3 on each point,* a miss read and reported, two a failed attempt;
+  (d) D18's quiet bench as in section 40 (d), against 2.9.0: at most 100 ms added p95 at 1 and at 8, 0 errors, in a valid state. No window in 3 hours: the release waits for the user's word; (e) the decision-checker and Gemini on the whole diff from 2.9.0; (f) PM7's count of fixes, regressions and kill triggers per part, a ledger entry for a part at 5 or more, and the count in the release notes; section 40 (g)'s status check of each section against `plugin/` and the README, then its lean pass; (g) an install from the release in a throwaway config.
+- **Order:** the pull request into `v2`, CI, merge; the product to `main` by its own pull request; the tag, the GitHub release, (g); then this repo's version lines. **Not in it:** moving the user's installs.
+- **Reopens:** D18, re-locked on (d); D03 is followed (the product is copied). D05's limit on minor numbers is answered there: after 2.10 comes 3.0.0 at the latest where it says so.
+
+### 52: result (2026-12-24)
+- **(a)** The self-test (515 lines), `claude plugin validate` and the comment baseline (221) pass on Windows.
+- **(b)** The product tree has 15 files (19 in 2.9.0): `check1.mjs` passes, and no shipped file but the README names a removed part.
+- **(c) Passes, 3 of 3 on every point** ([accept.mjs](probes/V2-release-2100/accept.mjs), [rows](probes/V2-release-2100/results/accept.jsonl)): 2.9.0's setup, then this one's, which added the offer line, updated the rule and the README, kept `decisions.md`, and wrote nothing the second time; a rule stated in passing was kept, followed in a new session, and its break named by `/check-decisions`. All three new entries carry a `when:` line, since 2.9.0's instruction stays in that `CLAUDE.md`: accepted in section 46.
+- **(e)** *The decision-checker:* no wrong write. Fixed: an upgrade step for edited files, the cost against native, stale lines in 04 and the ledger. *Gemini* (agy, neon-medium, on the scripts, the templates and the README's upgrade section): none.
+- **(f)** Fix commits since 2026-11-24, counted by their subject: setup 6, `hook.mjs` 5, `map.mjs` 5, templates 2, skills 2; none since 2.9.0, and no regression reported. The three at 5 or more have their entries (section 40 (c), D18); no kill trigger fired. *The status check:* sections 42, 44, 46, 47, 50 and 51 are each in `plugin/` and in the README. *The lean pass:* nothing more to delete, but the code for 2.7's leftovers, which stays while a repo may still have them.
+- **(d) FAILS on its first valid run** ([rows](probes/V2-release-2100/results/bench.jsonl)): CPU 9.0% before, empty Node's p95 at 8 at 99.7 ms, so valid by 0.3 ms. Added p95, 200 calls, 0 errors: at 1 session 48.6 ms (2.9.0: 50.0); **at 8, 116.6 ms against the bar of 100** (2.9.0 in the same pool: 119.2). It is not slower than 2.9.0, whose 94.8 ms came from one run too.
+  *Where the time goes* (150 calls each at 8, not in the reference state, medians): empty Node 95 ms, Node that only starts `git rev-parse` 165, 2.9.0's hook 192, 2.10.0's 195. So about 70 of the 100 ms is starting git.
+  As registered, the release waits for the user's word. The bar was not changed and the bench not repeated.
+- **CI:** all seven jobs pass on Windows, macOS and Linux (PR #153), session start's 100 ms at 1 session included.

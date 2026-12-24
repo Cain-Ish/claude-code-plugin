@@ -1,0 +1,1 @@
+{"cpuBefore":9,"cpuAfter":10.4,"valid":true,"pass":false,"bench":{"calls":200,"cores":32,"session-start@1":{"emptyP95":58.7,"controlAdded":50,"candidateAdded":48.6,"errors":0},"session-start@8":{"emptyP95":99.7,"controlAdded":119.2,"candidateAdded":116.6,"errors":0}}}

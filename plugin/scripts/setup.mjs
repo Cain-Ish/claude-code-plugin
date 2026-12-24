@@ -10,7 +10,6 @@ export const FILES = [
   ['claude/skills/check-decisions/SKILL.md', '.claude/skills/check-decisions/SKILL.md'],
   ['claude/agents/decision-checker.md', '.claude/agents/decision-checker.md', ['f0eeade059f64cce']],
   ['project-map/README.md', '.project-map/README.md', ['4a02743e2f4bc9d4', '293b97c319f11bf8', '15a4bb133893f00e', 'e2ebd48478e808f3', 'cbccf642101340f3', '9e06afcbd6df7b90']],
-  ['project-map/decisions.md', '.project-map/decisions.md'],
 ];
 const POINTER = '## Team memory';
 export const sum = (text) => crypto.createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex').slice(0, 16);

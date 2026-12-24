@@ -1,7 +1,7 @@
 # v2 architecture
 
-**Status:** rewritten 2026-12-24 for the code on branch `v2`: 2.9.0, less `/second-brain:status`, `/map-review` and the `when:` line, whose
-removals are not released (06, sections 42, 44 and 46). Why each removed part went: the README's "From" sections, and D37 in
+**Status:** rewritten 2026-12-24 for the code on branch `v2`: 2.10.0, that is 2.9.0 less `/second-brain:status`, `/map-review`, the `when:` line,
+`decisions.md` and the map README's table, plus the offer line (06, sections 42, 44, 46, 50 and 51). Why each removed part went: the README's "From" sections, and D37 in
 [DECISIONS.md](DECISIONS.md). Earlier versions of this page are in git history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -9,8 +9,9 @@ removals are not released (06, sections 42, 44 and 46). Why each removed part we
 A Claude Code plugin with 1 hook event and 1 skill. It has no command, agent or MCP server of its own, and makes no model call in a hook
 (V2-D18). Most of the work is done by plain files that setup puts into the repo, in Anthropic's layout (V2-D29):
 
-1. **`CLAUDE.md` sends Claude to the team's decisions** in `.project-map/` before it changes an area, and holds three short texts: record a
-   decision when someone states one, check an entry's source before following it, name the decisions followed (V2-D14, D16, D23).
+1. **`CLAUDE.md` sends Claude to the team's decisions** in `.project-map/` before it changes an area, and holds four short texts: record a
+   decision when someone states one, check an entry's source before following it, name the decisions followed, and offer a check for a rule that a
+   tool can enforce (V2-D14, D16, D23, D37 item 13).
 2. **Claude writes each decision as an entry** in a topic file, with its source, date and status (V2-D13, D30). A replaced entry stays, with a
    status line that names the new one (V2-D28). A commit is the review; nothing marks an uncommitted entry (06, section 38).
 3. **`/check-decisions` hands the uncommitted diff to the `decision-checker` agent,** which reports what follows and what breaks a decision
@@ -24,11 +25,11 @@ plugin off, for a teammate who does not have it (PM4).
 
 | Path | What | Who writes it | Decision |
 | --- | --- | --- | --- |
-| `CLAUDE.md` or `.claude/CLAUDE.md` | the section "Team memory", with the three texts | setup creates it, or appends to one that git shows committed and unchanged; otherwise it shows the person the lines | D14, D16, D23, D29 |
+| `CLAUDE.md` or `.claude/CLAUDE.md` | the section "Team memory", with the four texts | setup creates it, or appends to one that git shows committed and unchanged; otherwise it shows the person the lines | D14, D16, D23, D29 |
 | `.claude/rules/project-map.md` | the entry format, loaded only with a map file (`paths: .project-map/**`) | setup | D29 |
 | `.claude/skills/check-decisions/`, `.claude/agents/decision-checker.md` | the check, and the agent that runs it | setup | D20, D29, D37 |
 | `.claude/agent-memory/decision-checker/` | the breaks that recur (`memory: project`; needs auto memory on) | the agent | D20 |
-| `.project-map/README.md`, `.project-map/decisions.md` | the format, where things belong, how to review; and a first topic file | setup | D11, D29 |
+| `.project-map/README.md` | the format, how to review | setup | D11, D29 |
 | `.project-map/*.md` | topic files: `name` and `description`, then entries: a heading, the quote, `id`, `source` ending in a date, `verified`, and optionally `review` and `status` | Claude, as decisions are stated; people | D13, D14, D28, D30 |
 
 **Left by earlier versions, and still handled:** entries with `- proposed: dream <date>` and files ending in `.draft` under `.claude/` wait for a
@@ -45,7 +46,7 @@ report names the branch, the work that was already uncommitted, and the diff of 
 
 | What it sends | To whom | When |
 | --- | --- | --- |
-| each of the three texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: up to 2.2 KB, and nothing once one of them holds all three | Claude | every start |
+| each of the four texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: up to 2.5 KB, and nothing once they hold all four | Claude | every start |
 | what waits for review (proposals, drafts); a 2.7 dream that stopped, and what it put back | the person | `startup` and `clear` |
 | that git is missing, or does not trust the folder | the person | every start |
 
@@ -53,10 +54,10 @@ It runs one git command, `git rev-parse --git-dir`. Not used: `PreToolUse` (D18)
 
 ## Budgets (PM8)
 
-- **Always on, per session:** 2.2 KB of texts in `CLAUDE.md`, beside the rest of its section.
+- **Always on, per session:** 2.5 KB of texts in `CLAUDE.md`, beside the rest of its section.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
-  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). 2.9.0's release bench: 59 ms at 1 session, 95 ms at 8.
-- **Code:** 533 product lines.
+  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). 2.10.0's bench: 49 ms at 1 session and 117 at 8, over the bar (2.9.0 in the same pool: 50 and 119).
+- **Code:** 515 product lines.
 
 ## Known weaknesses, each with its trigger
 
