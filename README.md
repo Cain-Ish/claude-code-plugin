@@ -52,7 +52,7 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   - *waiting for review:* drafts, and entries marked `- proposed: dream`;
   - two lines that only 2.7.0's leftovers can cause: see From 2.7.
 
-  When git cannot run in the repo, a line says so at every start.
+  When git is not installed, a line says so at every start.
 
   Claude's first start of `/second-brain:setup` asks your permission; to allow it in advance, add
   `Skill(second-brain:setup)` to your settings.
@@ -80,7 +80,7 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   - each one once per session;
   - never one whose status line says it no longer holds.
 
-The one hook, at session start, calls no model and uses no network or MCP server. It runs Node and starts only `git`. Nothing leaves your machine except what your sessions send to Claude.
+The one hook, at session start, calls no model and uses no network or MCP server. It runs Node and starts no other program. Nothing leaves your machine except what your sessions send to Claude.
 
 ## What was measured, and what was not
 
@@ -157,7 +157,7 @@ Claude Code. No hook error. Subagents never saw the index: 42 of 96 wrote files.
 
 - Claude Code: the evals ran on 2.1.305, and live checks on Windows on 2.1.305 to 2.1.353.
 - Node 20 or later.
-- git. The map is kept per git repo. If git cannot run in one, session start tells you.
+- git. The map is kept per git repo. Session start tells you when git is not installed, and setup when git cannot run in the repo.
 - On Windows, Git Bash: the session-start hook runs through bash, as Claude Code itself needs on Windows.
 
 ## Install

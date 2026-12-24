@@ -48,9 +48,9 @@ report names the branch, the work that was already uncommitted, and the diff of 
 | --- | --- | --- |
 | each of the four texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: up to 2.5 KB, and nothing once they hold all four | Claude | every start |
 | what waits for review (proposals, drafts); a 2.7 dream that stopped, and what it put back | the person | `startup` and `clear` |
-| that git is missing, or does not trust the folder | the person | every start |
+| that git is missing | the person | every start |
 
-It runs one git command, `git rev-parse --git-dir`. Not used: `PreToolUse` (D18), `SubagentStart` (D12), `UserPromptSubmit` (D22), MCP.
+It starts no other program: git is looked for on `PATH`, not run (06, section 53). Not used: `PreToolUse` (D18), `SubagentStart` (D12), `UserPromptSubmit` (D22), MCP.
 
 ## Budgets (PM8)
 

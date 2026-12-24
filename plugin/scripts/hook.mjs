@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { git, gitWhy, rel, toplevel, missing, leadOf, waiting, dreamLeft, safeName, stateDir } from './map.mjs';
+import { exe, rel, toplevel, missing, leadOf, waiting, dreamLeft, safeName, stateDir } from './map.mjs';
 import { setup, there } from './setup.mjs';
 
 const emit = (ev, text, note) => { if (text || note) process.stdout.write(JSON.stringify({ ...(note && { systemMessage: note }), hookSpecificOutput: { hookEventName: ev, additionalContext: text } })); };
@@ -22,8 +22,7 @@ const stopped = (e, wrote) => {
 };
 const noGit = () => {
   if (!there(path.join(root, '.git'))) return {};
-  const p = git(root, 'rev-parse', '--git-dir');
-  return p.status === 0 ? null : { why: `project map needs git, and ${gitWhy(p)}.` };
+  return there(exe('git')) ? null : { why: 'project map needs git, and git was not found on PATH.' };
 };
 
 if (old) {

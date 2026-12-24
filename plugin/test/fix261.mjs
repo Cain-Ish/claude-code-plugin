@@ -47,17 +47,6 @@ const entry = (h, q, src = 'the lead developer, 2026-11-08') => `### ${h}\n> ${q
 const MAPF = '.project-map/decisions.md';
 console.log(`node ${process.version}; plugin ${PLUGIN === path.resolve(HERE, '..') ? 'this one' : 'given'}`);
 
-// AU-12: session start says why git cannot run
-await tryCheck('AU-12 why git cannot run', () => {
-  const { r } = repoWith({ [MAPF]: entry('dates', 'Dates show as DD.MM.YYYY across the app.') });
-  // no global or system git config, which on CI's runners trusts every folder (safe.directory=*)
-  const empty = path.join(tmp, 'empty.gitconfig');
-  fs.writeFileSync(empty, '');
-  const owner = { GIT_TEST_ASSUME_DIFFERENT_OWNER: '1', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: empty };
-  const start = spawnSync(NODE, [HOOK, 'session-start'], { input: JSON.stringify({ source: 'startup' }), encoding: 'utf8', env: { ...clean, CLAUDE_PROJECT_DIR: r, ...owner } }).stdout;
-  check('AU-12 why git cannot run', /does not trust this folder/.test(start), start);
-});
-
 // AU-14: setup finds its section in a UTF-16 CLAUDE.md
 await tryCheck('AU-14 a UTF-16 CLAUDE.md', () => {
   const tpl = fs.readFileSync(path.join(PLUGIN, 'templates', 'CLAUDE.template.md'), 'utf8');

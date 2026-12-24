@@ -148,12 +148,15 @@ await tryCheck('Q-8 no .git, no start text', () => {
   const x = hook(r, 'session-start', { source: 'startup' });
   check('Q-8 no .git, no start text', x.status === 0 && x.raw === '', `${x.raw.length} bytes: ${x.raw.slice(0, 80)}`);
 });
-// a repo whose git cannot run (not found, a folder git does not trust, a broken .git): nothing for Claude, and one
-// line for the person saying why, with no absolute path
+// git not found: nothing for Claude, and one line for the person. A folder git does not trust, or a broken .git (06,
+// section 53): Claude gets the texts, and setup tells the person why, with no absolute path
 const empty = path.join(tmp, 'no-git-here');
 fs.mkdirSync(empty);
+await tryCheck('Q-8 a repo where git cannot run: git not found', () => {
+  const x = hook(base(), 'session-start', { source: 'startup' }, { extra: { PATH: empty } });
+  check('Q-8 a repo where git cannot run: git not found', x.status === 0 && x.out === '' && x.msg === 'second-brain: the project map needs git, and git was not found on PATH.', `${x.msg} | ${x.out.slice(0, 80)}`);
+});
 for (const [why, extra, says, pre] of [
-  ['git not found', { PATH: empty }, 'git was not found on PATH'],
   // no system or global config, so a runner's safe.directory (CI's macOS and Linux) cannot trust the folder
   ['an untrusted folder', { GIT_TEST_ASSUME_DIFFERENT_OWNER: '1', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: path.join(empty, 'none') }, "git does not trust this folder (another user owns it; see git's safe.directory)"],
   ['a broken .git', {}, 'git could not read this repository', (r) => fs.writeFileSync(path.join(r, '.git', 'HEAD'), 'not a ref')],
@@ -162,7 +165,8 @@ for (const [why, extra, says, pre] of [
     const r = base();
     pre?.(r);
     const x = hook(r, 'session-start', { source: 'startup' }, { extra });
-    check(`Q-8 a repo where git cannot run: ${why}`, x.status === 0 && x.out === '' && x.msg === `second-brain: the project map needs git, and ${says}.`, `${x.msg} | ${x.out.slice(0, 80)}`);
+    const s = node([HOOK, 'setup'], r, { extra });
+    check(`Q-8 a repo where git cannot run: ${why}`, x.status === 0 && x.out !== '' && !x.msg && s.status === 0 && s.stdout.includes(`Git cannot run here: ${says}. So setup only created files`), `${x.msg} | ${x.out.slice(0, 80)} | ${s.stdout}${s.stderr}`);
   });
 }
 

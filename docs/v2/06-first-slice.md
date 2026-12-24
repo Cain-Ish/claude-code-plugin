@@ -14178,3 +14178,16 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
   *Where the time goes* (150 calls each at 8, not in the reference state, medians): empty Node 95 ms, Node that only starts `git rev-parse` 165, 2.9.0's hook 192, 2.10.0's 195. So about 70 of the 100 ms is starting git.
   As registered, the release waits for the user's word. The bar was not changed and the bench not repeated.
 - **CI:** all seven jobs pass on Windows, macOS and Linux (PR #153), session start's 100 ms at 1 session included.
+- **Released 2026-12-24,** on the user's words "Release it, then speed up session start", said after the bench's result. PR #153 merged into `v2` (`bc62aa55`), its tree equal to the tested one. PR #154: `validate` and GitGuardian passed, and an install through a local marketplace worked before the merge; merged into `main` (`81081873`). The tag `v2.10.0` is on that merge commit; check 1 passes on its archive (15 files). GitHub release `v2.10.0`.
+- **(g)** In a throwaway config, an install from GitHub is 2.10.0, file for file the product; its setup wrote 5 files, and session start ran. Then the version lines and this repo's own setup. *Not done:* the user's installs were not moved.
+
+## 53: session start without a git call (registered 2026-12-24, before the code)
+**The user's word:** "Release it, then speed up session start", on an offer that named the cost: the warning would have to work another way, or go.
+- **Now:** session start runs `git rev-parse --git-dir` only to tell the person that git cannot run, and why. That costs about 70 of its 100 ms at 8 sessions. Nothing else there needs git: no label is left that depends on a commit.
+- **Git missing from `PATH`:** still told, at every start. The plugin looks for the program's file on `PATH` already; that check starts nothing.
+- **A folder git does not trust, and a broken `.git`:** no longer told at session start. Setup says it instead, where it matters: it appends and updates only what git shows committed. Any git command tells the person too. Claude now gets the four texts in such a repo; they are the plugin's own words.
+- **Rejected:** a cache of the last answer (a file to keep and to make stale); the call in the background (nobody would read its answer).
+- **Reopens:** D18 (what the hook runs; its bench). It is a changed option after the failed attempt of 52 (d), as rule 4 asks. Section 32's line "the person is still told when git cannot run" is narrowed as above.
+- **From a copy:** this worktree, as before. **No release here:** that is the user's word.
+- **Checks:** (a) the self-test on Windows and in CI: session start starts no git at all, by git's own trace; git missing is told, and Claude then gets nothing, as today; an untrusted folder and a broken `.git` get the texts and no error, and setup names the reason in each; validate; the comment baseline.
+  (b) D18's bench in its reference state, against 2.10.0: at most 100 ms added p95 at 1 and at 8, 0 errors, *and* at least 40 ms less than 2.10.0 at 8. The first valid run counts. A fail is attempt 2. (c) The decision-checker and Gemini review the change.
