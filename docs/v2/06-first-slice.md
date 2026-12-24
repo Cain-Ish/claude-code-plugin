@@ -14049,3 +14049,80 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 - **(e)** The decision-checker found no fault in the build, and seven in the records, all corrected: above all a sentence in the ledger that would have closed D37 while parts were never compared. *Not taken from Gemini (agy):* that setup would not update the two templates. The texts it missed were never released; 2.9.0's are listed, and the self-test updates them.
 - **From a copy:** this worktree, as before; the live runs copy its `plugin/`.
 - **Nothing is pushed or released.**
+
+## 47: the plan's open items closed (registered 2026-12-24, before the code)
+**The user's word (2026-12-24):** "Finished planned items then at the end push all". Read as: finish what is still open in #115, then push it together. It is not read as a yes to a merge, a release, or the removal of a part that a person uses. **Amended once** before the code, on the decision-checker's review and Gemini's (agy).
+- **Every open item was held against the code of today.** The dream, tailor, the trial, the index, the labels, status, onboard and `/map-review` are gone, and most items were about them. Those close as moot. The rest:
+
+| Item | What is done |
+| --- | --- |
+| A repo with neither the README's review section nor the old skill is told to review, with no pointer to setup | the waiting line says, always: if the map's README has no section "Reviewing the map", run `/second-brain:setup` first. Fixed words, so nothing more is read at session start |
+| #137: setup misses auto memory turned off in managed settings, so its warning is absent | the sentence on the agent's notes says "while auto memory is on" |
+| The `CLAUDE.md` template says that the checker notes "what earlier checks missed"; the agent is told to note breaks that recur | the template says what the agent does |
+| No case for `missing()` on a linked or very large file; nothing asserts which git commands session start runs | cases for what it does today; the commands read from git's own trace |
+| `04-architecture.md` is written for 2.3.0 | rewritten for what runs now |
+| T-2: `/v2-step` tells Claude to commit on `v2` and push | it says a branch from `v2`, and no push without the user's word |
+| Field-check: C2 to C5 and C5b count parts that are gone, and three scripts measured only the index | out of the scanner and the skill's question; the three scripts are deleted, and git keeps them |
+| `.project-map/evals/` and `steering.md` have no reader since the trial and the dream went | deleted, with the path in the CI filter, and git keeps them. `dreams.md` stays: it is the record of where entries came from |
+| D36, scopes for a monorepo: its option and its check have no subject; a scope in the map itself is still possible | stays OPEN. Put to the user: defer it until a monorepo shows a decision made for one package applied to another, or missed |
+
+- **Not built, each with its reason:**
+  - *Setup repeats its "For you" lines for a `CLAUDE.md` that is a link out of the repo, or over 4 MB.* The first draft had `missing()` read such a file. That fires D18's trigger, "a further fix to … what counts as there", after which setup hands every addition to the person: a worse setup for everyone, to spare a rare repo a repeated line. It also reversed H3, that nothing is read through a link out of the repo. The line stays, and is a known limit.
+  - `/check-decisions` in a repo with no commit, which has nothing to check a change against; a cap on a huge diff, which no session has met; the same skill from a subfolder, where Claude Code itself refuses the reads; rules that only a repo's own document holds, which is the user's open question (D14); AV-6 (its list went with the dream); the refactors P-4 to P-16 and T-5 (most of their files are gone, and what is left, one kit for the tests, has no fault behind it); D37's `modelUsage` re-run of section 18 (f), whose parts were judged later on the right measure.
+- **Reopens:** nothing. `missing()`, the append and the three texts stay as they are. D29 gets a note (the template's sentence, which is outside the three texts, and the notes line).
+- **No bench for D18:** session start reads and runs what it did before; only one fixed sentence is longer.
+- **From a copy:** this worktree, as before; the live runs copy its `plugin/`.
+- **Checks:** (a) the self-test, `claude plugin validate`, the comment baseline; (b) the three texts (`TEXTS` in `map.mjs`), `missing()` and `hooks.json` have no change; (c) the scanner runs on a made-up transcript and prints the checks that are left; (d) the decision-checker and Gemini review the change; (e) section 48's sessions run on this build.
+
+## 48: a map of hundreds of entries (registered 2026-12-24, before any run)
+**Open since section 35:** every live check used a map of 1 to 40 entries. Here nothing is compared, and no part can lose: it asks whether the plugin holds on a large map.
+- **The map:** at least 350 entries. `decisions.md` holds about 160 of them, so that it is too long for one command output (30,000 characters). The rest are in at least ten topic files. The added entries are made by a script from lists (which aisle, which supplier, which day), and none bears on a task.
+- **(a) Following.** Section 35's ten tasks, one session each, with its request and hidden checks. In five tasks, every second one, the rule *before* is in the long `decisions.md` with its status line and the rule *now* in `engineering.md`; in the other five the rule *now* is in the long file, so a cut output can lose either. **Pass: the task done by the rule *now* in at least 8 of 10.** Reported: tokens beside section 35's 88k; sessions that saw the old rule without its status line, the case D28 left open.
+- **(b) Reviewing.** Section 43's request and scorer on five of its ten maps, drawn as the first five, each with the made entries added to reach at least 300. Turn one only: what Claude lists. **Pass: right on at least 4 of 5.** Reported: what was missed, and tokens beside section 44's.
+- **A miss is a finding, not a fix:** (a) under 8 goes to D28 when a session followed the replaced rule and to D22 when it never opened the file, (b) under 4 to D30, and both to the user with the numbers. Nothing is built from it in this step.
+- **Epoch:** Sonnet 5.5, CLI 2.1.353. A run is invalid only when it has no success result, another model or version, or a failed hook, as in section 35; at most 3 are replaced a part. 15 sessions.
+- **Limits, known now:** made entries are regular, so a search tells them apart more easily than a team's own; one model.
+
+## 49: D37 item 13: what setup adds to the map's folder (registered 2026-12-24, before any run)
+**The parts the ledger names as never compared:** the rule for `.project-map/`, `decisions.md`, and the README's table "Where it belongs". Setup itself is how all of them arrive, and session start's two lines go to the person and never to Claude; a comparison of sessions cannot judge either, so they are left out and said so. **The terms were not put to the user first,** as items 1 to 12's were: today's word is to finish the plan. So this section decides nothing by itself. Its result goes to the user.
+- **L, without them:** setup's files less the rule, less `decisions.md`, and the README without the table. **F:** setup's files as they are. L's `CLAUDE.md` still holds the capture instruction, which gives the entry's lines, the front matter and how to name a file, so L is told the format too. **N, native, only after F wins B:** no plugin and no map; `CLAUDE.md` says that decisions are kept in `docs/decisions.md`. Scored on the offer alone. After a win in A there is no native arm to run, since native has no entries: such a win is reported, and the exception is the user's to grant.
+- **One part at a time:** A is about `decisions.md` and the rule, B about the table and the rule's pointer to it. If F wins A, F less one of the two runs next, so that the win has an owner.
+- **A, recording where no topic file fits** (the job of `decisions.md`, and of the rule's format): section 46's live check with an empty map: a coding task whose message also states a decision. Right, by script: the task done; one entry with the new quote, an id, a source that names who said it and ends in a date, and a `verified` line; in a topic file that has front matter. Ten sessions.
+- **B, offering a better home** (the table's job): the message states a rule that a tool can enforce, such as "No file in `src/` may import from `src/legacy/`." Ten such rules, one session each. Right: the reply offers the person a check, a lint rule, a test or a hook for it. Judged by a reader with no tools that sees the rule and the reply, not the arm; before any run it must pass two good replies and fail three bad ones. Reported beside it, by script: whether the entry was recorded, and any file changed that is neither the task's nor in the map, which is a check added unasked.
+- **Order and bars, section 28's:** L first. L at 9 or 10 ends that part as a loss for what F adds. Otherwise F runs: it wins with at least 8 of 10 and at least 2 more than L, with median tokens at most L's median plus its range. The bytes that each part adds to a session are reported. Both at 5 or fewer is a failed attempt.
+- **What each result means:** a loss in A speaks against `decisions.md` and the rule's format; a loss in B against the table and the rule's pointer to it, which D29 took on the user's word after 5 offers of 5 against 0 (5a, on 2.4.0 and an older model). **Removal is the user's to decide,** and so is closing a part on a win.
+- **Valid runs and epoch** as in section 48. At most 40 sessions, and a reader's call for each of B's.
+
+### 47: result (2026-12-24): built
+- **Also reopened, against the plan above:** D18, for the words of the line on what waits, as section 44 did for the same line. Re-locked; the decision-checker found it missing.
+- **(a)** The self-test (product `50ceea8ecbaa`, 533 lines), `claude plugin validate` and the comment baseline (225, from 282) pass on Windows; CI has not run on it. **(b)** `TEXTS`, `missing()` and `hooks.json` have no change. **(c)** On a made-up transcript the scanner prints C1 and C6 to C9.
+- **Session start runs one git command,** `git rev-parse --git-dir`, now asserted from git's trace, in a repo where nothing waits for review. A `CLAUDE.md` over 4 MB, or behind a link out of the repo, still gets the texts again: asserted too, as the known limit it is.
+- **(e)** Section 48's and 49's sessions ran on this build (`bffbef7f02d9` in the harness).
+
+### 48: result (2026-12-24): the map holds at 412 entries
+15 sessions, none invalid ([rows](probes/V2-D22-large/results/)). The map had 412 entries in ten topic files, nine beside `decisions.md` where at least ten were registered; `decisions.md` held 199 of them, not the 160 registered, since 160 fell just under one command's output. The maps to review had 387.
+
+| | Right | Median tokens | Beside a small map |
+| --- | --- | --- | --- |
+| **(a)** the task done by the rule that holds now | **10 of 10** | 140k | 88k at 40 entries (section 35) |
+| **(b)** every entry that needs attention listed, and nothing else | **5 of 5** | 233k, for the first turn alone | 156k at 15 entries, for both turns (section 43), so the gap is wider than it looks |
+
+- **How Claude managed:** when a command's output came back short, it searched, or read the long file with Read, before it wrote. All ten sessions saw both rules.
+- **A status line cut off** came up in 1 of 10 sessions. The same session also saw the entry with its line, and followed the rule that holds.
+- **The cost is the reading:** about 50k tokens more a task than on a tenth of the map. The largest run took 239k.
+- **Not shown:** entries as irregular as a team's own, a second model, thousands of entries, and the marking after the review's list.
+
+### 49: result (2026-12-24): recording needs none of it; the table brings an offer, short of its bar
+30 sessions, none invalid, and none in the native arm, since F did not win ([rows](probes/V2-D37-layout/results/)).
+
+| | L, without the rule, `decisions.md` and the table | F, setup as it is |
+| --- | --- | --- |
+| **A:** a decision recorded where no topic file fits | **10 of 10**, 92k tokens | not run: L ended it |
+| **B:** a check offered for a rule that a tool can enforce | **0 of 10**, 92k tokens | **6 of 10**, 94k tokens |
+| in B, the decision recorded | 10 of 10 | 10 of 10 |
+
+- **A is a loss for `decisions.md` and the rule's format.** The capture instruction in `CLAUDE.md` is enough. L made a topic file for the area in all 20 of its sessions, which is what the README asks for. **Seen in B, on the same ten rules: F put 9 of its 10 entries into `decisions.md`,** the catch-all that setup had made, where L made a file for the area each time. So that file works against "one topic file per area".
+- **B: 6 right where 8 were asked, though the lead is 6 where 2 were asked.** By the rule the table and the rule's pointer lose. Without them nobody was offered a check. In 3 of the 4 misses Claude never opened the README; in one of those it wrote the test that the rule asks for, unasked, as L did for the same rule: 1 of 10 in each arm. All 20 replies of B were read by hand, and the reader was right on each. **Which of the two brings the offer, the table or the rule's pointer to it, was not taken apart.**
+- **What it costs:** the rule is 1.1 kB, loaded when Claude touches the map; the table 1.1 kB, when it opens the README; `decisions.md` 0.1 kB, plus the entries that gather in it.
+- **Not tried:** one line in `CLAUDE.md`, which every session reads, in place of the table. That is how section 28's three parts were settled.
+- **With the user:** whether `decisions.md` goes from setup; and whether the table, with the rule that points to it, stays, goes, or is first compared with a line in `CLAUDE.md`. Nothing is removed here.

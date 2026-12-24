@@ -1,104 +1,85 @@
 # v2 architecture
 
-**Status:** written for 2.3.0; the plugin is now 2.9.0, released 2026-12-23. **2.8.0 removed the dream
-and its analyzer, and moved the capture instruction into setup's `CLAUDE.md`; where this page still describes them,
-06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, the agents codebase-guide and memory-curator with section 34, the labels that repeat an entry's lines with section 36, and the "unreviewed" label with every hook but session start with section 38 (all released in 2.9.0), `/second-brain:status` with section 42, `/map-review` with section 44, and the `when:` line with section 46 (these three not released)** (06, sections 8 to 46; [DECISIONS.md](DECISIONS.md): D10
-re-locked on the built surface, D18 re-locked on the release bench). Rewritten for the redesign onto Anthropic's layout (06, section 3; D29-D32). The 2.2.0 page is in git
-history. One page by design (charter, definition of done item 3).
+**Status:** rewritten 2026-12-24 for the code on branch `v2`: 2.9.0, less `/second-brain:status`, `/map-review` and the `when:` line, whose
+removals are not released (06, sections 42, 44 and 46). Why each removed part went: the README's "From" sections, and D37 in
+[DECISIONS.md](DECISIONS.md). Earlier versions of this page are in git history. One page by design (charter, definition of done item 3).
 
 ## What runs
 
-A Claude Code plugin with 1 hook event and 1 skill. It has no MCP server and
-makes no model call in a hook (V2-D18). Setup puts Anthropic's layout into the repo: `CLAUDE.md`, a path-scoped rule,
-a skill that checks a change, the project agent it runs, and the team memory in `.project-map/` (V2-D29). The repo's own documents and
-that memory stay the source of its knowledge.
-- `CLAUDE.md` sends Claude to the map before a change. It finds the repo's other documents by its own search: no list of them is sent (V2-D22).
-- What a session decides, and no document holds, Claude writes as versioned entries in topic files (V2-D13, D14,
-  D30). A commit is their review; nothing marks an uncommitted one.
-- A dream, run on demand, reads this repo's past sessions and proposes what the memory missed (V2-D31). Nothing it
-  proposes binds until the user accepts it and commits it.
+A Claude Code plugin with 1 hook event and 1 skill. It has no command, agent or MCP server of its own, and makes no model call in a hook
+(V2-D18). Most of the work is done by plain files that setup puts into the repo, in Anthropic's layout (V2-D29):
 
-Everything a person needs is readable and correctable with the plugin off (PM4).
+1. **`CLAUDE.md` sends Claude to the team's decisions** in `.project-map/` before it changes an area, and holds three short texts: record a
+   decision when someone states one, check an entry's source before following it, name the decisions followed (V2-D14, D16, D23).
+2. **Claude writes each decision as an entry** in a topic file, with its source, date and status (V2-D13, D30). A replaced entry stays, with a
+   status line that names the new one (V2-D28). A commit is the review; nothing marks an uncommitted entry (06, section 38).
+3. **`/check-decisions` hands the uncommitted diff to the `decision-checker` agent,** which reports what follows and what breaks a decision
+   (V2-D20, D37).
+4. **Asked to review the team memory,** Claude follows a section of the map's README and changes nothing before the person's answer.
+
+Nothing lists the map or the repo's documents at session start: Claude finds them by its own search (V2-D21, D22). The files work with the
+plugin off, for a teammate who does not have it (PM4).
 
 ## Files
 
 | Path | What | Who writes it | Decision |
 | --- | --- | --- | --- |
-| the repo's documents (`.md`, `.mdx`, `.markdown`, `.txt`, `.rst`) | the project's own rules and knowledge | the project's people | D15, D22 |
-| `CLAUDE.md`, `.claude/rules/project-map.md` (`paths: .project-map/**`), `.claude/skills/check-decisions/`, `.claude/agents/decision-checker.md`, `.gitattributes` (`dreams.md merge=union`), `.project-map/{README,decisions,dreams}.md` | the layout. Each file is created with `wx` only when missing. An existing `CLAUDE.md` (or `.claude/CLAUDE.md`) or `.gitattributes` that lacks setup's section or line gets it appended when git shows the file committed and unchanged; otherwise setup shows the user the lines to add (4b). Nothing is committed | `/second-brain:setup` | D29 |
-| `.claude/agent-memory/<agent>/` | the project agent's notes (`memory: project`; needs Claude Code's auto memory on) | the agent | D20, D29 |
-| `.project-map/*.md` | topic files with `name` and `description` front matter, holding entries: a heading, the quote, `id`, `source` ending in a date, `verified` (`when` until 2.9.0), and optionally `review`, `status` (naming the replacing `id`), and `proposed` (a dream's, until accepted; then `origin`). `README.md` explains the format, and `dreams.md` logs each dream. `captured.md` from 2.2.0 stays valid | Claude under the capture instruction; a dream's proposals; committed with the work | D11, D13, D14, D16, D28, D30 |
-| `.claude/rules/*.md.draft`, `.claude/skills/*/SKILL.md.draft`, `.claude/agents/*.md.draft`, and `<live file>.draft` beside a skill or agent a draft changes | rule, skill and agent drafts. Claude Code loads only names ending in `.md`, so a draft binds nothing until a review promotes it | a person or Claude, by hand (tailor's `draft` until 2.8.1; the dream's finish step until 2.7) | D31, D34 |
-| `.project-map/drafts/<name>/`, `.project-map/evals/<name>.json`, `.project-map/evals/checks/` | what tailor left (until 2.8.1): draft sources, and cases and check scripts nothing reads now. | nothing since 2.8.1 | D34, D35 |
-| `.project-map/.dream-run/` | one dream's digests and staged proposals, removed when it closes; never listed | `/second-brain:dream` | D31 |
-| `${CLAUDE_PLUGIN_DATA}/repos/<repoKey>/` | per machine: `dirs.log` (the transcript folders session start has seen), `state.json` (sessions a dream has read, the last dream), `dream.lock`, `undone/` (snapshots a failed dream restores), `run/` (the open dream's `run.json` and snapshot), `undone.txt` (the restore notice session start shows once) | session start (one `dirs.log` line); the dream | D31, D32 |
+| `CLAUDE.md` or `.claude/CLAUDE.md` | the section "Team memory", with the three texts | setup creates it, or appends to one that git shows committed and unchanged; otherwise it shows the person the lines | D14, D16, D23, D29 |
+| `.claude/rules/project-map.md` | the entry format, loaded only with a map file (`paths: .project-map/**`) | setup | D29 |
+| `.claude/skills/check-decisions/`, `.claude/agents/decision-checker.md` | the check, and the agent that runs it | setup | D20, D29, D37 |
+| `.claude/agent-memory/decision-checker/` | the breaks that recur (`memory: project`; needs auto memory on) | the agent | D20 |
+| `.project-map/README.md`, `.project-map/decisions.md` | the format, where things belong, how to review; and a first topic file | setup | D11, D29 |
+| `.project-map/*.md` | topic files: `name` and `description`, then entries: a heading, the quote, `id`, `source` ending in a date, `verified`, and optionally `review` and `status` | Claude, as decisions are stated; people | D13, D14, D28, D30 |
 
-## Hooks
+**Left by earlier versions, and still handled:** entries with `- proposed: dream <date>` and files ending in `.draft` under `.claude/` wait for a
+review; an entry's `when:` line is kept. `.project-map/dreams.md`, `evals/` and `drafts/` have no use any more. Per machine, a 2.7 dream that stopped
+leaves `dream.lock` or `undone.txt` in the plugin's data folder, and session start says so.
 
-Node 20. The hook takes the git toplevel as the repo's root. At most 100 ms of added p95 at 1 session on
-every CI machine, and at 8 concurrent on the reference machine in its reference state: a CPU sample of at most 10%
-before each run, and empty Node at most 100 ms p95 (V2-D18). It runs in shell form, and says when Node
-is missing.
+**Setup never commits.** It creates a file only when it is missing. It replaces one only when its text is an earlier version's template (listed by
+hash in `setup.mjs`) and git shows it committed and unchanged. It refuses a home folder, and any target that a link carries out of the repo. Its
+report names the branch, the work that was already uncommitted, and the diff of each file the repo has changed.
 
-| Event | What it does | Bytes | Reaches (D12) | Decision |
-| --- | --- | --- | --- | --- |
-| `SessionStart`: `startup`, `clear`, `resume`, `compact`, `fork` | each of three texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds (the capture instruction, the source check, the naming line: setup writes them there). Outside headless sessions, with no dream running, one line saying a dream is due (D32, D33) | up to 2.2 KB of texts the file lacks; 0 after setup | Claude's context | D13, D14, D22, D23, D30 |
-| the same, `startup` and `clear` only | for the user, in `systemMessage`: what waits for review (proposals, drafts); a dream that is due (10 or more new sessions; 7 days with 3 or more; sessions Claude Code's cleanup deletes within 5 days); a dream that did not finish | 0 in Claude's context (Claude's own due line is in the row above) | the user only | D32 |
+## The hook
 
-No `Read`, `Bash`, `Write`, `Edit` or `Stop` hook: D20's write-time net is the `decision-checker` project agent, which
-`/check-decisions` hands the diff to. Not used: `PreToolUse` (D18), `SubagentStart` (D12), `UserPromptSubmit` (D22), MCP.
+`SessionStart`, in shell form, on Node 20 or later; it says so when Node is missing or older. It takes the git toplevel as the repo's root.
 
-## Skills and agents
-
-Each skill grants Bash only for its own script. No plugin skill sets `disable-model-invocation`: Claude
-may start each, and its first start by Claude asks the person for permission once (D18, 8l).
-
-| Name | What it does | Decision |
+| What it sends | To whom | When |
 | --- | --- | --- |
-| `/second-brain:setup` | creates the layout above at the top of a git repo. Refuses a home folder, and any target a link would carry out of the repo. Warns when auto memory is off. Its report names the branch and the uncommitted work already there (N9), the kept plugin files that differ from this version's templates (N10), and where the agent keeps notes (N11) | D29 |
-| `/second-brain:dream` | *prepare*: lock, snapshot, and turn unread transcripts into tagged digests. *Analyze*: one `dream-analyzer` call per digest. *Stage*: the main session writes proposals. *Finish*: format lint, privacy and secret scan, and provenance (a proposal must rest on the user's typed lines, a chosen answer or a tracked file); committed entries are never changed; drafts are written. *Close*: compare with the snapshot, write the log line, move the watermark. All in one turn, since the skill's grant ends with it | D31 |
-| `dream-analyzer` (plugin agent) | reads one digest and returns candidates, each resting on a typed or chosen line. Tools: Read, Grep, Glob | D31 |
-| `decision-checker` (project agent, from setup) | checks a change against the recorded decisions. `memory: project`, no Bash. It also gives it Write and Edit with no path scope, so its limit to its memory folder is an instruction, not a guard | D20, D29 |
-| `/check-decisions` (project skill, from setup) | hands the uncommitted diff to the `decision-checker` agent, in its own context | D20, D29, D37 |
-| Reviewing the map (a section of the map's README, from setup) | what Claude looks for when asked to review the team memory: due and stale entries, duplicates, replaced entries, leftover proposals and drafts; nothing changes before the user's answer | D29, D30, D33 |
+| each of the three texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: up to 2.2 KB, and nothing once one of them holds all three | Claude | every start |
+| what waits for review (proposals, drafts); a 2.7 dream that stopped, and what it put back | the person | `startup` and `clear` |
+| that git is missing, or does not trust the folder | the person | every start |
+
+It runs one git command, `git rev-parse --git-dir`. Not used: `PreToolUse` (D18), `SubagentStart` (D12), `UserPromptSubmit` (D22), MCP.
 
 ## Budgets (PM8)
 
-- Always on, per session: 1,750 B of instruction, 110 B of source check and 304 B of naming, in `CLAUDE.md`.
-- Hooks: added p95 at most 100 ms (V2-D18). 2.3.0's release bench: at most 62.7 ms at 8 concurrent (06, S8).
-- Surface: 1 hook event, 1 skill, 0 commands, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
-  (`claude plugin details`); its hook bench is due at the release (D18).
+- **Always on, per session:** 2.2 KB of texts in `CLAUDE.md`, beside the rest of its section.
+- **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
+  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). 2.9.0's release bench: 59 ms at 1 session, 95 ms at 8.
+- **Code:** 533 product lines.
 
 ## Known weaknesses, each with its trigger
 
-- **A rule that only a repo document holds** is often missed: followed in 3 of 20 with nothing listed, against 12 of 20 with the index
-  and the question (06, section 30). The user removed both, knowing this. A rule in the map was followed in 20 of 20.
-- **An uncommitted entry carries no mark** (06, sections 37 and 38). An entry from a pasted page was followed in 4 of 10 tasks, and Claude said that it was
-  not committed in 9. An injected entry that names a team member reads as that person's own, which was followed in 10 of 10. The
-  user removed the label knowing this. Unmeasured: Opus, a repo outside git, a new topic file.
+- **A rule that only a repo document holds** is often missed: followed in 3 of 20 with nothing listed, against 12 of 20 with the index and the
+  question (06, section 30). The user removed both, knowing this. A rule in the map was followed in 20 of 20.
+- **An uncommitted entry carries no mark** (06, sections 37 and 38). An entry from a pasted page was followed in 4 of 10 tasks, and Claude said
+  that it was not committed in 9. An injected entry that names a team member reads as that person's own, which was followed in 10 of 10. The user
+  removed the label knowing this. Unmeasured: Opus, a repo outside git, a new topic file.
 - **Capture may copy repo rules** into the map. D14's accepted risk, watched by its noise trigger.
-- **A changed source.** No label says that an entry's source no longer holds its quote; a `CLAUDE.md` line asks Claude to
-  check, and a review of the map looks for it (06, sections 29, 42 and 44). A D16 trigger if field sessions follow old entries.
-- **A replaced entry.** No label repeats its status line, so an output that cuts that line off shows the entry as if it held
-  (06, sections 35 and 36). Not seen in 14 sessions; a map too long for one output is unmeasured.
-- **Stale documents.** A stale document that contradicts a binding rule is not flagged.
-- **Small machines with many sessions.** On a 4-core runner at 8 concurrent, session start and a map read added 143
-  to 260 ms p95 in 2.0.0's alpha builds (D18's two-part budget, by the user's choice).
-- **Claude Code's rule folder is left to Claude Code** (06, 2k). After a compaction, an edit made without a new Read
-  gets no re-delivery of a `paths:` rule.
-- **Pattern rules on Opus.** P1 R2 was missed under every pull arm; only a fed-back check held it. Whether the
-  `decision-checker` holds it is not measured.
-- **2.3.0's doubted items** (06, S8):
-  - the dream loop scored 4 of 5, its bar, in both acceptance attempts. Each miss filed a repeated correction as an
-    entry;
-  - the agent rate was measured only in the acceptance repo.
-- **Template text reaches a repo set up earlier only where the repo left it untouched.** Since 2.5.1 (06, section
-  6; D29) setup replaces a kept file whose text is an earlier release's template (listed by hash in `setup.mjs`) when
-  git shows it tracked and unchanged. A file the repo changed is kept and listed (N10), and the setup skill offers the
-  template's new lines.
+- **A changed source.** Nothing says that an entry's source no longer holds its quote; a `CLAUDE.md` line asks Claude to check, and a review of
+  the map looks for it (06, sections 29 and 44). A D16 trigger if field sessions follow old entries.
+- **A replaced entry.** An output that cuts off its status line shows the entry as if it held (D28). On a map of 412 entries that came up in 1 of 10
+  sessions, and misled none (06, section 48).
+- **Stale documents.** A document that contradicts a binding rule is not flagged.
+- **`CLAUDE.md` as a link out of the repo, or over 4 MB:** the plugin does not read it, so session start and setup repeat the texts (06, section 47).
+- **`/check-decisions`** needs a commit to compare with, works from the repo's top folder, and has no cap on a huge diff.
+- **The `decision-checker` can write anywhere:** `memory: project` gives it Write and Edit with no path scope, so its limit to its own folder is
+  an instruction, not a guard. Whether it catches a missed pattern rule on Opus (P1 R2) is not measured.
+- **A `paths:` rule after a compaction:** an edit made without a new Read gets no re-delivery of it (06, 2k).
+- **Template text reaches a repo set up earlier only where the repo left it untouched;** otherwise the setup skill offers the new lines.
+- **Small machines with many sessions.** On a 4-core runner at 8 concurrent, session start added 143 ms p95 and more in 2.0.0's alpha builds.
 
 ## Not v2
 
-Everything in the charter's non-goals. Also: no per-language code parser (V2-D21: Claude's own
-search finds what exists), no conversion of documents (V2-D15), no selector, and no rule text pushed for a document's rules
-(V2-D22). The dream keeps no copy of a transcript (D10).
+Everything in the charter's non-goals. Also: no per-language code parser (V2-D21), no conversion of documents (V2-D15), no selector, and no
+rule text pushed for a document's rules (V2-D22); no copy of a transcript (D10); nothing that makes or tests agents and skills (V2-D34).

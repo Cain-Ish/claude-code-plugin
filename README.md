@@ -282,8 +282,8 @@ The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; e
 agent if you have not changed it. It does not rewrite your `CLAUDE.md`, whose Team memory section still sends a change straight to the agent. That works, but to have Claude use the skill, replace the sentence that starts "To check a change" there with:
 
 > To check a change against these decisions, run the `check-decisions` skill; hand a plan to the `decision-checker`
-> agent. Do so even after you have read the map yourself: the checker also reads `.claude/rules/`, and it keeps notes
-> on what earlier checks missed.
+> agent. Do so even after you have read the map yourself: the checker also reads `.claude/rules/`, and it notes
+> the breaks that recur.
 
 **Two instructions moved into `CLAUDE.md`:** check an entry's source before following it, and name the decisions you
 followed. They replace the labels "not found word for word", "cannot read" and "unverified quote" that a read of the map carried, and the line

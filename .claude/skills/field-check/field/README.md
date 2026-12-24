@@ -27,8 +27,10 @@ files). It runs nothing and changes nothing.
 Thresholds are fixed here. "Defect" means one occurrence is enough: it is diagnosed, and fixed under its decision
 with its own registered check, in a new release epoch.
 
-C2 to C5, C5b and C9's index, and questions (1) and (2) for a field session, apply to builds up to 2.8.1 only: the index, the forced decision and the labels are gone since (06, sections 32 and 38). On a later build the scanner still prints
-them; its C5 misses there are no defects.
+**Since 2026-12-24 (06, section 47) the scanner counts C1 and C6 to C9 only.** C2 to C5, C5b and C9's index measured the index, the forced
+decision and the labels, which are gone since 2.9.0 (06, sections 32 and 38); C1 now asks that the plugin's start ran, since a repo that setup
+has filled gets no text. The older counts below used the full scanner, `c4.mjs`, `field-scope.mjs` and `scope-probe.mjs`: read them with
+`git show 2fead8e0:.claude/skills/field-check/field/<file>`, and use them for an install up to 2.8.1.
 
 | # | What | Measured | Pass |
 | --- | --- | --- | --- |
@@ -230,9 +232,9 @@ does not depend on the choice.
 
 1. *Freeze:* copy each main-session transcript of the field repo that changed since the last count, with its
    subagent folder, to `docs/v2/research/raw/2l-field/count<N>/`.
-2. *Scan:* `node count.mjs <field repo> <frozen folder>` runs `field.mjs` and `field-scope.mjs` on the copies.
-3. *Read:* the first human prompt of each new epoch (in-claim or not), C3 in each forced epoch, each C5b miss, and
-   each C6c entry not found verbatim.
+2. *Scan:* `node count.mjs <frozen folder>` runs `field.mjs` on the copies.
+3. *Read:* the first human prompt of each new epoch (in-claim or not), and each C6c entry not
+   found verbatim.
 4. *Record:* 06, "D24's field count N", in counts only.
 5. *Ask,* at most once per session, when the user asks or its work is done: the question below, by a cross-session
    message. Its answer stays outside the repo. The session is primed from then.
@@ -248,19 +250,17 @@ does not depend on the choice.
 
 > Short answers, one line each. Do not change your work because of this question, and quote nothing from the map or
 > your transcripts. Since <date>, how did the second-brain plugin work for you?
-> (1) The directory question at your first prompt: did it change what you read?
-> (2) The `[project map]` labels after a map read: useful, noise, or missing where you expected them?
-> (3) Entries you added to `.project-map/`: about how many, and did any feel wrong to add?
-> (4) What got in the way, or what did you need from it and not have?
-> (5) Any hook error or odd output you saw?
+> (1) Entries you added to `.project-map/`: about how many, and did any feel wrong to add?
+> (2) What got in the way, or what did you need from it and not have?
+> (3) Any hook error or odd output you saw?
 
 ## A second field repo (registered 2026-11-08, before the install)
 
 - *Why:* the user asked for the plugin in their other active repo too. Its name stays out of tracked files, as the
   first one's does.
 - The plugin is installed there at local scope, at the release the first repo runs, and moves with it.
-- Its main-session transcripts from the install on are counted by the loop above, with `field.mjs` and
-  `field-scope.mjs`, and reported apart. They are not D24's corpus, which names the first repo's sessions. A defect
+- Its main-session transcripts from the install on are counted by the loop above, with `field.mjs`,
+  and reported apart. They are not D24's corpus, which names the first repo's sessions. A defect
   there is fixed under the same consequences.
 
 ## The field read of 2026-11-25 (registered 2026-11-25, before the scan)
