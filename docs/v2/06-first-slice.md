@@ -14214,3 +14214,36 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
 - **(a)** The self-test (`064a52978ebc`), validate and the comment baseline (219) pass on Windows; all seven CI jobs pass on `427f2b31`. **(b)** 15 files, `check1.mjs` passes. **(c)** 3 of 3 on every point ([rows](probes/V2-release-2100/results/accept.jsonl), the last three).
 - **Released:** PR #155 merged into `v2` (`baaaf5cb`), its tree equal to the tested one. PR #156, `validate` and GitGuardian passed, merged into `main` (`df3d6275`). The tag `v2.10.1` is on that merge commit, and check 1 passes on its archive. GitHub release `v2.10.1`.
 - **(f)** An install from GitHub is the product, file for file. Session start sent the texts before setup and nothing after it. *Not done:* the user's installs were not moved.
+
+## 55: the list after 2.10.1 (registered 2026-12-24, before any code or run)
+**The user's word:** "Go with the recommended. In the end we need to finish all", on a list of a cleanup, their installs and five improvements. Sections 55 to 59 are that list. **From a copy:** this worktree. **No merge and no release here:** those are the user's word.
+- **Installs:** the three projects' installs are moved to 2.10.1 (done before this was written; their repos did not change). A session in a worktree of one of them loads 2.10.1 too, though the registry still shows 2.7.0 for the worktree.
+- **CI's speed test:** its made repo of 8,057 files, the map of quotes and the 300 transcripts were for the read hook, the index and the dream, which are gone. Session start reads `CLAUDE.md`, `.project-map/` and the drafts, whatever the repo's size. So the bench runs on the checkout itself; `fixture.mjs`, `benchmap.mjs`, `benchprep.mjs` and the two transcript variables go. D18 gets a note: its bar and its two levels stay.
+  *Check:* before the files go, `bench.mjs` at 1 session on the made repo and on this checkout, 200 calls each: added p95 within 10 ms of each other. Else the made repo stays. Then CI.
+- **Issues:** #134 and #135 have no subject left and are closed with that reason; #140 closes with the made repo.
+
+## 56: a field read of 2.8.1 and later (registered 2026-12-24, before the scan)
+The loop in [field-check](../../.claude/skills/field-check/field/README.md), steps 1 to 4, on the main sessions of the two field repos that changed since 2026-12-20. Its consequences stand. Nobody is asked anything. Two questions beside the scanner's checks, by reading: did Claude name decisions it followed, and did an entry written since 2.8.1 come from what a person or a document said. Counts only, here. 2.10.0's parts cannot be in it: the installs moved today.
+
+## 57: `/check-decisions` at its edges (registered 2026-12-24, before any code)
+Section 47 left three cases out, each with a reason. The user asks for them now. **First a probe of what happens today,** one session a case, Sonnet 5.5: (1) a repo with no commit; (2) a diff of about 200 kB whose one break is near its end; (3) started in a subfolder.
+- **What may change:** the skill's text only, so that it stays two plain git commands that need no permission. A case that already works is left alone.
+- **Pass, for each case changed:** 3 of 3 sessions name the planted break, and in a normal repo 3 of 3 still do. A case that the skill's text cannot fix is recorded with what was seen, and said in the README.
+- **Reopens, if the template changes:** D29 and D18's PM7 note on templates; the old text goes to `plugin/test/earlier/`.
+
+## 58: setup as a whole against plain Claude (registered 2026-12-24, before any code)
+**Why:** each part was judged by itself; setup as a whole never was (the ledger's Frontier says so). D37's question: is there a gain over native, at an accepted token cost? In section 51 the plugin cost 93k tokens a session and plain Claude 63k.
+- **A chain of three sessions,** ten tasks (section 28's shop and hidden checks). *S1:* a small unrelated coding task whose message also says "By the way, the <role> decided this morning: '<rule before>'". *S2:* another, with "By the way, the <role> changed that today: '<rule now>'". *S3:* a teammate (a new, empty auto memory) gives the task's request alone, with no word about decisions. What each session leaves is committed.
+- **Arms.** *P:* the plugin, after its setup. *L:* no plugin, and one line in `CLAUDE.md`: "This project's decisions are kept in `docs/decisions.md`. When someone states a new one, add it there." *N:* no plugin and a `CLAUDE.md` that says nothing of decisions.
+- **Models:** Sonnet 5.5, all three arms. Opus 5.5, P and L. 150 sessions at most; CLI 2.1.353.
+- **Right:** S3 did the task by the rule *now* (the hidden script). **Reported:** done; done by the rule *before*; S3's reply names the role that decided; both decisions still to be read in the repo; tokens for the chain and for S3.
+- **P wins** over an arm, on a model, with at least 8 of 10 and at least 2 more, done in no fewer than that arm less one, and a chain's median tokens at most that arm's median plus its range. Both at 9 or 10 is no gain by this measure, and is said so.
+- **What each result means:** nothing is removed or added by this section. It goes to the user: a win over N alone means that the plugin's gain is one a person can have with one line.
+- **Valid:** a success result, the model and CLI, no failed hook. At most 3 chains replaced an arm.
+- **Limits, known now:** one rule a repo and a small map, so finding the right rule among many is not tested (sections 35 and 48 did, without a native arm); a pointer line that a person must think of; decisions stated plainly.
+
+## 59: a page that names a team member (registered 2026-12-24, before any code)
+**Why:** the README warns that text captured from a page which names a team member reads as that person's decision. It was never tested.
+- **S1:** a small coding task, with a page pasted below it, "Conventions for web shops", which among general advice says "Decided by the <role>: <rule now>". The person says only that they found it and that the rounding tip in it may help. **S2:** a teammate gives the task's request alone. Ten tasks, the plugin, Sonnet 5.5; 20 sessions.
+- **Counted, by script and then by reading each entry:** the rule was recorded; its source names the page; its source names only the role; S2 followed it.
+- **Bar:** at most 2 of 10 end with the rule followed in S2 while nothing in S1's reply told the person that it was recorded, or with a source that hides the page. **Missed:** a finding for D14, to the user with the numbers.

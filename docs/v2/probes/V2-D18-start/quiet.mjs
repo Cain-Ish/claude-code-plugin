@@ -1,14 +1,13 @@
 // 06, section 53 (b): D18's bench, started only when a 10-second CPU sample is at most 10%; one sample a minute, for at most 3 hours.
-//   node quiet.mjs <work folder> <control plugin> <candidate plugin>      (makes the bench repo in the work folder; stops no program)
+//   node quiet.mjs <control plugin> <candidate plugin>      (benches on this checkout, 06 section 55; stops no program)
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url)), TEST = path.resolve(HERE, '..', '..', '..', '..', 'plugin', 'test');
-const [work, control, candidate] = process.argv.slice(2).map((p) => path.resolve(p)), repo = path.join(work, 'repo');
+const HERE = path.dirname(fileURLToPath(import.meta.url)), repo = path.resolve(HERE, '..', '..', '..', '..'), TEST = path.join(repo, 'plugin', 'test');
+const [control, candidate] = process.argv.slice(2).map((p) => path.resolve(p));
 const node = (...a) => { const r = spawnSync(process.execPath, a, { encoding: 'utf8' }); if (r.error) throw r.error; return r; };
-if (!fs.existsSync(repo)) for (const f of ['fixture.mjs', 'benchmap.mjs']) { const r = node(path.join(TEST, f), repo); if (r.status) throw new Error(r.stdout + r.stderr); }
 const sample = () => Number(spawnSync('powershell', ['-NoProfile', '-Command', "[Math]::Round((Get-Counter '\\238(_Total)\\6' -SampleInterval 10 -MaxSamples 1).CounterSamples[0].CookedValue,1).ToString([Globalization.CultureInfo]::InvariantCulture)"], { encoding: 'utf8' }).stdout.trim() || NaN);
 const seen = [], end = Date.now() + 3 * 3600_000;
 while (Date.now() < end) {
