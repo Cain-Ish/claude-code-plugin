@@ -50,7 +50,7 @@ Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/202
 - **Built:** `plugin/` is 2.9.0, released 2026-12-23 (06, section 40), less `/second-brain:status` and `/map-review` and the `when:` line (06, sections 42, 44 and 46; not released).
 - **Next:** the open items in the map issue (#115).
 - **Open:** D36. **Deferred:** D38, and the register's "later" list.
-  D37's items 1 to 11 are done (06, sections 15 to 44). Item 12, `when:`, lost and is removed (sections 45 and 46). No part of the plugin is left without its comparison or the user's word.
+  D37's items 1 to 11 are done (06, sections 15 to 44). Item 12, `when:`, lost and is removed (sections 45 and 46). So each item on D37's list, and items 8 to 12 added to it, has a result or the user's word. **Without a comparison under D37:** `/second-brain:setup`, the rule for `.project-map/`, `decisions.md`, the README's table "Where it belongs", and session start's lines on what waits and on a 2.7 dream.
 
 ---
 
@@ -685,7 +685,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **REOPENED 2026-12-23** (06, section 32). Session start no longer lists topic files with their descriptions and counts: with nothing listed, a rule in the
   map was followed in 20 of 20 (section 30). The entries and topic files stay as they are. Of the always-on bytes, only the three texts in `CLAUDE.md` are left. Re-locks on section 32's checks.
 - **Re-LOCKED 2026-12-23** (06, section 32, result): the self-test, 10 of 10 live on rules in the map, and the reviews. *Reopen if:* the triggers above.
-- **Note 2026-12-24** (06, sections 45 and 46): an entry no longer has a `when:` line; entries that have one keep it. The trigger on a capture item that a topic-file map loses did not fire: 180 of 180 statements were recorded on request, and 10 of 10 in passing.
+- **Note 2026-12-24** (06, sections 45 and 46): the format no longer asks for a `when:` line. Entries that have one keep it, and Claude copied it to a new entry in 4 of 5 runs where the older entry had it. The trigger on a capture item that a topic-file map loses did not fire: 150 of 150 statements were recorded on request, 30 more in the pilot, and 10 of 10 in passing.
 
 ### V2-D14 — Capture and trust
 - **Question:** how knowledge enters (explicit command or skill; Claude proposes a map edit as part of the diff;
@@ -1015,7 +1015,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   wording, and neither setup nor session start gives a second one. *Accepted* (my term), for all three texts: a later release's new text reaches no repo that holds the phrase, reworded or not, unless a person takes it from setup's report; and a text cut down to its phrase counts as there. A release that changes a text must give setup a way to replace the old one, as it has for templates. *Also reopen if:* a repo with its own wording is seen to lose capture.
 - **Note 2026-12-23** (06, section 44): the review's commit step, which the note of 2026-11-23 rests on, is now one sentence of the map README: commit only the files the review changed. It no longer shows changes the review did not make. No trigger fired.
 - **REOPENED and re-LOCKED 2026-12-24, on the user's word: "Remove it"** (06, sections 45 and 46). The capture instruction loses its `when:` line, and a status line now goes "under its verified line". It is `f40fc1a9ad58`, 1,750 bytes. A decision stated in passing, which replaces an older entry, was recorded rightly in 10 of 10.
-  - *Accepted with it, as put to the user:* the term of 2026-12-23, that a release which changes a text gives setup a way to replace the old one, is waived for this change. A `CLAUDE.md` with the old text keeps it, setup says that it differs, and Claude goes on adding a line there that harms nothing. The term stands for later changes.
+  - *Accepted with it:* the question to the user said that existing repos stay as they are, that they go on writing a harmless line, and that this sets aside the need for setup to replace the old text. So the term of 2026-12-23 (mine, not the user's) is waived for this change. A `CLAUDE.md` with the old text keeps it, setup says that it differs, and Claude goes on adding a line there that harms nothing. That the term stands for later changes is my reading.
   - *Reopen if:* the triggers above.
 
 ### V2-D15 — Onboarding (bootstrap)
@@ -1827,7 +1827,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **REOPENED and re-LOCKED 2026-12-23, on the user's word: "then remove status"** (06, sections 41 and 42). The script that re-found a quote in its source goes with the status report. `/map-review` asks Claude to look for a quote that its source no longer holds, by reading or by a script it writes: plain Claude found it, and a
   source changed later, in 10 of 10 maps when the request named both reasons (section 41). The `CLAUDE.md` line stays. So the triggers on what the re-find matches have no subject. *Reopen if:* a field session follows an entry whose source had changed, or the line falls below 8 of 10 in a re-run.
 - **Note 2026-12-23** (06, section 44): what `/map-review` did for this entry, the map README's section now does. No trigger fired.
-- **REOPENED and re-LOCKED 2026-12-24** (06, section 46): its trigger "the capture instruction changes (D14)" fired. The `source` and `verified` lines, which this record rests on, are unchanged, and nothing else here changes. *Reopen if:* the triggers of 2026-12-23, and that one.
+- **REOPENED and re-LOCKED 2026-12-24** (06, section 46): its trigger "the capture instruction changes (D14)" fired. The `source` and `verified` lines, which this record rests on, are unchanged, and nothing else here changes. A1's capture of a document's rules was not run again, because the sentence on documents is the same; what was run is statements, on request and in passing. *Reopen if:* the triggers of 2026-12-23, and that one.
 
 ### V2-D17 — Measurement
 - **Question:** the acceptance scenario, the arms (no memory between sessions; Claude Code's auto memory; v2), the
@@ -2654,7 +2654,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   The bench owed since 2.8.0 is paid for this build. *Reopen if:* the budget's own triggers above.
 - **REOPENED and re-LOCKED 2026-12-23** (06, section 42). The surface is 1 hook event, 1 skill (setup) and 3 scripts. `hook.mjs` is the same byte for byte and `map.mjs` only loses lines, so 2.9.0's bench stands. *PM7's trigger on templates* is read with it: map-review's step 3 changes since the report it leaned on is gone; this is no fix, and (a) in D33 stands. *Ended with the report:* PM7's triggers on status (a fix to its own copy of the entry checks) and on the source re-find (`sourcePath`). *Reopen if:* the triggers above that still have a subject.
 - **REOPENED and re-LOCKED 2026-12-23** (06, section 44). Session start's waiting line ends in "Ask Claude to review the team memory." `hook.mjs` is the same byte for byte, and `map.mjs` does one file check less, so 2.9.0's bench stands. *Ended with the skill:* PM7's trigger on the templates (map-review's text). *Reopen if:* the triggers above that still have a subject.
-- **Note 2026-12-24** (06, section 46): `hook.mjs` is unchanged, and the instruction it sends to a repo without one is 44 bytes shorter. No bench. No trigger fired.
+- **Note 2026-12-24** (06, section 46): `hook.mjs` is unchanged, and the instruction it sends to a repo without one is 44 bytes shorter. No bench. PM7's trigger on setup did not fire: `setup.mjs` is unchanged.
 
 ### V2-D19 — Measurement at scale
 - **Question:** A1 (D17) runs on a 16-file fixture. How is value measured where the user's projects actually are: a
@@ -3241,7 +3241,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Re-LOCKED 2026-11-20** (06, section 3, S5 and S8). The write-time net is the decision-checker project agent: Claude used it for a decision check, and named the entry, in 5 of 5 acceptance runs (S8 item 5, attempt 2; attempt 1 had 2 of 5). This settles the net DEFERRED on 2026-10-22. *Reopen if:* the triggers above.
 - **Note 2026-12-23** (06, section 32): "Claude's read under the forced decision replaces the push" has no subject. For the map's rules, following rests on
   `CLAUDE.md`'s lines (20 of 20 in section 30) and on the decision-checker. For a rule in another document nothing is claimed.
-- **Note 2026-12-24** (06, section 46): the entries that the checker reads have no `when:` line any more. Item 3's maps had it, and the checker was not run again without it. Its text never named the line. No trigger fired.
+- **Note 2026-12-24** (06, section 46): new entries that the checker reads come without a `when:` line; older ones keep it. Item 3's maps had it, and the checker was not run again without it. Its text never named the line. No trigger fired.
 
 ### V2-D21 — Inventory of what exists
 - **Note (2026-12-21; D10's re-lock):** stays until D37 item 7 (codebase-guide, memory-curator).
@@ -5498,7 +5498,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **REOPENED and re-LOCKED 2026-12-23** (06, section 39). Setup does not append a text that the instruction file holds in the repo's own wording, and says that it was kept; and it offers the `AGENTS.md` import beside a `CLAUDE.md` that lacks it. It writes no more than before. The guardrail and the triggers stand.
 - **REOPENED and re-LOCKED 2026-12-23** (06, section 42). Two templates change, map-review's and the map README's; their 2.9.0 texts join the earlier ones, so setup updates an unchanged copy. What setup may write is the same. *Reopen if:* the triggers above.
 - **REOPENED and re-LOCKED 2026-12-23,** on the user's word: "Replace it and merge" (06, sections 43 and 44). Setup installs no review skill; the map README holds the section. An unchanged README and rule of 2.9.0 are updated; a copy of the skill stays as it is, and the README says how to remove it. *Accepted with it:* a README that a team edited gets the section only through setup's diff. *Reopen if:* the triggers above.
-- **REOPENED and re-LOCKED 2026-12-24** (06, section 46), on the same word as D14: the rule and the map's README lose the `when:` line. Unchanged copies of 2.9.0 are updated as before. *Reopen if:* the triggers above.
+- **REOPENED and re-LOCKED 2026-12-24** (06, section 46), on the user's "Remove it": the rule and the map's README lose the `when:` line. The question said that existing repos stay as they are; an unchanged 2.9.0 copy of these two is still updated, by this record's own rule for templates. *Reopen if:* the triggers above.
 
 ### V2-D30 — Versioned entries and staleness
 - **Question:** how does the map record an entry's versions, so that the plugin can say which memory is stale and

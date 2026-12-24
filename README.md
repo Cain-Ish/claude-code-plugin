@@ -355,10 +355,10 @@ one item at a time, and its longer steps on drafts, went without a test.
 - Then delete the skill, which setup leaves alone: `git rm -r .claude/skills/map-review`. If you keep it, Claude may start it instead of using the section, and it is not updated any more: 2.9.0's text
   still speaks of the status report.
 
-**An entry no longer has a `when:` line.** Nothing read it. Claude wrote five maps of 30 made-up decisions without it (Sonnet 5.5; V2-D37, item 12), and all 75 scopes that a quote left out still stood in the
+**An entry no longer has a `when:` line.** No part of the plugin read it. Claude wrote five maps of 30 made-up decisions without it (Sonnet 5.5; V2-D37, item 12), and all 75 scopes that a quote left out still stood in the
 entry's id, and mostly in its heading. Whether Claude picks the right decisions as well without the line was not compared.
-- Entries that have the line can keep it: it harms nothing.
-- A `CLAUDE.md` that setup wrote before keeps its text, so Claude goes on adding the line there. Setup says that the text differs. To stop it, delete the `- when:` line from that text, and change "under its when line" to "under its verified line".
+- Entries that have the line can keep it: it harms nothing. Claude tends to copy it: in 4 of 5 runs a new entry got the line because the one it replaced had it.
+- A `CLAUDE.md` that setup wrote before keeps its text, so Claude goes on adding the line there. Setup says that the text differs. To stop that, delete the `- when:` line from that text, and change "under its when line" to "under its verified line".
 
 ## Uninstall
 

@@ -2,7 +2,7 @@
 
 **Status:** written for 2.3.0; the plugin is now 2.9.0, released 2026-12-23. **2.8.0 removed the dream
 and its analyzer, and moved the capture instruction into setup's `CLAUDE.md`; where this page still describes them,
-06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, the agents codebase-guide and memory-curator with section 34, the labels that repeat an entry's lines with section 36, and the "unreviewed" label with every hook but session start with section 38 (all released in 2.9.0), `/second-brain:status` with section 42, and `/map-review` with section 44 (both not released)** (06, sections 8 to 46; [DECISIONS.md](DECISIONS.md): D10
+06 sections 16 and 18 hold; tailor and the trial went with section 27, the labels about an entry's source with section 29, and the document index, its catalog and the forced question with section 32, the onboard command with section 33, the agents codebase-guide and memory-curator with section 34, the labels that repeat an entry's lines with section 36, and the "unreviewed" label with every hook but session start with section 38 (all released in 2.9.0), `/second-brain:status` with section 42, `/map-review` with section 44, and the `when:` line with section 46 (these three not released)** (06, sections 8 to 46; [DECISIONS.md](DECISIONS.md): D10
 re-locked on the built surface, D18 re-locked on the release bench). Rewritten for the redesign onto Anthropic's layout (06, section 3; D29-D32). The 2.2.0 page is in git
 history. One page by design (charter, definition of done item 3).
 
@@ -64,7 +64,7 @@ may start each, and its first start by Claude asks the person for permission onc
 
 ## Budgets (PM8)
 
-- Always on, per session: 1,794 B of instruction, 110 B of source check and 304 B of naming, in `CLAUDE.md`.
+- Always on, per session: 1,750 B of instruction, 110 B of source check and 304 B of naming, in `CLAUDE.md`.
 - Hooks: added p95 at most 100 ms (V2-D18). 2.3.0's release bench: at most 62.7 ms at 8 concurrent (06, S8).
 - Surface: 1 hook event, 1 skill, 0 commands, 0 MCP servers. 2.6.0's always-on cost is 404 tokens
   (`claude plugin details`); its hook bench is due at the release (D18).

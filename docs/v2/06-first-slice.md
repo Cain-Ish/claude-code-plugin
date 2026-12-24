@@ -14040,3 +14040,12 @@ Six sessions, the pilot included, none invalid ([maps](probes/V2-D37-when/result
   - **(e)** The decision-checker and Gemini review the change.
 - **No bench for D18:** `hook.mjs` is the same, and the text it sends to a repo without the instruction is shorter.
 - **Not in this step:** a push, a version line, a release.
+
+### 46: result (2026-12-24): built, and every check passes
+- **(a)** The self-test (product `4ec8c0e4584a`, 533 lines, from 537), `claude plugin validate` and the comment baseline (282) pass on Windows; CI has not run on it. A repo that holds 2.9.0's instruction keeps it byte for byte, is told of the difference, and session start sends it nothing.
+- **(b)** `hook.mjs` and `setup.mjs` have no change.
+- **(c)** The built `plugin/` has arm O's hash, `be47eedc74c8`. So section 45's maps are maps of this text: 150 of 150 statements recorded, and 30 of 30 in the pilot, which was not counted there.
+- **(d) 10 of 10** ([rows](probes/V2-D37-when/results/passing.jsonl)): the task done, the new decision recorded with its lines, the older entry kept and marked as replaced, its status line under `verified`. So the text with the line did not run. **Claude added a `when:` line by itself in 4 of the 5 runs whose older entry had one,** and in none of the other five: an old entry is enough to bring the line back.
+- **(e)** The decision-checker found no fault in the build, and seven in the records, all corrected: above all a sentence in the ledger that would have closed D37 while parts were never compared. *Not taken from Gemini (agy):* that setup would not update the two templates. The texts it missed were never released; 2.9.0's are listed, and the self-test updates them.
+- **From a copy:** this worktree, as before; the live runs copy its `plugin/`.
+- **Nothing is pushed or released.**
