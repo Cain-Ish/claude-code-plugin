@@ -1,7 +1,7 @@
 # v2 architecture
 
-**Status:** rewritten 2026-12-24 for the code on branch `v2`: 2.9.0, less `/second-brain:status`, `/map-review` and the `when:` line, whose
-removals are not released (06, sections 42, 44 and 46). Why each removed part went: the README's "From" sections, and D37 in
+**Status:** rewritten 2026-12-24 for the code on branch `v2`: 2.10.0, that is 2.9.0 less `/second-brain:status`, `/map-review`, the `when:` line,
+`decisions.md` and the map README's table, plus the offer line (06, sections 42, 44, 46, 50 and 51). Why each removed part went: the README's "From" sections, and D37 in
 [DECISIONS.md](DECISIONS.md). Earlier versions of this page are in git history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -54,10 +54,10 @@ It runs one git command, `git rev-parse --git-dir`. Not used: `PreToolUse` (D18)
 
 ## Budgets (PM8)
 
-- **Always on, per session:** 2.2 KB of texts in `CLAUDE.md`, beside the rest of its section.
+- **Always on, per session:** 2.5 KB of texts in `CLAUDE.md`, beside the rest of its section.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
   CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). 2.9.0's release bench: 59 ms at 1 session, 95 ms at 8.
-- **Code:** 533 product lines.
+- **Code:** 515 product lines.
 
 ## Known weaknesses, each with its trigger
 

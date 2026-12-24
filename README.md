@@ -31,7 +31,7 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
     so, as long as its opening words are still there.
     The section ends with four instructions: keep decisions in the map, check an entry's source before following it,
     name the decisions followed, and offer you a check for a rule that a tool can enforce (or a skill for a repeated
-    procedure, a path rule for a rule about certain files). Claude is told to add none of them unasked. So a teammate without the plugin gets them too (V2-D37, items 2, 5 and 13). Setup adds
+    procedure, a path rule for a rule about certain files). Claude is told to add none of them unasked. A teammate without the plugin gets the four instructions too (V2-D37, items 2, 5 and 13). Setup adds
     each one that a file with the section lacks, on the same terms.
   - `.claude/rules/project-map.md`: the entry format. Its `paths:` load it only when Claude touches a map file.
   - `.claude/skills/check-decisions/`: `/check-decisions` hands your uncommitted diff to the `decision-checker` agent.
@@ -339,7 +339,7 @@ either ten (V2-D37, items 4a and 4b).
 2.10.0 removes four more parts that showed no gain, and replaces a table in the map's README with one line in `CLAUDE.md`. **Run `/second-brain:setup` again, and commit what it changes.**
 
 **Claude offers you a check more often.** When you state a rule that a tool can enforce, such as "nothing in `src/` calls `console.log`", Claude records it and offers a lint rule, a test or a hook. What tells it to is now one line in `CLAUDE.md`;
-it was a table in `.project-map/README.md`, "Where it belongs". In 10 sessions each (Sonnet 5.5; V2-D37, item 13), Claude offered a check in 10 with the line, 7 with the table and 0 without the plugin, at the same tokens with either.
+it was a table in `.project-map/README.md`, "Where it belongs". In 10 sessions each (Sonnet 5.5; V2-D37, item 13), Claude offered a check in 10 with the line, 7 with the table and 0 without the plugin, at a median of 93k, 94k and 63k tokens. Without the plugin, Claude had one line telling it where decisions are kept.
 The line also covers a skill for a repeated procedure and a path rule for certain files; those two were not tested. Setup adds the line to your `CLAUDE.md`, and session start sends it until then.
 
 **`/second-brain:status` is gone.** On ten made-up maps of 14 entries (Sonnet 5.5; V2-D37, item 10), it and Claude without it both named the stale entries
@@ -357,6 +357,7 @@ Claude with the section was right in 10 of 10, with the skill in 8, and one of i
 was right in 0 of 10: it was not told the map's rules, but still found most of the problems and asked before any edit. The request asked for the whole list at once; the skill's walk through
 one item at a time, and its longer steps on drafts, went without a test.
 - **Run `/second-brain:setup` again** to get the section. A README that you edited is kept, and setup shows you what it lacks.
+- If you edited the map's README or `.claude/rules/project-map.md`, setup shows what they lack, not what to drop. Delete the README's section "Where it belongs" and the rule's paragraph that points to it.
 - Then delete the skill, which setup leaves alone: `git rm -r .claude/skills/map-review`. If you keep it, Claude may start it instead of using the section, and it is not updated any more: 2.9.0's text
   still speaks of the status report.
 
