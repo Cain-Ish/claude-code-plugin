@@ -14442,6 +14442,6 @@ Built in this worktree, which stands apart from the installed plugin; the live r
 
 **Departures and what is left:**
 - *"The file stays" is not whole:* where an old text was edited, setup still appends a text that the file lacks, as before (a 2.9.0 file gets the offer line).
-- *D18's PM7 term is set aside, not met.* It said that a further change to what counts as there sends every addition to the person. The user had not been told of it; it goes to them with the release.
+- *D18's PM7 term is set aside, not met.* It said that a further change to what counts as there sends every addition to the person. The user had not been told of it. *Settled the same day:* told of it, and that merging means dropping it, they answered "Merge when green"; the term has ended.
 - *Accepted:* a repo whose `## Team memory` was renamed gets that heading again; an uncommitted file is only named, and gets its texts on the next run; the format is not sent where `CLAUDE.md` holds the text and the map's README was deleted (setup makes it again).
 - *Not tested:* Opus on the final build; macOS and Linux before CI runs.
