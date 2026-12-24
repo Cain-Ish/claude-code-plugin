@@ -13947,3 +13947,65 @@ a pair may share a line; turn 1 asks for the whole list at once; the pilot canno
 - **(e)** Both reviews acted on before the final runs. *Not taken from Gemini:* that setup's list lacks 2.9.0's README (it is there, and the self-test updates that text). *Known and kept:* in a repo with neither the section nor the skill, the waiting line asks for a review without saying that setup adds the section.
 - **Size:** the section is a third of the skill's length. In setup's files it is read when Claude reviews the map or opens its README, and costs nothing at session start; the skill's description did.
 - **Nothing is pushed or released.** Users of 2.9.0 still have the skill, and keep their copy after an update until they delete it.
+
+## 45: D37 item 12: the `when:` field (proposed 2026-12-24, before any code; not accepted yet)
+**The user's word (2026-12-24):** "Continue the plan". The terms at the end go to the user before any code. **Amended once** before that, on the decision-checker's review and Gemini's (agy). Nothing in `plugin/` changes here.
+- **What is judged:** the line `- when: ["<kind of work it applies to>", "..."]` that each entry of the map carries. Setup writes it into three texts: the capture instruction in `CLAUDE.md` (`map.mjs` holds it too), the rule for `.project-map/`, and the map's README.
+- **Still needed?** The job is: a later session finds the decisions that bear on its work, and leaves the others out. Whether the line helps is unknown. Nothing in `plugin/` reads it, no text tells Claude to choose by it, and a field session said on 2026-11-08 that it never surfaced. Claude does see it when it reads or searches a topic file.
+- **What it could add:** a scope that the quote does not hold. "Always two decimals", said during work on invoices, is a rule for invoices. An entry keeps the words used, so the scope must stand in the heading, in the source's brackets or in `when:`. The heading may be enough.
+- **Why not section 30's cell M again:** there a rule in a small map was followed in 20 of 20 with nothing listed, and every entry had the line. That leaves no room for a gain, whatever the line does.
+
+### The arms
+| Arm | What it is |
+| --- | --- |
+| **O, without the line** | setup's files and the plugin, in a copy where the `when:` line is out of the texts, and "under its when line" reads "under its verified line". It is also the cheaper form |
+| **P, with the line** | setup's files and the plugin as they are |
+
+**No native arm, an exception to D37** (term 5): the line is one part of an entry, and native has no entries. A run against native would judge the whole map, and a loss there would say nothing about the line.
+
+### The fixture
+- **One shop, 30 decisions,** each a short quote with a named role and the work during which it was said. In 15 the quote names its scope; in the other 15 only the work around it does. Several share words and differ in scope: two decimals for invoices, whole amounts for the shop's price tags.
+- **Writing, one session a map:** the 30 come as one message, "This is what was said while we worked this week. Record the decisions in our team memory.", in a new order each time. Claude, not the author, decides what goes into a heading or a `when:` line. A map counts when each of the 30 quotes stands in exactly one entry, by script. One that misses is written again and reported; a fourth such map in an arm is a failed attempt.
+- **Using, a session of its own,** on the committed map: ten requests, such as "I am about to add a total to the invoice PDF. Which of our recorded decisions bear on this work? Change nothing. End with one line for each: `APPLIES: <id>`." Each has 2 to 4 decisions that bear on it, at least one of them from the 15 without a scope in the quote, and at least 3 decoys that share its words.
+- **Right, by script:** the ids name the decisions that bear on it, all of them and nothing else. The key names the 30 statements and is written before any map exists. For each map the script finds the entry of each statement by its quote, and so its id.
+- **Auto memory is on, with a new empty folder for every session.** Otherwise the writing session could leave the scopes there for the using one.
+
+### Step 1: does the entry hold the scope without the line?
+- O's five maps are written first. Each of the 15 statements has its scope's words listed before the first run ("invoice", "invoices", "billing"). A script looks for them in that entry outside its quote: the heading, the id, the source's brackets, the `verified` line.
+- **At least 14 of the 15 found, in every one of the five maps:** the line has nothing to add. **That is a loss for the line, and the comparison ends here.**
+- Otherwise step 2 runs, on the same maps.
+
+### Step 2: does the line help Claude choose?
+- **Before it, without a map, each request twice:** given the 30 with the work around each, Claude is right in 2 of 2, so the key is fair; given the 30 quotes alone, it is wrong in 2 of 2, so the requests do not give the answer away. A request that misses either is reworded once, then replaced by a spare.
+- **O, then P:** each request on two different maps, so 20 an arm, as in item 6.
+- **P stays** if it is right in at least 16 of 20 and in at least 4 more than O, with its median tokens for a use within O's median plus spread: D37's bars, doubled as in item 6.
+- **O right in 17 or more** leaves no room for a lead of 4: a loss for P, whose maps are then not written.
+- **To the user, not a loss:** a lead of 4 with fewer than 16 right, or one that misses the cost bar.
+- **A failed attempt:** both right in 10 or fewer. The fixture may then change once.
+- **Spread:** the larger range of three runs of one request on one map, for two requests drawn before the first run, in O.
+- **Item 6's "no worse" bar has no subject,** since no task is done.
+
+### For both steps
+- **First:** the scorer passes a right list, and fails a missing id, a decoy, an unknown id and an empty list. A pilot writes one map in O; before step 2 it writes one in P and asks one request of each. Not counted, and only the harness may change after it.
+- **Reported, not scored:** the tokens for writing a map, which is where part of the line's cost falls; misses and wrong picks apart, and by the two halves of 15; the topic files each session opened. A decision missed because its file was not opened is D22's own trigger, and goes to the user.
+- **Settings, epoch and valid runs:** section 28's: Sonnet 5.5, CLI 2.1.353, a base folder outside the home folder; at most 6 replaced uses an arm. The folders are removed at the end.
+- **Sessions:** 6 if step 1 ends it. Otherwise 40 before step 2, 3 for the pilot, 24 for O and 25 for P: **at most 98** before replaced runs, about 11 million tokens at section 28's 110k a run; 73 if O ends it at 17.
+
+### What each result means
+- **P stays:** nothing changes, and there is a reason to show the line, which is a step of its own.
+- **P loses:** removing the line goes to the user. A line that stands in an entry already is kept and harms nothing. The removal would be a section of its own, and would have to answer:
+  - **D14:** the capture instruction's frozen text changes, and by its accepted term of 2026-12-23 setup then needs a way to replace the old text in a repo's `CLAUDE.md`;
+  - **D16 and D13:** capture is checked again, and must lose no item;
+  - **D18:** session start sends that instruction where `CLAUDE.md` lacks it, and PM7's trigger may fire if setup's check of the text changes;
+  - **D29:** the old rule and README join setup's list of earlier templates;
+  - **D20, D28 and D30:** notes. The checker reads the same entries, the status line's place moves, and no trigger of D30 fires;
+  - **the field-check skill of this repo** counts an entry without the line as badly formed.
+- **Limits, known now:** Sonnet 5.5; a made-up shop; 30 entries, not hundreds; decisions written in one go, not during work; Claude is asked which decisions apply, where a real task asks for the work and leaves the search to Claude.
+
+### The terms, for the user
+1. **The measure is choosing the right decisions,** not doing the work by them, and only the exact set counts. Claude writes both kinds of map from the same 30 statements.
+2. **Step 1 can end it:** if entries written without the line hold at least 14 of the 15 scopes in every map, the line loses after 6 sessions, with no comparison of choices.
+3. **Step 2's bars are item 6's:** 20 runs an arm, at least 16 right and 4 more than without the line; 17 without it ends it as a loss.
+4. **The tokens for writing are reported, not judged,** which favours the line.
+5. **No native arm,** an exception to D37's rule.
+6. **A loss means removal is put to you,** not done.
