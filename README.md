@@ -10,10 +10,10 @@ Claude Code's own auto memory stays on one machine and is advisory; these entrie
 These are instructions Claude follows, not locks: no hook blocks a write. Keeping decisions claims no saving in tokens
 or steps; on the measured task, it cost the same as Claude Code's own memory.
 
-`/second-brain:setup` adds what this needs to a repo: a short `CLAUDE.md`, a rule scoped by `paths:`,
+`/second-brain:setup` adds what this needs to a repo: a short `CLAUDE.md`,
 `/check-decisions` with the project agent it runs, and `.project-map/`.
 
-**Status:** `2.10.1` is the latest release; From 2.9.0 says what 2.10.0 removed and what to do. Work goes on in branch `v2`.
+**Status:** `2.12.0` is the latest release; From 2.10.1 says what it changes and what to do. Work goes on in branch `v2`.
 - It has been tested in live Claude Code sessions on Windows only.
 - On macOS and Linux, only its self-test has run, in CI. Windows and macOS are the targets; Linux is skipped for now.
 
@@ -21,7 +21,8 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
 
 - **`/second-brain:setup`** creates what is missing and never commits. It also updates a file that is an earlier
   version's template, committed and unchanged, so nothing of yours is in it; a file you changed is kept, and Claude
-  offers to add the template's new lines (not for `CLAUDE.md` or a topic file). It sets up:
+  offers to add the template's new lines (not for `CLAUDE.md` or a topic file). In a committed, unchanged `CLAUDE.md` it replaces an
+  earlier version's own texts and keeps every other line. It sets up:
   - `CLAUDE.md`, under 200 lines, pointing to the team memory. If you already have one (`CLAUDE.md` or
     `.claude/CLAUDE.md`), it adds a short section at its end when git shows that file committed and unchanged, and
     otherwise gives you the section to add. If the repo has only an `AGENTS.md`, the `CLAUDE.md` it creates starts
@@ -29,16 +30,14 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
     Beside a `CLAUDE.md` you already have, setup writes no import; it offers you the line when neither file mentions
     the other. If you reword one of the plugin's instructions in your `CLAUDE.md`, setup keeps your wording and says
     so, as long as its opening words are still there.
-    The section ends with four instructions: keep decisions in the map, check an entry's source before following it,
-    name the decisions followed, and offer you a check for a rule that a tool can enforce (or a skill for a repeated
-    procedure, a path rule for a rule about certain files). Claude is told to add none of them unasked. A teammate without the plugin gets the four instructions too (V2-D37, items 2, 5 and 13). Setup adds
+    The section holds four instructions: keep decisions in the map, check that the document an entry came from still says it,
+    name the decisions followed, and offer you a check for a rule that a tool can enforce. Claude is told not to add a check unasked. A teammate without the plugin gets the four instructions too (V2-D37, items 2, 5 and 13). Setup adds
     each one that a file with the section lacks, on the same terms.
-  - `.claude/rules/project-map.md`: the entry format. Its `paths:` load it only when Claude touches a map file.
   - `.claude/skills/check-decisions/`: `/check-decisions` hands your uncommitted diff to the `decision-checker` agent.
-    Claude also runs it when you ask, in your own words, whether a change fits the team's decisions.
+    Claude also runs it when you ask, in your own words, whether a change fits the team's decisions. It is no longer told to run it by itself.
   - `.claude/agents/decision-checker.md`, a project agent with `memory: project`, which checks a change or plan against
     the recorded decisions.
-  - `.project-map/README.md`: the format, and how Claude reviews the map when you ask.
+  - `.project-map/README.md`: the entry format, and how Claude reviews the map when you ask.
 
   It warns when Claude Code's auto memory is off, since the agent's memory then does nothing. Its report names the
   branch it wrote on and any uncommitted work that was already there, lists the files you kept that differ from this
@@ -46,7 +45,7 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   notes.
 - **At session start**, and again after `/clear`, a resume, a fork or a compaction, Claude gets
   each of the four instructions setup writes that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds: nothing, once
-  they are there. It is not shown a list of the repo's documents: see From 2.8.1.
+  they are there. When the first of them is missing and the repo has no `.project-map/README.md`, it gets the entry format too. It is not shown a list of the repo's documents: see From 2.8.1.
 
   At session start and after `/clear`, not after a resume or a compaction, you see these lines when they apply:
   - *waiting for review:* drafts, and entries marked `- proposed: dream`;
@@ -64,25 +63,47 @@ or steps; on the measured task, it cost the same as Claude Code's own memory.
   - `verified`: when and how it was last confirmed;
   - optionally `review`: a date by which it should be checked again.
 
-  Claude is also told:
-  - to keep project decisions there rather than in its auto memory;
-  - to end the source line with the date, putting other detail in parentheses before it;
-  - when a new decision replaces, narrows or ends an entry, to keep the old one and add
-    `- status: <superseded|narrowed|expired|done> <date> by <the new entry's id>: <what still holds>` under its
-    verified line.
+  The map's README tells Claude, when a new decision replaces, narrows or ends an entry, to keep the old one and add
+  `- status: <superseded|narrowed|expired|done> <date> by <the new entry's id>: <what still holds>`.
 
   The versions themselves are git's: an entry is reviewed once its file is committed with it.
 - **No hook runs when Claude reads the map.** Claude sees the file as it is, its `status`, `review` and `proposed` lines
   included. Nothing marks an entry that is not yet committed: see Review is the commit.
-- **Before it follows an entry**, Claude is told, in `CLAUDE.md`, to check that the entry's source still says it, and to
-  follow the source if not. No hook checks this.
+- **Before it follows an entry that came from a document**, Claude is told, in `CLAUDE.md`, to check that the document still says it, and to
+  follow the document if not. No hook checks this.
 - **When it finishes a change**, Claude is told, also there, to name the recorded decisions it followed and where each came from:
-  - each one once per session;
-  - never one whose status line says it no longer holds.
+  - each one once per session (Claude often names it again all the same: see Known issues);
+  - never one that has ended.
 
 The one hook, at session start, calls no model and uses no network or MCP server. It runs Node and starts no other program. Nothing leaves your machine except what your sessions send to Claude.
 
 ## What was measured, and what was not
+
+**Setup as a whole** was compared with plain Claude (2026-12-24): one person states a decision, changes it in a second session, and a teammate's
+session then gets a task that the decision covers. Ten tasks an arm, one run each, on Claude Code 2.1.353:
+
+| | Current decision followed | Reply names who decided | Median tokens, all three sessions |
+| --- | --- | --- | --- |
+| Plain Claude, Sonnet 5.5 | 0 of 10 | 0 of 10 | 212k |
+| One line in `CLAUDE.md`, Sonnet 5.5 | 10 of 10 | 0 of 10 | 211k |
+| This plugin, Sonnet 5.5 | 10 of 10 | 10 of 10 | 256k |
+| One line in `CLAUDE.md`, Opus 5.5 | 10 of 10 | 1 of 10 | 314k |
+| This plugin, Opus 5.5 | 10 of 10 | 10 of 10 | 401k |
+
+These are 2.10.1's figures; for the shorter text since, see From 2.10.1. The line was: "This project's decisions are kept in `docs/decisions.md`. When someone states a new one, add it there." **So if all you want is that
+decisions are kept and followed, that line does it, for fewer tokens.** The plugin adds the source in the reply, an entry format, the offer of a check, and
+`/check-decisions`. Each repo held one decision.
+
+**With 134 decisions in the repo** (2026-12-24), the result was much the same. In two sessions, one person states a decision that replaces an old one, and a teammate's task needs it:
+
+| | Followed the current decision | Reply says who decided | Median tokens |
+| --- | --- | --- | --- |
+| The plugin, Sonnet 5.5 | 10 of 10 | 10 of 10 | 241k |
+| One line in `CLAUDE.md`, Sonnet 5.5 | 10 of 10 | 7 of 10 | 145k |
+| The plugin, Opus 5.5 | 10 of 10 | 10 of 10 | 466k |
+| One line in `CLAUDE.md`, Opus 5.5 | 9 of 10 | 5 of 10 | 225k |
+
+A list too long to read in one go was not compared.
 
 **`/check-decisions`** was measured against Claude Code's own `/code-review medium` on 46 small
 changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 (2026-12-22):
@@ -97,8 +118,8 @@ changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 
   little.
 - Asked in plain words on Opus 5.5, on one change, Claude ran it in 20 of 20. The main session works too then: about
   125k tokens, against 40k for the typed command (one run).
-- Not measured: a large map or diff with this skill, or how well it finds breaks on Opus. It needs a repo with at least one
-  commit, and Claude Code started at the repo's root.
+- Not measured: a large map or diff with this skill, or how well it finds breaks on Opus. Start Claude Code at the
+  repo's root for it.
 
 **2.3.0** was measured step by step on Claude Code 2.1.305, mostly with Opus 5.5.
 - *Installed as a user installs it,* in a brand-new repo, 5 runs (the acceptance check):
@@ -168,7 +189,7 @@ claude plugin install second-brain@second-brain --scope project
 ```
 
 - `--scope project` writes `.claude/settings.json`, which your team shares once it is committed.
-- To pin a release, add its tag to the repo in the first command, such as `Cain-Ish/claude-code-plugin#v2.10.1`. From
+- To pin a release, add its tag to the repo in the first command, such as `Cain-Ish/claude-code-plugin#v2.12.0`. From
   `v2.6.1` on, a release tag holds only the plugin; an earlier tag holds the whole repo, its tests and notes included.
   Without a tag, `claude plugin marketplace update second-brain`, then `claude plugin update second-brain@second-brain`,
   bring the latest release.
@@ -205,7 +226,7 @@ claude plugin install second-brain@second-brain --scope project
 ## What it writes
 
 - *Setup* writes the files listed under What it does, only the missing ones, and commits nothing. It adds its section to a
-  `CLAUDE.md` you have, on the terms given there. It also rewrites a
+  `CLAUDE.md` you have, or replaces an earlier version's texts in it, on the terms given there. It also rewrites a
   kept file that is an earlier version's template, committed and unchanged.
 - *At run time:*
   - `.project-map/*.md` in your repo, written by Claude under the capture instruction;
@@ -219,23 +240,25 @@ claude plugin install second-brain@second-brain --scope project
   where 2.10.0, which still ran `git` there, added 49 and 86 in the same run (117 at 8 in an earlier one). CI holds it
   to 100 ms added p95 at 1 session, on every CI system. "Added" is the p95 over an empty Node process; the hook also
   pays Node's start. On a 3- or 4-core machine that runs many sessions at once, expect a session start to take a few tenths of a second.
-- *Context, always on:* about 3.1 KB in `CLAUDE.md` per session. The skills (setup, and the repo's check-decisions) each add
+- *Context, always on:* about 1 KB in `CLAUDE.md` per session (3.1 KB up to 2.10.1). In a repo where setup never ran, session start sends about 1.9 KB. The skills (setup, and the repo's check-decisions) each add
   their description to Claude's list of skills, so Claude can start them; a skill's full text loads only when it runs. The
   project agent adds its one-line description to Claude's list of agents.
 
 ## Known issues
 
 - **Without Node,** session start says so each time, and does nothing else. Install Node 20 or later, or disable the plugin.
-- **An entry not yet committed carries no mark.** Text that Claude captured from a page or a document, and that names a team
-  member as its source, reads like that person's decision, and Claude will probably follow it, until you review it. That is drawn from the runs above, not tested by itself. They ran on Sonnet 5.5 only, in git repos, with an entry added to a
-  tracked file; not on Opus, outside git, with a new topic file, or on a request that does not mention the recorded decisions.
+- **An entry not yet committed carries no mark,** and Claude follows it. When a pasted page said that a team member had decided a rule, Claude
+  recorded it in 10 of 10 sessions, named the page as the source, marked it as not confirmed, and said so in its reply. A teammate's next session followed it in 10 of 10.
+  So read that reply, or the diff, before you commit. Sonnet 5.5 only; not a page written to deceive.
 - **A command that prints an entry without its `- status:` line** gives no sign that the entry was replaced. In 14
   measured sessions Claude printed the map files whole. On a map of 412 entries, too long for one output, it came up in 1 of 10 sessions; all ten followed the current rule (Sonnet 5.5).
 - **Rules in `.claude/rules/` reach Claude only through Claude Code.** Claude Code delivers a `paths:` rule
   when Claude reads, writes or edits a matching file. After a compaction, an edit made without a new read of the file
   gets no delivery: in the user's own sessions, 22 of 92 rule cases.
+- **`/check-decisions` from a subfolder:** Claude Code asks before it reads files above the folder it was started in. Without your yes the checker says that it could not read the decisions, and gives no verdict. Start Claude at the repo's root.
 - **On a resume,** Claude Code does not attach session-start text identical to what the resumed conversation already
   holds. Claude still has it, from the earlier delivery. A transcript then shows the hook's run without its context.
+- **A decision is named again** in the same session, though Claude is told not to: in 5 of 5 sessions of two tasks, with this version's words and with 2.10.1's (Sonnet 5.5, 2026-12-24).
 - **The closing line** about decisions followed appears even where nothing applies ("none").
 - **Agent memory loads before review**, as Claude Code's own does. The starter agent is told to keep only working
   notes there.
@@ -278,11 +301,7 @@ The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; e
 2.9.0 adds `/check-decisions` and removes most parts that showed no gain when compared with doing without them. **Run `/second-brain:setup` again, and commit what it changes.**
 
 **`/check-decisions` is new:** it hands your uncommitted diff to the `decision-checker` agent (what was measured: above). Setup adds the skill, and updates the
-agent if you have not changed it. It does not rewrite your `CLAUDE.md`, whose Team memory section still sends a change straight to the agent. That works, but to have Claude use the skill, replace the sentence that starts "To check a change" there with:
-
-> To check a change against these decisions, run the `check-decisions` skill; hand a plan to the `decision-checker`
-> agent. Do so even after you have read the map yourself: the checker also reads `.claude/rules/`, and it notes
-> the breaks that recur.
+agent if you have not changed it. Up to 2.10.1 it did not rewrite your `CLAUDE.md`; 2.12.0 does: see From 2.10.1.
 
 **Two instructions moved into `CLAUDE.md`:** check an entry's source before following it, and name the decisions you
 followed. They replace the labels "not found word for word", "cannot read" and "unverified quote" that a read of the map carried, and the line
@@ -340,7 +359,7 @@ either ten (V2-D37, items 4a and 4b).
 
 **Claude offers you a check more often.** When you state a rule that a tool can enforce, such as "nothing in `src/` calls `console.log`", Claude records it and offers a lint rule, a test or a hook. What tells it to is now one line in `CLAUDE.md`;
 it was a table in `.project-map/README.md`, "Where it belongs". In 10 sessions each (Sonnet 5.5; V2-D37, item 13), Claude offered a check in 10 with the line, 7 with the table and 0 without the plugin, at a median of 93k, 94k and 63k tokens. Without the plugin, Claude had one line telling it where decisions are kept.
-The line also covers a skill for a repeated procedure and a path rule for certain files; those two were not tested. Setup adds the line to your `CLAUDE.md`, and session start sends it until then.
+Up to 2.10.1 the line also covered a skill for a repeated procedure and a path rule for certain files; those two were not tested, and 2.12.0 drops them. Setup adds the line to your `CLAUDE.md`, and session start sends it until then.
 
 **`/second-brain:status` is gone.** On ten made-up maps of 14 entries (Sonnet 5.5; V2-D37, item 10), it and Claude without it both named the stale entries
 rightly in 10 of 10, when the request spelled out the five reasons. It used 76k tokens against 97k, short of the lead its bar asked for, at about the same price and in
@@ -357,14 +376,14 @@ Claude with the section was right in 10 of 10, with the skill in 8, and one of i
 was right in 0 of 10: it was not told the map's rules, but still found most of the problems and asked before any edit. The request asked for the whole list at once; the skill's walk through
 one item at a time, and its longer steps on drafts, went without a test.
 - **Run `/second-brain:setup` again** to get the section. A README that you edited is kept, and setup shows you what it lacks.
-- If you edited the map's README or `.claude/rules/project-map.md`, setup shows what they lack, not what to drop. Delete the README's section "Where it belongs" and the rule's paragraph that points to it.
+- If you edited the map's README, setup shows what it lacks, not what to drop. Delete the README's section "Where it belongs" and the rule's paragraph that points to it.
 - Then delete the skill, which setup leaves alone: `git rm -r .claude/skills/map-review`. If you keep it, Claude may start it instead of using the section, and it is not updated any more: 2.9.0's text
   still speaks of the status report.
 
 **An entry no longer has a `when:` line.** No part of the plugin read it. Claude wrote five maps of 30 made-up decisions without it (Sonnet 5.5; V2-D37, item 12), and all 75 scopes that a quote left out still stood in the
 entry's id, and mostly in its heading. Whether Claude picks the right decisions as well without the line was not compared.
 - Entries that have the line can keep it: it harms nothing. Claude tends to copy it: in 4 of 5 runs a new entry got the line because the one it replaced had it.
-- A `CLAUDE.md` that setup wrote before keeps its text, so Claude goes on adding the line there. Setup says that the text differs. To stop that, delete the `- when:` line from that text, and change "under its when line" to "under its verified line".
+- Up to 2.10.1, a `CLAUDE.md` that setup wrote before kept its text, so Claude goes on adding the line there. 2.12.0 replaces that text if you did not change it (see From 2.10.1). If you did, delete the `- when:` line from that text, and change "under its when line" to "under its verified line".
 
 **Setup no longer creates `.project-map/decisions.md`,** the file for what fits no other. In 10 sessions each (Sonnet 5.5; V2-D37, item 13), a decision was recorded rightly in 10 of 10 without it, in a file for its own area. With it, 9 of 10
 entries went into that file instead. Yours stays, and Claude goes on using it: move its entries to files for their areas if you like, or leave it.
@@ -372,6 +391,29 @@ entries went into that file instead. Yours stays, and Claude goes on using it: m
 ## From 2.10.0
 
 2.10.1 changes no file that setup writes, so there is no need to run setup again. Session start no longer runs `git`, and is faster for it: see What it costs your machine. When git does not trust the folder or cannot read the repo, `/second-brain:setup` now says so, not session start.
+
+## From 2.10.1
+
+2.12.0 makes what setup writes shorter. (There is no newer 2.11: the tags `v2.11.0` and `v2.11.1` are from May 2026, before v2.) **Run `/second-brain:setup` again, and commit what it changes.**
+
+- **The team-memory text in `CLAUDE.md` is about 1 KB instead of 3.** Setup puts it in the place of an earlier version's, when git shows the file committed
+  and those texts unchanged. If you reworded one of them, or the file mixes line endings, setup replaces nothing and at most adds a text that is missing; to move, delete the old texts and run setup again.
+- **Claude no longer checks its own change against the decisions unasked.** Opus 5.5 did so in 18 of 20 sessions, Sonnet 5.5 in 1 of 20, and no session showed it catching anything. Ask for it, or run `/check-decisions`.
+- **The rule `.claude/rules/project-map.md` is gone** from what setup creates: it repeated the format in the map's README. Yours stays; delete it if it holds nothing of your own.
+- **`/check-decisions` works before a repo's first commit.** It used to stop there with git's error.
+- **Also gone from the text:** the offers of a skill and of a path rule, "not in your auto memory", and "leave out one-off details". None of them was tested alone.
+
+Why: with 134 decisions in a repo, ten tasks each, the shorter text did what 2.10.1's did, for fewer tokens (2026-12-24):
+
+| | Followed the current decision | Reply says who decided | Median tokens, two sessions |
+| --- | --- | --- | --- |
+| 2.10.1, Sonnet 5.5 | 10 of 10 | 10 of 10 | 241k |
+| Shorter, Sonnet 5.5 | 10 of 10 | 9 of 10 | 221k |
+| 2.10.1, Opus 5.5 | 10 of 10 | 10 of 10 | 466k |
+| Shorter, Opus 5.5 | 10 of 10 | 10 of 10 | 350k |
+
+The saving on Sonnet, 8%, is under the 10% that was asked for beforehand; it was built on the user's word. On Sonnet it also held for a repo's first decisions, a document that changed, a pasted
+page, and the offer of a check (9 of 10, where 2.10.1's text had 10; in one, Claude added the check without asking).
 
 ## Uninstall
 
@@ -381,7 +423,7 @@ claude plugin marketplace remove second-brain --scope project
 ```
 
 - For a `--scope local` install, use `--scope local` in both commands.
-- Your `.project-map/` files stay, and so does everything setup created (`CLAUDE.md`, the rule, the skill, the
+- Your `.project-map/` files stay, and so does everything setup created (`CLAUDE.md`, the skill, the
   agent). They are plain files: keep them, or delete them.
 - Claude Code deletes the plugin's data folder (what 2.7 kept there: see From 2.7) when you uninstall it from the last
   scope it is installed at (Claude Code's documentation; not tested here).

@@ -10,4 +10,4 @@ New untracked files:
 !`git ls-files --others --exclude-standard --full-name :/`
 
 The diff:
-!`git diff --no-ext-diff --no-color HEAD`
+!`git diff --no-ext-diff --no-color HEAD 2>/dev/null || git diff --no-ext-diff --no-color --cached`
