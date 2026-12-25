@@ -4,6 +4,8 @@ The probes (`probes/...`, `docs/v2/probes/...`) were removed from the branch: th
 `probes-archive`; those of 2.8 to 2.13 on 2026-12-25 (06, section 65), at tag `probes-archive-2.13`. Where a link has no file here, read it at
 the tag, as `git show probes-archive-2.13:docs/v2/probes/<path>`.
 
+Branch `v2` is called `dev` since 2026-12-25 (V2-D03). Records before that say `v2`, and GitHub sends its old links on.
+
 Rules: [01-process.md](01-process.md). One record per decision; ids are never renumbered. A LOCKED decision is
 settled; it reopens only when one of its "reopen if" events is observed.
 
@@ -13,7 +15,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | --- | --- | --- | --- | --- |
 | V2-D01 | How are decisions made, checked and tracked? | LOCKED 2026-10-19 | user | — |
 | V2-D02 | Where is v1 cut? | LOCKED 2026-10-19 | user | — |
-| V2-D03 | Which branches carry v1 and v2? | LOCKED 2026-10-19; REOPENED 2026-11-25 (the user's word: `main` holds the product only; 06, section 8, 8n); re-LOCKED 2026-11-26 on 8n (`main` = 29 product files from 2.6.0; an old install updates to only the product) | user | D02 |
+| V2-D03 | Which branches carry v1 and v2? | LOCKED 2026-10-19; REOPENED 2026-11-25 (the user's word: `main` holds the product only; 06, section 8, 8n); re-LOCKED 2026-11-26 on 8n (`main` = 29 product files from 2.6.0; an old install updates to only the product); amended 2026-12-25 (branch `v2` is now `dev`; 06, section 67) | user | D02 |
 | V2-D04 | Where do v2 planning decisions and research live? | LOCKED 2026-10-19 | evidence | D03 |
 | V2-D05 | How are v2 versions numbered? | LOCKED 2026-10-19 (default) | user | D03 |
 | V2-D06 | Which plugins are enabled while working on v2? | LOCKED 2026-10-19 | user | — |
@@ -49,7 +51,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D39 | What is the plugin called? | LOCKED 2026-12-25 (the user's word: `team-decisions`, with `renames` for installs; the marketplace stays `second-brain`; its check, 06, section 63, passes) | user | D03, D10, D25, D37 |
 
 Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/2026-10-22-phase-gate.md](research/2026-10-22-phase-gate.md)); v2 is in its release phase.
-- **Built:** `plugin/` is 2.9.0, released 2026-12-23 (06, section 40), less `/second-brain:status`, `/map-review`, the `when:` line and `decisions.md`, with a line in `CLAUDE.md` for the map README's table (06, sections 42, 44, 46, 50 and 51): 2.10.0, released 2026-12-24 (section 52); then session start without a git call: 2.10.1, released the same day (sections 53 and 54). Then `/check-decisions` before a first commit (section 57) and the shorter setup (section 61): 2.12.0, released the same day (section 62). Then the name `team-decisions` (section 63): 2.13.0, released 2026-12-25 (section 64). Then 2.7's leftovers and the naming line (section 65): 2.13.1, released the same day (section 66).
+- **Built:** `plugin/` is 2.9.0, released 2026-12-23 (06, section 40), less `/second-brain:status`, `/map-review`, the `when:` line and `decisions.md`, with a line in `CLAUDE.md` for the map README's table (06, sections 42, 44, 46, 50 and 51): 2.10.0, released 2026-12-24 (section 52); then session start without a git call: 2.10.1, released the same day (sections 53 and 54). Then `/check-decisions` before a first commit (section 57) and the shorter setup (section 61): 2.12.0, released the same day (section 62). Then the name `team-decisions` (section 63): 2.13.0, released 2026-12-25 (section 64). Then 2.7's leftovers and the naming line (section 65): 2.13.1, released the same day (section 66). Then two fixes in setup's report (section 68), not released.
 - **Next:** the open items in the map issue (#115).
 - **Deferred:** D36, D38, and the register's "later" list.
   D37's items 1 to 11 are done (06, sections 15 to 44). Item 12, `when:`, lost and is removed (sections 45 and 46). So each item on D37's list, and items 8 to 12 added to it, has a result or the user's word. Item 13 is settled: `decisions.md` is gone, and a line in `CLAUDE.md` replaces the README's table (sections 49 to 51). Setup as a whole beats plain Claude and not one line in `CLAUDE.md` (sections 58 and 60), and a shorter setup did as much as the present one but missed its bar for tokens on Sonnet (section 60); it is built on the user's word and released as 2.12.0 (sections 61 and 62). **Without a comparison under D37:** session start's two lines, which only the person sees.
@@ -115,6 +117,9 @@ Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/202
 - **Observation, 2026-11-27 (06, 9, AU-4):** 2.6.1's tag sits on `main`'s merge commit, so the tag's tree, the release's
   source archives and a `#v2.6.1` pin hold only the product (29 files, check 1). The agent's choice, named to the user;
   the tags up to `v2.6.0` stay where they are, on `v2`. No trigger fired.
+- **Amended (2026-12-25, by the decider):** the user's word: "Rename v2 to dev", after the question whether the branch is
+  still needed. Branch `v2` is now `dev`, because the old name reads as a version. The roles stay: work goes on in `dev`,
+  `main` holds only the product, and a release copies it there. The folder `docs/v2/` and the ids keep their names.
 
 ### V2-D04 — Home of v2 planning knowledge
 - **Choice:** everything about v2 (charter, process, decisions, research, probes) lives on branch `v2` under

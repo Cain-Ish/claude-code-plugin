@@ -45,9 +45,9 @@ export const there = (p) => { try { fs.lstatSync(p); return true; } catch { retu
 function autoMemoryOff(root) {
   if (process.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY === '1') return true;
   const user = path.join(configDir(), 'settings.json');
-  return [user, path.join(root, '.claude', 'settings.json'), path.join(root, '.claude', 'settings.local.json')].some((f) => {
-    try { return JSON.parse(fs.readFileSync(f, 'utf8')).autoMemoryEnabled === false; } catch { return false; }
-  });
+  return [user, path.join(root, '.claude', 'settings.json'), path.join(root, '.claude', 'settings.local.json')].reduce((on, f) => {
+    try { return JSON.parse(fs.readFileSync(f, 'utf8')).autoMemoryEnabled ?? on; } catch { return on; }
+  }, true) === false;
 }
 
 export function setup(root, pluginRoot, wrote = []) {
@@ -110,7 +110,7 @@ export function setup(root, pluginRoot, wrote = []) {
     if (safe(to)) try { fs.writeFileSync(path.join(root, to), fs.readFileSync(path.join(pluginRoot, 'templates', from), 'utf8').split(/\r?\n/).join(eolOf(read(to)))); updated.push(to); wrote.push(to); continue; } catch {}
     stuck.push(to);
   }
-  const done = waits.length ? [] : replaced, asWere = kept.filter((f) => !added.has(f) && !updated.includes(f) && !done.includes(f));
+  const done = replaced.filter((f) => wrote.includes(f)), asWere = kept.filter((f) => !added.has(f) && !updated.includes(f) && !done.includes(f));
   const out = [`Created (${created.length}): ${created.join(', ') || 'nothing'}`, `Kept as they were (${asWere.length}): ${asWere.join(', ') || 'nothing'}`];
   if (done.length) out.push(`Earlier versions' team-memory texts, unchanged, replaced by this version's: ${done.join(', ')}`);
   if (updated.length) out.push(`Updated to this version's templates, as each was an earlier version's, unchanged (${updated.length}): ${updated.join(', ')}`);

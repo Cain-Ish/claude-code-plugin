@@ -10,7 +10,7 @@ description: Working rules for this repo that are not v2's ledger decisions (tho
 - id: v2-branch-deleted-on-merge
 - source: found while merging PR #117, 2026-11-23
 - when: ["merging v2 into main", "releasing"]
-- status: narrowed 2026-12-09 by release-copies-product-to-main: holds whenever `v2` is merged into `main` by a pull request, which a release no longer does
+- status: narrowed 2026-12-09 by release-copies-product-to-main: holds whenever `v2` is merged into `main` by a pull request, which a release no longer does; the branch is called `dev` since 2026-12-25 (branch-v2-is-dev)
 - verified: 2026-11-23 seen: the branch was deleted and PR #118 was retargeted to main
 
 ### how work is built and verified
@@ -107,7 +107,15 @@ description: Working rules for this repo that are not v2's ledger decisions (tho
 - source: the user, chosen from Claude's options, 2026-12-02
 - when: ["changing plugin/ or its tests", "choosing the branch for a change"]
 - origin: dream 2026-12-08
+- status: narrowed 2026-12-25 by branch-v2-is-dev: holds, with the branch now called `dev`
 - verified: 2026-12-09 accepted in review
+
+### the development branch's name
+> Rename v2 to dev
+
+- id: branch-v2-is-dev
+- source: the user, 2026-12-25
+- verified: 2026-12-25 the branch is renamed on GitHub; `main` still holds only the product (V2-D03)
 
 ### releases
 > From now on a release copies the product onto `main` (`probes/V2-8n-main/product.mjs`) and never merges `main` into `v2`.
@@ -116,6 +124,7 @@ description: Working rules for this repo that are not v2's ledger decisions (tho
 - source: docs/v2/DECISIONS.md (V2-D03, re-locked on 8n), 2026-11-26
 - when: ["releasing", "merging into main"]
 - verified: 2026-12-09 read in the ledger; the tool now runs from plugin/test/product.mjs with plugin/test/check1.mjs (06, section 12)
+- status: narrowed 2026-12-25 by branch-v2-is-dev: holds, with the branch now called `dev`
 
 ### making agents and skills
 > Remove the making steps, then continue with 4b

@@ -54,7 +54,7 @@ rejected, and reopen triggers. What each field means:
    check that ran, a primary source) or marked unverified, and whether the result still serves the main idea in the
    charter. A step that finds an assumption false or the main idea lost goes back to the decision that rested on it
    (rule 4), even when its own check passed (user, 2026-10-20). `Next needs:` what the next step needs, and whether
-   it is in place. A step whose next step is not ready is not done. `git log` on branch `v2` is the step journal.
+   it is in place. A step whose next step is not ready is not done. `git log` on branch `dev` is the step journal.
 10. **Second opinion where it pays.** For a contested decision, or at the phase gate, ask a different model
     (Gemini 4 Argon, through the Antigravity CLI: `agy -p` in plan mode, run in an empty folder that holds only the
     brief file; user, 2026-10-26) to attack the proposal. Give it only text that is public in this repo anyway. Its
@@ -62,7 +62,7 @@ rejected, and reopen triggers. What each field means:
 
 ## Where things live
 
-All paths are on branch `v2`. The repo is public: tracked files hold no secrets, session ids, absolute local paths,
+All paths are on branch `dev`. The repo is public: tracked files hold no secrets, session ids, absolute local paths,
 email addresses or transcript quotes.
 
 | What | Where |
@@ -72,7 +72,7 @@ email addresses or transcript quotes.
 | Decision ledger | `docs/v2/DECISIONS.md` |
 | v1 post-mortem | `docs/v2/02-v1-postmortem.md` |
 | Next steps, open questions | The map issue (see below) |
-| Step journal (produced / doubted / next needs) | Commit bodies on branch `v2` |
+| Step journal (produced / doubted / next needs) | Commit bodies on branch `dev` |
 | Distilled research (sourced, scrubbed) | `docs/v2/research/YYYY-MM-DD-<topic>.md` |
 | Raw research material | `docs/v2/research/raw/` (gitignored, local only) |
 | Probes | `docs/v2/probes/<decision-id>-<name>/README.md`, plus small scripts; those up to 2.7.0 at tag `probes-archive`, those of 2.8 to 2.13 at `probes-archive-2.13` |

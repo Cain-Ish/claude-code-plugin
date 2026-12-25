@@ -115,7 +115,7 @@ assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join(
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), 'd980fd988ebc', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), 'b5c3cc895621', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -347,6 +347,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
     { name: 'old212BesideEdited', pre: (r) => w(r, 'CLAUDE.md', tpl('2.12.0').replace('one topic file per area', 'a file per area')), want: { 'CLAUDE.md': TPL.replace('one topic file per area', 'a file per area') }, says: 'so kept and not added again (1): the capture instruction.' },
     { name: 'oldClaudeBaseUnstaged', pre: (r) => w(r, 'CLAUDE.md', tpl('2.7.0')), post: (r) => fs.appendFileSync(path.join(r, 'CLAUDE.md'), 'mine\n'), want: {}, says: "Earlier versions' team-memory texts not replaced, since git does not show the file committed and unchanged or it cannot be written: CLAUDE.md. Once it is, run setup again.", not: 'For you' },
     { name: 'oldClaudeReadonly', pre: (r) => w(r, 'CLAUDE.md', tpl('2.10.1')), post: (r) => fs.chmodSync(path.join(r, 'CLAUDE.md'), 0o444), want: {}, says: "Earlier versions' team-memory texts not replaced, since git does not show the file committed and unchanged or it cannot be written: CLAUDE.md. Once it is, run setup again." },
+    { name: 'oldSecondReadonly', pre: (r) => { w(r, 'CLAUDE.md', tpl('2.12.0')); w(r, '.claude/CLAUDE.md', tpl('2.12.0')); }, post: (r) => fs.chmodSync(path.join(r, '.claude', 'CLAUDE.md'), 0o444), want: { 'CLAUDE.md': TPL }, says: [`${SHORTER}CLAUDE.md\n`, 'it cannot be written: .claude/CLAUDE.md. Once it is, run setup again.'] },
+    ...[[false, true], [true, false]].map(([project, local]) => ({ name: `autoMemory-${local}`, pre: (r) => { w(r, '.claude/settings.json', `{"autoMemoryEnabled":${project}}`); w(r, '.claude/settings.local.json', `{"autoMemoryEnabled":${local}}`); }, want: {}, [local ? 'not' : 'says']: 'auto memory is off here' })),
     { name: 'oldInBoth', pre: (r) => { w(r, 'CLAUDE.md', tpl('2.10.1')); w(r, '.claude/CLAUDE.md', `${LEAD210}\n`); }, want: {}, not: 'replaced by' },
     { name: 'oldLatin1', pre: (r) => w(r, 'CLAUDE.md', Buffer.from(`# Caf\u00e9\n\n${tpl('2.10.1')}`, 'latin1')), want: { 'CLAUDE.md': Buffer.from(`# Caf\u00e9\n\n${TPL}`, 'latin1').toString('utf8') }, says: `${SHORTER}CLAUDE.md` },
     { name: 'oldUtf8', pre: (r) => w(r, 'CLAUDE.md', `\ufeff# Caf\u00e9 \u20ac\n\n${tpl('2.10.1')}`), want: { 'CLAUDE.md': `\ufeff# Caf\u00e9 \u20ac\n\n${TPL}` }, says: `${SHORTER}CLAUDE.md` },
