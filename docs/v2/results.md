@@ -1,6 +1,6 @@
 # What was measured, and what was not
 
-The comparisons behind the README's figures. The plugin was called `second-brain` when they were made. The records of each run are in `docs/v2/probes/` at tag [`probes-archive-2.13`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive-2.13/docs/v2/probes), those of the last section at tag [`probes-archive`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive/docs/v2/probes), and
+The comparisons behind the README's figures. The plugin was called `second-brain` when they were made. The records of each run are in `docs/v2/probes/` at tag [`probes-archive-2.13`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive-2.13/docs/v2/probes), those of "Earlier versions" at tag [`probes-archive`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive/docs/v2/probes), and
 [06-first-slice.md](06-first-slice.md).
 
 **Setup as a whole** was compared with plain Claude (2026-12-24): one person states a decision, changes it in a second session, and a teammate's
@@ -29,7 +29,7 @@ decisions are kept and followed, that line does it, for fewer tokens.** The plug
 | 2.10.1's text, Opus 5.5 | 10 of 10 | 10 of 10 | 466k |
 | One line in `CLAUDE.md`, Opus 5.5 | 9 of 10 | 5 of 10 | 225k |
 
-2.12.0's text ran before it was built in; since then one paragraph break was added. Its saving on Sonnet, 8%, is under the 10% that was asked for beforehand; it ships on the maintainer's word. A list too long to read in one go was not compared.
+2.12.0's text ran before it was built in; since then one paragraph break was added, and 2.13.1 reworded the naming sentence, measured on its own (06, section 65). Its saving on Sonnet, 8%, is under the 10% that was asked for beforehand; it ships on the maintainer's word. A list too long to read in one go was not compared.
 
 **`/check-decisions`** was measured against Claude Code's own `/code-review medium` on 46 small
 changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 (2026-12-22):
