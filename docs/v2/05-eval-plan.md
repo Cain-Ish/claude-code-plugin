@@ -1,5 +1,8 @@
 # v2 eval plan
 
+**Mostly a record:** its full runs measured the plugin up to 2.2.0. D17's rule for thresholds, below, still holds, and V2-D37 uses it. Since 2026-12-21 each part is compared under V2-D37, with its checks registered in
+[06-first-slice.md](06-first-slice.md). Its `probes/` links are at tag `probes-archive`.
+
 **Status:** A1's baselines run and thresholds set on 2026-10-20 (V2-D17 LOCKED); see Baseline results and
 Thresholds. Scenario A2, at scale, added on 2026-10-22 (V2-D19 LOCKED). The eval after the concept phase (Opus, new
 epoch, investigation tasks): the last section.
