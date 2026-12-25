@@ -1,29 +1,31 @@
 # Changelog: what to do when you update
 
-Newest first. Each part says what to do when you come from that version; do every part above yours too. Before 2.13 the plugin was called `second-brain`, and
-the parts below keep that name where it was the command then. Today's command is `/team-decisions:setup`.
+Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
+their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
 ## From 2.12.0
 
 **The plugin is now called `team-decisions`.** It keeps your team's decisions, rules and requirements, and the old name promised more. What it does has not
 changed. The marketplace is still called `second-brain`.
 
-**Run both commands, in each repo that uses the plugin,** with the scope you installed it at (`project`, `local` or `user`):
+**Run both commands in each repo that uses the plugin.** In the second, name the scope you installed it at, `project` or `local`:
 
 ```
 claude plugin marketplace update second-brain
 claude plugin install team-decisions@second-brain --scope project
 ```
 
-- **Do not skip the second one.** At project and local scope, Claude Code moves your settings to the new name when the marketplace updates, by itself if you turned
-  auto-update on, but it does not install the plugin under it. Until you run it, sessions start without the plugin and say nothing. Your `CLAUDE.md` and
-  `.project-map/` work on their own meanwhile. At user scope the first command was enough.
+- **Do not skip the second one.** After the first, or after an auto-update if you turned that on, the next session moves your settings to the new name but does
+  not install the plugin under it. Until you run the second, sessions start without the plugin. Your `CLAUDE.md` and `.project-map/` go on working.
+- **Use `install`, not `update`,** in it this time: at project scope, `claude plugin update` answers that the plugin is not installed.
+- **Installed at `user` scope,** you need only the first command.
 - **At project scope, commit the changed `.claude/settings.json`.** Each teammate runs both commands too.
 - **Run `/team-decisions:setup`, and commit what it changes:** the new name in `.project-map/README.md`. If you edited that file, change the name there yourself.
 - **If your settings allow `Skill(second-brain:setup)`,** change it to `Skill(team-decisions:setup)`.
-- **If you pinned a tag,** move the pin to a release with the new name first.
-- **Coming from 2.7?** Read From 2.7 before you update: session start looks for that version's leftovers in the plugin's data folder, whose name changes with the plugin's.
-  The old one stays at `~/.claude/plugins/data/`, under the old name.
+- **If you pinned a tag,** nothing changes until you move the pin. In place of the first command, run
+  `claude plugin marketplace add Cain-Ish/claude-code-plugin#<new tag> --scope project`, with your scope.
+- **Coming from 2.7?** Its data folder keeps the old name, in `~/.claude/plugins/data/`, and the renamed plugin does not look there. So the session-start lines
+  about a stopped dream or "Undone" files, which From 2.7 describes, no longer come: look in that folder yourself.
 
 ## From 2.10.1
 
@@ -36,7 +38,7 @@ claude plugin install team-decisions@second-brain --scope project
 - **`/check-decisions` works before a repo's first commit.** It used to stop there with git's error.
 - **Also gone from the text:** the offers of a skill and of a path rule, "not in your auto memory", and "leave out one-off details". None of them was tested alone.
 
-Why: it does what the longer text did, for fewer tokens (see [the measurements](https://github.com/Cain-Ish/claude-code-plugin/blob/v2/docs/v2/results.md)). On Sonnet that also held for a repo's first decisions, a document that changed, a pasted
+Why: it does what the longer text did, for fewer tokens (the main comparison: [results](https://github.com/Cain-Ish/claude-code-plugin/blob/v2/docs/v2/results.md)). On Sonnet that also held for a repo's first decisions, a document that changed, a pasted
 page, and the offer of a check (9 of 10, where 2.10.1's text had 10; in one, Claude added the check without asking).
 
 ## From 2.10.0

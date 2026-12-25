@@ -107,7 +107,7 @@ await tryCheck('R11 no due line while a dream runs', () => {
   fs.mkdirSync(M.stateDir(w.r, w.data), { recursive: true });
   fs.writeFileSync(path.join(M.stateDir(w.r, w.data), 'dream.lock'), 'x');
   const o = w.start('cli');
-  check('R11 no due line while a dream runs', !/dream (is|would be) due/.test(o.ctx + o.msg) && o.msg.includes('team-decisions: a 2.7.0 dream stopped before it finished; see CHANGELOG.md, "From 2.7".'), JSON.stringify(o.msg));
+  check('R11 no due line while a dream runs', !/dream (is|would be) due/.test(o.ctx + o.msg) && o.msg.includes('team-decisions: a 2.7.0 dream stopped before it finished; see https://github.com/Cain-Ish/claude-code-plugin/blob/main/CHANGELOG.md#from-27.'), JSON.stringify(o.msg));
 });
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(failed ? `${failed} case(s) failed` : 'fix8l ok');

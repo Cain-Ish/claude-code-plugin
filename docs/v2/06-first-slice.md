@@ -14475,3 +14475,12 @@ Built in this worktree, which stands apart from the installed plugin; the live r
 - No live model runs: no text that Claude gets in `CLAUDE.md` or at session start changes, beside the name in the format sent where setup never ran, if it is there.
 
 **Not in it:** the version line and the release, on the user's word; the GitHub repo's own name; records that name the plugin as it was then.
+
+### 63: result (2026-12-25): built, every check passes, not released
+Built in this worktree, which stands apart from the installed plugin, as section 61 was. 491 product lines, from 486; the self-test pins `3455b80cea6c`.
+- **(a) pass:** the self-test, which now also holds the two manifests together and fails on the old name in the product; validate, strict and with the directory's profile; the comment baseline (201); 16 files.
+- **(b) pass, 3 of 3 scopes,** by the commands the changelog gives ([probe](probes/V2-D39-rename/README.md)). The marketplace update alone moves a user-scope install. At project and local scope it moves the settings and leaves sessions without the plugin until `claude plugin install`; at project scope `claude plugin update` does not help. The changelog says so first. A pinned install moves too.
+- **(c) pass:** on a repo set up by 2.12.0, only the map README changes, in its two lines with the name; a second run writes nothing.
+- **(d)** Gemini (through agy) and the decision-checker each found real defects, now fixed: the README's update command came before the word to read the changelog; lost limits and warnings (what a draft is, Node's own start in the times, auto memory, Linux); a false line on `.claude/rules/`; the 2.7 data folder; the `code-review` keyword, a non-goal of D10. The fixes were not reviewed again.
+- **Departure:** the marketplace entry keeps its description, since it is what a person sees before an install; the self-test keeps it equal to `plugin.json`'s.
+- **Found, not done:** session start's two lines for 2.7's leftovers look in the plugin's data folder, which is new under the new name, so they can no longer appear: `dreamLeft`, the `undone.txt` line and what only they use can go.

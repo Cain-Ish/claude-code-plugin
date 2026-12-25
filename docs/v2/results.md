@@ -1,6 +1,6 @@
 # What was measured, and what was not
 
-The measurements behind the README's figures. The plugin was called `second-brain` when they were made. The records of each run are in [probes/](probes/) and
+The comparisons behind the README's figures. The plugin was called `second-brain` when they were made. The records of each run are in [probes/](probes/) and
 [06-first-slice.md](06-first-slice.md).
 
 **Setup as a whole** was compared with plain Claude (2026-12-24): one person states a decision, changes it in a second session, and a teammate's
@@ -52,4 +52,8 @@ at a session's first prompt that are gone now. What that showed then:
 - *A designer's spec, read in an earlier session,* was kept in 10 of 10 runs (auto memory: 2) and followed in a fresh session in 10 of 10 (auto memory: 0).
 - *A second person on the same repo* got the same decisions through the committed map. Auto memory is per user.
 - *Tokens and steps* were the same as auto memory's on that task, not fewer. The newer figures are above.
+- *Rules, over all 57 checks:* above auto memory in 17, level in 31, below in 9.
 - *Pattern rules* (a required call or a forbidden one) are the weak spot: one was followed in only 3 of 10 runs.
+
+**Single figures the README names,** each from its own small check in [06-first-slice.md](06-first-slice.md): the time added at session start (19.2 and 31.8 ms, p95
+over an empty Node process; section 61), the pasted page (section 59), and the map of 412 entries.

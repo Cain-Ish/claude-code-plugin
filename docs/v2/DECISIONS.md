@@ -45,7 +45,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D36 | Scopes for a monorepo: how does setup give each source its scope, so that the map, the index and what the dream and tailor make follow the source they belong to? | OPEN 2026-11-25 (the user's word: after 2.6.0; 06, section 8, the rethink of 2026-11-25); since 2026-12-23 its option (S) and its check have no subject (the index is gone, 06 section 32): it needs a new question before any work; DEFERRED 2026-12-24 until a monorepo shows a decision applied to the wrong package, or missed (06 section 51) | user + evidence | D10, D13, D22, D29, D35 |
 | V2-D37 | Keep or kill: by what measured rule does each part of the plugin, old or new, stay or go? | LOCKED 2026-12-21 (the user's word: a part stays only on a measured gain over native at an accepted token cost, by D17's measures; the other terms proposed, open until the first pilot; amended before any run) | user + evidence | D17, D19 |
 | V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | DEFERRED 2026-12-22 (attempt 1: A fails; B a failed attempt, T2 measured nothing; attempt 2 failed for B; attempt 3 withdrawn before any run: A finds the decision through the map; nothing ships; trigger: the user; D37 item 6 did not fire it) | evidence | D10, D17, D37 |
-| V2-D39 | What is the plugin called? | LOCKED 2026-12-25 (the user's word: `team-decisions`, with `renames` for installs; the marketplace stays `second-brain`; its check is 06, section 63) | user | D10, D37 |
+| V2-D39 | What is the plugin called? | LOCKED 2026-12-25 (the user's word: `team-decisions`, with `renames` for installs; the marketplace stays `second-brain`; its check, 06, section 63, passes) | user | D03, D10, D25, D37 |
 
 Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/2026-10-22-phase-gate.md](research/2026-10-22-phase-gate.md)); v2 is in its release phase.
 - **Built:** `plugin/` is 2.9.0, released 2026-12-23 (06, section 40), less `/second-brain:status`, `/map-review`, the `when:` line and `decisions.md`, with a line in `CLAUDE.md` for the map README's table (06, sections 42, 44, 46, 50 and 51): 2.10.0, released 2026-12-24 (section 52); then session start without a git call: 2.10.1, released the same day (sections 53 and 54). Then `/check-decisions` before a first commit (section 57) and the shorter setup (section 61): 2.12.0, released the same day (section 62).
@@ -299,7 +299,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
     - **The core's own comparison against native** is A1's v2 arm against M1 (06, 2c: gains on capture and following, none on orientation or cost). R-2
       compares the check against a change.
     - **The name stays** "second-brain": renaming a published marketplace plugin breaks existing installs. The
-      description already states the core (06, section 14).
+      description already states the core (06, section 14). *Replaced 2026-12-25 by V2-D39:* the plugin is `team-decisions`, and `renames` moves installs.
   - **Reopen if:**
     - the triggers of 2026-10-20 above, among them "Claude Code removes or restricts auto memory", on which D37's
       native arm and D38's arm A rest;
@@ -5188,6 +5188,7 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   - *The probe's setup failed twice before it ran:* the CLI refuses `file://` sources, and git's dumb HTTP cannot
     serve its shallow clone. The bridge to `git http-backend` ran both arms. No pass condition changed.
 - **Choice: (K), the release commit names v2's marketplace `second-brain`.** The rule takes (K) when its arm passes.
+  - *Note 2026-12-25:* V2-D39 renames the plugin; the marketplace keeps the name chosen here.
   - Under (K) nothing about the name changes for a v1 install: its update is an ordinary one, so the stand-in's source
     type does not matter. A new user adds the repo and installs `second-brain@second-brain`, as v1's README said.
   - *Rejected:* (R). It also reaches v1 installs, but only because the CLI ignores the changed name. The plugin would
@@ -6282,7 +6283,8 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
 - **Question:** `second-brain` promises more than the plugin holds since D37's removals. What is it called?
 - **Options:** (a) keep the name; (b) keep it, with the label "Team Decisions" (`displayName`); (c) rename the plugin to `team-decisions`, with `renames` for its installs; (d) (c) and the marketplace too.
 - **Choice (the user, 2026-12-25): (c).** It names the core that D10 kept: the team's decisions, rules and requirements.
-- **Rejected:** (a) and (b) keep a name that many other projects use for general notes; (d) `renames` does not cover a marketplace, so every install would have to be made again.
+- **Rejected:** (a) and (b) keep a name that many other projects use for general notes; (d) `renames` does not cover a marketplace, so every install would have to be made again by hand. Under (c) an install at project or local scope needs one command more than an update (06, section 63).
+- **Touches:** D10 (its line "The name stays"), D25 (the marketplace stays), D18 (the waiting line's words), D29 (the map README's template; its 2.12.0 text is listed as an earlier one), D03 (`CHANGELOG.md` joins the product).
 - **Against it:** Anthropic's documentation advises against renaming a published plugin. The repo has no stars or forks today, so it costs least now.
-- **Check:** 06, section 63.
+- **Check:** 06, section 63. **Result:** pass (2026-12-25).
 - **Reopen if:** an install does not move by the documented commands; or the plugin comes to hold more than the team's decisions.

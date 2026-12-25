@@ -90,7 +90,7 @@ export function waiting(root) {
 export function dreamLeft(root, data) {
   const f = path.join(stateDir(root, data), 'dream.lock');
   if (!fs.existsSync(f)) return '';
-  return 'team-decisions: a 2.7.0 dream stopped before it finished; see CHANGELOG.md, "From 2.7".';
+  return 'team-decisions: a 2.7.0 dream stopped before it finished; see https://github.com/Cain-Ish/claude-code-plugin/blob/main/CHANGELOG.md#from-27.';
 }
 export const same = (s) => s.replace(/\s+/g, ' ');
 export const TEXTS = [

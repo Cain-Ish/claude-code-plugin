@@ -7,6 +7,6 @@
   "homepage": "https://github.com/Cain-Ish/claude-code-plugin#readme",
   "repository": "https://github.com/Cain-Ish/claude-code-plugin",
   "license": "MIT",
-  "keywords": ["decisions", "rules", "requirements", "team", "memory", "code-review"],
+  "keywords": ["decisions", "rules", "requirements", "team", "memory"],
   "icon": "./.claude-plugin/icon.png"
 }
