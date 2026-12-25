@@ -81,6 +81,9 @@ Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/202
 - **Check:** user answer (2026-10-19). Release `v1-final` and branch `v1` exist on GitHub at `9718cee`. **Result:**
   pass.
 - **Reopen if:** a security fix to v1 is needed (it lands on branch `v1`; the cut point does not move).
+- **Amended (2026-12-25, by the decider):** the user's word: "We can drop previous version". Branch `v1` is deleted, so
+  v1 gets no more fixes and the trigger above has ended. Tag and release `v1-final` stay at the cut point, `9718cee`,
+  because the ledger's evidence is read there. The same holds for branch `v1` in V2-D03; `main` and `v2` keep their roles.
 
 ### V2-D03 — Branches
 - **Choice:** `main` keeps serving v1 to marketplace installs until v2 is ready and merged. v2 is developed on branch

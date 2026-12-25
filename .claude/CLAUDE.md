@@ -1,7 +1,7 @@
 # second-brain v2: working rules
 
 This branch holds v2 of the second-brain plugin. The product is `plugin/` (2.12.0, released 2026-12-24). v2 replaced v1 on `main` at
-2.0.0; v1 is frozen on branch `v1` (tag `v1-final`). Read v1 with `git show v1-final:<path>` when evidence is
+2.0.0; v1 is dropped; its last state is tag `v1-final`. Read v1 with `git show v1-final:<path>` when evidence is
 needed; never copy v1 code or rules in.
 
 Before any work, read `docs/v2/00-charter.md`, the status table in `docs/v2/DECISIONS.md`, and the map issue
