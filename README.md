@@ -30,7 +30,7 @@ These are instructions Claude follows, not locks: no hook blocks a write.
 
 On 46 small changes, `/check-decisions` found 19 of 20 broken decisions, and Claude Code's own `/code-review medium` 16 of 20 (Sonnet 5.5). Before the
 runs we had asked for a lead of 4, so it missed that by one. The comparisons in full, and what was not measured:
-[results](https://github.com/Cain-Ish/claude-code-plugin/blob/v2/docs/v2/results.md).
+[results](https://github.com/Cain-Ish/claude-code-plugin/blob/dev/docs/v2/results.md).
 
 ## Requirements
 
@@ -114,7 +114,8 @@ Claude can start setup itself, and asks your permission the first time. To allow
 
 - **One hook, at session start** (also after `/clear`, a resume, a fork or a compaction). It calls no model, uses no network and starts no other program. It
   sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 1.9 KB in a repo without setup. It also
-  tells you when entries or drafts wait for review, or when Node or git is missing.
+  tells you when Node or git is missing, and, in a new session or after `/clear`, when entries or drafts wait for review. Outside a git repository it does
+  nothing.
 - **Time:** beside starting Node, the hook adds 19 ms to a session start, and 32 ms with 8 starting at once (95th percentile, on a 32-thread Windows machine).
   On a 3- or 4-core machine that starts many sessions at once, expect a few tenths of a second.
 - **Context:** about 1 KB in `CLAUDE.md`, plus one description each for two skills (setup and `/check-decisions`) and an agent.
@@ -134,7 +135,7 @@ Claude can start setup itself, and asks your permission the first time. To allow
 - **`/check-decisions` from a subfolder** asks before it reads files above it. Without your yes it gives no verdict.
 - **Git problems:** on a Mac without the Command Line Tools, session start does not notice that git is missing, since a placeholder named `git` is there. When
   git cannot read the repo, or does not trust its folder, only setup says so.
-- **Without Node,** session start says so each time, and does nothing else.
+- **Without Node or git,** session start says so each time, and does nothing else.
 - **For contributors:** a copy from a local checkout and one from GitHub share the marketplace name, so only one can be registered on a machine.
 
 ## Uninstall
@@ -150,6 +151,6 @@ Use the scope you installed at. Your `.project-map/` files and what setup create
 
 ## Development
 
-Work goes on in branch `v2`; `main` holds only what you install. The decisions, tests and measurements are in
-[docs/v2](https://github.com/Cain-Ish/claude-code-plugin/tree/v2/docs/v2), and open work is in [issue #115](https://github.com/Cain-Ish/claude-code-plugin/issues/115).
+Work goes on in branch `dev`; `main` holds only what you install. The decisions, tests and measurements are in
+[docs/v2](https://github.com/Cain-Ish/claude-code-plugin/tree/dev/docs/v2), and open work is in [issue #115](https://github.com/Cain-Ish/claude-code-plugin/issues/115).
 Licence: MIT.

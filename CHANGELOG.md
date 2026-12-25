@@ -3,6 +3,10 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.13.1
+
+Nothing to do. 2.13.2 corrects two lines of setup's report and changed no file that setup writes.
+
 ## From 2.13.0
 
 **Run `/team-decisions:setup` again, and commit what it changes:** one sentence of the team-memory text in `CLAUDE.md`. It asks Claude to name a decision once in a session. The old
@@ -44,7 +48,7 @@ claude plugin install team-decisions@second-brain --scope project
 - **`/check-decisions` works before a repo's first commit.** It used to stop there with git's error.
 - **Also gone from the text:** the offers of a skill and of a path rule, "not in your auto memory", and "leave out one-off details". None of them was tested alone.
 
-Why: it does what the longer text did, for fewer tokens (the main comparison: [results](https://github.com/Cain-Ish/claude-code-plugin/blob/v2/docs/v2/results.md)). On Sonnet that also held for a repo's first decisions, a document that changed, a pasted
+Why: it does what the longer text did, for fewer tokens (the main comparison: [results](https://github.com/Cain-Ish/claude-code-plugin/blob/dev/docs/v2/results.md)). On Sonnet that also held for a repo's first decisions, a document that changed, a pasted
 page, and the offer of a check (9 of 10, where 2.10.1's text had 10; in one, Claude added the check without asking).
 
 ## From 2.10.0
