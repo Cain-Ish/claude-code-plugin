@@ -14489,3 +14489,8 @@ Built in this worktree, which stands apart from the installed plugin, as section
 **The user's word:** "Merge and release", to the question whether to merge the rename and release it as 2.13.0. **In:** section 63.
 - **Checks:** (a) the self-test (`59d470cc936d`), validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) no live run with a model: no text that Claude gets in `CLAUDE.md`, the skill, the agent or at session start changed; (d) after the release, in a throwaway config, from GitHub itself: a new install, and a move from `#v2.12.0` by the changelog's commands.
 - **Order:** as in section 62. **Not in it:** the user's installs, which no marketplace update may touch before their word, since at local scope it would leave their sessions without the plugin.
+
+### 64: result (2026-12-25)
+- **(a), (b) pass:** all 8 CI jobs on PR #164, merged into `v2` (`c200ac4e`), its tree equal to the tested one; 16 files, `check1.mjs` passes. PR #165, `validate` and GitGuardian passed, merged into `main` (`86f76f99`), its tree equal to the release branch's. The tag `v2.13.0` is on that merge commit. GitHub release `v2.13.0`.
+- **(d) pass,** from GitHub: a new install at project scope is the product, file for file, and a session loads it; a local install pinned to `#v2.12.0` moves to `#v2.13.0` by the changelog's commands.
+- **The user's three installs were moved right after the merge,** where the registration had set them aside: their marketplace has auto-update on, so their next sessions would have started without the plugin. The choice they answered had named the move. No other file in those repos changed; setup was not run there.
