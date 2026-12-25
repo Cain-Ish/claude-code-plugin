@@ -1,6 +1,6 @@
 # Domain docs
 
-How engineering skills should use this repo's domain documentation on branch `v2`.
+How engineering skills should use this repo's domain documentation on branch `dev`.
 
 ## Before exploring, read these
 

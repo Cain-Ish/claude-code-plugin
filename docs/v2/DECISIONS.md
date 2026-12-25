@@ -4,6 +4,8 @@ The probes (`probes/...`, `docs/v2/probes/...`) were removed from the branch: th
 `probes-archive`; those of 2.8 to 2.13 on 2026-12-25 (06, section 65), at tag `probes-archive-2.13`. Where a link has no file here, read it at
 the tag, as `git show probes-archive-2.13:docs/v2/probes/<path>`.
 
+Branch `v2` is called `dev` since 2026-12-25 (V2-D03). Records before that say `v2`, and GitHub sends its old links on.
+
 Rules: [01-process.md](01-process.md). One record per decision; ids are never renumbered. A LOCKED decision is
 settled; it reopens only when one of its "reopen if" events is observed.
 
@@ -13,7 +15,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | --- | --- | --- | --- | --- |
 | V2-D01 | How are decisions made, checked and tracked? | LOCKED 2026-10-19 | user | — |
 | V2-D02 | Where is v1 cut? | LOCKED 2026-10-19 | user | — |
-| V2-D03 | Which branches carry v1 and v2? | LOCKED 2026-10-19; REOPENED 2026-11-25 (the user's word: `main` holds the product only; 06, section 8, 8n); re-LOCKED 2026-11-26 on 8n (`main` = 29 product files from 2.6.0; an old install updates to only the product) | user | D02 |
+| V2-D03 | Which branches carry v1 and v2? | LOCKED 2026-10-19; REOPENED 2026-11-25 (the user's word: `main` holds the product only; 06, section 8, 8n); re-LOCKED 2026-11-26 on 8n (`main` = 29 product files from 2.6.0; an old install updates to only the product); amended 2026-12-25 (branch `v2` is now `dev`; 06, section 67) | user | D02 |
 | V2-D04 | Where do v2 planning decisions and research live? | LOCKED 2026-10-19 | evidence | D03 |
 | V2-D05 | How are v2 versions numbered? | LOCKED 2026-10-19 (default) | user | D03 |
 | V2-D06 | Which plugins are enabled while working on v2? | LOCKED 2026-10-19 | user | — |
@@ -115,6 +117,9 @@ Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/202
 - **Observation, 2026-11-27 (06, 9, AU-4):** 2.6.1's tag sits on `main`'s merge commit, so the tag's tree, the release's
   source archives and a `#v2.6.1` pin hold only the product (29 files, check 1). The agent's choice, named to the user;
   the tags up to `v2.6.0` stay where they are, on `v2`. No trigger fired.
+- **Amended (2026-12-25, by the decider):** the user's word: "Rename v2 to dev", after the question whether the branch is
+  still needed. Branch `v2` is now `dev`, because the old name reads as a version. The roles stay: work goes on in `dev`,
+  `main` holds only the product, and a release copies it there. The folder `docs/v2/` and the ids keep their names.
 
 ### V2-D04 — Home of v2 planning knowledge
 - **Choice:** everything about v2 (charter, process, decisions, research, probes) lives on branch `v2` under

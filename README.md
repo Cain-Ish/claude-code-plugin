@@ -30,7 +30,7 @@ These are instructions Claude follows, not locks: no hook blocks a write.
 
 On 46 small changes, `/check-decisions` found 19 of 20 broken decisions, and Claude Code's own `/code-review medium` 16 of 20 (Sonnet 5.5). Before the
 runs we had asked for a lead of 4, so it missed that by one. The comparisons in full, and what was not measured:
-[results](https://github.com/Cain-Ish/claude-code-plugin/blob/v2/docs/v2/results.md).
+[results](https://github.com/Cain-Ish/claude-code-plugin/blob/dev/docs/v2/results.md).
 
 ## Requirements
 
@@ -150,6 +150,6 @@ Use the scope you installed at. Your `.project-map/` files and what setup create
 
 ## Development
 
-Work goes on in branch `v2`; `main` holds only what you install. The decisions, tests and measurements are in
-[docs/v2](https://github.com/Cain-Ish/claude-code-plugin/tree/v2/docs/v2), and open work is in [issue #115](https://github.com/Cain-Ish/claude-code-plugin/issues/115).
+Work goes on in branch `dev`; `main` holds only what you install. The decisions, tests and measurements are in
+[docs/v2](https://github.com/Cain-Ish/claude-code-plugin/tree/dev/docs/v2), and open work is in [issue #115](https://github.com/Cain-Ish/claude-code-plugin/issues/115).
 Licence: MIT.

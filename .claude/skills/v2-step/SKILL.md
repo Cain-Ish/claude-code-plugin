@@ -52,7 +52,7 @@ If the doubt changes the step, say so and change it before starting.
 
 Update `DECISIONS.md` (status, result, attempts). In the map issue (edit its body), tick the step under **Next
 steps**, add a line under **Decisions so far** for anything that locked, and add new open questions under **Fog**.
-Then commit with a conventional subject and this body, on a branch made from a freshly fetched `v2`. Push, open a pull
+Then commit with a conventional subject and this body, on a branch made from a freshly fetched `dev`. Push, open a pull
 request or merge only on the user's word:
 
 ```

@@ -14544,3 +14544,7 @@ Built in this worktree, which stands apart from the installed plugin; the live r
 - **An oddity of the CLI:** in this worktree `claude plugin update` said "already at the latest version" while its record said 2.13.0; an uninstall and an install put it right.
 - **The old plugin:** no install of `second-brain` is left. Its five cached versions are marked as orphaned and still held by two running sessions, so they were not deleted. Its two data folders were deleted on the user's word; the three entries that a dream had set aside there are all in this repo's map.
 - **Not checked:** an interactive session; macOS and Linux beyond CI.
+
+## 67: branch `v2` becomes `dev` (2026-12-25)
+**The user's word:** "Rename v2 to dev" (V2-D03, amended). The branch was renamed on GitHub before this was written, at `bd055eed`, so these checks were not registered first. **In:** the workflow (`dev.yml`, was `v2.yml`), the instructions, skills, map and present-tense documents that name the branch. **Out:** this log and the ledger's older records, which keep the name of their day; `docs/v2/` and the decision ids; the README and CHANGELOG on `main`, whose links GitHub sends on until the next release replaces it.
+- **Checks:** (a) `origin/dev` is the commit `v2` was, no `v2` is left on GitHub, and draft PR #125 now goes to `dev`; (b) an old README link opens the page on `dev`; (c) no present-tense text names the old branch; (d) the self-test, the comment baseline and validate pass, and CI's jobs run on a pull request into `dev`.

@@ -10,8 +10,8 @@ more comment lines than `plugin/test/comments-baseline.json` allows, or fewer (t
 is out of scope: probes are frozen records of their checks (those up to 2.13 are at the tags `probes-archive` and `probes-archive-2.13`). The why of the code lives in `docs/v2/DECISIONS.md`
 (decisions) and `docs/v2/06-first-slice.md` (build steps), never in ADR files (`.claude/CLAUDE.md`).
 
-1. **Branch off `v2`**, never `main` (main holds only released products, and a release copies `plugin/` from v2).
-   Done when `git merge-base --is-ancestor origin/v2 HEAD` succeeds.
+1. **Branch off `dev`**, never `main` (main holds only released products, and a release copies `plugin/` from dev).
+   Done when `git merge-base --is-ancestor origin/dev HEAD` succeeds.
 2. **Pick whole files.** `node plugin/test/comments.mjs --estimate` gives the totals, and `--list` gives each comment.
    A pass takes whole files, so each file it touches ends with zero comments. Files under `plugin/` outside `test/`
    are the product: the self-test pins their hash, so they go in their own commit, as a build step registered in 06
@@ -35,4 +35,4 @@ is out of scope: probes are frozen records of their checks (those up to 2.13 are
    `node plugin/test/comments.mjs` and `node plugin/test/selftest.mjs` must pass. For a product commit, move the hash
    in `selftest.mjs` and record the new product hash in 06. Done when all of these pass.
 6. **Commit with the step gate** (`docs/v2/01-process.md`, rule 9: Produced, Doubted, Next needs), then open the PR to
-   `v2`. Done when the PR is open and CI is green.
+   `dev`. Done when the PR is open and CI is green.

@@ -8,7 +8,7 @@ export const ALLOW = ['plugin', '.claude-plugin', 'README.md', 'CHANGELOG.md', '
 export const EXCLUDE = ['plugin/test'];
 const FROM_GIT = ALLOW.filter((p) => !p.startsWith('.github/'));
 
-// The v2 workflow's jobs run plugin/test/, which main does not hold. This one only validates the manifests.
+// The dev workflow's jobs run plugin/test/, which main does not hold. This one only validates the manifests.
 const WORKFLOW = `name: main
 on:
   push:
