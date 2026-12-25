@@ -1,15 +1,15 @@
 {
   "name": "second-brain",
-  "description": "Marketplace for second-brain v2: the team decisions Claude keeps, in git.",
+  "description": "Marketplace for Team Decisions, a plugin that keeps your team's decisions in git for Claude to follow.",
   "owner": {
-    "name": "second-brain"
+    "name": "Cain-Ish"
   },
+  "renames": { "second-brain": "team-decisions" },
   "plugins": [
     {
-      "name": "second-brain",
+      "name": "team-decisions",
       "source": "./plugin",
-      "description": "Keeps the decisions your team makes with Claude (rules, specs, rejected options) as reviewed Markdown in git, so later sessions and teammates see them and can check a change against them.",
-      "version": "2.12.0"
+      "description": "Records your team's decisions, rules and requirements as reviewed Markdown in git, so Claude follows them in later sessions and can check changes against them."
     }
   ]
 }
