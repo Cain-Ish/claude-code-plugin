@@ -59,7 +59,7 @@ Results in tracked files are counts only. No quote, session id, repo name or abs
 *The question,* fixed so that answers compare across counts:
 
 > Short answers, one line each. Do not change your work because of this question, and quote nothing from the map or
-> your transcripts. Since <date>, how did the second-brain plugin work for you?
+> your transcripts. Since <date>, how did the team-decisions plugin (second-brain up to 2.12.0) work for you?
 > (1) Entries you added to `.project-map/`: about how many, and did any feel wrong to add?
 > (2) What got in the way, or what did you need from it and not have?
 > (3) Any hook error or odd output you saw?

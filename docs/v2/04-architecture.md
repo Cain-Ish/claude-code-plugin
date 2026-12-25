@@ -1,6 +1,6 @@
 # v2 architecture
 
-**Status:** describes 2.12.0, released 2026-12-24. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
+**Status:** describes 2.13.0, released 2026-12-25. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -32,7 +32,7 @@ plugin off, for a teammate who does not have it (PM4).
 
 **Left by earlier versions, and still handled:** entries with `- proposed: dream <date>` and files ending in `.draft` under `.claude/` wait for a
 review; an entry's `when:` line is kept. `.project-map/dreams.md`, `evals/` and `drafts/` have no use any more. Per machine, a 2.7 dream that stopped
-leaves `dream.lock` or `undone.txt` in the plugin's data folder, and session start says so.
+leaves `dream.lock` or `undone.txt` in the plugin's data folder; session start's lines for them look under the new name and no longer find them (06, section 63).
 
 **Setup never commits.** It creates a file only when it is missing. It replaces one only when its text is an earlier version's template (listed by
 hash in `setup.mjs`) and git shows it committed and unchanged. In `CLAUDE.md` it finds an earlier version's texts by length and hash, and replaces them only when no edited remainder shows (an old opening or a later phrase of it) and the file's line endings are all alike; else it leaves them, and at most appends a text that is missing. `.claude/rules/project-map.md`, from 2.10.1 and before, stays, and the report says that it can go. It refuses a home folder, and any target that a link carries out of the repo. Its
@@ -55,7 +55,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
 - **Always on, per session:** 0.9 KB in `CLAUDE.md`, the whole section.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
   CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8.
-- **Code:** 486 product lines.
+- **Code:** 491 product lines.
 
 ## Known weaknesses, each with its trigger
 
@@ -76,7 +76,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
 - **The `decision-checker` can write anywhere:** `memory: project` gives it Write and Edit with no path scope, so its limit to its own folder is
   an instruction, not a guard. Whether it catches a missed pattern rule on Opus (P1 R2) is not measured.
 - **The clause "unless you named it earlier in this session"** does nothing on Sonnet 5.5 (06, section 60, stage 2; D23).
-- **An edited copy of an earlier version's texts in `CLAUDE.md`** stays long: setup names it, and the README says how to move.
+- **An edited copy of an earlier version's texts in `CLAUDE.md`** stays long: setup names it, and `CHANGELOG.md` says how to move.
 - **Template text reaches a repo set up earlier only where the repo left it untouched;** otherwise the setup skill offers the new lines.
 - **Small machines with many sessions.** On a 4-core runner at 8 concurrent, session start added 143 ms p95 and more in 2.0.0's alpha builds.
 

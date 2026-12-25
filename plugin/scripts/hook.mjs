@@ -18,7 +18,7 @@ const stopped = (e, wrote) => {
   while (!there(at) && path.dirname(at) !== at) at = path.dirname(at);
   const p = rel(root, at);
   const why = !p || p.startsWith('..') || path.isAbsolute(p) ? e.code ?? 'an unexpected error' : ['EEXIST', 'ENOTDIR'].includes(e.code) ? `${safeName(p)} is not a folder` : `${e.code} at ${safeName(p)}`;
-  console.log(`second-brain setup stopped: ${why}. Already written: ${wrote.join(', ') || 'nothing'}.`);
+  console.log(`team-decisions setup stopped: ${why}. Already written: ${wrote.join(', ') || 'nothing'}.`);
 };
 const noGit = () => {
   if (!there(path.join(root, '.git'))) return {};
@@ -37,7 +37,7 @@ if (old) {
 } else if (which === 'session-start') {
   const notes = [];
   const off = noGit();
-  if (off?.why) notes.push(`second-brain: the ${off.why}`);
+  if (off?.why) notes.push(`team-decisions: the ${off.why}`);
   const person = !String(process.env.CLAUDE_CODE_ENTRYPOINT ?? '').startsWith('sdk-');
   if (!off && ['startup', 'clear'].includes(input.source)) {
     try { const w = waiting(root); if (w) notes.push(w); } catch {}

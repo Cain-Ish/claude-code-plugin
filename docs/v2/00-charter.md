@@ -1,7 +1,7 @@
-# second-brain v2 — charter
+# Team Decisions (v2): charter
 
 **Status:** the concept phase ran from 2026-10-19 to 2026-10-22. v2 replaced v1 on `main` at 2.0.0 (2026-11-12) and is
-at 2.12.0 (released 2026-12-24; `main` and the release tags hold only the product) on branch `v2`. This file is the working brief for v2, rewritten 2026-12-25 to say only what holds now. It replaces the original request
+at 2.13.0 (released 2026-12-25; `main` and the release tags hold only the product) on branch `v2`. This file is the working brief for v2, rewritten 2026-12-25 to say only what holds now. It replaces the original request
 (quoted at the end) and says what changed. The longer text before the rewrite, with the reason for each change: `git show 823e6903:docs/v2/00-charter.md`. Process: [01-process.md](01-process.md). Decisions:
 [DECISIONS.md](DECISIONS.md).
 
@@ -16,7 +16,7 @@ re-argues settled decisions.
 ## What v2 is
 
 **The main idea**, which every step is checked against ([01-process.md](01-process.md), rule 9; V2-D10, re-locked
-2026-12-23 on the user's word): second-brain makes Claude work like a senior member of this team.
+2026-12-23 on the user's word): the plugin makes Claude work like a senior member of this team.
 - **It knows what the team decided.** Decisions stated in sessions, and requirements read in
   documents outside the repo, are kept as status-tracked entries in committed Markdown. Later sessions and teammates
   see them, and a change can be checked against them.
@@ -138,3 +138,4 @@ Each line's reason and evidence are in the record it names; the first line's rea
 | 2026-12-22 | `tailor` and its trials go | V2-D34 |
 | 2026-12-23 | The document index and the forced question go: v2 claims that recorded decisions are kept and followed, and nothing about the repo's other documents. Noticing a better way to work is dropped as a direction | V2-D22, D10 |
 | 2026-12-24 | `/second-brain:status`, `/map-review`, the `when:` line and `decisions.md` go; the team-memory text in `CLAUDE.md` becomes a third as long | V2-D37, D29 |
+| 2026-12-25 | The plugin, `second-brain` until now, is called `team-decisions`: the name says what is left | V2-D39 |

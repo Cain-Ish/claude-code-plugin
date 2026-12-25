@@ -154,7 +154,7 @@ const empty = path.join(tmp, 'no-git-here');
 fs.mkdirSync(empty);
 await tryCheck('Q-8 a repo where git cannot run: git not found', () => {
   const x = hook(base(), 'session-start', { source: 'startup' }, { extra: { PATH: empty } });
-  check('Q-8 a repo where git cannot run: git not found', x.status === 0 && x.out === '' && x.msg === 'second-brain: the project map needs git, and git was not found on PATH.', `${x.msg} | ${x.out.slice(0, 80)}`);
+  check('Q-8 a repo where git cannot run: git not found', x.status === 0 && x.out === '' && x.msg === 'team-decisions: the project map needs git, and git was not found on PATH.', `${x.msg} | ${x.out.slice(0, 80)}`);
 });
 for (const [why, extra, says, pre] of [
   // no system or global config, so a runner's safe.directory (CI's macOS and Linux) cannot trust the folder

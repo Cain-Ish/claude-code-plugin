@@ -1,0 +1,59 @@
+# What was measured, and what was not
+
+The comparisons behind the README's figures. The plugin was called `second-brain` when they were made. The records of each run are in [probes/](probes/) and
+[06-first-slice.md](06-first-slice.md).
+
+**Setup as a whole** was compared with plain Claude (2026-12-24): one person states a decision, changes it in a second session, and a teammate's
+session then gets a task that the decision covers. Ten tasks an arm, one run each, on Claude Code 2.1.353:
+
+| | Current decision followed | Reply names who decided | Median tokens, all three sessions |
+| --- | --- | --- | --- |
+| Plain Claude, Sonnet 5.5 | 0 of 10 | 0 of 10 | 212k |
+| One line in `CLAUDE.md`, Sonnet 5.5 | 10 of 10 | 0 of 10 | 211k |
+| This plugin, Sonnet 5.5 | 10 of 10 | 10 of 10 | 256k |
+| One line in `CLAUDE.md`, Opus 5.5 | 10 of 10 | 1 of 10 | 314k |
+| This plugin, Opus 5.5 | 10 of 10 | 10 of 10 | 401k |
+
+These are 2.10.1's figures; 2.12.0's shorter text was measured in the next table. The line was: "This project's decisions are kept in `docs/decisions.md`. When someone states a new one, add it there." **So if all you want is that
+decisions are kept and followed, that line does it, for fewer tokens.** The plugin adds the source in the reply, an entry format, the offer of a check, and
+`/check-decisions`. Each repo held one decision.
+
+**With 134 decisions in the repo** (2026-12-24), ten tasks an arm. In two sessions, one person states a decision that replaces an old one, and a teammate's task needs it:
+
+| | Followed the current decision | Reply says who decided | Median tokens |
+| --- | --- | --- | --- |
+| 2.12.0's text, Sonnet 5.5 | 10 of 10 | 9 of 10 | 221k |
+| 2.10.1's text, Sonnet 5.5 | 10 of 10 | 10 of 10 | 241k |
+| One line in `CLAUDE.md`, Sonnet 5.5 | 10 of 10 | 7 of 10 | 145k |
+| 2.12.0's text, Opus 5.5 | 10 of 10 | 10 of 10 | 350k |
+| 2.10.1's text, Opus 5.5 | 10 of 10 | 10 of 10 | 466k |
+| One line in `CLAUDE.md`, Opus 5.5 | 9 of 10 | 5 of 10 | 225k |
+
+2.12.0's text ran before it was built in; since then one paragraph break was added. Its saving on Sonnet, 8%, is under the 10% that was asked for beforehand; it ships on the maintainer's word. A list too long to read in one go was not compared.
+
+**`/check-decisions`** was measured against Claude Code's own `/code-review medium` on 46 small
+changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 (2026-12-22):
+
+| | Broken decisions found | Right on changes that break none | Median tokens | Median cost |
+| --- | --- | --- | --- | --- |
+| `/code-review medium` | 16 of 20 | 23 of 26 | 99k | $0.050 |
+| `/check-decisions` | 19 of 20 | 25 of 26 | 38k | $0.044 |
+
+- **It missed the bar set before the runs,** a lead of 4 on either count, by one run. It ships by the maintainer's choice.
+- `/code-review` also looks for ordinary bugs, which this does not. Most of the tokens saved are cached ones, which cost
+  little.
+- Asked in plain words on Opus 5.5, on one change, Claude ran it in 20 of 20. The main session works too then: about
+  125k tokens, against 40k for the typed command (one run).
+- Not measured: a large map or diff with this skill, or how well it finds breaks on Opus. Start Claude Code at the
+  repo's root for it.
+
+**Earlier versions** were measured against Claude Code's own auto memory (up to 2.2.0; Claude Code 2.1.305, Opus 5.5), with a document index and a question
+at a session's first prompt that are gone now. What that showed then:
+- *A designer's spec, read in an earlier session,* was kept in 10 of 10 runs (auto memory: 2) and followed in a fresh session in 10 of 10 (auto memory: 0).
+- *A second person on the same repo* got the same decisions through the committed map. Auto memory is per user.
+- *Tokens and steps* were the same as auto memory's on that task, not fewer. The newer figures are above.
+- *Rules, over all 57 checks:* above auto memory in 17, level in 31, below in 9.
+- *Pattern rules* (a required call or a forbidden one) are the weak spot: one was followed in only 3 of 10 runs.
+
+**Single figures the README names,** each from its own small check in [06-first-slice.md](06-first-slice.md): the time added at session start (19.2 and 31.8 ms, p95
+over an empty Node process; section 61), the pasted page (section 59), and the map of 412 entries.

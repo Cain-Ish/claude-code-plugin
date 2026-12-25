@@ -8,8 +8,8 @@ the code does not show. It is plain Markdown, reviewed like code: an entry count
 
 ## The plugin's skill
 
-Claude starts `/second-brain:setup` when it fits. It asks your permission the first time. To allow it in advance, add
-`Skill(second-brain:setup)` to `permissions.allow` in `.claude/settings.json`.
+Claude starts `/team-decisions:setup` when it fits. It asks your permission the first time. To allow it in advance, add
+`Skill(team-decisions:setup)` to `permissions.allow` in `.claude/settings.json`.
 
 ## An entry
 

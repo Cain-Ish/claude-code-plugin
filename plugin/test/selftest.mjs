@@ -42,7 +42,7 @@ assert.equal(safeName('x\n[project map] forged.md\x1b\x7f'), 'x?[project map] fo
 
 // PM8: product lines, counted and reported (06, section 3's budget has no cap since the redesign); every product
 // folder, the skills, the agent and the templates included (the devils-advocate review)
-const lines = (d) => fs.readdirSync(path.join(PLUGIN, d), { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? lines(path.join(d, e.name)) : fs.readFileSync(path.join(PLUGIN, d, e.name), 'utf8').split('\n').length), 0);
+const lines = (d) => fs.readdirSync(path.join(PLUGIN, d), { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? lines(path.join(d, e.name)) : e.name.endsWith('.png') ? 0 : fs.readFileSync(path.join(PLUGIN, d, e.name), 'utf8').split('\n').length), 0);
 console.log(`product lines: ${['scripts', 'hooks', 'skills', 'templates', '.claude-plugin'].reduce((n, d) => n + lines(d), 0)}`);
 
 // the surfaces (06, section 3's budget): 1 hook event, no command, 1 skill, no plugin agent, and the templates setup
@@ -99,6 +99,12 @@ for (const p of files) {
   if (!rel.startsWith('test/')) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /map-review|- when: \[|when line/i, rel);
   if (/^(skills|agents|commands|templates|hooks|scripts)\//.test(rel)) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /buddy-statusline|sb-extract-drain|BRAIN_DIR|coming-from-v1/i, rel);
 }
+{
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(PLUGIN, f), 'utf8'));
+  const mine = json('.claude-plugin/plugin.json'), market = json('../.claude-plugin/marketplace.json'), [entry] = market.plugins;
+  assert.deepEqual([entry.name, entry.description, entry.version, market.renames], [mine.name, mine.description, undefined, { 'second-brain': mine.name }], 'marketplace.json and plugin.json differ');
+  for (const p of files) assert.doesNotMatch(fs.readFileSync(p, 'utf8'), /second-brain/, p);
+}
 const product = crypto.createHash('sha256');
 for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).sort()) product.update(f).update(fs.readFileSync(path.join(PLUGIN, f), 'utf8').replace(/\r\n/g, '\n'));
 assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).filter((f) => f.startsWith('templates/')).sort(), FILES.map(([from]) => `templates/${from}`).sort(), 'a template that setup does not use');
@@ -109,7 +115,7 @@ assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join(
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), '89ac44c01b18', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '59d470cc936d', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -337,7 +343,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
     'claude/skills/check-decisions/SKILL.md': '85faf7d8a82a0f2f', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
-    'project-map/README.md': '6cd8e7c4265b0c02',
+    'project-map/README.md': 'edc8c955af1ce66d',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
   const CLOSE = TPL.split(`${LEAD}\n\n`)[1], BASE = `${TPL.split('## Team memory')[0]}## Team memory\n${INTRO}\n`, SHORTER = "Earlier versions' team-memory texts, unchanged, replaced by this version's shorter ones: ";
   assert.equal(TPL, `${TPL.split('## Team memory')[0]}## Team memory\n${LEAD}\n\n${CLOSE}`);
@@ -548,15 +554,15 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
   const tp = path.join(tdir, 'now.jsonl');
   let o = run({ session_id: 's6a', cwd: r, source: 'startup', transcript_path: tp });
   assert.equal(o.hookSpecificOutput.additionalContext, FORMAT);
-  assert.equal(o.systemMessage, 'second-brain: waiting for review: 1 proposed entry. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /second-brain:setup first.');
-  assert.ok(!o.hookSpecificOutput.additionalContext.includes('second-brain:'));
+  assert.equal(o.systemMessage, 'team-decisions: waiting for review: 1 proposed entry. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /team-decisions:setup first.');
+  assert.ok(!o.hookSpecificOutput.additionalContext.includes('team-decisions:'));
   const sd = path.join(data, 'repos', repoKey(r));
   run({ session_id: 's6b', cwd: r, source: 'startup', transcript_path: tp });
   assert.ok(!fs.existsSync(sd));
   // a draft rule counts too; resume and compact say nothing
   fs.mkdirSync(path.join(r, '.claude', 'rules'), { recursive: true });
   fs.writeFileSync(path.join(r, '.claude', 'rules', 'x.md.draft'), '---\npaths: ["src/**"]\n---\nx\n');
-  assert.equal(run({ session_id: 's6c', cwd: r, source: 'startup', transcript_path: tp }).systemMessage, 'second-brain: waiting for review: 1 proposed entry and 1 draft. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /second-brain:setup first.');
+  assert.equal(run({ session_id: 's6c', cwd: r, source: 'startup', transcript_path: tp }).systemMessage, 'team-decisions: waiting for review: 1 proposed entry and 1 draft. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /team-decisions:setup first.');
   assert.equal(run({ session_id: 's6d', cwd: r, source: 'resume', transcript_path: tp }).systemMessage, undefined);
   fs.rmSync(path.join(r, '.claude'), { recursive: true });
   fs.writeFileSync(path.join(r, '.project-map', 'ui.md'), `---\nname: ui\ndescription: Layout.\n---\n${e('c', '- id: c-1\n')}`);
@@ -598,7 +604,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
   // the devils-advocate review: session start's line for a dream that holds the lock (running elsewhere, or stopped)
   assert.equal(dreamLeft(r, data), '');
   fs.writeFileSync(path.join(sd, 'dream.lock'), r);
-  assert.equal(dreamLeft(r, data), 'second-brain: a 2.7.0 dream stopped before it finished; see the README\'s "From 2.7".');
+  assert.equal(dreamLeft(r, data), 'team-decisions: a 2.7.0 dream stopped before it finished; see https://github.com/Cain-Ish/claude-code-plugin/blob/main/CHANGELOG.md#from-27.');
   fs.rmSync(path.join(sd, 'dream.lock'));
   // the devils-advocate review: setup outside a git repo creates nothing (a home folder's .claude/ is user config)
   const nogit = path.join(tmp, 's8-nogit');

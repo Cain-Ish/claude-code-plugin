@@ -49,7 +49,7 @@ const WHEN = {
 for (const [k, w] of Object.entries(WHEN)) await tryCheck(`2 when Claude starts ${k}`, () => check(`2 when Claude starts ${k}`, desc(SK[k]).endsWith(w) && !desc(SK[k]).includes(': '), desc(SK[k])));
 
 // 4. the README says each skill's first start by Claude asks once, and how to allow them in advance
-await tryCheck('4 permissions in the README', () => check('4 permissions in the README', flat(text(README)).includes('Claude starts `/second-brain:setup` when it fits. It asks your permission the first time. To allow it in advance, add `Skill(second-brain:setup)` to `permissions.allow` in `.claude/settings.json`.'), text(README).slice(-400)));
+await tryCheck('4 permissions in the README', () => check('4 permissions in the README', flat(text(README)).includes('Claude starts `/team-decisions:setup` when it fits. It asks your permission the first time. To allow it in advance, add `Skill(team-decisions:setup)` to `permissions.allow` in `.claude/settings.json`.'), text(README).slice(-400)));
 
 // 5. audit 6: setup's grant covers only its own command
 await tryCheck("5 setup's grant", () => {
@@ -107,7 +107,7 @@ await tryCheck('R11 no due line while a dream runs', () => {
   fs.mkdirSync(M.stateDir(w.r, w.data), { recursive: true });
   fs.writeFileSync(path.join(M.stateDir(w.r, w.data), 'dream.lock'), 'x');
   const o = w.start('cli');
-  check('R11 no due line while a dream runs', !/dream (is|would be) due/.test(o.ctx + o.msg) && o.msg.includes('second-brain: a 2.7.0 dream stopped before it finished; see the README\'s "From 2.7".'), JSON.stringify(o.msg));
+  check('R11 no due line while a dream runs', !/dream (is|would be) due/.test(o.ctx + o.msg) && o.msg.includes('team-decisions: a 2.7.0 dream stopped before it finished; see https://github.com/Cain-Ish/claude-code-plugin/blob/main/CHANGELOG.md#from-27.'), JSON.stringify(o.msg));
 });
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(failed ? `${failed} case(s) failed` : 'fix8l ok');

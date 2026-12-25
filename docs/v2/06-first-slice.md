@@ -14456,3 +14456,36 @@ Built in this worktree, which stands apart from the installed plugin; the live r
 - **(c) Passes, 3 of 3 on every point** ([rows](probes/V2-release-2120/results/accept.jsonl)), Sonnet 5.5.
 - **Released:** PR #159, all CI jobs passed, merged into `v2` (`56964a43`), its tree equal to the tested one. PR #160, `validate` and GitGuardian passed, merged into `main` (`bc23202f`). The tag `v2.12.0` is on that merge commit, and check 1 passes on its archive (14 files). GitHub release `v2.12.0`.
 - **(f)** An install from GitHub is the product, file for file. Its setup, run on a repo set up by 2.10.1, took `CLAUDE.md` from 3,085 bytes to 1,010 and updated the skill and the map's README; session start sent nothing after it. The user's three installs were moved to 2.12.0 afterwards, on their word; their repos did not change.
+
+## 63: the plugin is called `team-decisions` (registered 2026-12-25, before the code)
+**The user's word (2026-12-25):** the name, description and documentation should say what the plugin is now and meet the rules for a marketplace plugin. Told that a rename touches every install and each repo's `Skill(second-brain:setup)` permission, and offered a new label alone, they chose the full rename (V2-D39).
+
+**Read in Anthropic's documentation (2026-12-25):** a plugin's name may not start with `claude-`; a published name should stay, and `renames` in `marketplace.json` moves installs when it does not; `renames` does not cover a marketplace's own name; `version` belongs in one of the two files, and `plugin.json` wins; the plugin directory wants a README, a license and a square PNG icon of 512 px or more (code.claude.com/docs/en/plugins/host-marketplace and /marketplace-reference; claude.com/docs/plugins/pre-submission-checklist).
+
+**What changes:**
+- **`plugin.json`:** `name`, `displayName`, the description, `homepage`, `repository`, `keywords`, an icon. **`marketplace.json`:** the entry's name, `renames`, no `version` and no second description to keep in step. The marketplace stays `second-brain`, or every install would have to be made again.
+- **What the plugin prints, and the map README's template:** the new name. The template's 2.12.0 text joins the earlier ones, so setup updates an unchanged copy.
+- **`README.md`:** a user's guide. The upgrade notes move to `CHANGELOG.md`, which joins the product; the measurements move to `docs/v2/results.md`, with their main figures and the token cost kept in the README.
+
+**Checks:**
+- **(a)** The self-test, `claude plugin validate --strict` on both manifests, `claude plugin validate plugin --profile directory --strict`, the comment baseline, and `product.mjs` with `check1.mjs`.
+- **(b)** In a throwaway config, 2.12.0 installed at project, local and user scope from a git marketplace, which then gets this version: after the documented update commands, each scope lists `team-decisions` enabled and not `second-brain`, and session start runs from the new version. *Pass: 3 of 3 scopes.* What a person must do by hand is written in the changelog.
+- **(c)** Setup on a repo set up by 2.12.0: the map README takes the new name, no other file changes, a second run writes nothing.
+- **(d)** No sentence is lost that a user needs: the decision-checker reviews the README, changelog and results page against the old README; Gemini (agy) reviews the same.
+- No live model runs: no text that Claude gets in `CLAUDE.md` or at session start changes, beside the name in the format sent where setup never ran, if it is there.
+
+**Not in it:** the version line and the release, on the user's word; the GitHub repo's own name; records that name the plugin as it was then.
+
+### 63: result (2026-12-25): built, every check passes, not released
+Built in this worktree, which stands apart from the installed plugin, as section 61 was. 491 product lines, from 486; the self-test pins `3455b80cea6c`.
+- **(a) pass:** the self-test, which now also holds the two manifests together and fails on the old name in the product; validate, strict and with the directory's profile; the comment baseline (201); 16 files.
+- **(b) pass, 3 of 3 scopes,** by the commands the changelog gives ([probe](probes/V2-D39-rename/README.md)). The marketplace update alone moves a user-scope install. At project and local scope it moves the settings and leaves sessions without the plugin until `claude plugin install`; at project scope `claude plugin update` does not help. The changelog says so first. A pinned install moves too.
+- **(c) pass:** on a repo set up by 2.12.0, only the map README changes, in its two lines with the name; a second run writes nothing.
+- **(d)** Gemini (through agy) and the decision-checker each found real defects, now fixed: the README's update command came before the word to read the changelog; lost limits and warnings (what a draft is, Node's own start in the times, auto memory, Linux); a false line on `.claude/rules/`; the 2.7 data folder; the `code-review` keyword, a non-goal of D10. The fixes were not reviewed again.
+- **Departure:** the marketplace entry keeps its description, since it is what a person sees before an install; the self-test keeps it equal to `plugin.json`'s.
+- **Found, not done:** session start's two lines for 2.7's leftovers look in the plugin's data folder, which is new under the new name, so they can no longer appear: `dreamLeft`, the `undone.txt` line and what only they use can go.
+
+## 64: 2.13.0 (registered 2026-12-25, before the merge)
+**The user's word:** "Merge and release", to the question whether to merge the rename and release it as 2.13.0. **In:** section 63.
+- **Checks:** (a) the self-test (`59d470cc936d`), validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) no live run with a model: no text that Claude gets in `CLAUDE.md`, the skill, the agent or at session start changed; (d) after the release, in a throwaway config, from GitHub itself: a new install, and a move from `#v2.12.0` by the changelog's commands.
+- **Order:** as in section 62. **Not in it:** the user's installs, which no marketplace update may touch before their word, since at local scope it would leave their sessions without the plugin.

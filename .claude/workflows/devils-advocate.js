@@ -17,7 +17,7 @@ const scope = (() => {
 })()
 
 const CTX = `
-Repo: the working directory — branch v2 of the second-brain Claude Code plugin (per-repo project memory for Claude Code).
+Repo: the working directory — branch v2 of the team-decisions Claude Code plugin (per-repo project memory for Claude Code).
 Inspect real state: \`git -C "${REPO}" log --oneline -12\`, \`git -C "${REPO}" diff\`, and the files themselves.
 v1 is frozen at tag v1-final; read it with \`git -C "${REPO}" show v1-final:<path>\`.
 
