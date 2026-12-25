@@ -1,8 +1,7 @@
 # v2 first slice: the walking skeleton
 
-**Status:** draft, from the locked set in [DECISIONS.md](DECISIONS.md) and the architecture in
-[04-architecture.md](04-architecture.md). It is built after the concept phase's gate, and measured by the eval in
-[05-eval-plan.md](05-eval-plan.md).
+**Status:** the build log. It began on 2026-10-22 as the plan of the first slice; every build step since is registered at its end before it is built, with its
+result after. What the plugin is today: [04-architecture.md](04-architecture.md). The text down to "Step 2 in four commits" is the first slice's plan, as it stood then.
 
 ## Order (PM1: outcome before input)
 
