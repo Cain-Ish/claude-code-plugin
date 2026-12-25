@@ -1,4 +1,3 @@
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -19,8 +18,8 @@ it there, as \`.project-map/README.md\` shows, and mark an older one that it rep
 
 export const SOURCE = 'Before you follow an entry that came from a document, check that the document still says it; if not, follow the document.';
 
-export const NAME = `When you finish, name each recorded decision you followed and who or what it came from, unless you named it earlier in
-this session; not one that has ended.`;
+export const NAME = `When you finish, name each recorded decision you followed and who or what it came from, except one that has ended. Once a
+reply has named a decision, later replies in this session leave it out.`;
 
 export const OFFER = 'When a tool could enforce a rule you recorded, offer the user a check for it; do not add it unasked.';
 
@@ -63,16 +62,7 @@ const under = (root, d) => {
 };
 export const mapMd = (root) => under(root, MAP).filter((p) => p.endsWith('.md') && !p.includes('/.dream-run/') && !p.startsWith(`${MAP}/drafts/`));
 
-export function gitDir(root) {
-  let dir = path.join(root, '.git');
-  if (fs.statSync(dir).isFile()) dir = path.resolve(root, /^gitdir:\s*(.+?)\s*$/m.exec(fs.readFileSync(dir, 'utf8'))[1]);
-  try { dir = path.resolve(dir, fs.readFileSync(path.join(dir, 'commondir'), 'utf8').trim()); } catch {}
-  return dir;
-}
-export const repoKey = (root) => crypto.createHash('sha256').update(fs.realpathSync.native(gitDir(root))).digest('hex').slice(0, 16);
-
 export const gitWhy = (r) => (r.error ? 'git was not found on PATH' : /safe\.directory/.test(r.stderr ?? '') ? "git does not trust this folder (another user owns it; see git's safe.directory)" : "git could not read this repository");
-export const stateDir = (root, data) => path.join(data, 'repos', repoKey(root));
 function drafts(root) {
   const out = [];
   for (const d of ['rules', 'agents']) try { for (const f of fs.readdirSync(path.join(root, '.claude', d))) if (f.endsWith('.md.draft')) out.push(`.claude/${d}/${f}`); } catch {}
@@ -86,11 +76,6 @@ export function waiting(root) {
   if (!proposed && !d) return '';
   const parts = [proposed ? `${proposed} proposed ${proposed === 1 ? 'entry' : 'entries'}` : '', d ? `${d} draft${d === 1 ? '' : 's'}` : ''].filter(Boolean);
   return `team-decisions: waiting for review: ${parts.join(' and ')}. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /team-decisions:setup first.`;
-}
-export function dreamLeft(root, data) {
-  const f = path.join(stateDir(root, data), 'dream.lock');
-  if (!fs.existsSync(f)) return '';
-  return 'team-decisions: a 2.7.0 dream stopped before it finished; see https://github.com/Cain-Ish/claude-code-plugin/blob/main/CHANGELOG.md#from-27.';
 }
 export const same = (s) => s.replace(/\s+/g, ' ');
 export const TEXTS = [

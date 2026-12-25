@@ -8,7 +8,7 @@ import path from 'node:path';
 import { spawnSync as spawnRaw } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { EARLIER, FILES, sum, setup } from '../scripts/setup.mjs';
-import { INSTRUCTION, SOURCE, NAME, OFFER, TEXTS, leadOf, safeName, gitDir, repoKey, dreamLeft, waiting, mapMd, entries } from '../scripts/map.mjs';
+import { INSTRUCTION, SOURCE, NAME, OFFER, TEXTS, leadOf, safeName, waiting, mapMd, entries } from '../scripts/map.mjs';
 
 const PLUGIN = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOOK = path.join(PLUGIN, 'scripts', 'hook.mjs');
@@ -34,7 +34,7 @@ const spawnSync = (cmd, args = [], opts = {}) => {
 // 06, section 4, 4i: 392c26c2a5e9 at 1,765 bytes until the document clause was narrowed)
 const textsOf = (v) => { const [intro, rest] = fs.readFileSync(path.join(PLUGIN, 'test', 'earlier', v, 'CLAUDE.template.md'), 'utf8').replace(/\r\n/g, '\n').split('## Team memory\n')[1].trimEnd().split(/\n\n(?=This project keeps a map)/), [ins, ...more] = (rest ?? '').split(/\n\n(?=Before you follow|When you finish|When what you)/); return [intro, ins, ...more]; };
 const [INTRO, INSTRUCTION210, SOURCE210, NAME210, OFFER210] = textsOf('2.10.1'), LEAD210 = [INSTRUCTION210, SOURCE210, NAME210, OFFER210].join('\n\n'), INSTRUCTION290 = textsOf('2.9.0')[1];
-assert.deepEqual([INSTRUCTION, SOURCE, NAME, OFFER].map(sum), ['17ad0a68a4f05423', '2ac3f851d5d2e2ef', 'dfcad6922582b82f', '1bb5f85a8f3c5f02']);
+assert.deepEqual([INSTRUCTION, SOURCE, NAME, OFFER].map(sum), ['17ad0a68a4f05423', '2ac3f851d5d2e2ef', '5809c209eab171e9', '1bb5f85a8f3c5f02']);
 const LEAD = `${INSTRUCTION}\n\n${SOURCE}\n\n${NAME}\n\n${OFFER}`;
 assert.equal(leadOf(TEXTS), LEAD);
 const FORMAT = `${LEAD}\n\n\`.project-map/README.md\` is not there yet. It would show this:\n\n${(({ 1: t }) => t.trimEnd())(/^(## An entry\n[\s\S]*?)^## Reviewing the map$/m.exec(fs.readFileSync(path.join(PLUGIN, 'templates', 'project-map', 'README.md'), 'utf8').replace(/\r\n/g, '\n')))}`;
@@ -115,7 +115,7 @@ assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join(
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), '59d470cc936d', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), 'd980fd988ebc', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -243,25 +243,6 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
   fs.symlinkSync(outside, path.join(ins, '.claude'), 'junction');
   assert.equal(hook('session-start', { session_id: `${sid}-out` }, ins), FORMAT);
 }
-// 06, section 3, S2: one key per repo for the per-machine state, the same from a linked worktree; another repo differs
-{
-  const r = path.join(tmp, 'key');
-  const w = path.join(tmp, 'key-wt');
-  fs.mkdirSync(r);
-  const g = (cwd, ...a) => { const x = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd, encoding: 'utf8' }); assert.equal(x.status, 0, x.stderr); };
-  g(r, 'init', '-q');
-  g(r, 'commit', '-q', '--allow-empty', '-m', 'k');
-  g(r, 'worktree', 'add', '-q', w);
-  assert.equal(fs.realpathSync.native(gitDir(w)), fs.realpathSync.native(gitDir(r)));
-  assert.equal(repoKey(w), repoKey(r));
-  assert.match(repoKey(r), /^[0-9a-f]{16}$/);
-  // two paths that differ only in punctuation keep their own keys (agy's S2 round)
-  for (const d of ['foo-bar', 'foo_bar']) { fs.mkdirSync(path.join(tmp, d)); g(path.join(tmp, d), 'init', '-q'); }
-  assert.notEqual(repoKey(path.join(tmp, 'foo-bar')), repoKey(path.join(tmp, 'foo_bar')));
-  assert.notEqual(repoKey(r), repoKey(repo));
-  assert.throws(() => gitDir(path.join(tmp, 'nowhere')));
-}
-
 // 06, section 3, S5 (D29): setup on five repo shapes. Every file that existed keeps its sha256; every missing template
 // is created; a second run creates nothing and changes nothing
 {
@@ -345,13 +326,13 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
     'claude/skills/check-decisions/SKILL.md': '85faf7d8a82a0f2f', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
     'project-map/README.md': 'edc8c955af1ce66d',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
-  const CLOSE = TPL.split(`${LEAD}\n\n`)[1], BASE = `${TPL.split('## Team memory')[0]}## Team memory\n${INTRO}\n`, SHORTER = "Earlier versions' team-memory texts, unchanged, replaced by this version's shorter ones: ";
+  const CLOSE = TPL.split(`${LEAD}\n\n`)[1], BASE = `${TPL.split('## Team memory')[0]}## Team memory\n${INTRO}\n`, SHORTER = "Earlier versions' team-memory texts, unchanged, replaced by this version's: ";
   assert.equal(TPL, `${TPL.split('## Team memory')[0]}## Team memory\n${LEAD}\n\n${CLOSE}`);
   const tpl = (v) => old(v, 'CLAUDE.template.md').replace(/\r\n/g, '\n'), ALL = 'the capture instruction, the source check, the naming line, the offer line';
   for (const v of ['2.7.0', '2.8.1', '2.9.0', '2.10.1']) assert.deepEqual(textsOf(v).filter(Boolean).map((t, k) => EARLIER[k].slice(2).some(([size, hash]) => size === t.length && hash === sum(t)) && EARLIER[k].slice(0, 2).every((p) => t.replace(/\s+/g, ' ').includes(p))), textsOf(v).filter(Boolean).map(() => true), v);
   const cases = [
     // 06, section 61: the texts of an earlier release, unchanged, give way to this version's, and every other line stays
-    ...['2.7.0', '2.8.1', '2.9.0', '2.10.1'].flatMap((v) => [
+    ...['2.7.0', '2.8.1', '2.9.0', '2.10.1', '2.12.0'].flatMap((v) => [
       { name: `claude${v}`, pre: (r) => w(r, 'CLAUDE.md', tpl(v)), want: { 'CLAUDE.md': TPL }, says: `${SHORTER}CLAUDE.md`, not: 'For you' },
       { name: `claude${v}Crlf`, pre: (r) => w(r, 'CLAUDE.md', tpl(v).replace(/\n/g, '\r\n')), want: { 'CLAUDE.md': TPL.replace(/\n/g, '\r\n') }, says: `${SHORTER}CLAUDE.md` },
       { name: `claude${v}Around`, pre: (r) => w(r, '.claude/CLAUDE.md', `# Mine\n\nRun it.\n\n${tpl(v).split('commands.\n').at(-1)}\nOurs too.\n\n## Last\nx\n`), want: { '.claude/CLAUDE.md': `# Mine\n\nRun it.\n\n${TPL.split('commands.\n').at(-1)}\nOurs too.\n\n## Last\nx\n` }, absent: ['CLAUDE.md'], says: `${SHORTER}.claude/CLAUDE.md` },
@@ -362,6 +343,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
     ...TEXTS.map(([n], k) => ({ name: `oldEdited${k}`, pre: (r) => w(r, 'CLAUDE.md', tpl('2.10.1').replace(textsOf('2.10.1')[k + 1], (t) => t.replace(/a map of its knowledge in the folder .project-map.\. When|follow the source|or a source|unasked/, '$& ours'))), want: {}, says: `so kept and not added again (4): ${ALL}.`, not: 'replaced by' })),
     { name: 'oldIntroEdited', pre: (r) => w(r, 'CLAUDE.md', tpl('2.10.1').replace('the breaks that recur.', 'the breaks that recur. Ours.').replace('one topic file per area', 'a file per area')), want: {}, says: `so kept and not added again (4): ${ALL}.`, not: 'replaced by' },
     { name: 'oldClaudeUnstaged', pre: (r) => w(r, 'CLAUDE.md', tpl('2.10.1')), post: (r) => fs.appendFileSync(path.join(r, 'CLAUDE.md'), 'mine\n'), want: {}, says: "Earlier versions' team-memory texts not replaced, since git does not show the file committed and unchanged or it cannot be written: CLAUDE.md. Once it is, run setup again.", not: 'For you' },
+    { name: 'old212Unstaged', pre: (r) => w(r, 'CLAUDE.md', tpl('2.12.0')), post: (r) => fs.appendFileSync(path.join(r, 'CLAUDE.md'), 'mine\n'), want: {}, says: 'it cannot be written: CLAUDE.md. Once it is, run setup again.', not: 'For you' },
+    { name: 'old212BesideEdited', pre: (r) => w(r, 'CLAUDE.md', tpl('2.12.0').replace('one topic file per area', 'a file per area')), want: { 'CLAUDE.md': TPL.replace('one topic file per area', 'a file per area') }, says: 'so kept and not added again (1): the capture instruction.' },
     { name: 'oldClaudeBaseUnstaged', pre: (r) => w(r, 'CLAUDE.md', tpl('2.7.0')), post: (r) => fs.appendFileSync(path.join(r, 'CLAUDE.md'), 'mine\n'), want: {}, says: "Earlier versions' team-memory texts not replaced, since git does not show the file committed and unchanged or it cannot be written: CLAUDE.md. Once it is, run setup again.", not: 'For you' },
     { name: 'oldClaudeReadonly', pre: (r) => w(r, 'CLAUDE.md', tpl('2.10.1')), post: (r) => fs.chmodSync(path.join(r, 'CLAUDE.md'), 0o444), want: {}, says: "Earlier versions' team-memory texts not replaced, since git does not show the file committed and unchanged or it cannot be written: CLAUDE.md. Once it is, run setup again." },
     { name: 'oldInBoth', pre: (r) => { w(r, 'CLAUDE.md', tpl('2.10.1')); w(r, '.claude/CLAUDE.md', `${LEAD210}\n`); }, want: {}, not: 'replaced by' },
@@ -556,9 +539,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
   assert.equal(o.hookSpecificOutput.additionalContext, FORMAT);
   assert.equal(o.systemMessage, 'team-decisions: waiting for review: 1 proposed entry. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /team-decisions:setup first.');
   assert.ok(!o.hookSpecificOutput.additionalContext.includes('team-decisions:'));
-  const sd = path.join(data, 'repos', repoKey(r));
   run({ session_id: 's6b', cwd: r, source: 'startup', transcript_path: tp });
-  assert.ok(!fs.existsSync(sd));
+  assert.ok(!fs.existsSync(data));
   // a draft rule counts too; resume and compact say nothing
   fs.mkdirSync(path.join(r, '.claude', 'rules'), { recursive: true });
   fs.writeFileSync(path.join(r, '.claude', 'rules', 'x.md.draft'), '---\npaths: ["src/**"]\n---\nx\n');
@@ -568,9 +550,6 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
   fs.writeFileSync(path.join(r, '.project-map', 'ui.md'), `---\nname: ui\ndescription: Layout.\n---\n${e('c', '- id: c-1\n')}`);
   // nothing waiting and nothing due: no line at all
   assert.equal(run({ session_id: 's6e', cwd: r, source: 'startup', transcript_path: tp }).systemMessage, undefined);
-  fs.mkdirSync(sd, { recursive: true });
-  fs.writeFileSync(path.join(sd, 'state.json'), JSON.stringify({ seen: {}, lastDream: '2026-11-19T12:00:00Z' }));
-  fs.writeFileSync(path.join(sd, 'dirs.log'), `${tdir}\n`);
   for (let k = 0; k < 10; k++) fs.writeFileSync(path.join(tdir, `s${k}.jsonl`), '{}\n');
   for (const entry of ['cli', 'sdk-cli']) {
     o = run({ session_id: `s6f-${entry}`, cwd: r, source: 'clear', transcript_path: tp }, { CLAUDE_CODE_ENTRYPOINT: entry });
@@ -578,11 +557,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
   }
 }
 
-// 06, section 3, S8: setup's refusals, and the line a stopped dream left
+// 06, section 3, S8: setup's refusals
 {
-  const r = path.join(tmp, 's8');
-  const data = path.join(tmp, 's8-data');
-  spawnSync('git', ['init', '-q', r]);
   // /code-review: right after setup the team memory holds no entry (the README's example is not one)
   const fresh = path.join(tmp, 's8-fresh');
   fs.mkdirSync(fresh, { recursive: true });
@@ -599,13 +575,6 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
   const linkedOut = spawnSync('node', [HOOK, 'setup'], { cwd: linkedSetup, encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: linkedSetup } }).stdout;
   assert.match(linkedOut, /Refused, because a folder resolves outside the repo: \.claude\/skills\/check-decisions\/SKILL\.md/);
   assert.deepEqual(fs.readdirSync(awaySkills), []);
-  const sd = path.join(data, 'repos', repoKey(r));
-  fs.mkdirSync(sd, { recursive: true });
-  // the devils-advocate review: session start's line for a dream that holds the lock (running elsewhere, or stopped)
-  assert.equal(dreamLeft(r, data), '');
-  fs.writeFileSync(path.join(sd, 'dream.lock'), r);
-  assert.equal(dreamLeft(r, data), 'team-decisions: a 2.7.0 dream stopped before it finished; see https://github.com/Cain-Ish/claude-code-plugin/blob/main/CHANGELOG.md#from-27.');
-  fs.rmSync(path.join(sd, 'dream.lock'));
   // the devils-advocate review: setup outside a git repo creates nothing (a home folder's .claude/ is user config)
   const nogit = path.join(tmp, 's8-nogit');
   fs.mkdirSync(nogit, { recursive: true });

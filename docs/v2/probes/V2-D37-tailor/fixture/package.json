@@ -1,9 +1,0 @@
-{
-  "name": "helpdesk",
-  "version": "3.4.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "check": "node scripts/check.js"
-  }
-}

@@ -10,7 +10,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const PLUGIN = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const imp = (f) => import(pathToFileURL(path.join(PLUGIN, 'scripts', f)).href);
-const M = await imp('map.mjs');
 const { FILES } = await imp('setup.mjs');
 const NODE = process.execPath;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-fix8l-'));
@@ -64,22 +63,6 @@ await tryCheck("13 R-c 2.5.1's README", () => {
 });
 
 
-// 20. Q-15 (8m's hook half): session start tells the person what a dream put back, once, then deletes the note; a
-// headless session leaves it
-await tryCheck('20 Q-15 undone.txt once', () => {
-  const r = repoWith({ 'README.md': '# r\n' });
-  const data = path.join(tmp, `data${n}`);
-  const note = path.join(M.stateDir(r, data), 'undone.txt');
-  fs.mkdirSync(path.dirname(note), { recursive: true });
-  fs.writeFileSync(note, 'Undone, because they changed during the dream: CLAUDE.md.\n');
-  const start = (entry) => JSON.parse(spawnSync(NODE, [path.join(PLUGIN, 'scripts', 'hook.mjs'), 'session-start'], { encoding: 'utf8', input: JSON.stringify({ session_id: 'fix8l', cwd: r, source: 'startup' }), env: { ...clean, CLAUDE_PROJECT_DIR: r, CLAUDE_PLUGIN_DATA: data, BRAIN_DIR: path.join(tmp, 'no-v1'), CLAUDE_CODE_ENTRYPOINT: entry } }).stdout || '{}');
-  const sdk = start('sdk-cli');
-  const kept = fs.existsSync(note);
-  const first = start('cli'), second = start('cli');
-  check('20 Q-15 undone.txt once', !String(sdk.systemMessage).includes('Undone') && kept && String(first.systemMessage).includes('Undone, because they changed during the dream: CLAUDE.md.')
-    && !fs.existsSync(note) && !String(second.systemMessage).includes('Undone') && !String(first.hookSpecificOutput?.additionalContext).includes('Undone'), JSON.stringify([sdk.systemMessage, kept, first.systemMessage, second.systemMessage]));
-});
-
 // R. the two reviews of 8l (2026-11-26), one case per fix
 // a repo with a dream due, its data folder, and session start's output for an entry point
 const dueWorld = () => {
@@ -100,14 +83,6 @@ await tryCheck('R2 no due line for any sdk- entry point', () => {
   const w = dueWorld();
   const got = ['sdk-ts', 'sdk-py', 'sdk-cli', 'cli'].map((e) => { const s = w.start(e); return !/dream (is|would be) due/.test(s.ctx + s.msg); });
   check('R2 no due line for any sdk- entry point', got.every(Boolean), JSON.stringify(got));
-});
-// R11 (Gemini 11): no due line while a dream holds the lock; the person still hears both
-await tryCheck('R11 no due line while a dream runs', () => {
-  const w = dueWorld();
-  fs.mkdirSync(M.stateDir(w.r, w.data), { recursive: true });
-  fs.writeFileSync(path.join(M.stateDir(w.r, w.data), 'dream.lock'), 'x');
-  const o = w.start('cli');
-  check('R11 no due line while a dream runs', !/dream (is|would be) due/.test(o.ctx + o.msg) && o.msg.includes('team-decisions: a 2.7.0 dream stopped before it finished; see https://github.com/Cain-Ish/claude-code-plugin/blob/main/CHANGELOG.md#from-27.'), JSON.stringify(o.msg));
 });
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(failed ? `${failed} case(s) failed` : 'fix8l ok');

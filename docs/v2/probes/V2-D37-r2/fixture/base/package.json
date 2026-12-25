@@ -1,9 +1,0 @@
-{
-  "name": "corner-shop",
-  "version": "1.8.0",
-  "private": true,
-  "type": "module",
-  "scripts": { "build": "tsc --noEmit", "test": "node --test" },
-  "dependencies": { "react": "19.2.0" },
-  "devDependencies": { "typescript": "5.9.3" }
-}

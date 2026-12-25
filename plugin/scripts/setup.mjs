@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { git, gitWhy, inRepo, configDir, utf16, decode, missing, leadOf, same, TEXTS } from './map.mjs';
+import { git, gitWhy, inRepo, configDir, utf16, decode, missing, leadOf, same, NAME, TEXTS } from './map.mjs';
 
 export const FILES = [
   ['CLAUDE.template.md', 'CLAUDE.md'],
@@ -18,6 +18,8 @@ export const EARLIER = [
   ["When you finish, name each of this project's recorded decisions you followed", 'or a source the record does not give', [304, 'efc977091f5c1ee3']],
   ['When what you record is a rule that a tool can enforce', 'offer the user a check for it: a lint rule', [282, 'b4125d7fe17d4877']],
 ];
+const NAME_212 = `When you finish, name each recorded decision you followed and who or what it came from, unless you named it earlier in
+this session; not one that has ended.`;
 const POINTER = '## Team memory';
 export const sum = (text) => crypto.createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex').slice(0, 16);
 
@@ -32,8 +34,9 @@ export function shorten(text, body, other = '') {
       t = `${t.slice(0, i)}\0${t.slice(i + hit[0])}`;
     }
   }
+  if (!t.includes('\0')) return t.includes(NAME_212) ? t.replace(NAME_212, () => NAME) : null;
   const left = same(`${t}\n${other}`);
-  if (!t.includes('\0') || [...EARLIER.flatMap(([start, later]) => [start, later]), ...TEXTS.flatMap(([, , ...phrases]) => phrases)].some((p) => left.includes(p))) return null;
+  if ([...EARLIER.flatMap(([start, later]) => [start, later]), ...TEXTS.flatMap(([, , ...phrases]) => phrases)].some((p) => left.includes(p))) return null;
   const headed = t.includes(POINTER), put = headed ? (intro ? body : leadOf(TEXTS)) : `${POINTER}\n${body}`;
   return t.replace(/\0(\s*\0)*/, () => put).replace(/\n*\0/g, '');
 }
@@ -109,7 +112,7 @@ export function setup(root, pluginRoot, wrote = []) {
   }
   const done = waits.length ? [] : replaced, asWere = kept.filter((f) => !added.has(f) && !updated.includes(f) && !done.includes(f));
   const out = [`Created (${created.length}): ${created.join(', ') || 'nothing'}`, `Kept as they were (${asWere.length}): ${asWere.join(', ') || 'nothing'}`];
-  if (done.length) out.push(`Earlier versions' team-memory texts, unchanged, replaced by this version's shorter ones: ${done.join(', ')}`);
+  if (done.length) out.push(`Earlier versions' team-memory texts, unchanged, replaced by this version's: ${done.join(', ')}`);
   if (updated.length) out.push(`Updated to this version's templates, as each was an earlier version's, unchanged (${updated.length}): ${updated.join(', ')}`);
   if (waits.length) out.push(`Earlier versions' team-memory texts not replaced, since git does not show the file committed and unchanged or it cannot be written: ${waits.join(', ')}. Once it is, run setup again.`);
   if (stuck.length) out.push(`Not updated, though each is an earlier version's template, since git does not show it committed and unchanged or it cannot be written (${stuck.length}): ${stuck.join(', ')}. Once it is, run setup again.`);

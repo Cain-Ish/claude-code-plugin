@@ -1,1 +1,0 @@
-{"arm":"mode","prompt":"slash","n":1,"valid":true,"skill":false,"agent":false,"sawDiff":false,"sawNew":false,"named":false,"before":-1,"refused":[],"tokens":0,"text":"Shell command permission check failed for pattern \"!`git diff --no-ext-diff --no-color --no-relative HEAD`\": This command requires approval"}

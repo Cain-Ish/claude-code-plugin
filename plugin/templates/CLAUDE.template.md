@@ -14,8 +14,8 @@ it there, as `.project-map/README.md` shows, and mark an older one that it repla
 
 Before you follow an entry that came from a document, check that the document still says it; if not, follow the document.
 
-When you finish, name each recorded decision you followed and who or what it came from, unless you named it earlier in
-this session; not one that has ended.
+When you finish, name each recorded decision you followed and who or what it came from, except one that has ended. Once a
+reply has named a decision, later replies in this session leave it out.
 
 When a tool could enforce a rule you recorded, offer the user a check for it; do not add it unasked.
 

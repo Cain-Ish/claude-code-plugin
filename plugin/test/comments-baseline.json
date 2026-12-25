@@ -6,8 +6,8 @@
  "plugin/test/check1.mjs": 2,
  "plugin/test/fix261.mjs": 9,
  "plugin/test/fix8k-hook.mjs": 27,
- "plugin/test/fix8l.mjs": 16,
+ "plugin/test/fix8l.mjs": 13,
  "plugin/test/pairbench.mjs": 4,
  "plugin/test/product.mjs": 2,
- "plugin/test/selftest.mjs": 98
+ "plugin/test/selftest.mjs": 95
 }
