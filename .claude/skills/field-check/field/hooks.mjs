@@ -1,5 +1,5 @@
 // The read of 2.7.0 (README): node hooks.mjs <since ISO> <session.jsonl>...
-// second-brain's hook runs from the transcript's own records, counts only: per event, how many ran, their exit codes,
+// the plugin's hook runs from the transcript's own records, counts only: per event, how many ran, their exit codes,
 // durationMs (median, max), and the characters of context they added. Claude Code records a run only when it printed
 // something, and never a UserPromptSubmit run, so timings cover SessionStart and the labelled PostToolUse runs only.
 // Ours: a run whose command names scripts/hook (SessionStart's form; the args form is recorded as "command hook N"),

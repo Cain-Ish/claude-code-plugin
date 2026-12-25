@@ -1,7 +1,7 @@
 ---
 disable-model-invocation: true
 name: field-check
-description: Checks how the installed second-brain plugin works in the user's other active sessions, then turns what it finds into verified fixes and the next check. Use when the user asks to check the plugin here and in other active sessions, how the plugin is used, whether Claude calls it, or to update the plugin and ask the other sessions.
+description: Checks how the installed team-decisions plugin (second-brain up to 2.12.0) works in the user's other active sessions, then turns what it finds into verified fixes and the next check. Use when the user asks to check the plugin here and in other active sessions, how the plugin is used, whether Claude calls it, or to update the plugin and ask the other sessions.
 ---
 # Field check of the plugin
 

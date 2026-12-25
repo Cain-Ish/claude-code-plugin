@@ -1,7 +1,12 @@
 {
-  "name": "second-brain",
+  "name": "team-decisions",
+  "displayName": "Team Decisions",
   "version": "2.12.0",
-  "description": "Keeps the decisions your team makes with Claude (rules, specs, rejected options) as reviewed Markdown in git, so later sessions and teammates see them and can check a change against them.",
-  "author": { "name": "Cain-Ish" },
-  "license": "MIT"
+  "description": "Records your team's decisions, rules and requirements as reviewed Markdown in git, so Claude follows them in later sessions and can check changes against them.",
+  "author": { "name": "Cain-Ish", "url": "https://github.com/Cain-Ish" },
+  "homepage": "https://github.com/Cain-Ish/claude-code-plugin#readme",
+  "repository": "https://github.com/Cain-Ish/claude-code-plugin",
+  "license": "MIT",
+  "keywords": ["decisions", "rules", "requirements", "team", "memory", "code-review"],
+  "icon": "./.claude-plugin/icon.png"
 }

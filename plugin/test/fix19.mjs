@@ -56,7 +56,7 @@ item('AV-23', () => {
     const x = hook(r, 'setup');
     const out = x.stdout + x.stderr;
     facts[`setup, ${f}: exit 0, no stack, no path`] = x.status === 0 && x.stderr === '' && !/\n\s+at /.test(out) && !out.includes(tmp) && !out.includes(tmp.replaceAll('\\', '/'));
-    facts[`setup, ${f}: says why and what it wrote`] = new RegExp(`^second-brain setup stopped: \\${f} [^\\n]*CLAUDE\\.md[^\\n]*\\n$`).test(x.stdout);
+    facts[`setup, ${f}: says why and what it wrote`] = new RegExp(`^team-decisions setup stopped: \\${f} [^\\n]*CLAUDE\\.md[^\\n]*\\n$`).test(x.stdout);
   }
   return facts;
 });

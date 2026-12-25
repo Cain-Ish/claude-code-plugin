@@ -60,7 +60,7 @@ function scan(file) {
   // not a tool call or result that mentions an install's folder, nor the skills a compaction re-lists (README, the
   // counter's three fixes and their amendment)
   const ran = (r) => r.attachment?.type === 'command_permissions' || (r.isMeta && /^Base directory for this skill/.test(text(r.message?.content)));
-  VERS = recs.filter(ran).flatMap((r) => { const m = JSON.stringify(r).match(/second-brain[\w-]*[\\/]+second-brain[\\/]+(\d+\.\d+\.\d+[\w.-]*)[\\/]/); return m ? [[Date.parse(r.timestamp), m[1]]] : []; });
+  VERS = recs.filter(ran).flatMap((r) => { const m = JSON.stringify(r).match(/second-brain[\w-]*[\\/]+(?:second-brain|team-decisions)[\\/]+(\d+\.\d+\.\d+[\w.-]*)[\\/]/); return m ? [[Date.parse(r.timestamp), m[1]]] : []; });
   const cwd = recs.find((r) => r.cwd)?.cwd;
   const S = { epochs: [], writes: [], entries: [], named: [], hookErrors: [], anyHookErrors: 0 };
   const corpus = []; // [ms, normalized text] of human prompts, tool results and hook contexts, for C6c

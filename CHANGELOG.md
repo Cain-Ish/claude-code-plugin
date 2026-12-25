@@ -1,0 +1,98 @@
+# Changelog: what to do when you update
+
+Newest first. Each part says what to do when you come from that version; do every part above yours too. Before 2.13 the plugin was called `second-brain`, and
+the parts below keep that name where it was the command then. Today's command is `/team-decisions:setup`.
+
+## From 2.12.0
+
+**The plugin is now called `team-decisions`.** It keeps your team's decisions, rules and requirements, and the old name promised more. What it does has not
+changed. The marketplace is still called `second-brain`.
+
+**Run both commands, in each repo that uses the plugin,** with the scope you installed it at (`project`, `local` or `user`):
+
+```
+claude plugin marketplace update second-brain
+claude plugin install team-decisions@second-brain --scope project
+```
+
+- **Do not skip the second one.** At project and local scope, Claude Code moves your settings to the new name when the marketplace updates, by itself if you turned
+  auto-update on, but it does not install the plugin under it. Until you run it, sessions start without the plugin and say nothing. Your `CLAUDE.md` and
+  `.project-map/` work on their own meanwhile. At user scope the first command was enough.
+- **At project scope, commit the changed `.claude/settings.json`.** Each teammate runs both commands too.
+- **Run `/team-decisions:setup`, and commit what it changes:** the new name in `.project-map/README.md`. If you edited that file, change the name there yourself.
+- **If your settings allow `Skill(second-brain:setup)`,** change it to `Skill(team-decisions:setup)`.
+- **If you pinned a tag,** move the pin to a release with the new name first.
+- **Coming from 2.7?** Read From 2.7 before you update: session start looks for that version's leftovers in the plugin's data folder, whose name changes with the plugin's.
+  The old one stays at `~/.claude/plugins/data/`, under the old name.
+
+## From 2.10.1
+
+2.12.0 makes what setup writes shorter. (There is no newer 2.11: the tags `v2.11.0` and `v2.11.1` are from May 2026, before v2.) **Run `/second-brain:setup` again, and commit what it changes.**
+
+- **The team-memory text in `CLAUDE.md` is about 1 KB instead of 3.** Setup puts it in the place of an earlier version's, when git shows the file committed
+  and those texts unchanged. If you reworded one of them, or the file mixes line endings, setup replaces nothing and at most adds a text that is missing; to move, delete the old texts and run setup again.
+- **Claude no longer checks its own change against the decisions unasked.** Opus 5.5 did so in 18 of 20 sessions, Sonnet 5.5 in 1 of 20, and no session showed it catching anything. Ask for it, or run `/check-decisions`.
+- **The rule `.claude/rules/project-map.md` is gone** from what setup creates: it repeated the format in the map's README. Yours stays; delete it if it holds nothing of your own.
+- **`/check-decisions` works before a repo's first commit.** It used to stop there with git's error.
+- **Also gone from the text:** the offers of a skill and of a path rule, "not in your auto memory", and "leave out one-off details". None of them was tested alone.
+
+Why: it does what the longer text did, for fewer tokens (see [the measurements](https://github.com/Cain-Ish/claude-code-plugin/blob/v2/docs/v2/results.md)). On Sonnet that also held for a repo's first decisions, a document that changed, a pasted
+page, and the offer of a check (9 of 10, where 2.10.1's text had 10; in one, Claude added the check without asking).
+
+## From 2.10.0
+
+2.10.1 made session start faster and changed no file that setup writes.
+
+## From 2.9.0
+
+2.10.0 removed four more parts that showed no gain. **Run `/second-brain:setup` again, and commit what it changes.**
+
+- **`/second-brain:status` is gone.** Ask Claude to review the team memory; session start says what waits for review. If your settings allow `Skill(second-brain:status)`, delete that rule.
+- **Setup no longer adds `/map-review`.** A section of `.project-map/README.md` takes its place: right on 10 of 10 made-up maps, against 8 with the skill (Sonnet 5.5). Delete the skill,
+  or Claude may start it instead: `git rm -r .claude/skills/map-review`.
+- **If you edited the map's README,** setup shows what it lacks, not what to drop. Delete its section "Where it belongs", and the paragraph of `.claude/rules/project-map.md` that points to it.
+- **An entry no longer has a `when:` line.** Entries that have one can keep it. If you edited the team-memory text in your `CLAUDE.md`, so that setup keeps it, delete the
+  `- when:` line there and change "under its when line" to "under its verified line".
+- **Setup no longer creates `.project-map/decisions.md`.** Yours stays, and Claude goes on using it: move its entries to files for their areas if you like.
+
+## From 2.8.1
+
+2.9.0 added `/check-decisions` and removed most parts that showed no gain when compared with doing without them (`onboard` and two of the labels went without a comparison). **Run `/second-brain:setup` again, and commit what it changes.**
+
+| Gone | What to do instead |
+| --- | --- |
+| The index of the repo's documents, the catalog of the map, and the question at a session's first prompt | Put a rule that must be followed in the map, `CLAUDE.md` or `.claude/rules/`. Claude often misses one that only a document holds: followed in 3 of 20 tasks without the index and the question, 12 of 20 with them, and 20 of 20 when the rule was in the map (Sonnet 5.5). Delete `.project-map/index.ignore` |
+| The labels on a read of the map | Nothing: Claude reads an entry's own `status`, `review` and `proposed` lines, and `CLAUDE.md` tells it to check a document that an entry came from |
+| The agents `codebase-guide` and `memory-curator` | Delete `.claude/agents/codebase-guide.md`, `.claude/agents/memory-curator.md` and their folders in `.claude/agent-memory/`; if your `CLAUDE.md` still has a sentence that names `codebase-guide`, take it out. Ask Claude to review the team memory |
+| `/second-brain:onboard` | Nothing: session start says when Node or git is missing |
+| `/second-brain:tailor` and its trials | Ask Claude to make a skill, agent or path rule, or whether one is worth keeping. For a draft, ask for the same file with `.draft` at its end, which Claude Code does not load. Nothing reads `.project-map/evals/`, `.project-map/.trial/` or `.project-map/drafts/` now |
+
+Setup deletes no file: the two agents keep working in your repo until you delete them.
+
+## From 2.7
+
+2.8.0 moved the capture instruction into `CLAUDE.md` and removed the dream (`/second-brain:dream`, its analyzer
+agent, the due line and the dream log). A comparison found the dream added nothing over capture alone (V2-D37, item 1).
+The plugin deletes nothing of yours. What 2.7 left is yours to keep or remove; each step is optional:
+- `.project-map/dreams.md`, the dream's log. Keep it, or delete it
+  and commit. The `.project-map/dreams.md merge=union` line in `.gitattributes`: nothing reads it now.
+- Entries marked `- proposed: dream <date>` still wait until a review settles them. Session start
+  tells you how many wait.
+- A `.project-map/.dream-run/` folder is a dream's working folder. Most often the dream stopped before it finished;
+  on Windows a finished dream can also leave it, when a program held it open. Before you delete it:
+  - in the plugin's data folder, `repos/<repo key>/run/snapshot/` holds the copies the dream took when it started:
+    the map, `.claude/` (rules, skills, agents, commands, output styles, hooks), `CLAUDE.md`, `CLAUDE.local.md`,
+    `.claude/CLAUDE.md` and `.mcp.json`;
+  - compare each with your repo's file. `git diff` shows tracked files; `CLAUDE.local.md` is usually ignored, so
+    compare it by hand. A difference may be your own work since: copy a file back from `snapshot/` only when the
+    change is not yours;
+  - then delete `.dream-run/` and `repos/<repo key>/dream.lock`. The session-start line about a stopped dream goes
+    with the lock.
+- A one-time session-start line beginning "Undone" names files a dream put back, and where it saved what they
+  replaced. It comes from `undone.txt` in the same folder, and goes once shown.
+- **The capture instruction now lives in `CLAUDE.md`.** Run `/second-brain:setup` again: it adds the instruction to your
+  `CLAUDE.md` when git shows it committed and unchanged, and otherwise gives it to you to add. Until then the plugin
+  sends it at session start, as before.
+- The plugin's data folder (`~/.claude/plugins/data/<plugin id>/repos/`) holds the dream's state. **Check
+  `undone/` before you delete it:** `undone/<time>/` holds your own files that a dream put back, and
+  `undone/<time>-stale/` the snapshot of a dream that did not finish, moved aside by the next one.

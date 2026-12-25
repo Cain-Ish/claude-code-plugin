@@ -85,12 +85,12 @@ export function waiting(root) {
   const d = drafts(root).length;
   if (!proposed && !d) return '';
   const parts = [proposed ? `${proposed} proposed ${proposed === 1 ? 'entry' : 'entries'}` : '', d ? `${d} draft${d === 1 ? '' : 's'}` : ''].filter(Boolean);
-  return `second-brain: waiting for review: ${parts.join(' and ')}. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /second-brain:setup first.`;
+  return `team-decisions: waiting for review: ${parts.join(' and ')}. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /team-decisions:setup first.`;
 }
 export function dreamLeft(root, data) {
   const f = path.join(stateDir(root, data), 'dream.lock');
   if (!fs.existsSync(f)) return '';
-  return 'second-brain: a 2.7.0 dream stopped before it finished; see the README\'s "From 2.7".';
+  return 'team-decisions: a 2.7.0 dream stopped before it finished; see CHANGELOG.md, "From 2.7".';
 }
 export const same = (s) => s.replace(/\s+/g, ' ');
 export const TEXTS = [

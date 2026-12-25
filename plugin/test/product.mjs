@@ -4,7 +4,7 @@ import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const ALLOW = ['plugin', '.claude-plugin', 'README.md', 'LICENSE', '.github/workflows/main.yml'];
+export const ALLOW = ['plugin', '.claude-plugin', 'README.md', 'CHANGELOG.md', 'LICENSE', '.github/workflows/main.yml'];
 export const EXCLUDE = ['plugin/test'];
 const FROM_GIT = ALLOW.filter((p) => !p.startsWith('.github/'));
 

@@ -1,11 +1,11 @@
 ---
 name: v2-step
-description: Run exactly one step of second-brain v2 under docs/v2/01-process.md, then stop.
+description: Run exactly one step of the team-decisions plugin (v2) under docs/v2/01-process.md, then stop.
 disable-model-invocation: true
 argument-hint: "[optional: the step to run instead of the next one in the map issue]"
 ---
 
-# One step of second-brain v2
+# One step of the team-decisions plugin (v2)
 
 Run **one** step, then stop and report. Small steps are the point: each one is doubted before it starts and leaves
 everything the next step needs. Step override from the user, if any: $ARGUMENTS

@@ -55,7 +55,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
 - **Always on, per session:** 0.9 KB in `CLAUDE.md`, the whole section.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
   CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8.
-- **Code:** 486 product lines.
+- **Code:** 491 product lines.
 
 ## Known weaknesses, each with its trigger
 
