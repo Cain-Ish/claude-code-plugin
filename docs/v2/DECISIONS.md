@@ -45,6 +45,7 @@ settled; it reopens only when one of its "reopen if" events is observed.
 | V2-D36 | Scopes for a monorepo: how does setup give each source its scope, so that the map, the index and what the dream and tailor make follow the source they belong to? | OPEN 2026-11-25 (the user's word: after 2.6.0; 06, section 8, the rethink of 2026-11-25); since 2026-12-23 its option (S) and its check have no subject (the index is gone, 06 section 32): it needs a new question before any work; DEFERRED 2026-12-24 until a monorepo shows a decision applied to the wrong package, or missed (06 section 51) | user + evidence | D10, D13, D22, D29, D35 |
 | V2-D37 | Keep or kill: by what measured rule does each part of the plugin, old or new, stay or go? | LOCKED 2026-12-21 (the user's word: a part stays only on a measured gain over native at an accepted token cost, by D17's measures; the other terms proposed, open until the first pilot; amended before any run) | user + evidence | D17, D19 |
 | V2-D38 | Do workflow tips grounded in the repo's decisions and past sessions beat the same tips in `CLAUDE.md` alone? | DEFERRED 2026-12-22 (attempt 1: A fails; B a failed attempt, T2 measured nothing; attempt 2 failed for B; attempt 3 withdrawn before any run: A finds the decision through the map; nothing ships; trigger: the user; D37 item 6 did not fire it) | evidence | D10, D17, D37 |
+| V2-D39 | What is the plugin called? | LOCKED 2026-12-25 (the user's word: `team-decisions`, with `renames` for installs; the marketplace stays `second-brain`; its check is 06, section 63) | user | D10, D37 |
 
 Frontier (rule 6): **the concept phase is done** (gate 2026-10-22, [research/2026-10-22-phase-gate.md](research/2026-10-22-phase-gate.md)); v2 is in its release phase.
 - **Built:** `plugin/` is 2.9.0, released 2026-12-23 (06, section 40), less `/second-brain:status`, `/map-review`, the `when:` line and `decisions.md`, with a line in `CLAUDE.md` for the map README's table (06, sections 42, 44, 46, 50 and 51): 2.10.0, released 2026-12-24 (section 52); then session start without a git call: 2.10.1, released the same day (sections 53 and 54). Then `/check-decisions` before a first commit (section 57) and the shorter setup (section 61): 2.12.0, released the same day (section 62).
@@ -6276,3 +6277,12 @@ Each has a draft check. It is finalised (pre-registered) when work on the decisi
   not lead to the answer, named as a choice that favours B, and pins setup's templates from a tag rather than
   reading `plugin/templates/`.
 - **Note 2026-12-23:** the first half of the trigger is settled and did not fire (06, section 30: 20 of 20 with nothing sent). Only the user's asking is left. D10 dropped the goal this served the same day, on the user's word, so that asking would reopen D10 too.
+
+### V2-D39 — The plugin's name
+- **Question:** `second-brain` promises more than the plugin holds since D37's removals. What is it called?
+- **Options:** (a) keep the name; (b) keep it, with the label "Team Decisions" (`displayName`); (c) rename the plugin to `team-decisions`, with `renames` for its installs; (d) (c) and the marketplace too.
+- **Choice (the user, 2026-12-25): (c).** It names the core that D10 kept: the team's decisions, rules and requirements.
+- **Rejected:** (a) and (b) keep a name that many other projects use for general notes; (d) `renames` does not cover a marketplace, so every install would have to be made again.
+- **Against it:** Anthropic's documentation advises against renaming a published plugin. The repo has no stars or forks today, so it costs least now.
+- **Check:** 06, section 63.
+- **Reopen if:** an install does not move by the documented commands; or the plugin comes to hold more than the team's decisions.
