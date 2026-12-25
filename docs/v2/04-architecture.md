@@ -1,6 +1,6 @@
 # v2 architecture
 
-**Status:** describes 2.13.0, released 2026-12-25, with section 65 of 06, not released yet. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
+**Status:** describes 2.13.1, released 2026-12-25. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
