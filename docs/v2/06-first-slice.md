@@ -14484,3 +14484,8 @@ Built in this worktree, which stands apart from the installed plugin, as section
 - **(d)** Gemini (through agy) and the decision-checker each found real defects, now fixed: the README's update command came before the word to read the changelog; lost limits and warnings (what a draft is, Node's own start in the times, auto memory, Linux); a false line on `.claude/rules/`; the 2.7 data folder; the `code-review` keyword, a non-goal of D10. The fixes were not reviewed again.
 - **Departure:** the marketplace entry keeps its description, since it is what a person sees before an install; the self-test keeps it equal to `plugin.json`'s.
 - **Found, not done:** session start's two lines for 2.7's leftovers look in the plugin's data folder, which is new under the new name, so they can no longer appear: `dreamLeft`, the `undone.txt` line and what only they use can go.
+
+## 64: 2.13.0 (registered 2026-12-25, before the merge)
+**The user's word:** "Merge and release", to the question whether to merge the rename and release it as 2.13.0. **In:** section 63.
+- **Checks:** (a) the self-test (`59d470cc936d`), validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) no live run with a model: no text that Claude gets in `CLAUDE.md`, the skill, the agent or at session start changed; (d) after the release, in a throwaway config, from GitHub itself: a new install, and a move from `#v2.12.0` by the changelog's commands.
+- **Order:** as in section 62. **Not in it:** the user's installs, which no marketplace update may touch before their word, since at local scope it would leave their sessions without the plugin.
