@@ -3,6 +3,12 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.13.0
+
+**Run `/team-decisions:setup` again, and commit what it changes:** one sentence of the team-memory text in `CLAUDE.md`. It asks Claude to name a decision once in a session. The old
+wording did that on Opus 5.5 only; the new one also does it in 4 of 5 sessions on Sonnet 5.5. Setup changes it only where git shows the file committed and that sentence unchanged. The old
+sentence does no harm if you keep it.
+
 ## From 2.12.0
 
 **The plugin is now called `team-decisions`.** It keeps your team's decisions, rules and requirements, and the old name promised more. What it does has not

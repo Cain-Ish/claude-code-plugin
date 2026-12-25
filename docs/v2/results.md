@@ -1,6 +1,6 @@
 # What was measured, and what was not
 
-The comparisons behind the README's figures. The plugin was called `second-brain` when they were made. The records of each run are in [probes/](probes/) and
+The comparisons behind the README's figures. The plugin was called `second-brain` when they were made. The records of each run are in `docs/v2/probes/` at tag [`probes-archive-2.13`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive-2.13/docs/v2/probes) and
 [06-first-slice.md](06-first-slice.md).
 
 **Setup as a whole** was compared with plain Claude (2026-12-24): one person states a decision, changes it in a second session, and a teammate's
