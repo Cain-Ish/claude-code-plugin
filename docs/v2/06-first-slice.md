@@ -14561,3 +14561,8 @@ Reopens nothing; D03 is amended. **(a) pass:** `dev` stands at `bd055eed`, where
 
 ### 68: result (2026-12-25)
 **(a) pass:** on 2.13.1's code the second file and "local true" fail; "local false" passes there and here. **(b) pass:** the self-test pins `b5c3cc895621`, 473 product lines, comments at the baseline, three validates. (c) is CI's, on PR #170. Of the other nine findings, eight need an input that cannot come or misread the code, and one, a renamed `## Team memory` heading that comes back, was accepted in section 61. Not audited: the test files, beyond a search for unused ones.
+
+## 69: 2.13.2 (registered 2026-12-25, before the merge)
+**The user's word:** "Release", after the report that section 68's two fixes are on `dev` and not in 2.13.1. **In:** section 68, and section 67's links in the README and the changelog. D05: a patch number, no tag of that name exists.
+- **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) no live run and no bench: beside the version, `setup.mjs` is the only file of the plugin that changed, and the text Claude gets is 2.13.1's; (d) after the release, from GitHub: each of the user's installs is 2.13.2 and equals the product, the installed setup, run in a throwaway repo whose local settings turn auto memory on over the project's, does not say that it is off, and the installed hook exits 0.
+- **Order:** as in section 62, then the installs.
