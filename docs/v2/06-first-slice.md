@@ -14512,6 +14512,7 @@ Built in this worktree, which stands apart from the installed plugin, as section
 - **Then** the decision-checker and Gemini (agy) review the change, and the branch is pushed with a PR into `v2`. Merging and a release wait for the user's word.
 
 ### 65: result (2026-12-25): every item done but PR #125, which stays open; not released
+Built in this worktree, which stands apart from the installed plugin; the live runs used copies of `plugin/`. Reopens D18, D23 and D29, each re-locked with a note. No bench: session start only does less.
 - **(a) pass.** `dreamLeft`, the `undone.txt` line, `stateDir`, `repoKey` and `gitDir` are gone, with their test cases. On a repo with an old lock and an old note, session start says what 2.13.0 says without them: 8 of 8 (startup, clear, compact and resume; a person and headless), and the note stays where it is. 473 product lines, from 491; the self-test pins `a8f4845d05ff`; `validate --strict` passes; 195 comment lines, from 201.
 - **(b) The first rule holds: W is built.** 30 runs, none invalid; every first reply followed the decision and credited who decided.
 
@@ -14521,7 +14522,7 @@ Built in this worktree, which stands apart from the installed plugin, as section
   | **W, a sentence of its own** | **4 of 5** | **5 of 5** |
   | N, no clause | 0 of 5 | 0 of 5 |
 
-  So the old clause did work, on Opus. The second replies were read by hand: a quiet one says nothing of the decision, or that the rule named before applies. **Beyond the registration,** which ruled out new code only for N: setup puts the new sentence in the place of 2.12.0's, by the same guards as section 61's (`shorten`, one line). Three new self-test cases hold it. This repo's own files took it from the new setup.
+  So the old clause did work, on Opus. The second replies were read by hand: a quiet one says nothing of the decision, or that the rule named before applies. **Beyond the registration,** which ruled out new code only for N: setup puts the new sentence in the place of 2.12.0's (`shorten`, one line). It keeps section 61's guards on the file: committed, unchanged, not a link, even line endings. It does not use the one on edited remainders, since a whole sentence swapped for one cannot double anything. Five new self-test cases hold it. The new line also says "except one that has ended" where the old said "not one that has ended" (D28's clause); W ran with exactly the built text. This repo's own files took it from the new setup.
 - **(c) pass.** Tag `probes-archive-2.13`, on `1a27c50e`, holds the 400 files removed. The self-test, the lint and the validates pass without the folder; the code-review eval's cases name a file that was already at the first tag.
 - **(d) No defect in the plugin, one in the scanner.** Two sessions had changed; one ran an older release. The other got the texts of 2.9.0 or later at its last 4 starts, over about 20 hours.
   - *C1:* 20 of 20 starts. The scanner missed two, since 2.12.0 reworded the lines it knew a start by; it now knows the source line, in both wordings. *C8:* no hook error. *C7:* no path named after a change.
@@ -14530,3 +14531,4 @@ Built in this worktree, which stands apart from the installed plugin, as section
   - *Setup was not run there,* so session start sends the texts each time, as built.
 - **(e)** Issue #110 is closed as not planned.
 - **(f)** PR #125 holds what `v2` does not: the full list of the 2.7.0 audit's findings (AV-1 to AV-45) and the two failed attempts at their fixes. Section 19 points there for both. Its fixes are built (sections 19 and 20) or gone with their parts, but for `PRIVATE`'s missed forms, whose code left with the parts that used it.
+- **Reviews.** Gemini (through agy) found nothing. The decision-checker found no broken decision, and eight stale or missing records: the README's known issue, three lines of `04-architecture.md`, `results.md`'s tag, the notes in D18 and D29, and what this result left out. All are fixed, and not reviewed again.

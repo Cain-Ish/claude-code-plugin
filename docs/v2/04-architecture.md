@@ -1,6 +1,6 @@
 # v2 architecture
 
-**Status:** describes 2.13.0, released 2026-12-25. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
+**Status:** describes 2.13.0, released 2026-12-25, with section 65 of 06, not released yet. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -35,7 +35,7 @@ review; an entry's `when:` line is kept. `.project-map/dreams.md`, `evals/` and 
 leaves `dream.lock` or `undone.txt` in the plugin's data folder; nothing reads them now (06, section 65).
 
 **Setup never commits.** It creates a file only when it is missing. It replaces one only when its text is an earlier version's template (listed by
-hash in `setup.mjs`) and git shows it committed and unchanged. In `CLAUDE.md` it finds an earlier version's texts by length and hash, and replaces them only when no edited remainder shows (an old opening or a later phrase of it) and the file's line endings are all alike; else it leaves them, and at most appends a text that is missing. `.claude/rules/project-map.md`, from 2.10.1 and before, stays, and the report says that it can go. It refuses a home folder, and any target that a link carries out of the repo. Its
+hash in `setup.mjs`) and git shows it committed and unchanged. In `CLAUDE.md` it finds an earlier version's texts by length and hash, and replaces them only when no edited remainder shows (an old opening or a later phrase of it) and the file's line endings are all alike; else it leaves them, and at most appends a text that is missing. Where it finds none of those, it puts this version's naming line in the place of 2.12.0's, matched whole. `.claude/rules/project-map.md`, from 2.10.1 and before, stays, and the report says that it can go. It refuses a home folder, and any target that a link carries out of the repo. Its
 report names the branch, the work that was already uncommitted, and the diff of each file the repo has changed.
 
 ## The hook
@@ -45,7 +45,7 @@ report names the branch, the work that was already uncommitted, and the diff of 
 | What it sends | To whom | When |
 | --- | --- | --- |
 | each of the four texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds, an earlier version's counting as held; with the entry format from the README's template when the capture text is missing and the repo has no `.project-map/README.md`: up to 1.9 KB, and nothing once they hold all four | Claude | every start |
-| what waits for review (proposals, drafts); a 2.7 dream that stopped, and what it put back | the person | `startup` and `clear` |
+| what waits for review (proposals, drafts) | the person | `startup` and `clear` |
 | that git is missing | the person | every start |
 
 It starts no other program: git is looked for on `PATH`, not run (06, section 53). Not used: `PreToolUse` (D18), `SubagentStart` (D12), `UserPromptSubmit` (D22), MCP.
@@ -55,7 +55,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
 - **Always on, per session:** 0.9 KB in `CLAUDE.md`, the whole section.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
   CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8.
-- **Code:** 491 product lines.
+- **Code:** 473 product lines.
 
 ## Known weaknesses, each with its trigger
 

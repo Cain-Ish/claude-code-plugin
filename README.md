@@ -126,7 +126,7 @@ Claude can start setup itself, and asks your permission the first time. To allow
   10 of 10 sessions. It named the page as the source, marked the entry as not confirmed and said so in its reply. Once the entry was in the repo, a
   teammate's session followed it in 10 of 10 (Sonnet 5.5; the page was not written to deceive).
 - **Without `.project-map/` in your commits,** its entries stay in your working tree, and no teammate sees them.
-- **Claude names the same decision again** later in a session, though it is told to name each once, and may end a reply with "none" where no decision applied.
+- **Claude can name the same decision again** later in a session, though it is told to name each once (1 of 5 sessions on Sonnet 5.5, 0 of 5 on Opus 5.5), and may end a reply with "none" where no decision applied.
 - **Claude can miss that an entry was replaced** when it searches a long map file and prints an entry without its `- status:` line. On a map of 412 entries
   this came up in 1 of 10 sessions; all ten followed the current rule.
 - **A rule in `.claude/rules/` with `paths:`** reaches Claude when it reads or edits a matching file. After a compaction, an edit made without reading the file
