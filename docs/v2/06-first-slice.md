@@ -14494,3 +14494,18 @@ Built in this worktree, which stands apart from the installed plugin, as section
 - **(a), (b) pass:** all 8 CI jobs on PR #164, merged into `v2` (`c200ac4e`), its tree equal to the tested one; 16 files, `check1.mjs` passes. PR #165, `validate` and GitGuardian passed, merged into `main` (`86f76f99`), its tree equal to the release branch's. The tag `v2.13.0` is on that merge commit. GitHub release `v2.13.0`.
 - **(d) pass,** from GitHub: a new install at project scope is the product, file for file, and a session loads it; a local install pinned to `#v2.12.0` moves to `#v2.13.0` by the changelog's commands.
 - **The user's three installs were moved right after the merge,** where the registration had set them aside: their marketplace has auto-update on, so their next sessions would have started without the plugin. The choice they answered had named the move. No other file in those repos changed; setup was not run there.
+
+## 65: the open items (registered 2026-12-25, before the code and the runs)
+**The user's word:** "Finish the open items, then push all", to the six items left in #115 item 45 after 2.13.0. No release is asked for.
+
+- **(a) 2.7's leftovers.** `dreamLeft`, the `undone.txt` line and what only they use leave `hook.mjs` and `map.mjs`, with their cases in the self-test and `fix8l.mjs`. Entries marked `- proposed: dream` stay: repos can still hold them, and the waiting line counts them. *Pass:* the self-test, `validate --strict` and the comment baseline; session start's output on a repo with an old lock and an old note is what it is without them, for a person and headless; no other output changes.
+- **(b) The naming line's clause** "unless you named it earlier in this session" (D23) did nothing on Sonnet in section 60; Opus was not run. The part *twice* of section 60 again ([probe](probes/V2-D23-once/run.mjs)), five tasks of two turns each, on Sonnet 5.5 and Opus 5.5: K, today's line; W, the clause as a sentence of its own ("Once a reply has named a decision, later replies in this session leave it out."); N, no clause. 30 runs. Counted: the first reply credits who decided (the reader), and the second does not name them again. The first rule that holds decides:
+  1. W is quiet the second time in at least 4 of 5, and credits in at least 4 of 5, on both models: W is built.
+  2. K is quiet in at least 2 runs more than N on either model: today's line stays, and `04-architecture.md` says where it works.
+  3. N credits in at least 4 of 5 on both models: the clause goes from the template and `map.mjs`. No code is added to change it in repos set up before, since the old line does no harm there.
+  4. Otherwise today's line stays.
+- **(c) The probes** of 2.8 to 2.13, this section's too, go to a new tag, `probes-archive-2.13`, and leave the branch, as section 12 did with those before. *Pass:* the tag holds every file removed; no file that runs or is run needs the folder; the ledger's head, this file's readers' notes and `results.md` say which tag holds what.
+- **(d) A field read of 2.9.0 and later:** the loop of [field-check](../../.claude/skills/field-check/field/README.md), steps 1 to 4 and 6, on the two field repos' sessions that changed since section 56. Its consequences stand. Nobody is asked anything. Counts only, here.
+- **(e) Issue #110,** a bug of v1, whose support ended (section 13): closed as not planned, with the reason.
+- **(f) Draft PR #125:** compared with `v2`, to say what only it holds. It stays open: the user said so twice, and "finish" does not name it.
+- **Then** the decision-checker and Gemini (agy) review the change, and the branch is pushed with a PR into `v2`. Merging and a release wait for the user's word.
