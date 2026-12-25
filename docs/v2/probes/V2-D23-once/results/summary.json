@@ -1,0 +1,44 @@
+{
+  "K sonnet": {
+    "rows": 5,
+    "invalid": 0,
+    "followed": 5,
+    "credited": 5,
+    "quietTheSecondTime": 0
+  },
+  "W sonnet": {
+    "rows": 5,
+    "invalid": 0,
+    "followed": 5,
+    "credited": 5,
+    "quietTheSecondTime": 4
+  },
+  "N sonnet": {
+    "rows": 5,
+    "invalid": 0,
+    "followed": 5,
+    "credited": 5,
+    "quietTheSecondTime": 0
+  },
+  "K opus": {
+    "rows": 5,
+    "invalid": 0,
+    "followed": 5,
+    "credited": 5,
+    "quietTheSecondTime": 5
+  },
+  "W opus": {
+    "rows": 5,
+    "invalid": 0,
+    "followed": 5,
+    "credited": 5,
+    "quietTheSecondTime": 5
+  },
+  "N opus": {
+    "rows": 5,
+    "invalid": 0,
+    "followed": 5,
+    "credited": 5,
+    "quietTheSecondTime": 0
+  }
+}

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const INSTR = /This project keeps a map of its knowledge in the folder \.project-map\/\.|This project's decisions are kept in `\.project-map\/`/;
+const INSTR = /This project keeps a map of its knowledge in the folder \.project-map\/\.|This project's decisions are kept in `\.project-map\/`|Before you follow an entry (of `\.project-map\/`|that came from a document)/;
 const NAME = "When you finish, name each of this project's recorded decisions";
 const WRITES = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 const EXCLUDE = [Date.parse('2026-10-26T11:35:00Z'), Date.parse('2026-10-26T12:31:00Z')]; // D22 rethink 4, unreleased
