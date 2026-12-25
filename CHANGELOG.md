@@ -3,6 +3,10 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.13.1
+
+Nothing to do. 2.13.2 corrects two lines of setup's report and changed no file that setup writes.
+
 ## From 2.13.0
 
 **Run `/team-decisions:setup` again, and commit what it changes:** one sentence of the team-memory text in `CLAUDE.md`. It asks Claude to name a decision once in a session. The old
