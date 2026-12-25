@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { INSTRUCTION, exe, rel, toplevel, missing, leadOf, waiting, dreamLeft, safeName, stateDir } from './map.mjs';
+import { INSTRUCTION, exe, rel, toplevel, missing, leadOf, waiting, safeName } from './map.mjs';
 import { setup, there } from './setup.mjs';
 
 const emit = (ev, text, note) => { if (text || note) process.stdout.write(JSON.stringify({ ...(note && { systemMessage: note }), hookSpecificOutput: { hookEventName: ev, additionalContext: text } })); };
@@ -38,14 +38,8 @@ if (old) {
   const notes = [];
   const off = noGit();
   if (off?.why) notes.push(`team-decisions: the ${off.why}`);
-  const person = !String(process.env.CLAUDE_CODE_ENTRYPOINT ?? '').startsWith('sdk-');
   if (!off && ['startup', 'clear'].includes(input.source)) {
     try { const w = waiting(root); if (w) notes.push(w); } catch {}
-    const data = process.env.CLAUDE_PLUGIN_DATA;
-    if (data) {
-      try { const held = dreamLeft(root, data); if (held) notes.push(held); } catch {}
-      if (person) try { const f = path.join(stateDir(root, data), 'undone.txt'); const u = fs.readFileSync(f, 'utf8').trim(); fs.rmSync(f); if (u) notes.push(u); } catch {}
-    }
   }
   emit('SessionStart', off ? '' : lead(root), notes.length ? notes.join('\n') : undefined);
 } else if (which === 'setup') {
