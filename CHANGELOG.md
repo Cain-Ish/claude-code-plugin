@@ -3,6 +3,12 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.13.2
+
+**Run `/team-decisions:setup` again, and commit what it changes:** `.project-map/README.md`. It now tells Claude not to record the task it was given, or what a file of the repo already
+says, as a decision: 2.13.2 did that in 7 of 20 ordinary sessions, 2.13.3 in none of 20. It also asks Claude to keep out a person's name that nobody gave. Setup changes the file only where git
+shows it committed and unchanged. Look through your topic files for entries that only repeat a task, and delete them.
+
 ## From 2.13.1
 
 Nothing to do. 2.13.2 corrects two lines of setup's report and changed no file that setup writes.

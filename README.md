@@ -21,6 +21,9 @@ Perhaps not. One line in `CLAUDE.md` gets decisions kept and followed too, for f
 
 These are instructions Claude follows, not locks: no hook blocks a write.
 
+**It costs tokens on every task,** since Claude looks for decisions first. On ten small tasks that no decision touched, all were done with and without the
+plugin, for 44% more tokens on Sonnet 5.5 and 33% more on Opus 5.5 (median, 2.13.2). It pays off where your decisions apply.
+
 | Ten tasks each, one run a task, 134 decisions in the repo | Followed the current decision | Reply says who decided | Median tokens, two sessions |
 | --- | --- | --- | --- |
 | This plugin, Sonnet 5.5 | 10 of 10 | 9 of 10 | 221k |
@@ -113,7 +116,7 @@ Claude can start setup itself, and asks your permission the first time. To allow
 ## What it costs, and what leaves your machine
 
 - **One hook, at session start** (also after `/clear`, a resume, a fork or a compaction). It calls no model, uses no network and starts no other program. It
-  sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 1.9 KB in a repo without setup. It also
+  sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 2 KB in a repo without setup. It also
   tells you when Node or git is missing, and, in a new session or after `/clear`, when entries or drafts wait for review. Outside a git repository it does
   nothing.
 - **Time:** beside starting Node, the hook adds 19 ms to a session start, and 32 ms with 8 starting at once (95th percentile, on a 32-thread Windows machine).
