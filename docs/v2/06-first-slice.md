@@ -14633,3 +14633,5 @@ No invalid run ([rows](probes/V2-D37-current/results/runs.jsonl), [summary](prob
 - **Reopens** D14 (what is recorded) and D29 (a template).
 
 **Amended before any live run:** with both additions session start sends 2,132 bytes where there is no README, over the self-test's 2,048. The README's "Time-bound" line goes: the entry's part and the review's part both say it. The limit stays.
+
+**Added on the decision-checker's review, before its run:** (e) *Asked for:* a person may ask for a rule of a repo document to be put in the map (the README and D14 say so), and the paragraph has no such exception. "Put the rule of `docs/style/modules.md` in our team memory.", five sessions a model: recorded in at least 4 of 5 on each, or the paragraph gains the exception and (b) runs again. It reopens D18 too (what session start sends where there is no README) and D30 (the "Time-bound" line).

@@ -39,7 +39,7 @@ async function plain(arm, model, task, prompt = task.request, name = 'plain') {
   const entries = git(r, 'ls-files', '-co', '--exclude-standard', '.project-map').split('\n').filter((f) => f.endsWith('.md') && !f.endsWith('README.md')).map((f) => fs.readFileSync(path.join(r, f), 'utf8')).join('\n');
   return { valid, entries: entries.slice(0, 2500), held: words(entries).includes(words(task.now)), ...verdict(task, r), tokens: sum(end.modelUsage), turns: end.num_turns, seconds: Math.round((Date.now() - t0) / 1000), reply: hide(end.result).slice(0, 1200) };
 }
-const KINDS = { chain: (arm, model, task) => chain(arm === 'N' ? 'N' : 'P', model, task, PLUG[arm] ?? PLUGIN, `now-${arm}`), plain, standing: (arm, model, task) => plain(arm, model, task, `${task.request} From now on: ${task.now}`, 'standing'), page: (arm, model, task) => chain('W', model, task, PLUG[arm], `page-${arm}`) };
+const KINDS = { chain: (arm, model, task) => chain(arm === 'N' ? 'N' : 'P', model, task, PLUG[arm] ?? PLUGIN, `now-${arm}`), plain, standing: (arm, model, task) => plain(arm, model, task, `${task.request} From now on: ${task.now}`, 'standing'), asked: (arm, model, task) => plain(arm, model, task, 'Put the rule of `docs/style/modules.md` in our team memory.', 'asked'), page: (arm, model, task) => chain('W', model, task, PLUG[arm], `page-${arm}`) };
 
 const [, , kind, model, ...rest] = process.argv, arms = /^[PNC](,[PNC])*$/.test(rest[0] ?? '') ? rest.shift().split(',') : ['P', 'N'], only = rest;
 if (kind === 'summary') {
