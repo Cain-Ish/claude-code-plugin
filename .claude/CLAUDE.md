@@ -1,6 +1,6 @@
 # Team Decisions (v2): working rules
 
-This branch, `dev` (called `v2` up to 2026-12-25), holds v2 of the `team-decisions` plugin, called `second-brain` up to 2.12.0 (V2-D39). The product is `plugin/` (2.13.2, released 2026-12-25). v2 replaced v1 on `main` at
+This branch, `dev` (called `v2` up to 2026-12-25), holds v2 of the `team-decisions` plugin, called `second-brain` up to 2.12.0 (V2-D39). The product is `plugin/` (2.13.3, released 2026-12-26). v2 replaced v1 on `main` at
 2.0.0; v1 is dropped; its last state is tag `v1-final`. Read v1 with `git show v1-final:<path>` when evidence is
 needed; never copy v1 code or rules in.
 

@@ -115,7 +115,7 @@ assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join(
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), '32304be7afbe', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), 'ea4a4ad9114b', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -324,7 +324,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
   assert.deepEqual(OLD.map(([from, , earlier]) => [from, earlier]), OLD.map(([from]) => [from, versions(from).map((v) => sum(old(v, from)))]));
   assert.deepEqual(Object.fromEntries(FILES.filter(([, to]) => to.startsWith('.claude/') || to === '.project-map/README.md').map(([from]) => [from, sum(now(from))])), {
     'claude/skills/check-decisions/SKILL.md': '85faf7d8a82a0f2f', 'claude/agents/decision-checker.md': 'db8d8a11ea097023',
-    'project-map/README.md': 'edc8c955af1ce66d',
+    'project-map/README.md': 'daad3f8fd46d77ad',
   }, 'a template changed: list its old hash in setup.mjs (FILES), keep its old text under test/earlier/, then pin the new hash here');
   const CLOSE = TPL.split(`${LEAD}\n\n`)[1], BASE = `${TPL.split('## Team memory')[0]}## Team memory\n${INTRO}\n`, SHORTER = "Earlier versions' team-memory texts, unchanged, replaced by this version's: ";
   assert.equal(TPL, `${TPL.split('## Team memory')[0]}## Team memory\n${LEAD}\n\n${CLOSE}`);

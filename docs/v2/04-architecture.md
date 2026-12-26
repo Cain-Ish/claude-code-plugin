@@ -1,6 +1,6 @@
 # v2 architecture
 
-**Status:** describes 2.13.2, released 2026-12-25. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
+**Status:** describes 2.13.3, released 2026-12-26. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -44,7 +44,7 @@ report names the branch, the work that was already uncommitted, and the diff of 
 
 | What it sends | To whom | When |
 | --- | --- | --- |
-| each of the four texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds, an earlier version's counting as held; with the entry format from the README's template when the capture text is missing and the repo has no `.project-map/README.md`: up to 1.9 KB, and nothing once they hold all four | Claude | every start |
+| each of the four texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds, an earlier version's counting as held; with the entry format from the README's template when the capture text is missing and the repo has no `.project-map/README.md`: up to 2 KB, and nothing once they hold all four | Claude | every start |
 | what waits for review (proposals, drafts) | the person | `startup` and `clear` |
 | that git is missing | the person | every start |
 
@@ -53,9 +53,11 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
 ## Budgets (PM8)
 
 - **Always on, per session:** 0.9 KB in `CLAUDE.md`, the whole section.
+- **On a task that no decision touches:** 44% more tokens on Sonnet 5.5 and 33% more on Opus 5.5 than plain Claude, over the 25% asked for beforehand (2.13.2; 06, section 70). Most of it is
+  the look into the map.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
   CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8.
-- **Code:** 473 product lines.
+- **Code:** 475 product lines.
 
 ## Known weaknesses, each with its trigger
 
@@ -65,7 +67,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
   that it was not committed in 9. The user
   removed the label knowing this. A page that names a team member: recorded with the page as its source, and the person told, in 10 of 10, then followed in 10 of 10
   (section 59). Unmeasured: Opus, a repo outside git, a page written to deceive.
-- **Capture may copy repo rules** into the map. D14's accepted risk, watched by its noise trigger.
+- **Capture may copy repo rules,** or the task itself, into the map. D14's accepted risk; since 2.13.3 the map's README says not to, and 0 of 20 ordinary sessions did, against 7 of 20 before (06, sections 71 and 72).
 - **A changed source.** Nothing says that an entry's source no longer holds its quote; a `CLAUDE.md` line asks Claude to check, and a review of
   the map looks for it (06, sections 29 and 44). A D16 trigger if field sessions follow old entries.
 - **A replaced entry.** An output that cuts off its status line shows the entry as if it held (D28). On a map of 412 entries that came up in 1 of 10

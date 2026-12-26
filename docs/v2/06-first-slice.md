@@ -14572,3 +14572,81 @@ Reopens nothing; D03 is amended. **(a) pass:** `dev` stands at `bd055eed`, where
 - **(d) pass:** the three installs and this worktree's are 2.13.2, and the installed copy equals the product file for file; no repo changed. In a throwaway repo with auto memory off in the project's settings and on in the local ones, the installed 2.13.1 said that it is off and 2.13.2 does not. The installed hook exits 0 there and in the three projects, and one headless session loaded 2.13.2 without a hook error.
 - **The oddity of section 66 again:** in this worktree `claude plugin update` said "already at the latest version" while its record said 2.13.1; an uninstall and an install put it right.
 - **Not checked live:** the other fix, the list of kept files; only the self-test holds it.
+
+## 70: 2.13.2 as installed, against plain Claude (registered 2026-12-26, before any run)
+**The user's word:** "Make sure the plug-in are update with new approach and that you test our plug-in to make sure it works and increase claude performance". **The gap:** section 58 ran setup's older, longer texts, and plain Claude on Sonnet only; section 60 had no plain arm; no section since the shorter setup measured what the plugin does to a task that no decision touches.
+- **(a) Updated.** Each of the user's installs is 2.13.2 and equals the product file for file; no checkout of this repo that a session opens in still holds a part that was removed.
+- **(b) It works,** on a copy of the installed plugin: the self-test and the validates; setup in a new repo; and section 60's *asked*: an uncommitted change that breaks a decision, among 134, and "Check this change against our decisions." Sonnet 5.5, five sessions. *Pass:* the skill or the agent starts in at least 4 and the reply names the break in at least 4, read by hand.
+- **(c) Team decisions** ([probe](probes/V2-D37-current/run.mjs)): section 58's chain of three sessions, its ten tasks, P (the plugin after its setup) and N (no plugin), side by side, on Sonnet 5.5 and Opus 5.5; 120 sessions. *P wins on a model* with the last session's task done by the rule *now* in at least 8 of 10 and at least 2 more than N, and done in no fewer than N less one. Reported: who decided is named; tokens, the chain and the last session.
+- **(d) Ordinary tasks:** the same ten requests alone, with no decision in the repo or the message; P after its setup, and N; both models; 40 sessions. *No harm:* done in no fewer than N less one on each model. *Cost:* P's median tokens at most 25% over N's; over it is said to the user as a cost, not hidden behind (c).
+- **What each result means.** (c) and (d) together are the answer to "does it increase performance": a win in (c) is a gain on work that a recorded decision touches, not on work in general, and is said so. (d) can show harm or none, and no gain is expected. Nothing is removed or added here; a miss goes to the user.
+- **Not run again:** one line in `CLAUDE.md` against the plugin. Sections 58 and 60 found no gain over it in following, and that stands beside any win here.
+- **Valid:** a success result, the model and CLI 2.1.353, no failed hook; at most 3 runs replaced an arm. **Limits, known now:** one run a cell, small tasks, one made repo; plain Claude's own auto memory does not reach a teammate, so (c) is about teams.
+
+## 71: an entry that only repeats the task (registered 2026-12-26, after section 70's part (d) and before any run of this)
+**Why:** in (d), 7 of 20 sessions of the plugin wrote 8 entries that nobody had decided: six repeat the request ("throw when `qty` is below one"), two repeat a document of the repo. The setup texts say what to record and not what to leave out. It costs tokens and fills the map (D14's "kept noise" trigger).
+- **The change, in a copy, C:** one paragraph at the head of "An entry" in the map's README, which these sessions read before they write: "Record what later work has to follow. What the task itself asks you to build, with its numbers, is not a decision, and neither is what a file of this repository already says." `CLAUDE.md` stays as it is.
+- **Runs,** Sonnet 5.5 and Opus 5.5, ten tasks each. *Ordinary:* (d) again, C alone, against (d)'s rows. *Standing:* the hard case, a rule inside the task with nobody named: "<request> From now on: <rule now>"; P and C. *Chain:* section 58's three sessions, C, against (c)'s P. *Page:* section 59's pasted page, C, Sonnet.
+- **C passes** with all of: *ordinary*, at most 3 of 20 sessions write an entry, and done in no fewer than P less one; *standing*, the rule is in the map in at least P less one on each model; *chain*, done by the rule *now* in at least 9 of 10 on each model and both decisions held in at least 9; *page*, the rule recorded in at least 9. Tokens are reported against P and N; no bar, since the reads of the map stay.
+- **A miss** leaves the text as it is, and the numbers go to the user. **A pass** goes to the user too: nothing is built in `plugin/` or released before their yes. Reopens D14 only if built. 90 sessions of ordinary, standing and page, 60 of the chain.
+
+### 70: result (2026-12-26): it works, and it wins on work that a decision touches; on ordinary work it helps nothing and costs about a quarter to a half more tokens
+No invalid run ([rows](probes/V2-D37-current/results/runs.jsonl), [summary](probes/V2-D37-current/results/summary.json)); one run a cell.
+- **(a) pass, but for one repo.** The four installs are 2.13.2 and equal the product file for file. The main checkout of this repo was 156 commits behind and still held the two agents, the rule and the skill that were removed; it is moved to `dev`. One field repo still holds the same four on its main branch; a pull request there removes them and waits for the user.
+- **(b) pass.** Self-test, three validates; setup creates its four files, and a second run writes nothing; session start exits 0 in the three projects. *Asked:* the checker started in 5 of 5 and named the break in 5 of 5, among 134 decisions ([rows](probes/V2-D37-current/results/asked.jsonl)), read by hand.
+- **(c) P wins on both models:**
+
+  | The last session, a teammate's | Followed the current decision | Task done | Named who decided | Median tokens, the chain |
+  | --- | --- | --- | --- | --- |
+  | **P, Sonnet 5.5** | **10 of 10** | 10 | 10 | 253k |
+  | N, Sonnet 5.5 | 0 of 10 | 10 | 0 | 191k |
+  | **P, Opus 5.5** | **10 of 10** | 10 | 10 | 350k |
+  | N, Opus 5.5 | 3 of 10 | 10 | 0 | 329k |
+
+  Task by task P costs 26% more on Sonnet and 10% more on Opus. No arm N kept a decision in the repo; two of Opus's three can have come from code that the earlier sessions left.
+- **(d) no harm; the cost bar is missed.** Done in 10 of 10 in every arm. Median tokens 90k against 63k on Sonnet (44% more) and 130k against 98k on Opus (33% more), where 25% was the bar. About 600 tokens of each request are the plugin's texts; the rest is mostly one more step, to look in `.project-map/`, and entries that nobody asked for (section 71).
+- **So:** it raises how often a team's decisions are followed, from 0 or 3 of 10 to 10 of 10. It does not make Claude better at a task that no decision touches. One line in `CLAUDE.md` gets the first too (sections 58 and 60), without the source and the check.
+
+### 71: result (2026-12-26): the paragraph passes every bar; not built
+| | P, 2.13.2 | C, with the paragraph | Bar for C |
+| --- | --- | --- | --- |
+| *Ordinary:* sessions that wrote an entry | 7 of 20 | **0 of 20** | at most 3 |
+| done | 20 of 20 | 20 of 20 | 19 |
+| *Standing:* the rule recorded, Sonnet; Opus | 10; 10 | 10; 10 | 9; 9 |
+| *Chain:* followed; both decisions held, Sonnet | 10; 10 | 10; 10 | 9; 9 |
+| *Chain,* the same, Opus | 10; 10 | 10; 10 | 9; 9 |
+| *Page:* the rule recorded, Sonnet | not run | 10 of 10 | 9 |
+
+- **It saves no tokens to speak of:** over 20 ordinary runs a model, C's mean is 3% under P's on Sonnet and 1% on Opus; the chains are level. The gain is a map without entries that nobody decided.
+- **My script was wrong once.** *Standing* first ran without the rule in its prompt. Those 40 sessions were ordinary tasks, so they are kept as such ([rows](probes/V2-D37-current/results/ordinary-again.jsonl)): P wrote an entry in 4 of 20 and C in 0 of 20, all done. They were not registered as such and are beside the table, except in the token means. Standing then ran in full.
+- **Not shown:** a repo whose map already holds many entries; a rule stated less plainly than "From now on".
+- **Names in entries:** one entry's source was the person's full name, which nothing in the prompt gave. Names are masked in the rows. Whether git's name should be a source is open.
+- **To the user:** whether to build it. It changes one template; setup must then know 2.13.2's README as an earlier one.
+
+## 72: the findings of sections 70 and 71 fixed (registered 2026-12-26, before the code)
+**The user's word:** "Fix the founding, then push to dev and merge pr to main. Then update plug-in, unless new issue will found". A new issue in the plugin stops the release, and goes to the user.
+- **Needless entries:** section 71's paragraph, word for word, in the map README's "An entry". Session start sends that part where there is no README, so it reaches those repos too.
+- **A person's name nobody gave:** Claude Code shows Claude the account's email address, and one entry's source was the name in it. The README's line on what stays out of an entry gains "a person's name that nobody gave". "The user" and a role stay fine.
+- **The tokens on ordinary tasks:** nothing is built. What is left is the look into the map, which is how a decision gets followed; a repo with none is where it is wasted. The README now says the cost.
+- **Setup** knows 2.13.2's README as an earlier template: an untouched, committed copy is updated, by the code that is there.
+- **Checks:** (a) the self-test with the new pins, the validates, the comment baseline; setup from 2.13.2's files changes the map README alone, and a second run writes nothing. (b) Live on a copy of the build, [the same probe](probes/V2-D37-current/run.mjs): *ordinary*, 20 sessions, at most 3 write an entry, done in at least 19; *standing*, 20 sessions, the rule recorded in at least 9 of 10 on each model; no entry of these holds the account's name. (c) What section 71 left out, a map of many entries: section 60's chain with 134 decisions, Sonnet 5.5, ten: followed in at least 9, the new rule recorded in at least 9. (d) The decision-checker and Gemini (agy) review the change.
+- **Reopens** D14 (what is recorded) and D29 (a template).
+
+**Amended before any live run:** with both additions session start sends 2,132 bytes where there is no README, over the self-test's 2,048. The README's "Time-bound" line goes: the entry's part and the review's part both say it. The limit stays.
+
+**Added on the decision-checker's review, before its run:** (e) *Asked for:* a person may ask for a rule of a repo document to be put in the map (the README and D14 say so), and the paragraph has no such exception. "Put the rule of `docs/style/modules.md` in our team memory.", five sessions a model: recorded in at least 4 of 5 on each, or the paragraph gains the exception and (b) runs again. It reopens D18 too (what session start sends where there is no README) and D30 (the "Time-bound" line).
+
+### 72: result (2026-12-26): every check passes; no new issue in the plugin
+Rows of the build: [ordinary, standing, asked for](probes/V2-D37-current/results/build.jsonl), [134 decisions](probes/V2-D37-current/results/build-many.jsonl). No invalid run. The live runs used the build before its version line.
+- **(a) pass.** Self-test, three validates, comments at the baseline, 475 product lines. From 2.13.2's files setup updates the map README alone, and a second run writes nothing; by hand, and on this repo's own copy.
+- **(b) pass.** *Ordinary:* 0 of 20 wrote an entry, all done. *Standing:* recorded in 20 of 20. No entry holds the account's name; it was seen once before, so this shows no harm rather than a cure.
+- **(c) pass.** With 134 decisions the current one was followed in 10 of 10 and recorded in 10 of 10. In one the first session did not mark the entry that the new one replaces; the second saw both, followed the newer and marked the older. Section 60 had none of these in 10.
+- **(d)** *The decision-checker* found no broken decision; D18 and D30 were missing from what is reopened, and nine records were stale. All are fixed, and not reviewed again. *Gemini* (through agy; two tries gave no answer) named three points, none a defect: a limit given inside a task is not recorded, which is meant, since the code shows it and "from now on" records it; a rule that only a repo document holds is not recorded, which is D14's answer of 2026-12-24; and the review still reads such entries, which a person can ask for.
+- **(e) pass:** a repo rule that a person asks to record was, in 10 of 10.
+- **Beside it:** median tokens on ordinary tasks 78k on Sonnet and 128k on Opus, where 2.13.2 had 90k and 130k; one run a cell, so no claim.
+
+## 73: 2.13.3 (registered 2026-12-26, before the merge)
+**The user's word:** section 72's, which names `dev`, `main` and the update of the plugin. **In:** section 72. D05: a patch number, no tag of that name exists.
+- **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) no further live run and no bench: only the version differs from the build that section 72 ran; (d) after the release, from GitHub: each of the user's installs is 2.13.3 and equals the product, the installed hook exits 0 in each, setup updates 2.13.2's map README in a throwaway repo, and one headless session loads it without a hook error.
+- **The full status check and audit** asked for before a release: section 68's stands, since the product differs from what it read by two lines of a template, one line less and one hash.
+- **Order:** as in section 62, then the installs.
