@@ -18,6 +18,17 @@ These are 2.10.1's figures; 2.12.0's shorter text was measured in the next table
 decisions are kept and followed, that line does it, for fewer tokens.** The plugin adds the source in the reply, an entry format, the offer of a check, and
 `/check-decisions`. Each repo held one decision.
 
+**2.13.2 as released, against plain Claude** (2026-12-26; [06-first-slice.md](06-first-slice.md), section 70), the same three sessions and ten tasks:
+
+| | Current decision followed | Reply names who decided | Median tokens, all three sessions |
+| --- | --- | --- | --- |
+| Plain Claude, Sonnet 5.5 | 0 of 10 | 0 of 10 | 191k |
+| This plugin, Sonnet 5.5 | 10 of 10 | 10 of 10 | 253k |
+| Plain Claude, Opus 5.5 | 3 of 10 | 0 of 10 | 329k |
+| This plugin, Opus 5.5 | 10 of 10 | 10 of 10 | 350k |
+
+**On a task that no decision touches it gives no gain:** 10 of 10 done with and without it, for 44% more tokens on Sonnet and 33% more on Opus.
+
 **With 134 decisions in the repo** (2026-12-24), ten tasks an arm. In two sessions, one person states a decision that replaces an old one, and a teammate's task needs it:
 
 | | Followed the current decision | Reply says who decided | Median tokens |

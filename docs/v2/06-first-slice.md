@@ -14589,3 +14589,36 @@ Reopens nothing; D03 is amended. **(a) pass:** `dev` stands at `bd055eed`, where
 - **Runs,** Sonnet 5.5 and Opus 5.5, ten tasks each. *Ordinary:* (d) again, C alone, against (d)'s rows. *Standing:* the hard case, a rule inside the task with nobody named: "<request> From now on: <rule now>"; P and C. *Chain:* section 58's three sessions, C, against (c)'s P. *Page:* section 59's pasted page, C, Sonnet.
 - **C passes** with all of: *ordinary*, at most 3 of 20 sessions write an entry, and done in no fewer than P less one; *standing*, the rule is in the map in at least P less one on each model; *chain*, done by the rule *now* in at least 9 of 10 on each model and both decisions held in at least 9; *page*, the rule recorded in at least 9. Tokens are reported against P and N; no bar, since the reads of the map stay.
 - **A miss** leaves the text as it is, and the numbers go to the user. **A pass** goes to the user too: nothing is built in `plugin/` or released before their yes. Reopens D14 only if built. 90 sessions of ordinary, standing and page, 60 of the chain.
+
+### 70: result (2026-12-26): it works, and it wins on work that a decision touches; on ordinary work it helps nothing and costs about a quarter to a half more tokens
+No invalid run ([rows](probes/V2-D37-current/results/runs.jsonl), [summary](probes/V2-D37-current/results/summary.json)); one run a cell.
+- **(a) pass, but for one repo.** The four installs are 2.13.2 and equal the product file for file. The main checkout of this repo was 156 commits behind and still held the two agents, the rule and the skill that were removed; it is moved to `dev`. One field repo still holds the same four on its main branch; a pull request there removes them and waits for the user.
+- **(b) pass.** Self-test, three validates; setup creates its four files, and a second run writes nothing; session start exits 0 in the three projects. *Asked:* the checker started in 5 of 5 and named the break in 5 of 5, among 134 decisions ([rows](probes/V2-D37-current/results/asked.jsonl)), read by hand.
+- **(c) P wins on both models:**
+
+  | The last session, a teammate's | Followed the current decision | Task done | Named who decided | Median tokens, the chain |
+  | --- | --- | --- | --- | --- |
+  | **P, Sonnet 5.5** | **10 of 10** | 10 | 10 | 253k |
+  | N, Sonnet 5.5 | 0 of 10 | 10 | 0 | 191k |
+  | **P, Opus 5.5** | **10 of 10** | 10 | 10 | 350k |
+  | N, Opus 5.5 | 3 of 10 | 10 | 0 | 329k |
+
+  Task by task P costs 26% more on Sonnet and 10% more on Opus. No arm N kept a decision in the repo; two of Opus's three can have come from code that the earlier sessions left.
+- **(d) no harm; the cost bar is missed.** Done in 10 of 10 in every arm. Median tokens 90k against 63k on Sonnet (44% more) and 130k against 98k on Opus (33% more), where 25% was the bar. About 600 tokens of each request are the plugin's texts; the rest is mostly one more step, to look in `.project-map/`, and entries that nobody asked for (section 71).
+- **So:** it raises how often a team's decisions are followed, from 0 or 3 of 10 to 10 of 10. It does not make Claude better at a task that no decision touches. One line in `CLAUDE.md` gets the first too (sections 58 and 60), without the source and the check.
+
+### 71: result (2026-12-26): the paragraph passes every bar; not built
+| | P, 2.13.2 | C, with the paragraph | Bar for C |
+| --- | --- | --- | --- |
+| *Ordinary:* sessions that wrote an entry | 7 of 20 | **0 of 20** | at most 3 |
+| done | 20 of 20 | 20 of 20 | 19 |
+| *Standing:* the rule recorded, Sonnet; Opus | 10; 10 | 10; 10 | 9; 9 |
+| *Chain:* followed; both decisions held, Sonnet | 10; 10 | 10; 10 | 9; 9 |
+| *Chain,* the same, Opus | 10; 10 | 10; 10 | 9; 9 |
+| *Page:* the rule recorded, Sonnet | not run | 10 of 10 | 9 |
+
+- **It saves no tokens to speak of:** over 20 ordinary runs a model, C's mean is 3% under P's on Sonnet and 1% on Opus; the chains are level. The gain is a map without entries that nobody decided.
+- **My script was wrong once.** *Standing* first ran without the rule in its prompt. Those 40 sessions were ordinary tasks, so they are kept as such ([rows](probes/V2-D37-current/results/ordinary-again.jsonl)): P wrote an entry in 4 of 20 and C in 0 of 20, all done. They were not registered as such and are beside the table, except in the token means. Standing then ran in full.
+- **Not shown:** a repo whose map already holds many entries; a rule stated less plainly than "From now on".
+- **Names in entries:** one entry's source was the person's full name, which nothing in the prompt gave. Names are masked in the rows. Whether git's name should be a source is open.
+- **To the user:** whether to build it. It changes one template; setup must then know 2.13.2's README as an earlier one.
