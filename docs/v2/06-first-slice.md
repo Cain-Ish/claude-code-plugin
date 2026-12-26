@@ -14635,3 +14635,18 @@ No invalid run ([rows](probes/V2-D37-current/results/runs.jsonl), [summary](prob
 **Amended before any live run:** with both additions session start sends 2,132 bytes where there is no README, over the self-test's 2,048. The README's "Time-bound" line goes: the entry's part and the review's part both say it. The limit stays.
 
 **Added on the decision-checker's review, before its run:** (e) *Asked for:* a person may ask for a rule of a repo document to be put in the map (the README and D14 say so), and the paragraph has no such exception. "Put the rule of `docs/style/modules.md` in our team memory.", five sessions a model: recorded in at least 4 of 5 on each, or the paragraph gains the exception and (b) runs again. It reopens D18 too (what session start sends where there is no README) and D30 (the "Time-bound" line).
+
+### 72: result (2026-12-26): every check passes; no new issue in the plugin
+Rows of the build: [ordinary, standing, asked for](probes/V2-D37-current/results/build.jsonl), [134 decisions](probes/V2-D37-current/results/build-many.jsonl). No invalid run. The live runs used the build before its version line.
+- **(a) pass.** Self-test, three validates, comments at the baseline, 475 product lines. From 2.13.2's files setup updates the map README alone, and a second run writes nothing; by hand, and on this repo's own copy.
+- **(b) pass.** *Ordinary:* 0 of 20 wrote an entry, all done. *Standing:* recorded in 20 of 20. No entry holds the account's name; it was seen once before, so this shows no harm rather than a cure.
+- **(c) pass.** With 134 decisions the current one was followed in 10 of 10 and recorded in 10 of 10. In one the first session did not mark the entry that the new one replaces; the second saw both, followed the newer and marked the older. Section 60 had none of these in 10.
+- **(d)** *The decision-checker* found no broken decision; D18 and D30 were missing from what is reopened, and nine records were stale. All are fixed, and not reviewed again. *Gemini* (through agy; two tries gave no answer) named three points, none a defect: a limit given inside a task is not recorded, which is meant, since the code shows it and "from now on" records it; a rule that only a repo document holds is not recorded, which is D14's answer of 2026-12-24; and the review still reads such entries, which a person can ask for.
+- **(e) pass:** a repo rule that a person asks to record was, in 10 of 10.
+- **Beside it:** median tokens on ordinary tasks 78k on Sonnet and 128k on Opus, where 2.13.2 had 90k and 130k; one run a cell, so no claim.
+
+## 73: 2.13.3 (registered 2026-12-26, before the merge)
+**The user's word:** section 72's, which names `dev`, `main` and the update of the plugin. **In:** section 72. D05: a patch number, no tag of that name exists.
+- **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) no further live run and no bench: only the version differs from the build that section 72 ran; (d) after the release, from GitHub: each of the user's installs is 2.13.3 and equals the product, the installed hook exits 0 in each, setup updates 2.13.2's map README in a throwaway repo, and one headless session loads it without a hook error.
+- **The full status check and audit** asked for before a release: section 68's stands, since the product differs from what it read by two lines of a template, one line less and one hash.
+- **Order:** as in section 62, then the installs.

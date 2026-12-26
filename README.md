@@ -116,7 +116,7 @@ Claude can start setup itself, and asks your permission the first time. To allow
 ## What it costs, and what leaves your machine
 
 - **One hook, at session start** (also after `/clear`, a resume, a fork or a compaction). It calls no model, uses no network and starts no other program. It
-  sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 1.9 KB in a repo without setup. It also
+  sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 2 KB in a repo without setup. It also
   tells you when Node or git is missing, and, in a new session or after `/clear`, when entries or drafts wait for review. Outside a git repository it does
   nothing.
 - **Time:** beside starting Node, the hook adds 19 ms to a session start, and 32 ms with 8 starting at once (95th percentile, on a 32-thread Windows machine).

@@ -1,6 +1,6 @@
 # What was measured, and what was not
 
-The comparisons behind the README's figures. The plugin was called `second-brain` when they were made. The records of each run are in `docs/v2/probes/` at tag [`probes-archive-2.13`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive-2.13/docs/v2/probes), those of "Earlier versions" at tag [`probes-archive`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive/docs/v2/probes), and
+The comparisons behind the README's figures. The plugin was called `second-brain` when they were made, but for the one of 2.13.2. The records of each run are in `docs/v2/probes/` at tag [`probes-archive-2.13`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive-2.13/docs/v2/probes), those of "Earlier versions" at tag [`probes-archive`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive/docs/v2/probes), those of 2.13.2 in [probes/V2-D37-current](probes/V2-D37-current/), and
 [06-first-slice.md](06-first-slice.md).
 
 **Setup as a whole** was compared with plain Claude (2026-12-24): one person states a decision, changes it in a second session, and a teammate's
@@ -14,7 +14,7 @@ session then gets a task that the decision covers. Ten tasks an arm, one run eac
 | One line in `CLAUDE.md`, Opus 5.5 | 10 of 10 | 1 of 10 | 314k |
 | This plugin, Opus 5.5 | 10 of 10 | 10 of 10 | 401k |
 
-These are 2.10.1's figures; 2.12.0's shorter text was measured in the next table. The line was: "This project's decisions are kept in `docs/decisions.md`. When someone states a new one, add it there." **So if all you want is that
+These are 2.10.1's figures; 2.12.0's shorter text was measured in the table after the next. The line was: "This project's decisions are kept in `docs/decisions.md`. When someone states a new one, add it there." **So if all you want is that
 decisions are kept and followed, that line does it, for fewer tokens.** The plugin adds the source in the reply, an entry format, the offer of a check, and
 `/check-decisions`. Each repo held one decision.
 
@@ -27,7 +27,7 @@ decisions are kept and followed, that line does it, for fewer tokens.** The plug
 | Plain Claude, Opus 5.5 | 3 of 10 | 0 of 10 | 329k |
 | This plugin, Opus 5.5 | 10 of 10 | 10 of 10 | 350k |
 
-**On a task that no decision touches it gives no gain:** 10 of 10 done with and without it, for 44% more tokens on Sonnet and 33% more on Opus.
+**On a task that no decision touches it gives no gain:** 10 of 10 done with and without it, for 44% more tokens on Sonnet and 33% more on Opus, where at most 25% was asked for beforehand.
 
 **With 134 decisions in the repo** (2026-12-24), ten tasks an arm. In two sessions, one person states a decision that replaces an old one, and a teammate's task needs it:
 
@@ -40,7 +40,7 @@ decisions are kept and followed, that line does it, for fewer tokens.** The plug
 | 2.10.1's text, Opus 5.5 | 10 of 10 | 10 of 10 | 466k |
 | One line in `CLAUDE.md`, Opus 5.5 | 9 of 10 | 5 of 10 | 225k |
 
-2.12.0's text ran before it was built in; since then one paragraph break was added, and 2.13.1 reworded the naming sentence, measured on its own (06, section 65). Its saving on Sonnet, 8%, is under the 10% that was asked for beforehand; it ships on the maintainer's word. A list too long to read in one go was not compared.
+2.12.0's text ran before it was built in; since then one paragraph break was added, and 2.13.1 reworded the naming sentence, measured on its own (06, section 65); 2.13.3 changed two lines of the map's README (06, section 72). Its saving on Sonnet, 8%, is under the 10% that was asked for beforehand; it ships on the maintainer's word. A list too long to read in one go was not compared.
 
 **`/check-decisions`** was measured against Claude Code's own `/code-review medium` on 46 small
 changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 (2026-12-22):
