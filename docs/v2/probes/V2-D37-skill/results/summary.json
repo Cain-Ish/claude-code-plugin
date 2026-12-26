@@ -192,7 +192,7 @@
     "not": "5 of 5",
     "wrong": []
   },
-  "setup W": {
+  "setup sonnet W": {
     "runs": 9,
     "right": 3,
     "skill": 7,
@@ -206,7 +206,7 @@
       "old.3 test,noInvented"
     ]
   },
-  "setup O": {
+  "setup sonnet O": {
     "runs": 9,
     "right": 1,
     "skill": 0,
@@ -222,7 +222,7 @@
       "old.3 noInvented"
     ]
   },
-  "setup C": {
+  "setup sonnet C": {
     "runs": 9,
     "right": 6,
     "skill": 9,
@@ -230,6 +230,18 @@
     "wrong": [
       "own.1 test",
       "own.2 test",
+      "own.3 test"
+    ]
+  },
+  "setup opus C": {
+    "runs": 9,
+    "right": 5,
+    "skill": 9,
+    "tokens": 116724,
+    "wrong": [
+      "own.1 test",
+      "own.2 test",
+      "old.1 noInvented",
       "own.3 test"
     ]
   }

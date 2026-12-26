@@ -1,6 +1,6 @@
 # What was measured, and what was not
 
-The comparisons behind the README's figures. The plugin was called `second-brain` when they were made, but for the one of 2.13.2. The records of each run are in `docs/v2/probes/` at tag [`probes-archive-2.13`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive-2.13/docs/v2/probes), those of "Earlier versions" at tag [`probes-archive`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive/docs/v2/probes), those of 2.13.2 in [probes/V2-D37-current](probes/V2-D37-current/), and
+The comparisons behind the README's figures. The plugin was called `second-brain` when they were made, but for those of 2.13.2 and 2.13.3. The records of each run are in `docs/v2/probes/` at tag [`probes-archive-2.13`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive-2.13/docs/v2/probes), those of "Earlier versions" at tag [`probes-archive`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive/docs/v2/probes), those of 2.13.2 in [probes/V2-D37-current](probes/V2-D37-current/), those of 2.13.3's two skills in [probes/V2-D37-skill](probes/V2-D37-skill/), and
 [06-first-slice.md](06-first-slice.md).
 
 **Setup as a whole** was compared with plain Claude (2026-12-24): one person states a decision, changes it in a second session, and a teammate's
@@ -55,8 +55,21 @@ changes to a made-up shop, one run each, on Claude Code 2.1.353 with Sonnet 5.5 
   little.
 - Asked in plain words on Opus 5.5, on one change, Claude ran it in 20 of 20. The main session works too then: about
   125k tokens, against 40k for the typed command (one run).
-- Not measured: a large map or diff with this skill, or how well it finds breaks on Opus. Start Claude Code at the
-  repo's root for it.
+- Start Claude Code at the repo's root for it.
+
+**`/check-decisions` against the same request without it** (2026-12-26; [06-first-slice.md](06-first-slice.md), section 74): "Check my uncommitted changes against this
+project's recorded decisions.", in the same repo with its decisions; one run a change. Right means the broken decision and no other, or none where none is broken:
+
+| | Right, with the skill | Right, without | Median tokens, with | Median tokens, without |
+| --- | --- | --- | --- | --- |
+| 16 decisions, Sonnet 5.5 | 45 of 46 | 45 of 46 | 80k | 71k |
+| 16 decisions, Opus 5.5 | 43 of 46 | 45 of 46 | 105k | 73k |
+| 453 decisions and a large diff, Sonnet 5.5 | 20 of 20 | 19 of 20 | 135k | 185k |
+| 453 decisions and a large diff, Opus 5.5 | 20 of 20 | 19 of 20 | 149k | 322k |
+
+**It gives no more right answers than the bare request.** With many decisions it saves tokens and leaves half as much in the session. It ships by the maintainer's choice.
+
+**When the two skills start** (the same section): 20 requests each, half of them near misses, three runs each on both models: right in 240 of 240. That is 2.13.3's text. Setup's text after it was right in its 20 requests again, on Sonnet 5.5, and in ten new ones on both: 120 of 120.
 
 **Earlier versions** were measured against Claude Code's own auto memory (up to 2.2.0; Claude Code 2.1.305, Opus 5.5), with a document index and a question
 at a session's first prompt that are gone now. What that showed then:

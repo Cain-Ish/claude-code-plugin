@@ -1,5 +1,5 @@
 // 06, section 74: each skill with and without itself. Usage, with S_BASE a new folder outside the home folder:
-//   node run.mjs planted | value sonnet|opus [id]... | large sonnet|opus | start sonnet|opus [id]... | setup | candidate | again | fresh sonnet|opus | names | summary
+//   node run.mjs planted | value sonnet|opus [id]... | large sonnet|opus | start sonnet|opus [id]... | setup | candidate [opus] | again | fresh sonnet|opus | names | summary
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -178,7 +178,7 @@ function summary() {
     for (const [skill, qs] of Object.entries(QUERIES)) { const r = load('start').filter((x) => x.valid && x.model === m && x.skill === skill); if (!r.length) continue; const of = (q) => r.filter((x) => x.id === q.id), good = (q) => of(q).filter((x) => x.ok).length >= 2; out[`start ${m} ${skill}`] = { runs: r.length, should: qs.filter((q) => q.should && good(q)).length, not: qs.filter((q) => !q.should && good(q)).length, wrong: qs.filter((q) => of(q).some((x) => !x.ok)).map((q) => `${q.id} ${of(q).map((x) => (x.hit ? 'S' : x.offered ? 'o' : x.agent ? 'a' : '-')).join('')}`) }; }
   }
   for (const m of Object.keys(MODELS)) for (const [name, qs] of [['old requests', QUERIES.setup], ['new requests', NEW]]) for (const arm of ['W', 'C']) { const r = load('fresh').filter((x) => x.valid && x.model === m && x.arm === arm && qs.some((q) => q.id === x.id)), of = (q) => r.filter((x) => x.id === q.id), good = (q) => of(q).filter((x) => x.ok).length >= 2; if (r.length) out[`setup, ${name} ${m} ${arm}`] = { runs: r.length, should: `${qs.filter((q) => q.should && good(q)).length} of ${qs.filter((q) => q.should).length}`, not: `${qs.filter((q) => !q.should && good(q)).length} of ${qs.filter((q) => !q.should).length}`, wrong: qs.filter((q) => of(q).some((x) => !x.ok)).map((q) => `${q.id} ${of(q).map((x) => (x.hit ? 'S' : x.offered ? 'o' : '-')).join('')}`) }; }
-  for (const arm of ['W', 'O', 'C']) { const r = load('setup').filter((x) => x.valid && x.arm === arm); if (r.length) out[`setup ${arm}`] = { runs: r.length, right: r.filter((x) => x.right).length, skill: r.filter((x) => x.skill).length, tokens: median(r.map((x) => x.tokens)), wrong: r.filter((x) => !x.right).map((x) => `${x.id}.${x.rep} ${Object.keys(x.checks).filter((k) => !x.checks[k])}`) }; }
+  for (const m of Object.keys(MODELS)) for (const arm of ['W', 'O', 'C']) { const r = load('setup').filter((x) => x.valid && x.model === m && x.arm === arm); if (r.length) out[`setup ${m} ${arm}`] = { runs: r.length, right: r.filter((x) => x.right).length, skill: r.filter((x) => x.skill).length, tokens: median(r.map((x) => x.tokens)), wrong: r.filter((x) => !x.right).map((x) => `${x.id}.${x.rep} ${Object.keys(x.checks).filter((k) => !x.checks[k])}`) }; }
   fs.writeFileSync(path.join(RESULTS, 'summary.json'), `${JSON.stringify(out, null, 2)}\n`);
   console.log(JSON.stringify(out, null, 1));
 }
@@ -191,7 +191,7 @@ else {
   else if (cmd === 'value') await stage('value', pick([...B, ...CS, 'P1', 'P2']).flatMap((id) => ['W', 'O'].map((arm) => ({ arm, model, id }))), 7);
   else if (cmd === 'start') await stage('start', [1, 2, 3].flatMap((rep) => Object.entries(QUERIES).flatMap(([skill, qs]) => pick(qs.map((q) => q.id)).map((id) => ({ skill, model, id, rep })))), 6);
   else if (cmd === 'large') await stage('large', [...B.slice(10), ...CS.slice(10, 20)].flatMap((id) => ['W', 'O'].map((arm) => ({ arm, model, id }))), 3);
-  else if (cmd === 'candidate') { candidate(); await stage('setup', [1, 2, 3].flatMap((rep) => ['bare', 'own', 'old'].map((id) => ({ arm: 'C', model: 'sonnet', id, rep }))), 3); }
+  else if (cmd === 'candidate') { candidate(); await stage('setup', [1, 2, 3].flatMap((rep) => ['bare', 'own', 'old'].map((id) => ({ arm: 'C', model: model ?? 'sonnet', id, rep }))), 3); }
   else if (cmd === 'again') { candidate(); await stage('fresh', [1, 2, 3].flatMap((rep) => QUERIES.setup.map((q) => ({ skill: 'setup', arm: 'C', model: 'sonnet', id: q.id, rep }))), 3); }
   else if (cmd === 'fresh') { candidate(); await stage('fresh', [1, 2, 3].flatMap((rep) => NEW.flatMap((q) => ['W', 'C'].map((arm) => ({ skill: 'setup', arm, model, id: q.id, rep })))), 3); }
   else if (cmd === 'names') await stage('names', [1, 2, 3, 4, 5].flatMap((rep) => ['sonnet', 'opus'].map((m) => ({ skill: 'setup', arm: 'W', model: m, id: 'n08w', rep }))), 3);

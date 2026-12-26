@@ -43,7 +43,7 @@ console.log(`node ${process.version}; children run on ${spawnSync(NODE, ['-p', '
 for (const [k, f] of Object.entries(SK)) await tryCheck(`1 no flag: ${k}`, () => check(`1 no flag: ${k}`, text(f).startsWith('---\n') && !text(f).includes('disable-model-invocation'), front(f)));
 // 2. each description says when Claude starts it, with no ": " inside, which a YAML parser refuses in a plain value
 const WHEN = {
-  setup: "Use, after asking the person, when the layout is missing or a kept file is an earlier release's template.",
+  setup: "Use, after asking the person, when the layout is missing, and whenever someone asks to set it up or refresh it, also when it looks complete, since only this skill can tell whether its files are an earlier release's.",
 };
 for (const [k, w] of Object.entries(WHEN)) await tryCheck(`2 when Claude starts ${k}`, () => check(`2 when Claude starts ${k}`, desc(SK[k]).endsWith(w) && !desc(SK[k]).includes(': '), desc(SK[k])));
 

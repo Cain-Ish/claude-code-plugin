@@ -36,7 +36,8 @@ leaves `dream.lock` or `undone.txt` in the plugin's data folder; nothing reads t
 
 **Setup never commits.** It creates a file only when it is missing. It replaces one only when its text is an earlier version's template (listed by
 hash in `setup.mjs`) and git shows it committed and unchanged. In `CLAUDE.md` it finds an earlier version's texts by length and hash, and replaces them only when no edited remainder shows (an old opening or a later phrase of it) and the file's line endings are all alike; else it leaves them, and at most appends a text that is missing. Where it finds none of those, it puts this version's naming line in the place of 2.12.0's, matched whole. `.claude/rules/project-map.md`, from 2.10.1 and before, stays, and the report says that it can go. It refuses a home folder, and any target that a link carries out of the repo. Its
-report names the branch, the work that was already uncommitted, and the diff of each file the repo has changed.
+report names the branch, the work that was already uncommitted, and the diff of each file the repo has changed. That is the script. Then Claude, by the skill's text, fills or deletes
+the template's empty "Check your work" lines in `CLAUDE.md`, whether or not the file is committed, and offers a test command where a `CLAUDE.md` names none (06, section 75).
 
 ## The hook
 
@@ -57,7 +58,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
   the look into the map.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
   CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8.
-- **Code:** 475 product lines.
+- **Code:** 477 product lines.
 
 ## Known weaknesses, each with its trigger
 
