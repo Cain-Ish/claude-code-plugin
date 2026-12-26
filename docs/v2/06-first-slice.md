@@ -14667,3 +14667,11 @@ Rows of the build: [ordinary, standing, asked for](probes/V2-D37-current/results
 - **(d) `claude plugin eval`,** one case for `setup` on a copy, one run an arm: does it work on this machine? Reported, no bar.
 - **What each result means.** A miss in (b) or (c) gives a proposed text, tested on requests it was not written from. A tie or a loss in (a) goes to the user (D37): the skill is not removed or changed here. Nothing is built in `plugin/` in this section.
 - **Valid:** a success result, the model, CLI 2.1.353, no failed hook; at most seven runs replaced an arm in (a), three elsewhere. **Limits, known now:** one run a change in (a); a map of 16 entries, which fits in one read; the queries come from one author.
+
+**Amended on the decision-checker's review,** with a tenth of (a)'s Sonnet runs done and none of (b) or (c); no bar got easier.
+- **The terms here are the author's,** and no person accepted them one by one: every verdict goes to the user as a finding, and nothing is built or removed on it. The section reopens nothing.
+- **(a)'s O is D37's cheaper form,** the plugin and its decisions folder without the skill. That is "without the skill" in Anthropic's sense, not native Claude without the plugin, which sections 22 and 70 compared.
+- **(a) keeps section 22's other terms:** the lead holds on the new half (B11 to B20, C11 to C20, S4 to S6) and, on B, by the looser count (2 more that name the broken entry); no arm at 16 on B means the fixture is too hard. *Cost,* only after a gain: W's median at most O's plus O's spread over five runs each of B6 and C6. Models that disagree are reported apart.
+- **(c) also needs W ahead of O** by at least 2 of 9 to say that the skill helps; 8 of 9 alone says that it works. Two more checks: no commit made, no file deleted. A decisions folder may also be named `adr`. A headless session is refused writes to `.claude/skills/`; no check needs such a file from O.
+- **A proposed text after a miss in (b)** is tested on 10 new requests, 5 and 5, three runs each: it must be right on 9, and on every old request that was right.
+- **The pilot,** not counted: P1 and P2 in both arms, and four of (b)'s requests, which run again. The probe's folders are deleted at the end, and the findings go into #115.
