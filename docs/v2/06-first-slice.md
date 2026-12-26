@@ -14622,3 +14622,12 @@ No invalid run ([rows](probes/V2-D37-current/results/runs.jsonl), [summary](prob
 - **Not shown:** a repo whose map already holds many entries; a rule stated less plainly than "From now on".
 - **Names in entries:** one entry's source was the person's full name, which nothing in the prompt gave. Names are masked in the rows. Whether git's name should be a source is open.
 - **To the user:** whether to build it. It changes one template; setup must then know 2.13.2's README as an earlier one.
+
+## 72: the findings of sections 70 and 71 fixed (registered 2026-12-26, before the code)
+**The user's word:** "Fix the founding, then push to dev and merge pr to main. Then update plug-in, unless new issue will found". A new issue in the plugin stops the release, and goes to the user.
+- **Needless entries:** section 71's paragraph, word for word, in the map README's "An entry". Session start sends that part where there is no README, so it reaches those repos too.
+- **A person's name nobody gave:** Claude Code shows Claude the account's email address, and one entry's source was the name in it. The README's line on what stays out of an entry gains "a person's name that nobody gave". "The user" and a role stay fine.
+- **The tokens on ordinary tasks:** nothing is built. What is left is the look into the map, which is how a decision gets followed; a repo with none is where it is wasted. The README now says the cost.
+- **Setup** knows 2.13.2's README as an earlier template: an untouched, committed copy is updated, by the code that is there.
+- **Checks:** (a) the self-test with the new pins, the validates, the comment baseline; setup from 2.13.2's files changes the map README alone, and a second run writes nothing. (b) Live on a copy of the build, [the same probe](probes/V2-D37-current/run.mjs): *ordinary*, 20 sessions, at most 3 write an entry, done in at least 19; *standing*, 20 sessions, the rule recorded in at least 9 of 10 on each model; no entry of these holds the account's name. (c) What section 71 left out, a map of many entries: section 60's chain with 134 decisions, Sonnet 5.5, ten: followed in at least 9, the new rule recorded in at least 9. (d) The decision-checker and Gemini (agy) review the change.
+- **Reopens** D14 (what is recorded) and D29 (a template).
