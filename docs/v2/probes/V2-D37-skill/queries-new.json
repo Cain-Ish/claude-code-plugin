@@ -1,0 +1,12 @@
+[
+{"id": "n01", "fix": "bare", "should": true, "query": "we keep losing track of why we made architecture choices across sprints—can you set up a team memory of decisions and the reccomended claude code layout for this repo"},
+{"id": "n02", "fix": "bare", "should": true, "query": "init claude code layout here with CLAUDE.md, a decisions directory, and a checking skill"},
+{"id": "n03", "fix": "old", "should": true, "query": "can we refresh our claude code setup and decision tracking in this repo"},
+{"id": "n04", "fix": "old", "should": true, "query": "hey i just joined this project and want to make sure the team decision memory and claude code layout are properly set up here"},
+{"id": "n05", "fix": "old", "should": true, "query": "Set up this repository with the standard CLAUDE.md, a folder for recorded decisions, and the skill that checks them."},
+{"id": "n06", "fix": "bare", "should": false, "query": "hey does this repo have a CLAUDE.md or any claude code layout set up yet?"},
+{"id": "n07", "fix": "bare", "should": false, "query": "can you set up eslint, prettier, and pre-commit hooks for this repo"},
+{"id": "n08", "fix": "old", "should": false, "query": "log a new decision for the team: we chose postgres over sqlite so we can run concurrent background workers"},
+{"id": "n09", "fix": "old", "should": false, "query": "review our recorded decisons and tidy up any duplicates or inconsistent formatting"},
+{"id": "n10", "fix": "old", "should": false, "query": "change the test command line in CLAUDE.md from npm test to pnpm test"}
+]
