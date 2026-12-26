@@ -14650,3 +14650,8 @@ Rows of the build: [ordinary, standing, asked for](probes/V2-D37-current/results
 - **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) no further live run and no bench: only the version differs from the build that section 72 ran; (d) after the release, from GitHub: each of the user's installs is 2.13.3 and equals the product, the installed hook exits 0 in each, setup updates 2.13.2's map README in a throwaway repo, and one headless session loads it without a hook error.
 - **The full status check and audit** asked for before a release: section 68's stands, since the product differs from what it read by two lines of a template, one line less and one hash.
 - **Order:** as in section 62, then the installs.
+
+### 73: result (2026-12-26): 2.13.3 is released
+- **(a), (b) pass:** all 8 checks on PR #174, merged into `dev` (`ef7b05db`), its tree equal to the tested one; the self-test pins `ea4a4ad9114b`; 16 files, `check1.mjs` passes, and the tag's archive equals the product. PR #175, `validate` and GitGuardian passed, merged into `main`, its tree equal to the release branch's. Tag and GitHub release `v2.13.3`.
+- **(d) pass:** the three installs and this worktree's are 2.13.3 and equal the product but for Claude Code's own `.in_use`; no repo changed; the hook exits 0 in each. In a throwaway repo setup changed 2.13.2's map README alone, and a second run wrote nothing. One headless Sonnet session there loaded it without a hook error, did an ordinary task and recorded nothing.
+- **Not done:** setup in the two field repos, whose map README is still 2.13.2's, so the fix does not reach them until it runs there.
