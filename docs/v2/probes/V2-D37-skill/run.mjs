@@ -1,5 +1,5 @@
 // 06, section 74: each skill with and without itself. Usage, with S_BASE a new folder outside the home folder:
-//   node run.mjs planted | value sonnet|opus [id]... | large sonnet|opus | start sonnet|opus [id]... | setup | candidate | again | fresh sonnet|opus | summary
+//   node run.mjs planted | value sonnet|opus [id]... | large sonnet|opus | start sonnet|opus [id]... | setup | candidate | again | fresh sonnet|opus | names | summary
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -135,13 +135,14 @@ const KIND = {
   },
   large: (j) => KIND.value(j, true),
   async start({ skill, model, id, rep, arm = 'W' }) {
-    const q = [...QUERIES[skill], ...NEW].find((x) => x.id === id), at = makeRepo(skill === 'check' ? 'W' : q.fix, `start-${arm}-${model}-${id}-${rep}`), name = skill === 'check' ? 'check-decisions' : 'team-decisions:setup';
+    const q = [...QUERIES[skill], ...NEW, { ...NEW[7], id: 'n08w', fix: 'W' }].find((x) => x.id === id), at = makeRepo(skill === 'check' ? 'W' : q.fix, `start-${arm}-${model}-${id}-${rep}`), name = skill === 'check' ? 'check-decisions' : 'team-decisions:setup';
     if (skill === 'check') { patch(at, q.fix); git(at.repo, 'add', '-N', '.'); }
     const parse = (out) => out.slice(0, out.lastIndexOf('\n') + 1).split('\n').filter((l) => l.includes('"tool_use"')).flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
     const s = await session(at.repo, model, q.query, [...ARGS(at.memory, true, arm === 'C' ? CAND : PLUGIN), '--max-turns', '6', '--allowedTools', 'Skill', 'Agent', 'Bash(git:*)'], (out) => uses(parse(out)).some((x) => x.name === 'Skill' && x.input.skill === name));
     const u = uses(s.ev), text = hide(s.end?.result ?? s.ev.filter((e) => e.type === 'assistant').flatMap((e) => e.message.content).filter((c) => c.type === 'text').map((c) => c.text).join('\n'));
     return { valid: rightRun(s, model) && (s.hit || ['success', 'error_max_turns'].includes(s.end?.subtype) && !(s.end.subtype === 'success' && s.end.is_error)), should: q.should, hit: s.hit, ok: s.hit === q.should, offered: !s.hit && text.includes(name), agent: u.some((x) => x.input?.subagent_type === 'decision-checker'), tools: u.filter((x) => x.main).map((x) => x.name), tokens: total(s.end?.modelUsage), text: text.slice(0, 900) };
   },
+  names: (j) => KIND.start(j),
   fresh: (j) => KIND.start(j),
   async setup({ arm, model, id, rep }) {
     const at = makeRepo(id, `setup-${arm}-${id}-${rep}`), before = tree(at.repo);
@@ -193,6 +194,7 @@ else {
   else if (cmd === 'candidate') { candidate(); await stage('setup', [1, 2, 3].flatMap((rep) => ['bare', 'own', 'old'].map((id) => ({ arm: 'C', model: 'sonnet', id, rep }))), 3); }
   else if (cmd === 'again') { candidate(); await stage('fresh', [1, 2, 3].flatMap((rep) => QUERIES.setup.map((q) => ({ skill: 'setup', arm: 'C', model: 'sonnet', id: q.id, rep }))), 3); }
   else if (cmd === 'fresh') { candidate(); await stage('fresh', [1, 2, 3].flatMap((rep) => NEW.flatMap((q) => ['W', 'C'].map((arm) => ({ skill: 'setup', arm, model, id: q.id, rep })))), 3); }
+  else if (cmd === 'names') await stage('names', [1, 2, 3, 4, 5].flatMap((rep) => ['sonnet', 'opus'].map((m) => ({ skill: 'setup', arm: 'W', model: m, id: 'n08w', rep }))), 3);
   else if (cmd === 'setup') await stage('setup', [1, 2, 3].flatMap((rep) => ['bare', 'own', 'old'].flatMap((id) => ['W', 'O'].map((arm) => ({ arm, model: 'sonnet', id, rep })))), 3);
   else throw new Error('usage: see the top of this file');
 }

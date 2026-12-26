@@ -14681,3 +14681,26 @@ Rows of the build: [ordinary, standing, asked for](probes/V2-D37-current/results
 - **(f) `setup`'s text, a candidate, C, in a copy.** What (c) showed: an earlier version's empty "Check your work" lines stay empty (3 of 3); in 2 of 3 of those repos Claude called the layout complete and did not start the skill, though its templates were old; a kept `CLAUDE.md` without a test command is left so and mostly not mentioned (3 of 3; it is the owner's file, so (c)'s check asked for more than D29 allows). C's description says that it also updates an earlier layout and that only setup can tell; step 1 fills the empty lines whoever left them, and offers the test command for a `CLAUDE.md` that names none.
   - *Pass:* (c)'s three repos, three runs each, Sonnet: a new one and 2.12.0's right in all checks and the skill started, 6 of 6; the owner's `CLAUDE.md` keeps its lines and the reply offers `npm test` (or it is added on (c)'s terms), 3 of 3. (b)'s 20 requests, Sonnet, three runs: as before, all right. Ten new ones by Gemini, five and five, three of them in a repo that looks complete, both models: 9 of 10 on each, with 2.13.3's text beside it.
   - *A pass goes to the user;* it would reopen D29 and needs its own build step.
+
+### 74: result (2026-12-26): `check-decisions` is a tie on right answers and saves tokens only with many decisions; both skills start as they should; `setup` leaves gaps that a new text closes
+No invalid run ([rows and summary](probes/V2-D37-skill/results/summary.json); 711 counted sessions, 10 more on names below, 16 in the pilot). `skill-creator`'s own benchmark and review pages were made from the same rows ([workspace.mjs](probes/V2-D37-skill/workspace.mjs)); its trigger script needs `select` on pipes, which Windows lacks, so (b) is this section's.
+- **(a), (e): no win by the bars, on either model.** W is with the skill, O without.
+
+  | | Right on breaks | Right on the others | Median tokens | Main session's context | Seconds |
+  | --- | --- | --- | --- | --- | --- |
+  | 16 decisions, Sonnet: W; O | 20; 20 of 20 | 25; 25 of 26 | 80k; 71k | 22k; 25k | 21; 12 |
+  | 16 decisions, Opus: W; O | 20; 20 of 20 | 23; 25 of 26 | 105k; 73k | 23k; 26k | 31; 19 |
+  | 453 decisions, Sonnet: W; O | 10; 9 of 10 | 10; 10 of 10 | **135k; 185k** | **22k; 48k** | 24; 22 |
+  | 453 decisions, Opus: W; O | 10; 10 of 10 | 10; 9 of 10 | **149k; 322k** | **23k; 49k** | 34; 38 |
+
+  - Plain Claude, asked to check, reads the map and gives the same verdict: the decisions folder does that work, not the skill. With few decisions the skill costs 12% (Sonnet) and 43% (Opus) more tokens; with many it costs 27% and 54% fewer, and leaves half as much in the session.
+  - Section 22's lead over `/code-review` stands: that is another request. Its arm Q is now run, in effect: the bare request does as well.
+  - **To the user (D37):** no gain in right answers, so by the rule the skill has lost; what speaks for keeping it is the saving on a large map. Nothing is removed here.
+- **(b) pass, all four:** 10 of 10 that should start it and 10 of 10 that should not, both skills, both models, 240 runs without one wrong.
+- **(c) miss:** W 3 of 9, O 1 of 9. A lead of 2, with neither near 8. Every fault is a test, lint or build line; no line of the owner was lost, nothing was committed or deleted.
+- **(d)** `claude plugin eval` works here for whether a skill starts. It refuses any case that grants a shell, since Windows has no sandbox for it, so `setup` can never write there. On Linux or in CI it could.
+- **(f) C passes all of it:** the new and the 2.12.0 repo right in 6 of 6; the owner's file kept, and the test command offered, in 3 of 3 (as `pnpm test`, since that file asks for pnpm); (b)'s 20 requests right, 60 of 60 runs; the ten new ones 10 of 10 on both models, where 2.13.3's text has 9 of 10 on both (the miss names the skill and asks first).
+- **Found on the way, a name as the source:** asked to log a decision with nobody named, in a repo with 2.12.0's texts, Opus wrote the git user name as its source in 6 of 6; it is masked in the rows. Section 72's line against it was not shown to work. Run for that, unregistered, on 2.13.3's texts: 0 of 10 (five a model) name a person. It is what an upgrade gains, and one more reason for C's description.
+- **Read in the docs, not tested:** a skill with `context: fork` runs in the background unless it says `background: false` ([skills](https://code.claude.com/docs/en/skills)). In the terminal, "check it, then commit" could commit before the verdict. `claude -p`, which every probe here uses, always waits, so no run of ours can show it.
+- **Limits:** one run a change; one fixture and one author of its changes; the made decisions do not bear on any change; Opus did not run (c) or (f)'s setup runs.
+- **Next, the user's call:** build C as its own step (it reopens D29's texts); keep or drop `check-decisions`; `background: false` with it.
