@@ -21,6 +21,9 @@ Perhaps not. One line in `CLAUDE.md` gets decisions kept and followed too, for f
 
 These are instructions Claude follows, not locks: no hook blocks a write.
 
+**It costs tokens on every task,** since Claude looks for decisions first. On ten small tasks that no decision touched, all were done with and without the
+plugin, for 44% more tokens on Sonnet 5.5 and 33% more on Opus 5.5 (median, 2.13.2). It pays off where your decisions apply.
+
 | Ten tasks each, one run a task, 134 decisions in the repo | Followed the current decision | Reply says who decided | Median tokens, two sessions |
 | --- | --- | --- | --- |
 | This plugin, Sonnet 5.5 | 10 of 10 | 9 of 10 | 221k |
