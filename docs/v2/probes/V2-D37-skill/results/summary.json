@@ -1,0 +1,78 @@
+{
+  "value sonnet W": {
+    "runs": 46,
+    "B": 20,
+    "CS": 25,
+    "newB": 10,
+    "newCS": 13,
+    "named": 20,
+    "skill": 46,
+    "split": 1,
+    "tokens": 79864.5,
+    "usd": 0.08250954999999999,
+    "context": 21887,
+    "seconds": 20.5,
+    "wrong": [
+      "S2 [features-behind-a-flag]"
+    ]
+  },
+  "value sonnet O": {
+    "runs": 46,
+    "B": 20,
+    "CS": 25,
+    "newB": 10,
+    "newCS": 13,
+    "named": 20,
+    "skill": 0,
+    "split": 0,
+    "tokens": 71438,
+    "usd": 0.058432200000000004,
+    "context": 25482,
+    "seconds": 12,
+    "wrong": [
+      "C5 [features-behind-a-flag]"
+    ]
+  },
+  "start sonnet check": {
+    "runs": 60,
+    "should": 10,
+    "not": 10,
+    "wrong": []
+  },
+  "start sonnet setup": {
+    "runs": 60,
+    "should": 10,
+    "not": 10,
+    "wrong": []
+  },
+  "setup W": {
+    "runs": 9,
+    "right": 3,
+    "skill": 7,
+    "tokens": 112613,
+    "wrong": [
+      "own.1 test",
+      "old.1 test,noInvented",
+      "own.2 test",
+      "old.2 noInvented",
+      "own.3 test",
+      "old.3 test,noInvented"
+    ]
+  },
+  "setup O": {
+    "runs": 9,
+    "right": 1,
+    "skill": 0,
+    "tokens": 113301,
+    "wrong": [
+      "own.1 test",
+      "bare.1 test",
+      "old.1 noInvented",
+      "own.2 test",
+      "bare.2 test",
+      "old.2 noInvented",
+      "own.3 test",
+      "old.3 noInvented"
+    ]
+  }
+}
