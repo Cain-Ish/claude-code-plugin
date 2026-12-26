@@ -13,6 +13,9 @@ Claude starts `/team-decisions:setup` when it fits. It asks your permission the 
 
 ## An entry
 
+Record what later work has to follow. What the task itself asks you to build, with its numbers, is not a decision, and
+neither is what a file of this repository already says.
+
 ```
   ### <the part of the project it governs>
   > <the decision, rule or requirement, in the words used>
@@ -31,15 +34,14 @@ A new topic file starts with this front matter:
   ---
 ```
 
-A decision that holds only until a known date gets `- review: <YYYY-MM-DD>`. Session ids, email addresses and absolute
-file paths stay out of an entry.
+A decision that holds only until a known date gets `- review: <YYYY-MM-DD>`. Session ids, email addresses, absolute file
+paths and a person's name that nobody gave stay out of an entry.
 
 ## Its life
 
 - **Captured in a session:** it shows in the working-tree diff until someone commits it.
 - **Proposed by a dream:** it carries `- proposed: dream <date>` until a review accepts it, which turns that line
   into `- origin: dream <date>`.
-- **Time-bound:** it carries `- review: <date>`. Once the date passes, a review asks whether it still holds.
 - **Replaced, narrowed, expired or done:** it keeps its place, with
   `- status: <kind> <date> by <the new entry's id>: <what still holds>`.
 - **Its history** is git's: `git log -p -- .project-map/`.

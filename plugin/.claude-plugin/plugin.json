@@ -1,7 +1,7 @@
 {
   "name": "team-decisions",
   "displayName": "Team Decisions",
-  "version": "2.13.2",
+  "version": "2.13.3",
   "description": "Records your team's decisions, rules and requirements as reviewed Markdown in git, so Claude follows them in later sessions and can check changes against them.",
   "author": { "name": "Cain-Ish", "url": "https://github.com/Cain-Ish" },
   "homepage": "https://github.com/Cain-Ish/claude-code-plugin#readme",
