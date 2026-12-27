@@ -40,8 +40,8 @@ paths and a person's name that nobody gave stay out of an entry.
 ## Its life
 
 - **Captured in a session:** it shows in the working-tree diff until someone commits it.
-- **Proposed by a dream:** it carries `- proposed: dream <date>` until a review accepts it, which turns that line
-  into `- origin: dream <date>`.
+- **Proposed by version 2.7 or older:** it carries `- proposed: dream <date>` until a review accepts it, which turns
+  that line into `- origin: dream <date>`.
 - **Replaced, narrowed, expired or done:** it keeps its place, with
   `- status: <kind> <date> by <the new entry's id>: <what still holds>`.
 - **Its history** is git's: `git log -p -- .project-map/`.
@@ -63,11 +63,13 @@ status line; it is a duplicate or replaced, keep it and add
 `- status: superseded <today> by <the other's id>: <what still holds>`. Committing is the review: offer to commit only
 the files you changed.
 
-An entry with a `- proposed:` line waits for the user's yes too: accepted, that line becomes `- origin: dream <date>`
+An entry with a `- proposed:` line waits for the user's yes too. The plugin, up to version 2.7, wrote it by itself from
+past sessions, which it called a dream; it no longer does that. Accepted, that line becomes `- origin: dream <date>`
 and `- verified: <today> accepted in review`; rejected, delete the entry, or, if it is committed, add
 `- status: expired <today> by review: rejected`.
 
-Look for files under `.claude/` whose names end in `.draft` too, and list them: each waits for the user's yes. Show it
+Look for files under `.claude/` whose names end in `.draft` too, and list them. Each is a proposal that Claude Code does
+not load, written by an old version of the plugin or because someone asked for one, and waits for the user's yes. Show it
 whole, and name what it allows (`permissionMode`, `hooks`, `mcpServers`, `tools`, `allowed-tools`, `memory`, a command it
 runs), the other files in a skill's folder, and a file of the same name that it would replace. On a yes rename it without
 `.draft`; on a no delete it.

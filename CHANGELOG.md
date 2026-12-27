@@ -3,6 +3,12 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.13.5
+
+**Run `/team-decisions:setup` again, and commit what it changes:** `.project-map/README.md` and `.claude/agents/decision-checker.md`. They spoke of entries "proposed by a dream" without saying
+what that is. They now say that versions up to 2.7 wrote those entries, and what a `.draft` file is. What Claude is asked to do has not changed, so nothing breaks if you wait. Setup changes a file only where
+git shows it committed and unchanged.
+
 ## From 2.13.4
 
 **Run `/team-decisions:setup` again, and commit what it changes:** `.claude/skills/check-decisions/SKILL.md`. In the terminal, `/check-decisions` ran in the background, so Claude's turn ended before it could tell
