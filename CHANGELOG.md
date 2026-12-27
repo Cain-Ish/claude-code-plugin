@@ -3,6 +3,12 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.13.4
+
+**Run `/team-decisions:setup` again, and commit what it changes:** `.claude/skills/check-decisions/SKILL.md`. In the terminal, `/check-decisions` ran in the background, so Claude's turn ended before it could tell
+you the result. Now Claude waits for the check, and so do you, and answers in the same turn. Setup changes the file only where git shows it committed and unchanged; in your own version, add the line `background: false` under
+`context: fork`.
+
 ## From 2.13.3
 
 **If the "Check your work" lines in your `CLAUDE.md` are still empty, run `/team-decisions:setup` again,** and commit what it changes. It now fills lines that an earlier setup left empty, or

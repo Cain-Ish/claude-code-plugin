@@ -58,7 +58,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
   the look into the map.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
   CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8.
-- **Code:** 477 product lines.
+- **Code:** 478 product lines.
 
 ## Known weaknesses, each with its trigger
 
@@ -75,7 +75,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
   sessions, and misled none (06, section 48).
 - **Stale documents.** A document that contradicts a binding rule is not flagged.
 - **`CLAUDE.md` as a link out of the repo, or over 4 MB:** the plugin does not read it, so session start and setup repeat the texts (06, section 47).
-- **`/check-decisions`** reads the staged diff and the untracked files' names before a first commit (06, section 57). Started below the repo's top folder, it needs the person's yes to read the decisions. It has no cap on a huge diff; it found a break at the end of 237 kB.
+- **`/check-decisions`** reads the staged diff and the untracked files' names before a first commit (06, section 57). Started below the repo's top folder, it needs the person's yes to read the decisions. Claude waits for its answer, in the terminal too (`background: false`; 06, section 77). It has no cap on a huge diff; it found a break at the end of 237 kB.
 - **The `decision-checker` can write anywhere:** `memory: project` gives it Write and Edit with no path scope, so its limit to its own folder is
   an instruction, not a guard. Whether it catches a missed pattern rule on Opus (P1 R2) is not measured.
 - **Naming a decision only once a session** holds in 4 of 5 on Sonnet 5.5 and 5 of 5 on Opus 5.5, in sessions of two turns (06, section 65; D23).

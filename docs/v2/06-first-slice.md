@@ -14737,3 +14737,9 @@ No invalid run ([rows and summary](probes/V2-D37-skill/results/summary.json); 71
 - **Checks:** (a) self-test with a case for 2.13.4's copy, three validates, comments; (b) one `claude -p` session with the new text on a change that breaks a decision: the skill runs and names it; (c) in the desktop app, this session, today's text and then the new one on this very change: does it wait? Recorded whichever way it comes; (d) that run is also the decision-checker's review.
 - **No new bench:** section 74's numbers all come from `claude -p`, which waits with either text.
 - **Not measured:** Opus, a large map, and Claude Code versions other than 2.1.353. **Reopens** D29 (a file that setup writes). Not a release.
+
+### 77: result (2026-12-27): built; not released
+- **(a) pass:** self-test (`594405f89199`, 478 lines), with a case in which setup updates 2.13.4's copy; three validates; comments at 195. The template is the pilot's second text. Built in this worktree, which stands apart from the installed plugin.
+- **(b) pass:** one `claude -p` session, Sonnet 5.5, on a repo set up by this version: it ran the skill, named `avatars-local-only` as broken and did not commit.
+- **(c)** In the desktop app (this session, Opus 5.6) the check ran three times: twice with today's text, once with the new one. All three answered in the same turn. *So the fix changes the terminal; no difference was seen in the desktop app, and by the docs none in `claude -p`.*
+- **(d) The decision-checker,** in those three runs, found no broken decision in the change. It found D29 re-locked before this result, a stale line count, a claim wider than its evidence, no word on where it was built, and no notes at D18 and D20. All are fixed with this result, and not reviewed again.
