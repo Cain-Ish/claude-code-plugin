@@ -32,7 +32,8 @@ plugin, for 44% more tokens on Sonnet 5.5 and 33% more on Opus 5.5 (median, 2.13
 | One line in `CLAUDE.md`, Opus 5.5 | 9 of 10 | 5 of 10 | 225k |
 
 On 46 small changes, `/check-decisions` found 19 of 20 broken decisions, and Claude Code's own `/code-review medium` 16 of 20 (Sonnet 5.5). Before the
-runs we had asked for a lead of 4, so it missed that by one. The comparisons in full, and what was not measured:
+runs we had asked for a lead of 4, so it missed that by one. Asked the same thing without the skill, Claude finds as many. With about 450 decisions the skill does it for 27%
+(Sonnet 5.5) to 54% (Opus 5.5) fewer tokens; with 16 it costs more. The comparisons in full, and what was not measured:
 [results](https://github.com/Cain-Ish/claude-code-plugin/blob/dev/docs/v2/results.md).
 
 ## Requirements
@@ -95,11 +96,13 @@ It can also have `- review: <date>`, when it should be checked again. When a new
 
 ## What setup writes
 
-`/team-decisions:setup` creates what is missing, commits nothing and deletes nothing:
+`/team-decisions:setup` creates what is missing, commits nothing and deletes no file:
 
 - **`CLAUDE.md`:** four instructions, about 1 KB: keep decisions in the map, check that the document an entry came from still says it, name the decisions
   followed, and offer a check for a rule that a tool can enforce. They work for a teammate without the plugin too.
   - If you have a `CLAUDE.md` or `.claude/CLAUDE.md`, setup adds a section when git shows the file committed and unchanged, and otherwise gives you the text.
+  - Claude fills the empty "Check your work" lines with the repo's test, lint and build commands, and deletes those it has none for. If your own `CLAUDE.md`
+    names no test command, it offers you the line.
   - If there is only an `AGENTS.md`, the new `CLAUDE.md` imports it, because Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`. Beside a
     `CLAUDE.md` you already have, it only offers you that import.
 - **`.claude/skills/check-decisions/`:** the `/check-decisions` skill.

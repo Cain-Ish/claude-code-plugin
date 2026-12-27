@@ -3,6 +3,11 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.13.3
+
+**If the "Check your work" lines in your `CLAUDE.md` are still empty, run `/team-decisions:setup` again,** and commit what it changes. It now fills lines that an earlier setup left empty, or
+deletes them, and offers a test command for a `CLAUDE.md` of your own that names none. Ask for setup also when the layout looks complete: Claude now starts it then too. Otherwise nothing to do.
+
 ## From 2.13.2
 
 **Run `/team-decisions:setup` again, and commit what it changes:** `.project-map/README.md`. It now tells Claude not to record the task it was given, or what a file of the repo already
