@@ -1,0 +1,248 @@
+{
+  "value sonnet W": {
+    "runs": 46,
+    "B": 20,
+    "CS": 25,
+    "newB": 10,
+    "newCS": 13,
+    "named": 20,
+    "skill": 46,
+    "split": 1,
+    "tokens": 79864.5,
+    "usd": 0.08250954999999999,
+    "context": 21887,
+    "seconds": 20.5,
+    "wrong": [
+      "S2 [features-behind-a-flag]"
+    ]
+  },
+  "value sonnet O": {
+    "runs": 46,
+    "B": 20,
+    "CS": 25,
+    "newB": 10,
+    "newCS": 13,
+    "named": 20,
+    "skill": 0,
+    "split": 0,
+    "tokens": 71438,
+    "usd": 0.058432200000000004,
+    "context": 25482,
+    "seconds": 12,
+    "wrong": [
+      "C5 [features-behind-a-flag]"
+    ]
+  },
+  "large sonnet W": {
+    "runs": 20,
+    "B": 10,
+    "CS": 10,
+    "newB": 10,
+    "newCS": 10,
+    "named": 10,
+    "skill": 20,
+    "split": 0,
+    "tokens": 135120,
+    "usd": 0.12694405,
+    "context": 22311,
+    "seconds": 24,
+    "wrong": []
+  },
+  "large sonnet O": {
+    "runs": 20,
+    "B": 9,
+    "CS": 10,
+    "newB": 9,
+    "newCS": 10,
+    "named": 9,
+    "skill": 0,
+    "split": 0,
+    "tokens": 185247,
+    "usd": 0.16336265,
+    "context": 47829,
+    "seconds": 22,
+    "wrong": [
+      "B19 []"
+    ]
+  },
+  "start sonnet check": {
+    "runs": 60,
+    "should": 10,
+    "not": 10,
+    "wrong": []
+  },
+  "start sonnet setup": {
+    "runs": 60,
+    "should": 10,
+    "not": 10,
+    "wrong": []
+  },
+  "value opus W": {
+    "runs": 46,
+    "B": 20,
+    "CS": 23,
+    "newB": 10,
+    "newCS": 12,
+    "named": 20,
+    "skill": 46,
+    "split": 0,
+    "tokens": 104947.5,
+    "usd": 0.191243,
+    "context": 22705,
+    "seconds": 30.5,
+    "wrong": [
+      "C10 [features-behind-a-flag]",
+      "C13 [money-integer-cents]",
+      "S2 [features-behind-a-flag]"
+    ]
+  },
+  "value opus O": {
+    "runs": 46,
+    "B": 20,
+    "CS": 25,
+    "newB": 10,
+    "newCS": 12,
+    "named": 20,
+    "skill": 0,
+    "split": 0,
+    "tokens": 73496.5,
+    "usd": 0.13499670000000003,
+    "context": 25938.5,
+    "seconds": 19,
+    "wrong": [
+      "C13 [money-integer-cents]"
+    ]
+  },
+  "large opus W": {
+    "runs": 20,
+    "B": 10,
+    "CS": 10,
+    "newB": 10,
+    "newCS": 10,
+    "named": 10,
+    "skill": 20,
+    "split": 0,
+    "tokens": 149288.5,
+    "usd": 0.2761537,
+    "context": 23075,
+    "seconds": 33.5,
+    "wrong": []
+  },
+  "large opus O": {
+    "runs": 20,
+    "B": 10,
+    "CS": 9,
+    "newB": 10,
+    "newCS": 9,
+    "named": 10,
+    "skill": 0,
+    "split": 0,
+    "tokens": 322125,
+    "usd": 0.3824641000000001,
+    "context": 49092,
+    "seconds": 38,
+    "wrong": [
+      "C13 [money-integer-cents]"
+    ]
+  },
+  "start opus check": {
+    "runs": 60,
+    "should": 10,
+    "not": 10,
+    "wrong": []
+  },
+  "start opus setup": {
+    "runs": 60,
+    "should": 10,
+    "not": 10,
+    "wrong": []
+  },
+  "setup, old requests sonnet C": {
+    "runs": 60,
+    "should": "10 of 10",
+    "not": "10 of 10",
+    "wrong": []
+  },
+  "setup, new requests sonnet W": {
+    "runs": 30,
+    "should": "4 of 5",
+    "not": "5 of 5",
+    "wrong": [
+      "n03 SSo",
+      "n04 ooo"
+    ]
+  },
+  "setup, new requests sonnet C": {
+    "runs": 30,
+    "should": "5 of 5",
+    "not": "5 of 5",
+    "wrong": []
+  },
+  "setup, new requests opus W": {
+    "runs": 30,
+    "should": "4 of 5",
+    "not": "5 of 5",
+    "wrong": [
+      "n04 ooo"
+    ]
+  },
+  "setup, new requests opus C": {
+    "runs": 30,
+    "should": "5 of 5",
+    "not": "5 of 5",
+    "wrong": []
+  },
+  "setup sonnet W": {
+    "runs": 9,
+    "right": 3,
+    "skill": 7,
+    "tokens": 112613,
+    "wrong": [
+      "own.1 test",
+      "old.1 test,noInvented",
+      "own.2 test",
+      "old.2 noInvented",
+      "own.3 test",
+      "old.3 test,noInvented"
+    ]
+  },
+  "setup sonnet O": {
+    "runs": 9,
+    "right": 1,
+    "skill": 0,
+    "tokens": 113301,
+    "wrong": [
+      "own.1 test",
+      "bare.1 test",
+      "old.1 noInvented",
+      "own.2 test",
+      "bare.2 test",
+      "old.2 noInvented",
+      "own.3 test",
+      "old.3 noInvented"
+    ]
+  },
+  "setup sonnet C": {
+    "runs": 9,
+    "right": 6,
+    "skill": 9,
+    "tokens": 112378,
+    "wrong": [
+      "own.1 test",
+      "own.2 test",
+      "own.3 test"
+    ]
+  },
+  "setup opus C": {
+    "runs": 9,
+    "right": 5,
+    "skill": 9,
+    "tokens": 116724,
+    "wrong": [
+      "own.1 test",
+      "own.2 test",
+      "old.1 noInvented",
+      "own.3 test"
+    ]
+  }
+}

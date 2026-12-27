@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Sets up this repo for Claude in Anthropic's recommended layout, with CLAUDE.md, a skill that checks a change against the decisions, the project agent that skill runs, and the team memory folder. It creates what is missing, adds its section to an existing CLAUDE.md or .claude/CLAUDE.md that is committed and unchanged, replaces an earlier version's section there, and updates a file that is an earlier version's template, committed and unchanged. Use, after asking the person, when the layout is missing or a kept file is an earlier release's template.
+description: Sets up this repo for Claude in Anthropic's recommended layout, with CLAUDE.md, a skill that checks a change against the decisions, the project agent that skill runs, and the team memory folder. It creates what is missing, adds its section to an existing CLAUDE.md or .claude/CLAUDE.md that is committed and unchanged, replaces an earlier version's section there, and updates a file that is an earlier version's template, committed and unchanged. Use, after asking the person, when the layout is missing, and whenever someone asks to set it up or refresh it, also when it looks complete, since only this skill can tell whether its files are an earlier release's.
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup:*)
 ---
 !`node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup`
@@ -8,8 +8,10 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup:*)
 The report above lists what setup created, what it kept as it was, what it added to files that existed, what it
 updated to this version's templates, and what it leaves to the user.
 
-1. If it created `CLAUDE.md`, fill its "Check your work" lines with this repo's real commands. Find them in its build
-   files (package.json scripts, a Makefile, pyproject.toml, a .csproj and the like). Delete each line you cannot fill.
+1. If `CLAUDE.md` has empty "Check your work" lines, from this setup or an earlier one, fill them with this repo's real
+   commands. Find them in its build files (package.json scripts, a Makefile, pyproject.toml, a .csproj and the like).
+   Delete each line you cannot fill. If a `CLAUDE.md` that was there names no test command and the repo has one, show the
+   user the line and offer to add it.
 2. If it added to files that existed, or replaced an earlier version's texts, show the user the new lines. Do not add them
    again.
 3. For each "For you" item, show the user the exact text and where it goes. Add it with an edit once they agree; an
