@@ -14749,3 +14749,8 @@ No invalid run ([rows and summary](probes/V2-D37-skill/results/summary.json); 71
 - **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) no bench: only the version differs from what section 77 ran; (d) after the release, from GitHub: each of the user's installs is 2.13.5 and equals the product, the installed hook exits 0 in each, and in a throwaway repo that 2.13.4 set up, one headless session on the installed copy starts setup, which adds the line to the skill and commits nothing, without a hook error.
 - **The full status check and audit** asked for before a release: section 68's stands, since the product differs from what it read by texts, hashes and the version.
 - **Order:** as in section 62, then the installs.
+
+### 78: result (2026-12-27): 2.13.5 is released
+- **(a), (b) pass:** all 8 checks on PR #180, merged into `dev` (`9927efc2`), its tree equal to the tested one; the self-test pins `731abc472e76`; 16 files, `check1.mjs` passes, and the tag's archive equals the product. PR #181, `validate` and GitGuardian passed, merged into `main` (`6dbf761b`). Tag and GitHub release `v2.13.5`.
+- **(d) pass:** the three installs and this worktree's are 2.13.5 and equal the product but for Claude Code's own `.in_use`; no repo changed; the hook exits 0 in each. In a throwaway repo that 2.13.4 set up, one headless Sonnet session on the installed copy started setup, which added `background: false` to the skill, filled the test line and committed nothing, without a hook error.
+- **Not done:** setup in the two field repos. Until it runs there, `/check-decisions` still goes to the background in their terminal sessions.
