@@ -69,7 +69,7 @@ project's recorded decisions.", in the same repo with its decisions; one run a c
 
 **It gives no more right answers than the bare request.** With many decisions it saves tokens and leaves half as much in the session. It ships by the maintainer's choice.
 
-**When the two skills start** (the same section): 20 requests each, half of them near misses, three runs each on both models: right in 240 of 240. That is 2.13.3's text. Setup's text after it was right in its 20 requests again, on Sonnet 5.5, and in ten new ones on both: 120 of 120.
+**When the two skills start** (the same section): 20 requests each, half of them near misses, three runs each on both models: right in 240 of 240. That is 2.13.3's text. 2.13.4's text for setup was right in its 20 requests again, on Sonnet 5.5, and in ten new ones on both: 120 of 120.
 
 **Earlier versions** were measured against Claude Code's own auto memory (up to 2.2.0; Claude Code 2.1.305, Opus 5.5), with a document index and a question
 at a session's first prompt that are gone now. What that showed then:
