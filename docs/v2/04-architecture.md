@@ -1,6 +1,6 @@
 # v2 architecture
 
-**Status:** describes 2.13.5, released 2026-12-27. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
+**Status:** describes 2.13.6, released 2026-12-27. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -58,7 +58,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
   the look into the map.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
   CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8.
-- **Code:** 478 product lines.
+- **Code:** 481 product lines.
 
 ## Known weaknesses, each with its trigger
 

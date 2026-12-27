@@ -77,7 +77,7 @@ claude plugin update team-decisions@second-brain --scope project
 - **Check a change** with `/check-decisions`, or ask in your own words whether it fits the team's decisions. For a plan, ask the `decision-checker` agent.
 - **Review the team memory** now and then: ask Claude to. It looks for entries whose review date has passed, whose source has changed, or that say the same as
   another, and changes nothing before your answer. It also lists what waits for your yes: rule, skill or agent files ending in `.draft`, which Claude Code
-  does not load, and entries that version 2.7 marked `- proposed:`. Before you accept a draft, read all of it, and the powers it sets, such as
+  does not load, and entries that a version up to 2.7 marked `- proposed:`. Before you accept a draft, read all of it, and the powers it sets, such as
   `permissionMode` or `hooks`.
 
 An entry looks like this. You can edit or delete it as you like:

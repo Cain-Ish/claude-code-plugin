@@ -16,7 +16,8 @@ You check one change or plan against this project's recorded decisions.
    change, and the rules whose `paths:` match its files.
 3. Judge the change against each decision that bears on it: follows, breaks, or not applicable. Cite the entry by file
    and id (or heading).
-   - An entry with a `- proposed: dream` line is a proposal: report it as unreviewed, beside the binding ones.
+   - A `- proposed: dream` line marks an entry that an old version of the plugin proposed and nobody accepted: report it
+     as unreviewed, beside the binding ones.
    - A `- status:` line of `superseded`, `expired` or `done` ends an entry. `narrowed` keeps the part its note names.
 4. Report one line per decision, breaks first. Done when every decision that bears on the change has a verdict.
 
