@@ -14743,3 +14743,9 @@ No invalid run ([rows and summary](probes/V2-D37-skill/results/summary.json); 71
 - **(b) pass:** one `claude -p` session, Sonnet 5.5, on a repo set up by this version: it ran the skill, named `avatars-local-only` as broken and did not commit.
 - **(c)** In the desktop app (this session, Opus 5.6) the check ran three times: twice with today's text, once with the new one. All three answered in the same turn. *So the fix changes the terminal; no difference was seen in the desktop app, and by the docs none in `claude -p`.*
 - **(d) The decision-checker,** in those three runs, found no broken decision in the change. It found D29 re-locked before this result, a stale line count, a claim wider than its evidence, no word on where it was built, and no notes at D18 and D20. All are fixed with this result, and not reviewed again.
+
+## 78: 2.13.5 (registered 2026-12-27, before the merge)
+**The user's word:** "Merge and release 2.13.5". **In:** section 77. D05: a patch number, no tag of that name exists.
+- **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) no bench: only the version differs from what section 77 ran; (d) after the release, from GitHub: each of the user's installs is 2.13.5 and equals the product, the installed hook exits 0 in each, and in a throwaway repo that 2.13.4 set up, one headless session on the installed copy starts setup, which adds the line to the skill and commits nothing, without a hook error.
+- **The full status check and audit** asked for before a release: section 68's stands, since the product differs from what it read by texts, hashes and the version.
+- **Order:** as in section 62, then the installs.
