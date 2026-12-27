@@ -14769,3 +14769,9 @@ Built in this worktree, which stands apart from the installed plugin.
 - **(b) pass:** "dream" is left in the markers and in the review section's sentence that explains it.
 - **(c) pass, one session each, Sonnet 5.5, on the final text:** the review listed the proposed entry and the draft and changed nothing; the check named the plain entry as broken and the proposed one as not reviewed. An earlier pair, on the first wording, did the same. In the final review Claude called the proposed entry uncommitted, though it was committed; the new README beside it was not, by a slip in the set-up. The user's yes would still have come first.
 - **(d) The decision-checker,** on the first wording, found no broken decision. It found one untrue sentence ("Nothing writes these lines now": a review still writes `- origin:`), a stale line count, no word on where this was built, and a changelog claim wider than its evidence. All are fixed, and not reviewed again.
+
+## 80: 2.13.6 (registered 2026-12-27, before the merge)
+**The user's word:** "Merge when green and release 2.13.6". **In:** section 79. D05: a patch number, no tag of that name exists.
+- **Checks:** (a) the self-test, validate and the comment baseline here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) no bench and no further run of the texts: only the version differs from what section 79 ran; (d) after the release, from GitHub: each of the user's installs is 2.13.6 and equals the product, the installed hook exits 0 in each, and in a throwaway repo that 2.13.5 set up, one headless session on the installed copy starts setup, which updates the map README and the agent and commits nothing, without a hook error.
+- **The full status check and audit** asked for before a release: section 68's stands, since the product differs from what it read by texts, hashes and the version.
+- **Order:** as in section 62, then the installs.
