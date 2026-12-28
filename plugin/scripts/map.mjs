@@ -90,3 +90,25 @@ export function missing(root, whole) {
 }
 export const leadOf = (texts) => texts.map(([, t]) => t).join('\n\n');
 export const entries = (text) => text.replace(/^﻿/, '').replace(/\r/g, '').split(/^(?=#{1,3} )/m).filter((b) => b.startsWith('### ') && /^>/m.test(b)).map((b) => b.trim());
+export const LONG = 16000;
+export const topicFiles = (root) => mapMd(root).filter((f) => ![`${MAP}/readme.md`, `${MAP}/dreams.md`].includes(f.toLowerCase())).sort();
+export function topics(root, room) {
+  if (room < 700) return '';
+  const lines = [];
+  try {
+    for (const f of topicFiles(root)) {
+      const b = readMapFile(root, f), text = b ? decode(b).replace(/^\ufeff/, '').replace(/\r/g, '') : null;
+      const front = /^---\n[\s\S]*?\n---(?=\n|$)/.exec(text ?? '')?.[0] ?? '';
+      if (text !== null && !entries(text).length && !text.slice(front.length).replace(/^#.*$/gm, '').trim()) continue;
+      const about = /^description:[ \t]*([^\s>|].*)$/m.exec(front)?.[1];
+      lines.push(`- \`${safeName(f)}\`: ${safeName(about ?? 'decisions on many areas').slice(0, 160)}${text?.length > LONG ? ` (long: ${about ? '' : 'before any change, '}search it for the words of that change and of its kind, such as "button" or "form", with the lines around them; do not read it whole)` : ''}`);
+    }
+  } catch { return ''; }
+  const readme = 'Read its README only to record or review decisions.';
+  if (!lines.length) return `\`${MAP}/\` holds no decision yet, so do not look there before a change. ${readme}`;
+  const head = "These files hold this project's decisions. Read the ones that your change touches together with the code, in the same step";
+  let n = 0;
+  for (let left = room - 400; n < lines.length && (left -= Buffer.byteLength(lines[n]) + 1) >= 0;) n++;
+  if (n < lines.length) return [`${head}. ${readme}`, ...lines.slice(0, n), `- ${lines.length - n} more are not named here: if none above fits, list \`${MAP}/\``].join('\n');
+  return [`${head}; if none fits, do not look in \`${MAP}/\`. ${readme}`, ...lines].join('\n');
+}

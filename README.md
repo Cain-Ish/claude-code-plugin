@@ -12,7 +12,7 @@ The plugin was called `second-brain` up to 2.12.0. **Coming from there, read [CH
 
 ## Do you need it?
 
-Perhaps not. One line in `CLAUDE.md` gets decisions kept and followed too, for fewer tokens: "This project's decisions are kept in
+Perhaps not. One line in `CLAUDE.md` gets decisions kept and followed too. In our last test it took fewer tokens than the plugin on Opus 5.5 and more on Sonnet 5.5: "This project's decisions are kept in
 `docs/decisions.md`. When someone states a new one, add it there." The plugin adds:
 - the source in Claude's reply, so you see who decided;
 - one format for entries, with a status when a decision changes;
@@ -21,8 +21,12 @@ Perhaps not. One line in `CLAUDE.md` gets decisions kept and followed too, for f
 
 These are instructions Claude follows, not locks: no hook blocks a write.
 
-**It costs tokens on every task,** since Claude looks for decisions first. On ten small tasks that no decision touched, all were done with and without the
-plugin, for 44% more tokens on Sonnet 5.5 and 33% more on Opus 5.5 (median, 2.13.2). It pays off where your decisions apply.
+**What it costs beside plain Claude** (total tokens of ten small tasks, all of them done with and without the plugin):
+- in a repo without decisions, 5% more on Sonnet 5.5 and 2% fewer on Opus 5.5, which is within the noise;
+- where one of 134 decisions applies, 6% and 17% more. The plugin's Claude followed that decision in 10 of 10, plain Claude in none;
+- on a one-line task in such a repo, up to 2.3 times as much, since Claude reads the decisions on code before it writes any.
+
+The table compares an earlier version (2.12.0), which cost more than this one, with the one line, over two sessions that also record a decision:
 
 | Ten tasks each, one run a task, 134 decisions in the repo | Followed the current decision | Reply says who decided | Median tokens, two sessions |
 | --- | --- | --- | --- |
@@ -96,7 +100,8 @@ It can also have `- review: <date>`, when it should be checked again. When a new
 
 ## What setup writes
 
-`/team-decisions:setup` creates what is missing, commits nothing and deletes no file:
+`/team-decisions:setup` creates what is missing and commits nothing. It deletes no file, but for one case: when you agree to split a long
+decisions file, Claude deletes the old one after checking that every entry has moved.
 
 - **`CLAUDE.md`:** four instructions, about 1 KB: keep decisions in the map, check that the document an entry came from still says it, name the decisions
   followed, and offer a check for a rule that a tool can enforce. They work for a teammate without the plugin too.
@@ -119,10 +124,11 @@ Claude can start setup itself, and asks your permission the first time. To allow
 ## What it costs, and what leaves your machine
 
 - **One hook, at session start** (also after `/clear`, a resume, a fork or a compaction). It calls no model, uses no network and starts no other program. It
-  sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 2 KB in a repo without setup. It also
+  sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 2 KB in a repo without setup. It names the
+  files in `.project-map/` that hold decisions, at most 2 KB, so that Claude opens only those that fit. It also
   tells you when Node or git is missing, and, in a new session or after `/clear`, when entries or drafts wait for review. Outside a git repository it does
   nothing.
-- **Time:** beside starting Node, the hook adds 19 ms to a session start, and 32 ms with 8 starting at once (95th percentile, on a 32-thread Windows machine).
+- **Time:** beside starting Node, the hook adds about 40 ms to a session start in a repo with twelve decision files, and up to 90 ms with 8 starting at once (95th percentile, on a 32-thread Windows machine).
   On a 3- or 4-core machine that starts many sessions at once, expect a few tenths of a second.
 - **Context:** about 1 KB in `CLAUDE.md`, plus one description each for two skills (setup and `/check-decisions`) and an agent.
 - **Privacy:** the plugin sends nothing anywhere. Your sessions send to Claude what they always do, which includes the entries Claude reads.
@@ -157,6 +163,7 @@ Use the scope you installed at. Your `.project-map/` files and what setup create
 
 ## Development
 
-Work goes on in branch `dev`; `main` holds only what you install. The decisions, tests and measurements are in
+Work goes on in branch `dev`; `main` holds only what you install. The rules in force are in
+[.project-map](https://github.com/Cain-Ish/claude-code-plugin/tree/dev/.project-map); how each was decided, the tests and the measurements are in
 [docs/v2](https://github.com/Cain-Ish/claude-code-plugin/tree/dev/docs/v2), and open work is in [issue #115](https://github.com/Cain-Ish/claude-code-plugin/issues/115).
 Licence: MIT.

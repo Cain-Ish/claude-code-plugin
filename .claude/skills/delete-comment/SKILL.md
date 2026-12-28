@@ -24,7 +24,7 @@ is out of scope: probes are frozen records of their checks (those up to 2.13 are
    - tautology, stale: delete it.
    - excuse: open a GitHub issue (`docs/agents/issue-tracker.md`) with the limit, the fix and the file, then delete
      the comment. Add the issue to the map issue (label `wayfinder:map`) as a next step: found work goes into the
-     plan (`.project-map/decisions.md`, findings-go-into-the-plan).
+     plan (`.project-map/work.md`, findings-go-into-the-plan).
    - decision: move it whole into 06, in the comment's own words, under the pass's step, with the file and the
      code it sat on, then delete the comment. A ledger phrase that greps is not enough: 5 of 20 such records
      held only part of the comment (06, section 12). A LOCKED record in `DECISIONS.md` takes only decision events.

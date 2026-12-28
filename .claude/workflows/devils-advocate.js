@@ -26,8 +26,8 @@ ${scope.files ? `KEY FILES: ${scope.files}` : ''}
 ${scope.claims ? `CLAIMS MADE ABOUT IT (treat every one as a hypothesis to falsify, not a fact):\n${scope.claims}` : ''}
 
 PROJECT CONSTRAINTS a finding must respect (check the files, do not assume):
-- The brief is docs/v2/00-charter.md, the rules are docs/v2/01-process.md, decisions are
-  docs/v2/DECISIONS.md. A LOCKED decision is settled: attack it only with NEW evidence that fires
+- The brief is docs/v2/00-charter.md, the rules are docs/v2/01-process.md and .project-map/, how each
+  was decided is docs/v2/DECISIONS.md. A LOCKED decision is settled: attack it only with NEW evidence that fires
   one of its "reopen if" triggers, and say which trigger.
 - Platform claims must match docs/v2/research/ (Claude Code capability notes, cited doc URLs) or a
   probe result under docs/v2/probes/. A claim about what Claude Code loads, when, or into which

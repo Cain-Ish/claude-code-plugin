@@ -1,0 +1,35 @@
+---
+name: measuring
+description: How the plugin is measured: tests, probes, their systems and limits. Read it before planning or running one.
+---
+# Measuring
+
+### the cost a release may have
+> On tasks that no decision touches, the plugin costs at most 10% more tokens than plain Claude, and recorded decisions are followed in at least 9 of 10. A release that misses either goes out only on the user's word.
+
+- id: cost-limit-10
+- source: the user, who said "build the cost fix" to this limit as Claude proposed it, 2026-12-28
+- verified: 2026-12-28 proposed by Claude, and the user answered "build the cost fix" without naming the limit; met in a repo without decisions, not by a one-step task in a repo with 134 (docs/v2/06-first-slice.md, section 82)
+
+### how value is shown
+> By running it: ten valid runs an arm, one CLI version and one model a comparison, checks that a script decides, and bars set before the first run. Plain Claude runs with auto memory on. Tokens are summed over `modelUsage`, so subagents count. The plugin claims no token saving over plain Claude; cost is a limit it has to meet.
+
+- id: measured-value
+- source: the user (the run count was Claude's proposal, which the user accepted), 2026-10-20
+- verified: 2026-12-28 read in the ledger (V2-D17, V2-D19, V2-D37, V2-D10 in docs/v2/DECISIONS.md)
+
+### probe runs and their limits
+> we have subscription for claude so cost is not a issue - more usage limit and restarts
+
+- id: usage-limits-not-usd
+- source: the user, 2026-10-22
+- status: narrowed 2026-12-28 by cost-and-performance-first: holds for what our own test runs cost, not for what the plugin costs the people who use it
+- verified: 2026-11-25 copied from the agent's notes, where it was saved on 2026-10-22
+
+### systems the checks run on
+> Skip Linux for now and focus on windows and mac only
+
+- id: skip-linux-for-now
+- source: the user, 2026-11-24
+- origin: dream 2026-11-25
+- verified: 2026-11-25 accepted in review

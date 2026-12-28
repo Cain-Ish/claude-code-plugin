@@ -1,6 +1,6 @@
 # What was measured, and what was not
 
-The comparisons behind the README's figures. The plugin was called `second-brain` when they were made, but for those of 2.13.2 and 2.13.3. The records of each run are in `docs/v2/probes/` at tag [`probes-archive-2.13`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive-2.13/docs/v2/probes), those of "Earlier versions" at tag [`probes-archive`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive/docs/v2/probes), those of 2.13.2 in [probes/V2-D37-current](probes/V2-D37-current/), those of 2.13.3's two skills in [probes/V2-D37-skill](probes/V2-D37-skill/), and
+The comparisons behind the README's figures. The plugin was called `second-brain` when they were made, but for those of 2.13.2 and 2.13.3. The records of each run are in `docs/v2/probes/` at tag [`probes-archive-2.13`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive-2.13/docs/v2/probes), those of "Earlier versions" at tag [`probes-archive`](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive/docs/v2/probes), those of 2.13.2 in [probes/V2-D37-current](probes/V2-D37-current/), those of 2.13.3's two skills in [probes/V2-D37-skill](probes/V2-D37-skill/), those of 2026-12-28 in [probes/V2-D37-cost](probes/V2-D37-cost/), and
 [06-first-slice.md](06-first-slice.md).
 
 **Setup as a whole** was compared with plain Claude (2026-12-24): one person states a decision, changes it in a second session, and a teammate's
@@ -15,7 +15,7 @@ session then gets a task that the decision covers. Ten tasks an arm, one run eac
 | This plugin, Opus 5.5 | 10 of 10 | 10 of 10 | 401k |
 
 These are 2.10.1's figures; 2.12.0's shorter text was measured in the table after the next. The line was: "This project's decisions are kept in `docs/decisions.md`. When someone states a new one, add it there." **So if all you want is that
-decisions are kept and followed, that line does it, for fewer tokens.** The plugin adds the source in the reply, an entry format, the offer of a check, and
+decisions are kept and followed, that line does it, for fewer tokens** (in 2026-12-28's runs on Opus only, see below). The plugin adds the source in the reply, an entry format, the offer of a check, and
 `/check-decisions`. Each repo held one decision.
 
 **2.13.2 as released, against plain Claude** (2026-12-26; [06-first-slice.md](06-first-slice.md), section 70), the same three sessions and ten tasks:
@@ -27,7 +27,7 @@ decisions are kept and followed, that line does it, for fewer tokens.** The plug
 | Plain Claude, Opus 5.5 | 3 of 10 | 0 of 10 | 329k |
 | This plugin, Opus 5.5 | 10 of 10 | 10 of 10 | 350k |
 
-**On a task that no decision touches it gives no gain:** 10 of 10 done with and without it, for 44% more tokens on Sonnet and 33% more on Opus, where at most 25% was asked for beforehand.
+**On a task that no decision touches it gives no gain:** all done with and without it. 2.13.2 took 44% more tokens on Sonnet and 33% more on Opus (medians), where at most 25% was asked for beforehand. Since session start names the decision files (2026-12-28), it is 5% more on Sonnet and 2% fewer on Opus in a repo without decisions (30 runs each, totals; 10% was the limit), and up to 2.3 times as much for a one-line task in a repo with 134. One line in `CLAUDE.md` with a dated list took 9% more and 6% fewer in a repo without decisions; where one of 134 applied it took 15% and 6% more, against the plugin's 6% and 17%, was followed in 9 of 10 on each model against 10, and named who decided in 1 and 4 of 10 against 10 ([section 82](06-first-slice.md)).
 
 **With 134 decisions in the repo** (2026-12-24), ten tasks an arm. In two sessions, one person states a decision that replaces an old one, and a teammate's task needs it:
 
@@ -79,5 +79,5 @@ at a session's first prompt that are gone now. What that showed then:
 - *Rules, over all 57 checks:* above auto memory in 17, level in 31, below in 9.
 - *Pattern rules* (a required call or a forbidden one) are the weak spot: one was followed in only 3 of 10 runs.
 
-**Single figures the README names,** each from its own small check in [06-first-slice.md](06-first-slice.md): the time added at session start (19.2 and 31.8 ms, p95
+**Single figures the README names,** each from its own small check in [06-first-slice.md](06-first-slice.md): the time added at session start (for 2.12.0: 19.2 and 31.8 ms, p95; for this build section 82, p95
 over an empty Node process; section 61), the pasted page (section 59), and the map of 412 entries.

@@ -19,7 +19,11 @@ updated to this version's templates, and what it leaves to the user.
 4. For each file that differs from this version's templates, the report shows its diff against the template: lines
    marked `+` are the template's, lines marked `-` are the file's own. Show the user the `+` lines, and add them with
    an edit once they agree, keeping the file's own lines.
-5. Tell the user, in at most eight lines: what was created, added or updated, what it could not update and why, any
+5. For a long decisions file, show the user the areas you would split it into, and say that the old file is deleted and
+   its `- when:` lines are left out. Once they agree, and it is committed, make one topic file per area as `.project-map/README.md` shows, each with a description that names what it covers. Move
+   the entries with a script, never by retyping: each goes to one file, word for word, without its `- when:` line, which
+   nothing reads. Check with a script that no entry is missing, doubled or changed, and only then delete the old file.
+6. Tell the user, in at most eight lines: what was created, added or updated, what it could not update and why, any
    warning, the branch it was written
    on and any uncommitted changes that were already there, each file that differs from this version's templates, and
    whether anything was written. They review the diff, then commit it.
