@@ -8,7 +8,7 @@ import path from 'node:path';
 import { spawnSync as spawnRaw } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { EARLIER, FILES, sum, setup } from '../scripts/setup.mjs';
-import { INSTRUCTION, SOURCE, NAME, OFFER, TEXTS, leadOf, safeName, waiting, mapMd, entries, topics } from '../scripts/map.mjs';
+import { INSTRUCTION, SOURCE, NAME, OFFER, TEXTS, leadOf, safeName, waiting, mapMd, entries, topics, rules } from '../scripts/map.mjs';
 
 const PLUGIN = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOOK = path.join(PLUGIN, 'scripts', 'hook.mjs');
@@ -115,7 +115,7 @@ assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join(
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), 'd7a9f32ccb6b', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '3964ddba76e8', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -143,19 +143,21 @@ const hook = (which, input, dir = repo) => {
   return r.stdout ? JSON.parse(r.stdout).hookSpecificOutput.additionalContext : '';
 };
 const sid = `selftest-${process.pid}`;
-// 06, section 32: session start lists no document and no map file, whatever the repo holds
-for (const source of ['startup', 'clear', 'resume', 'compact', 'fork']) assert.equal(hook('session-start', { session_id: sid, source }), FORMAT, source);
+// 06, section 32: session start lists no document, whatever the repo holds; section 84: it sends the decisions
+const HELD = `${FORMAT}\n\n${rules(repo, 9500 - FORMAT.length)}`;
+assert.match(HELD, /\n- Avatars load locally, never from the CDN\.\n/);
+for (const source of ['startup', 'clear', 'resume', 'compact', 'fork']) assert.equal(hook('session-start', { session_id: sid, source }), HELD, source);
 for (const which of ['read', 'bash', 'bash-failure']) assert.equal(hook(which, { tool_input: { file_path: path.join(repo, '.project-map', 'new.md'), command: 'cat .project-map/new.md' } }), '', which);
 // the release review's fixes (06, 2g attempt 3; D18 reopened 2026-10-27)
 // I1: a session started in a subdirectory takes the git toplevel as its root
 const docs = path.join(repo, 'docs');
-assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), FORMAT);
+assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), HELD);
 // I9: a missing TEMP costs nothing
 {
   const gone = path.join(tmp, 'no-such-temp');
   const r = spawnSync('node', [HOOK, 'session-start'], { input: JSON.stringify({ cwd: repo, session_id: `${sid}-t` }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: repo, TEMP: gone, TMP: gone, TMPDIR: gone } });
   assert.equal(r.status, 0, r.stderr);
-  assert.equal(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, FORMAT);
+  assert.equal(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, HELD);
 }
 {
   const proposal = (h) => `${entry(h, 'A rule.', '2026-10-27')}- proposed: dream 2026-10-27\n`, text = `${proposal('first')}\n${proposal('second')}`;
@@ -175,7 +177,7 @@ const shell = (env) => {
   assert.equal(r.status, 0, r.stderr);
   return JSON.parse(r.stdout);
 };
-assert.equal(shell(process.env).hookSpecificOutput.additionalContext, FORMAT);
+assert.equal(shell(process.env).hookSpecificOutput.additionalContext, HELD);
 assert.deepEqual(shell(noNode), { systemMessage: 'The project map needs Node 20 or later; install it, or disable the plugin.' });
 
 // outside git: no start text
@@ -534,7 +536,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), `${LEA
   g('add', '.project-map/captured.md');
   g('commit', '-q', '-m', 'm');
   fs.writeFileSync(path.join(r, '.project-map', 'ui.md'), `---\nname: ui\ndescription: Spacing, grids and type. Read before changing a layout.\n---\n${[e('a', '- id: a-1\n- review: 2000-01-01\n'), e('b', '- id: b-1\n- proposed: dream 2026-11-19\n'), e('c', '- id: c-1\n')].join('\n')}`);
-  // the session-start output: the waiting line for the user only, and no map file in Claude's context
+  // the session-start output: the waiting line for the user only, and the decisions, with no staged one, for Claude
   const run = (input, env = {}) => {
     const x = spawnSync('node', [HOOK, 'session-start'], { input: JSON.stringify(input), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: r, CLAUDE_PLUGIN_DATA: data, BRAIN_DIR: path.join(tmp, 'no-v1'), ...env } });
     assert.equal(x.status, 0, x.stderr);
@@ -542,7 +544,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), `${LEA
   };
   const tp = path.join(tdir, 'now.jsonl');
   let o = run({ session_id: 's6a', cwd: r, source: 'startup', transcript_path: tp });
-  assert.equal(o.hookSpecificOutput.additionalContext, FORMAT);
+  assert.equal(o.hookSpecificOutput.additionalContext, `${FORMAT}\n\n${rules(r, 9500 - FORMAT.length)}`);
+  assert.doesNotMatch(o.hookSpecificOutput.additionalContext, /staged/);
   assert.equal(o.systemMessage, 'team-decisions: waiting for review: 1 proposed entry. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /team-decisions:setup first.');
   assert.ok(!o.hookSpecificOutput.additionalContext.includes('team-decisions:'));
   run({ session_id: 's6b', cwd: r, source: 'startup', transcript_path: tp });
@@ -594,6 +597,57 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), `${LEA
   spawnSync('git', ['init', '-q'], { cwd: linkedMap });
   fs.symlinkSync(away, path.join(linkedMap, '.project-map'), 'junction');
   assert.match(setup(linkedMap, PLUGIN), /^Refused, because a folder resolves outside the repo: \.project-map\/README\.md$/m);
+}
+
+{
+  const r = path.join(tmp, 'rules'), w = (f, t) => { fs.mkdirSync(path.dirname(path.join(r, f)), { recursive: true }); fs.writeFileSync(path.join(r, f), t); };
+  const one = (area, quote, source, more = '') => `### ${area}\n> ${quote}\n\n- id: ${area.toLowerCase().replace(/\W+/g, '-')}\n- source: ${source}\n${more}- verified: 2026-12-01 stated\n`;
+  const lines = () => rules(r, 9500).split('\n').slice(1).filter(Boolean), sent = () => hook('session-start', { session_id: `${sid}-rules` }, r);
+  w('CLAUDE.md', `${leadOf(TEXTS)}\n`);
+  w('.project-map/README.md', '# Ours\n');
+  w('.project-map/decisions.md', '---\nname: decisions\n---\n# Decisions\n');
+  spawnSync('git', ['init', '-q'], { cwd: r });
+  assert.equal(rules(r, 9500), '');
+  w('.project-map/shop.md', `\ufeff---\r\nname: shop\r\n---\r\n# Shop\r\n\r\n${[
+    one('Dates', 'Dates are DD.MM.YYYY.', 'the operations manager, 2026-12-01'),
+    one('The basket page', 'the big banner\n> above the prices', 'the owner, 2026-12-02 (answer to "what (exactly) should go?")'),
+    one('Prices', 'A price has whole cents.', 'docs/brief.md (section 3), page 2, 2026-12-01', '- status: narrowed 2026-12-05 by "loop: new": only for euros\n'),
+    one('Sale', 'All is half price.', 'the operations manager', '- review: 2027-01-31\n- proposed: dream 2026-11-01\n'),
+    one('Gone', 'We use blue.', 'the owner, 2026-12-01', '- status: superseded 2026-12-02 by "colours: new": nothing of it\n'),
+    one('Late', 'No calls today.', 'the owner, 2026-12-01', '- status: expired 2026-12-02: it covered one day; nothing else changed\n'),
+    one('Old', 'We use red.', 'the owner, 2026-12-01', '- status: replaced 2026-12-02 by new: nothing; see new\n'),
+    one('Auth', 'Authoring needs a review.', 'Ann, 2026-12-01, in the shop only', '- status: narrowed 2026-12-02 by logs: nothing from a header is logged\n'),
+    one('Step', 'Do step 1.', 'the owner, 2026-12-01', '- status: done 2026-12-02: shipped\n'),
+    '### Nobody\n> We sign nothing\u0007.\n',
+  ].join('\n').replace(/\n/g, '\r\n')}`);
+  assert.deepEqual(lines(), [
+    'From the operations manager:', '- Dates are DD.MM.YYYY.', '- [until 2027-01-31; proposed, not accepted yet] Sale: All is half price.',
+    'From the owner:', '- The basket page: the big banner above the prices (answer to "what (exactly) should go?")',
+    'From docs/brief.md:', '- [narrowed 2026-12-05 by "loop: new": only for euros] Prices: A price has whole cents. (section 3), page 2',
+    'From Ann, in the shop only:', '- [narrowed 2026-12-02 by logs: nothing from a header is logged] Auth: Authoring needs a review.',
+    'From a source not named:', '- Nobody: We sign nothing?.',
+  ]);
+  assert.equal(sent(), rules(r, 9500));
+  for (const [what, text] of [
+    ['text by hand', `${one('Forms', 'One button.', 'the owner, 2026-12-01')}\n# Colours\n\nWe never use blue.\n`],
+    ['an entry with more than its fields', one('Forms', 'One button.', 'the owner, 2026-12-01', 'Except on the login page.\n')],
+    ['a field of its own', one('Forms', 'One button.', 'the owner, 2026-12-01', '- except: the login page\n')],
+    ['two status lines', one('Forms', 'One button.', 'the owner, 2026-12-01', '- status: narrowed 2026-12-02 by a: on the login page\n- status: expired 2026-12-03: over\n')],
+    ['a heading with no quote', '### Forms\nOne button.\n'],
+    ['a file too large to read', 'x'.repeat(5 << 20)],
+    ['too many', Array.from({ length: 200 }, (_, i) => one(`Area ${i}`, 'A rule that is long enough to count.', 'the owner, 2026-12-01')).join('\n')],
+  ]) {
+    w('.project-map/more.md', text);
+    assert.equal(rules(r, 9500), '', what);
+    assert.equal(sent(), topics(r, 2000), what);
+  }
+  for (let n = 1, last = ''; ; n++) {
+    w('.project-map/more.md', Array.from({ length: n * 10 }, (_, i) => one(`Area ${i}`, 'é'.repeat(60), 'the owner, 2026-12-01')).join('\n'));
+    const now = rules(r, 9500);
+    if (!now) { assert.ok(last.length > 8000, `${last.length} characters`); break; }
+    assert.ok(now.length <= 9500, `${now.length} characters`);
+    last = now;
+  }
 }
 
 // 06, section 3, S8: setup's refusals

@@ -12,7 +12,7 @@ The plugin was called `second-brain` up to 2.12.0. **Coming from there, read [CH
 
 ## Do you need it?
 
-Perhaps not. One line in `CLAUDE.md` gets decisions kept and followed too. In our last test it took fewer tokens than the plugin on Opus 5.5 and more on Sonnet 5.5: "This project's decisions are kept in
+Perhaps not. One line in `CLAUDE.md` gets decisions kept and followed too. Against the plugin's build before this one it took fewer tokens on Opus 5.5 and more on Sonnet 5.5: "This project's decisions are kept in
 `docs/decisions.md`. When someone states a new one, add it there." The plugin adds:
 - the source in Claude's reply, so you see who decided;
 - one format for entries, with a status when a decision changes;
@@ -21,10 +21,12 @@ Perhaps not. One line in `CLAUDE.md` gets decisions kept and followed too. In ou
 
 These are instructions Claude follows, not locks: no hook blocks a write.
 
-**What it costs beside plain Claude** (total tokens of ten small tasks, all of them done with and without the plugin):
+**What it costs beside plain Claude** (total tokens of small tasks, all of them done with and without the plugin, on Sonnet 5.5 and Opus 5.5):
 - in a repo without decisions, 5% more on Sonnet 5.5 and 2% fewer on Opus 5.5, which is within the noise;
-- where one of 134 decisions applies, 6% and 17% more. The plugin's Claude followed that decision in 10 of 10, plain Claude in none;
-- on a one-line task in such a repo, up to 2.3 times as much, since Claude reads the decisions on code before it writes any.
+- where one of 134 short decisions applies, 18% more on both. The plugin's Claude followed that decision in 10 of 10, plain Claude in none;
+- on a one-line task in such a repo, 19% and 9% more;
+- where the decisions are too many to be sent at session start (about 30 as people write them, see [below](#what-it-costs-and-what-leaves-your-machine)), 18% and 4% more
+  where one applies, and 78% and 18% more on a one-line task, since Claude first reads the file on code. The 4% against 18% on Opus is chance: in a larger repeat both ways cost the same.
 
 The table compares an earlier version (2.12.0), which cost more than this one, with the one line, over two sessions that also record a decision:
 
@@ -75,7 +77,7 @@ claude plugin update team-decisions@second-brain --scope project
 
 - **State a decision** as you work: "from now on, amounts are whole cents". Claude records it in the file for its area, such as `.project-map/money.md`.
   **Read the entry before you commit it:** Claude may already follow an uncommitted one, also one taken from a pasted web page.
-- **Work as usual.** Claude reads the area's decisions before it changes something, and names the ones it followed and who made them. When an entry came
+- **Work as usual.** Claude has the decisions in view from the start, or, where they are too many, reads the area's file before it changes something. It names the ones it followed and who made them. When an entry came
   from a document, it is told to check that the document still says so, and to follow the document if not.
 - **Put a rule that must be followed** in the map, `CLAUDE.md` or `.claude/rules/`. Claude often misses one that only another document in the repo holds.
 - **Check a change** with `/check-decisions`, or ask in your own words whether it fits the team's decisions. For a plan, ask the `decision-checker` agent.
@@ -124,13 +126,14 @@ Claude can start setup itself, and asks your permission the first time. To allow
 ## What it costs, and what leaves your machine
 
 - **One hook, at session start** (also after `/clear`, a resume, a fork or a compaction). It calls no model, uses no network and starts no other program. It
-  sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 2 KB in a repo without setup. It names the
-  files in `.project-map/` that hold decisions, at most 2 KB, so that Claude opens only those that fit. It also
+  sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 2 KB in a repo without setup. It also sends
+  every decision in force as one line, up to 9,500 characters in all, which is some 30 decisions as people write them. Where they do not fit, or a file in `.project-map/`
+  holds text that is not an entry in the format, it names those files instead, in at most 2 KB, and Claude opens the ones that fit the task. It
   tells you when Node or git is missing, and, in a new session or after `/clear`, when entries or drafts wait for review. Outside a git repository it does
   nothing.
-- **Time:** beside starting Node, the hook adds about 40 ms to a session start in a repo with twelve decision files, and up to 90 ms with 8 starting at once (95th percentile, on a 32-thread Windows machine).
+- **Time:** beside starting Node, the hook adds about 40 ms to a session start in a repo with twelve decision files, and 55 to 90 ms with 8 starting at once (95th percentile, on a 32-thread Windows machine that was doing other work).
   On a 3- or 4-core machine that starts many sessions at once, expect a few tenths of a second.
-- **Context:** about 1 KB in `CLAUDE.md`, plus one description each for two skills (setup and `/check-decisions`) and an agent.
+- **Context:** about 1 KB in `CLAUDE.md`, the decisions as above (at most about 2,500 tokens, sent again after a resume or a compaction), plus one description each for two skills (setup and `/check-decisions`) and an agent.
 - **Privacy:** the plugin sends nothing anywhere. Your sessions send to Claude what they always do, which includes the entries Claude reads.
 
 ## Known issues

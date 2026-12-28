@@ -100,7 +100,15 @@ description: What the plugin is, what it does and what it leaves out. Read it be
 
 - id: list-at-session-start
 - source: the user's "build the cost fix", 2026-12-28
+- status: narrowed 2026-12-28 by lines-at-session-start: it holds where the decisions do not all fit, or a topic file holds text that is not an entry
 - verified: 2026-12-28 measured in section 82 of docs/v2/06-first-slice.md (V2-D18, V2-D22 in docs/v2/DECISIONS.md)
+
+### what session start sends of the decisions
+> Where all decisions in force fit in 9,500 characters with the plugin's texts, session start sends each as one line, by who made it, with its heading, the remark on its source and its status, so that Claude opens no file. Ended ones are left out. A topic file with any text that is not an entry in the map's format sends the whole repo to the list of files instead, so that no rule is lost without a word.
+
+- id: lines-at-session-start
+- source: the user's "Build it" and "Put it in", 2026-12-28
+- verified: 2026-12-28 measured in section 84 of docs/v2/06-first-slice.md, where one bar was missed, and a repeat did not confirm the miss
 
 ### reviewing the map
 > A review of the map, and of drafts that old versions left, follows the section in the map's README, and changes nothing before the person's answer.

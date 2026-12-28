@@ -1,6 +1,6 @@
 # v2 architecture
 
-**Status:** describes the build after 2.13.6 (06, section 82), not yet released. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
+**Status:** describes the build after 2.13.6 (06, sections 82 and 84), not yet released. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -17,7 +17,7 @@ A Claude Code plugin with 1 hook event and 1 skill. It has no command, agent or 
    (V2-D20, D37).
 4. **Asked to review the team memory,** Claude follows a section of the map's README and changes nothing before the person's answer.
 
-Session start names the topic files that hold a decision, so that Claude reads the ones that fit together with the code (06, section 82); it lists none of the repo's documents (V2-D21, D22). The files work with the
+Session start sends each decision in force as one line (06, section 84), or, where they do not all fit, names the topic files that hold one, so that Claude reads the ones that fit together with the code (section 82); it lists none of the repo's documents (V2-D21, D22). The files work with the
 plugin off, for a teammate who does not have it (PM4).
 
 ## Files
@@ -46,7 +46,8 @@ the template's empty "Check your work" lines in `CLAUDE.md`, whether or not the 
 | What it sends | To whom | When |
 | --- | --- | --- |
 | each of the four texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds, an earlier version's counting as held; with the entry format from the README's template when the capture text is missing and the repo has no `.project-map/README.md`: up to 2 KB, and nothing once they hold all four | Claude | every start |
-| the topic files that hold a decision, with their descriptions, a file over 16,000 characters marked to be searched; or that there is none; within 2 KB with the texts above, and not beside the entry format (06, section 82) | Claude | every start in a repo that has `.project-map/` |
+| each decision in force as one line, by who made it, with its heading, the remark on its source, its status, review date or `proposed`; within 9,500 characters with the texts above, since Claude Code shows a hook's text whole up to 10,000 (06, section 84) | Claude | every start where all of them fit and every topic file holds entries only |
+| otherwise the topic files that hold a decision, with their descriptions, a file over 16,000 characters marked to be searched; or that there is none; within 2 KB with the texts above, and not beside the entry format (06, section 82) | Claude | every start in a repo that has `.project-map/` |
 | what waits for review (proposals, drafts) | the person | `startup` and `clear` |
 | that git is missing | the person | every start |
 
@@ -54,12 +55,12 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
 
 ## Budgets (PM8)
 
-- **Always on, per session:** 0.9 KB in `CLAUDE.md`, the whole section.
-- **Against plain Claude, in tokens** (06, section 82; Sonnet 5.5, Opus 5.5): 5% more and 2% fewer in a repo with no decision; 6% and 17% more on a task that one of 134 decisions covers, which plain Claude followed in 0 of 10.
-  A one-step task in such a repo costs up to 2.3 times as much, since Claude reads the decisions on code before it writes. 2.13.6 cost 17% and 9% more, then 40% and 56%.
+- **Always on, per session:** 0.9 KB in `CLAUDE.md`, the whole section, and the decisions in force, up to 9,500 characters, or the list of files, up to 2 KB.
+- **Against plain Claude, in tokens** (06, sections 82 and 84; Sonnet 5.5, Opus 5.5): 5% more and 2% fewer in a repo with no decision; 18% more on both on a task that one of 134 decisions covers, which plain Claude followed in 0 of 10;
+  19% and 9% more on a one-step task in such a repo. With the list of files, where the decisions do not fit, in the same batch: 18% and 4% more, and 78% and 18% more. 2.13.6 cost 17% and 9% more, then 40% and 56%.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
-  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8; with section 82's list and twelve topic files, on a machine not quite quiet: 38 and up to 89.
-- **Code:** 512 product lines.
+  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8; with section 82's list and twelve topic files, on a machine not quite quiet: 38 and up to 89; with section 84's lines, on a loaded one: 43 and 54.
+- **Code:** 543 product lines.
 
 ## Known weaknesses, each with its trigger
 
@@ -75,6 +76,8 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
 - **A replaced entry.** An output that cuts off its status line shows the entry as if it held (D28). On a map of 412 entries that came up in 1 of 10
   sessions, and misled none (06, section 48).
 - **Stale documents.** A document that contradicts a binding rule is not flagged.
+- **Two texts disagree:** `CLAUDE.md` says to read an area's file before a change, session start's lines say to look nothing up there. In section 84 Claude mostly followed the lines.
+- **An entry that is not committed yet** is sent with the others at every session start (06, section 84).
 - **`CLAUDE.md` as a link out of the repo, or over 4 MB:** the plugin does not read it, so session start and setup repeat the texts (06, section 47).
 - **`/check-decisions`** reads the staged diff and the untracked files' names before a first commit (06, section 57). Started below the repo's top folder, it needs the person's yes to read the decisions. Claude waits for its answer, in the terminal too (`background: false`; 06, section 77). It has no cap on a huge diff; it found a break at the end of 237 kB.
 - **The `decision-checker` can write anywhere:** `memory: project` gives it Write and Edit with no path scope, so its limit to its own folder is

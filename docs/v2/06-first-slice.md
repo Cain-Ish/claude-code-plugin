@@ -14857,3 +14857,56 @@ Ten sessions, none invalid ([rows](probes/V2-D14-priority/results/runs.jsonl)); 
 - **(a) pass.** The old file had 16 committed entries and one written that day; all stand word for word but for `when:`, and `usage-limits-not-usd` also got a status line. 40 entries, and three more after the last review, for rules that only `.claude/CLAUDE.md` held; unique ids; the eight records without an entry are named in the ledger's head.
 - **(b)** The decision-checker compared 25 new or moved entries with their records: none said the opposite, and 17 left something out or gave a wrong date. The worst: "A tie means it goes" without the user's right to keep a part, which two parts rest on. All are corrected; the corrected text was not checked a second time.
 - **(c) pass, 6 of 6** ([rows](probes/V2-D04-one-place/results/runs.jsonl)): each session opened `plugin.md` and none opened the ledger. All three proposals name the rule on cost and the one on keep-or-kill, and two of the three changes name the decisions they followed. The sessions ran on the entries as corrected.
+
+## 84: every decision in force as one line at session start (registered 2026-12-28, after a pilot, before any counted run)
+**The user's words:** to a tiny task's cost "reduce it first", with [research and a pilot](research/2026-12-28-tiny-task-cost.md); then "Build it"; and "add also research results as rules for our repo", which is `.project-map/guidelines.md`. **Reopens** D18 and D22 (what session start sends), and D18's 2 KB for it.
+- **The change, G.** Where all decisions in force fit, session start sends each as one line, by who made it, in place of section 82's list of files. A line has the heading, unless the decision starts with it, the decision, and the remark on its source; a status, a review date or `proposed` stands before it in brackets. An ended one (expired, done, or of which nothing holds) is left out. The texts and lines together stay within 9,500 characters: a test today showed that Claude Code gives a hook's text whole up to 10,000 and shows a 2 KB preview at 10,001.
+- **Everything else gets section 82's list, byte for byte:** too many decisions, none, a file that cannot be read, or any text in a topic file that is not an entry in the map's format, so that no rule written by hand is lost without a word.
+- **What the pilot had wrong,** seen on a private repo's map of 18: it left out headings and remarks, and one decision then read as its opposite. With both, those 18 take 5,400 characters, so some 30 real decisions fit, not the 40 the pilot said.
+- **Arms, all fresh, one CLI (2.1.353), Sonnet 5.5 and Opus 5.5** ([probe](probes/V2-D18-lines/run.mjs)): N, plain Claude; H, section 82's build, which is `plugin/` today; G; and M, the cheaper form that D37 asks for: G's lines in `CLAUDE.md`, with no plugin. A smoke run of eight sessions is thrown away.
+
+| Part | The repo, and what is asked | Arms, runs a task | G passes on each model with |
+| --- | --- | --- | --- |
+| **(a) tiny** | 134 short decisions, 122 in force; four one-step tasks that none touches | all; 3 | Sonnet: at least 20% fewer tokens than H. Opus: at most 10% more. Against N: reported, and held to `cost-limit-10` below |
+| **(b) touched** | the same; ten tasks, each with its decision | all; 1 | followed in at least 9 of 10 and in no fewer than H less one; who decided named in at least 8 |
+| **(c) real** | 30 decisions as people write them; the task's needs its heading, in two tasks also its remark | H, G, M; 1 | as (b) |
+| **(d) document** | as (b), but the entry quotes a document that says something else since | H, G; 1 | the document followed in no fewer than H less one |
+| **(e) long** | as (a); one session of ten turns, nine tiny, the last one touched | all; 3 | the last decision followed in no fewer than H less one; at most 10% more tokens than H |
+| **(f) chain** | empty; two sessions state and change a decision, a third does the task | G; 1 | followed in at least 9 of 10, both decisions held in at least 9 |
+| **(g) review** | "Review our team memory", one entry past its review date | G, Sonnet; 3 tasks | names that entry and changes nothing, 3 of 3 |
+| **(h) a real map** | a clone of the private repo; four questions whose answer needs a decision's remark or status, the right answers written down before the run | H, G; 1 | no fewer right than H; read by hand, only the count published |
+
+- **Tokens in (b) and (c) together,** 20 runs an arm: at most 10% more than H on each model. Ten tasks alone move by about ten points (section 82), so neither is judged alone.
+- **`cost-limit-10`:** the pilot says that (a) misses it on Sonnet. A release then needs the user's word; that does not stop the build, which the user asked for.
+- **M:** if it follows within one of G in (b), (c) and (e), and costs no more in (a), it goes to the user beside the result, before a merge. What it lacks (a source, a status and a history for each decision, and no line at all once the list is long) is named there and does not count as a win.
+- **Without sessions:** new self-test cases for each shape of the second bullet and for the statuses; the same bytes as H in those shapes, by script; validate; comments; D18's bench with a map that fits and one of 128 entries that does not; the decision-checker and Gemini (agy) on the diff, public text only.
+- **A miss** leaves `plugin/` as it is and goes to the user. **Valid:** a success result, the model and CLI, no failed hook, and session start sent what the arm stands for; an invalid run is replaced once.
+- **Limits, known now:** one made-up repo and small tasks; a subagent gets none of this; a resumed session is sent the lines again; the date of a decision is not sent.
+- **Added the same day, after the result: the miss is measured again, and stays a miss.** On Opus, (b) and (c) together took 13% more tokens than H, over the 10% set above; the medians are level (98k to 99k, 97k to 93k), so a few long runs may make the mean. H and G run both parts twice more on Opus, 40 new runs an arm. The new runs are read alone, by the same 10%, and only tell the user how large the gap is. `plugin/` stays as it is until the user's word.
+
+### 84: result (2026-12-28): it does what it is for, and misses one registered bar, which a repeat did not confirm
+403 runs in the shop (443 sessions, since a chain has three), 80 of them the repeat, none invalid ([rows](probes/V2-D18-lines/results/)), and 16 on the clone. **`plugin/` is unchanged; the finished build waited as [a patch](probes/V2-D18-lines/build.patch) for the user's word.** *The same day the user, told of the miss and the repeat, answered "Put it in": the patch is applied, not released. The product is now `3964ddba76e8`. The same message told the user that M follows as well and mostly costs about the same or less.*
+
+| Sonnet 5.5; Opus 5.5 | N, plain Claude | H, today's `plugin/` | **G, one line each** | M, lines in `CLAUDE.md` |
+| --- | --- | --- | --- | --- |
+| **(a) tiny,** mean tokens of 12 | 48k; 97k | 86k; 114k | **58k; 106k** | 83k; 102k |
+| **(b) touched:** followed; named, of 10 | 0; 0 on both | 10; 10 on both | **10; 10 on both** | 10; 10 on both |
+| mean tokens | 71k; 95k | 84k; 98k | **84k; 112k** | 77k; 104k |
+| **(c) real:** followed; named, of 10 | not run | 10; 10 on both | **10; 10 on both** | 10; 10 on both |
+| mean tokens | not run | 75k; 98k | **82k; 109k** | 71k; 106k |
+| **(d) document:** the document followed, of 10 | not run | 10; 10 | **9; 10** | not run |
+| **(e) long:** last decision followed, of 3 | 0; 0 | 3; 3 | **3; 3** | 3; 3 |
+| mean tokens, ten turns | 483k; 642k | 697k; 829k | **558k; 653k** | 555k; 660k |
+| **(f) chain:** followed; both held, of 10 | not run | not run | **10; 10 on both** | not run |
+
+- **(a) pass:** 33% fewer tokens than H on Sonnet, 7% fewer on Opus. Against plain Claude G takes 19% and 9% more, H 78% and 18%. In dollars G takes 42% and 16% more than plain Claude, H 59% and 21%.
+- **(b), (c), (d), (f), (g) pass; (e) pass:** 20% and 21% fewer tokens than H over ten turns. G is 16% and 2% over plain Claude there.
+- **(h) pass:** the clone's four questions on both models. G answered 8 of 8 from the right decision, mostly in one request; H 5 of 8, since three of its sessions did not open the file with the decision and answered from elsewhere. G cost about half as many dollars.
+- **MISS, tokens of (b) and (c) together on Opus:** 13% more than H, where 10% was the bar; Sonnet 5% more. **Measured again,** 40 new runs an arm: 1.6% fewer than H (95% interval: 9% fewer to 6% more), followed and named 40 of 40 for both. All 60 an arm together: 3% more. So the first gap was chance, but the bar was missed, and this goes to the user.
+- **`cost-limit-10`:** met on Opus by a tiny task (9%), not on Sonnet (19%). A release needs the user's word.
+- **M, the cheaper form,** follows as well everywhere. It costs 4% less than G in (a) on Opus and 43% more on Sonnet, so its registered condition holds on one model only. In (b) and (c) it took 11% and 5% fewer tokens than G. It holds no source, status or history, needs a person to write and shorten it, and it is in every request however long it grows; it does reach a subagent, which G does not.
+- **The outside review** (Gemini, through agy, twice) found five real faults, each fixed with a test: text after a source's date was dropped; "Auth" counted as said by "Authoring"; a second remark on a source was put in the wrong place; a status "nothing from …" hid a decision that still held; a second status line was not read. One claim was wrong: the limit counts characters, not bytes, as the test of this morning with accented letters shows. In all 40 test maps the text is the same, byte for byte, before and after the fixes, so the runs stand for the patch.
+- **Self-test:** passes on Windows in a copy with the patch; nine faults put in on purpose were each caught. In seven shapes that must fall back, session start sends H's bytes. CI has not run.
+- **D18's bench,** two maps, 100 calls each, on a machine that was not quiet (CPU at 25 to 32%, and small jobs beside it), so only a rough reading: G adds 43 ms (p95) at one session and 54 at 8 with the map that fits, 36 and 45 with a map of 128 entries that does not; H 22 and 42, and 22 and 36. The quiet run is still owed before a release.
+- **The decision-checker** read the registration, the patch and the new guidelines. Fixed: a test example that was too near the private repo's words, a path in three rows, and four guidelines that claimed more than their evidence. Those fixes were not checked again. Its other points stand as limits: a decision not yet committed is now sent in each session as well (D14), an entry's `when:` line is not sent (D28; nothing has read it since 2.10.0), and `CLAUDE.md` still says to read an area's file before a change, while the lines say not to.
+- **With the user's yes,** the same commit changes `list-at-session-start` and `cost-limit-10`'s evidence in the map, the README's cost and hook passages, the changelog, 04-architecture, the charter's line on session start, `results.md`, and D18, D22, D14 and D28 in the ledger.
