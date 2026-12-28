@@ -35,7 +35,7 @@ one language or stack.
   app built on books or a fictional universe; the brand and audience of a marketing-led product; the engineering
   decisions of a pure development project. Typical content: structure and conventions; goals, scope and priorities;
   design and UX rules; decisions with the rejected options and the reason.
-- **On demand.** Session start names the topic files that hold a decision, `CLAUDE.md` sends Claude to the ones that fit, and Claude finds the rest by its own search
+- **On demand.** Session start sends each decision in force as one line; where they do not all fit it names the topic files, `CLAUDE.md` sends Claude to the ones that fit, and Claude finds the rest by its own search
   (V2-D22). Cost is measured per task and held to V2-D37's bar against native; no saving is claimed (V2-D10).
 - **Starts from what the project has** (user, 2026-10-20). The project's existing rules and documents stay where they are, and they stay the source; nothing is
   converted or indexed (V2-D15, D22). The first act in a repo is setup: a short section in `CLAUDE.md`, the `/check-decisions` skill with its one agent, and the map's
@@ -140,3 +140,4 @@ Each line's reason and evidence are in the record it names; the first line's rea
 | 2026-12-24 | `/second-brain:status`, `/map-review`, the `when:` line and `decisions.md` go; the team-memory text in `CLAUDE.md` becomes a third as long | V2-D37, D29 |
 | 2026-12-25 | The plugin, `second-brain` until now, is called `team-decisions`: the name says what is left | V2-D39 |
 | 2026-12-28 | Session start names the topic files again, now to save steps; the rules that apply today live in `.project-map/` alone | V2-D18, D22, D04 |
+| 2026-12-28 | Session start sends every decision in force as one line, where they all fit | V2-D18, D22 |

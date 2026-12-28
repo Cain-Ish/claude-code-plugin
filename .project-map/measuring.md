@@ -9,7 +9,7 @@ description: How the plugin is measured: tests, probes, their systems and limits
 
 - id: cost-limit-10
 - source: the user, who said "build the cost fix" to this limit as Claude proposed it, 2026-12-28
-- verified: 2026-12-28 proposed by Claude, and the user answered "build the cost fix" without naming the limit; met in a repo without decisions, not by a one-step task in a repo with 134 (docs/v2/06-first-slice.md, section 82)
+- verified: 2026-12-28 proposed by Claude, and the user answered "build the cost fix" without naming the limit; met in a repo without decisions (docs/v2/06-first-slice.md, section 82); by a one-step task in a repo with 134 it is met on Opus 5.5 (9%), not on Sonnet 5.5 (19%), and where the decisions do not all fit it is met on neither (18% and 78%) (section 84)
 
 ### how value is shown
 > By running it: ten valid runs an arm, one CLI version and one model a comparison, checks that a script decides, and bars set before the first run. Plain Claude runs with auto memory on. Tokens are summed over `modelUsage`, so subagents count. The plugin claims no token saving over plain Claude; cost is a limit it has to meet.

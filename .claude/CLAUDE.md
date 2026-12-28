@@ -25,7 +25,7 @@ written before it runs, and the step gate at the end of every step.
 - No code comments: `node plugin/test/comments.mjs` (CI runs it; its baseline only falls; `/delete-comment` lowers it)
 
 ## Team memory (this repo runs its own plugin)
-`.project-map/` is the plugin's team memory here: `plugin.md`, `work.md`, `measuring.md` and `releases.md`. To check a change
+`.project-map/` is the plugin's team memory here: `plugin.md`, `work.md`, `measuring.md`, `releases.md` and `guidelines.md` (what research found). To check a change
 or a plan, hand it to the `decision-checker` agent, and name the step's registration in `docs/v2/06-first-slice.md`.
 
 ## Agent skills

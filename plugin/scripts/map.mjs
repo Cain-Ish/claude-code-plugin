@@ -91,14 +91,16 @@ export function missing(root, whole) {
 export const leadOf = (texts) => texts.map(([, t]) => t).join('\n\n');
 export const entries = (text) => text.replace(/^﻿/, '').replace(/\r/g, '').split(/^(?=#{1,3} )/m).filter((b) => b.startsWith('### ') && /^>/m.test(b)).map((b) => b.trim());
 export const LONG = 16000;
+const plain = (b) => decode(b).replace(/^\ufeff/, '').replace(/\r/g, '');
+const FRONT = /^---\n[\s\S]*?\n---(?=\n|$)/;
 export const topicFiles = (root) => mapMd(root).filter((f) => ![`${MAP}/readme.md`, `${MAP}/dreams.md`].includes(f.toLowerCase())).sort();
 export function topics(root, room) {
   if (room < 700) return '';
   const lines = [];
   try {
     for (const f of topicFiles(root)) {
-      const b = readMapFile(root, f), text = b ? decode(b).replace(/^\ufeff/, '').replace(/\r/g, '') : null;
-      const front = /^---\n[\s\S]*?\n---(?=\n|$)/.exec(text ?? '')?.[0] ?? '';
+      const b = readMapFile(root, f), text = b ? plain(b) : null;
+      const front = FRONT.exec(text ?? '')?.[0] ?? '';
       if (text !== null && !entries(text).length && !text.slice(front.length).replace(/^#.*$/gm, '').trim()) continue;
       const about = /^description:[ \t]*([^\s>|].*)$/m.exec(front)?.[1];
       lines.push(`- \`${safeName(f)}\`: ${safeName(about ?? 'decisions on many areas').slice(0, 160)}${text?.length > LONG ? ` (long: ${about ? '' : 'before any change, '}search it for the words of that change and of its kind, such as "button" or "form", with the lines around them; do not read it whole)` : ''}`);
@@ -111,4 +113,33 @@ export function topics(root, room) {
   for (let left = room - 400; n < lines.length && (left -= Buffer.byteLength(lines[n]) + 1) >= 0;) n++;
   if (n < lines.length) return [`${head}. ${readme}`, ...lines.slice(0, n), `- ${lines.length - n} more are not named here: if none above fits, list \`${MAP}/\``].join('\n');
   return [`${head}; if none fits, do not look in \`${MAP}/\`. ${readme}`, ...lines].join('\n');
+}
+const FIELD = /^(>|\s*$|- (id|source|verified|review|status|proposed|origin|when|check):)/;
+export function rules(root, room) {
+  const by = new Map();
+  let size = 400;
+  try {
+    for (const f of topicFiles(root)) {
+      let rest = plain(readMapFile(root, f)).replace(FRONT, '');
+      for (const e of entries(rest)) {
+        rest = rest.replace(e, () => '');
+        const [title, ...body] = e.split('\n'), field = (k) => new RegExp(`^- ${k}:[ \\t]*(.+)$`, 'm').exec(e)?.[1].trim();
+        const keys = body.flatMap((l) => /^- (\w+):/.exec(l)?.[1] ?? []);
+        if (!body.every((l) => FIELD.test(l)) || new Set(keys).size < keys.length) return '';
+        const status = field('status') ?? '';
+        if (/^(expired|done)\b|:\s*nothing( of it)?\s*([.;].*)?$/i.test(status)) continue;
+        const [, from, said] = /^([^(]*)(.*)$/.exec((field('source') ?? '').replace(/,\s*\d{4}-\d{2}-\d{2}(?![\w-])/, '')), who = from.trim() || 'a source not named';
+        const rule = body.filter((l) => l.startsWith('>')).map((l) => l.slice(1).trim()).join(' '), area = title.slice(4).trim();
+        const starts = rule.toLowerCase().startsWith(area.toLowerCase()) && !/^[\p{L}\p{N}]/u.test(rule.slice(area.length));
+        const notes = [status, field('review') && `until ${field('review')}`, field('proposed') && 'proposed, not accepted yet'].filter(Boolean).join('; ');
+        const line = safeName(`- ${notes && `[${notes}] `}${starts ? '' : `${area}: `}${rule}${said && ` ${said}`}`);
+        if (!by.has(who)) size += who.length + 8;
+        if ((size += line.length + 1) > room) return '';
+        by.set(who, [...(by.get(who) ?? []), line]);
+      }
+      if (rest.replace(/^#.*$/gm, '').trim()) return '';
+    }
+  } catch { return ''; }
+  if (!by.size) return '';
+  return [`This project's decisions in force, all of them, by who made each; a note in brackets limits the one after it. Most changes touch none; follow one that yours touches. Work as you would without them, and look nothing up in \`${MAP}/\` for a change. Read its README only to record or review decisions.`, ...[...by].flatMap(([who, lines]) => ['', `From ${safeName(who)}:`, ...lines])].join('\n');
 }
