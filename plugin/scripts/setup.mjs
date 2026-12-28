@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { git, gitWhy, inRepo, configDir, utf16, decode, missing, leadOf, same, NAME, TEXTS } from './map.mjs';
+import { git, gitWhy, inRepo, configDir, utf16, decode, entries, topicFiles, missing, leadOf, same, LONG, MAP, NAME, TEXTS } from './map.mjs';
 
 export const FILES = [
   ['CLAUDE.template.md', 'CLAUDE.md'],
@@ -104,6 +104,10 @@ export function setup(root, pluginRoot, wrote = []) {
     if (lacks.length) complete(f, leadOf(lacks), what, `${f} lacks ${what}. Proposed, at its end:`, true);
   }
   if (there(path.join(root, RULE))) forYou.push(`${RULE} is no longer part of setup: .project-map/README.md holds the entry format. Delete the rule file if it holds nothing of your own.`);
+  if (!refused.includes(`${MAP}/README.md`)) for (const f of topicFiles(root)) {
+    const text = read(f).replace(/\r/g, ''), n = entries(text).length;
+    if (n && text.length > LONG) forYou.push(`${f} is long: ${n} decisions in ${text.length} characters, which costs tokens at each look. Offer to split it by area.${safe(f) ? '' : ' It has to be committed first.'}`);
+  }
   const updated = [], stuck = [];
   for (const [from, to, earlier = []] of FILES) {
     if (!kept.includes(to) || !earlier.includes(sum(read(to)))) continue;
