@@ -16,6 +16,7 @@ description: How the plugin is measured: tests, probes, their systems and limits
 
 - id: next-release-over-the-limit
 - source: the user (answer to "Accept the extra cost on Sonnet's tiny tasks for the next release?", shown with 19% more tokens on Sonnet where the decisions fit, and 78% on Sonnet and 18% on Opus where they do not), 2026-12-28
+- status: done 2026-12-28: it covered 2.14.0, which is released
 - verified: 2026-12-28 stated by the user; it holds for the release after 2.13.6 only, and cost-limit-10 stands for later ones
 
 ### how value is shown
