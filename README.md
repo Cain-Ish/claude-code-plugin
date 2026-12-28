@@ -131,7 +131,7 @@ Claude can start setup itself, and asks your permission the first time. To allow
   holds text that is not an entry in the format, it names those files instead, in at most 2 KB, and Claude opens the ones that fit the task. It
   tells you when Node or git is missing, and, in a new session or after `/clear`, when entries or drafts wait for review. Outside a git repository it does
   nothing.
-- **Time:** beside starting Node, the hook adds about 40 ms to a session start in a repo with twelve decision files, and 55 to 90 ms with 8 starting at once (95th percentile, on a 32-thread Windows machine that was doing other work).
+- **Time:** beside starting Node, the hook adds up to 50 ms to a session start in a repo with twelve decision files, and up to 70 ms with 8 starting at once (95th percentile, on a quiet 32-thread Windows machine).
   On a 3- or 4-core machine that starts many sessions at once, expect a few tenths of a second.
 - **Context:** about 1 KB in `CLAUDE.md`, the decisions as above (at most about 2,500 tokens, sent again after a resume or a compaction), plus one description each for two skills (setup and `/check-decisions`) and an agent.
 - **Privacy:** the plugin sends nothing anywhere. Your sessions send to Claude what they always do, which includes the entries Claude reads.

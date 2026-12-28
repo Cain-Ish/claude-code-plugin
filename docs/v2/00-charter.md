@@ -1,7 +1,7 @@
 # Team Decisions (v2): charter
 
 **Status:** the concept phase ran from 2026-10-19 to 2026-10-22. v2 replaced v1 on `main` at 2.0.0 (2026-11-12) and is
-at 2.13.6 (released 2026-12-27; `main` and the release tags hold only the product) on branch `dev`. This file is the working brief for v2, rewritten 2026-12-25 to say only what holds now. It replaces the original request
+at 2.14.0 (released 2026-12-28; `main` and the release tags hold only the product) on branch `dev`. This file is the working brief for v2, rewritten 2026-12-25 to say only what holds now. It replaces the original request
 (quoted at the end) and says what changed. The longer text before the rewrite, with the reason for each change: `git show 823e6903:docs/v2/00-charter.md`. Process: [01-process.md](01-process.md). The rules that apply today:
 [.project-map/](../../.project-map/); how each was decided: [DECISIONS.md](DECISIONS.md).
 
