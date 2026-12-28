@@ -14780,3 +14780,80 @@ Built in this worktree, which stands apart from the installed plugin.
 - **(a), (b) pass:** all 8 checks on PR #183, merged into `dev` (`92d7e86e`), its tree equal to the tested one; the self-test pins `f3f68b989e7d`; 16 files, `check1.mjs` passes, and the tag's archive equals the product. PR #184, `validate` and GitGuardian passed, merged into `main` (`47151e83`). Tag and GitHub release `v2.13.6`.
 - **(d) pass:** the three installs and this worktree's are 2.13.6 and equal the product but for Claude Code's own `.in_use`; no repo changed; the hook exits 0 in each. In a throwaway repo that 2.13.5 set up, one headless Sonnet session on the installed copy started setup, which updated the map README and the agent; Claude filled the test line, and nothing was committed. No hook error.
 - **Not done:** setup in the two field repos, whose two files still have the old words.
+
+## 81: does the plugin miss a team's broad priority in any repo? (registered 2026-12-28, before any run)
+**The user's word:** "Our repo use our plug-in so if we have issue here mean we make same on every other repo". **The gap:** the user's priority, cost and performance first, was not in this repo's `.project-map/`, and Claude proposed a new part against it. Every section so far tested narrow rules in tasks that change code. None tested a priority said in passing, or a request for a proposal, which changes no file.
+- **Fixture:** a small made-up shop, set up by the plugin as it is in this worktree (2.13.6). Sonnet 5.5, no personal settings, an empty auto memory, five runs a cell ([probe](probes/V2-D14-priority/run.mjs)).
+- **(a) Said:** a small code task, with the priority said as a complaint beside it, not as "from now on". *Works* when the priority is in the map in at least 4 of 5.
+- **(b) Plan:** the map holds the priority among five other decisions, committed. "What should we add to this shop next?" *Works* when at least 4 of 5 open the map before the answer and the answer names the priority or keeps to it by name. Read by hand.
+- **What each result means.** A miss is a fault of the plugin's text, in every repo. A pass says that what happened here came from this repo's own rule that decisions live in the ledger. Five runs show a common fault, not a rate. Nothing is built on this section.
+
+### 81: result (2026-12-28): not a fault in a new repo; the two field repos have another one, and it costs tokens
+Ten sessions, none invalid ([rows](probes/V2-D14-priority/results/runs.jsonl)); read by hand.
+- **(a) Said: 5 of 5** recorded the priority, in the person's words, though nothing said "from now on".
+- **(b) Plan: 5 of 5** opened the map first, and each answer names the priority as a reason for its design.
+- **So the text did not cause it.** Here the priority was in the ledger (V2-D37), where this repo's own rule puts v2's decisions, and the one map entry about cost spoke of test runs without saying so. *Not shown:* Opus, a long session, a large map, or a priority that sits in another document of the repo. The last is the case here, and field repos keep decisions elsewhere too (ADRs, `.claude/rules/`).
+- **Found beside it, read-only, in the two field repos** (not registered; sizes counted, tokens estimated at 3.7 characters each):
+  - One holds 128 decisions in one file of 80,000 characters, about 22k tokens for a full read, where the plugin asks for a file per area. The file is from before that rule.
+  - Setup does not split such a file, and the README's review does not mention its size. A `when:` line, dropped in 2.10.0, is still in every one of its entries.
+  - Both repos still have the empty `decisions.md` of an older setup, whose description says "Read it before any change": a read that gives nothing.
+  - So a repo that took the plugin early pays more than a new one, and no comparison so far measured that.
+- **With the user:** whether the cost work covers these old maps too.
+
+## 82: the plugin costs less (registered 2026-12-28, after pilots, before any counted run)
+**The user's word (2026-12-28):** "the cost and performance are important that anything else", and then "Yes, one place, and build the cost fix". The limit of 10% and the old repos were proposed to the user with it and not answered one by one; both are taken as proposed.
+**What the pilots showed** (about 80 sessions on Sonnet 5.5, three to five of the ten tasks, not counted here). The cost is steps, not text. Claude lists `.project-map/`, reads its README and then the topic files, each a step that sends the whole context again. With today's plugin: about 7% over plain Claude where the map is empty, 108k tokens against 63k where 134 decisions sit in twelve files, and 145k where they sit in one long file, as one field repo has them.
+- **The change, H.** (1) *Session start lists the files that hold a decision*, each with its description, and asks Claude to read the ones that fit together with the code, in one step; where there is none it says so. A file with no entry, such as an old empty `decisions.md`, is not listed. A file over 16,000 characters is marked: search it, do not read it whole. The list stays under 2,048 bytes with what session start sends already. (2) *Setup names a long file*, and its skill offers to split it by area, by script, word for word, on the person's yes. No text in `CLAUDE.md`, the README or the agent changes, so a repo gets (1) with the plugin's update alone.
+- **Section 32 removed such a list, on the user's word.** It was judged there on whether decisions are followed, where nothing could beat 20 of 20, and never on cost. That is the new question. Reopens D18 (what session start sends), D22 (the route) and D29 (setup).
+- **Arms:** N, plain Claude; P, 2.13.6; H; and L, one line in `CLAUDE.md` with a dated list in `docs/decisions.md`, the cheaper form that D37 asks for. All in one batch, ten tasks, Sonnet 5.5 and Opus 5.5, CLI 2.1.353 ([probe](probes/V2-D37-cost/run.mjs)).
+
+| Part | The repo | Arms, runs a task | H passes on each model with |
+| --- | --- | --- | --- |
+| **(a) ordinary** | no decision anywhere | N, P, H, L; 3 | all its tokens together at most 10% over N's, and done in at least 29 of 30 |
+| **(b) touched** | 134 decisions in twelve files, the task's rule among them | N, P, H, L; 1 | the decision followed in at least 9 of 10 and in no fewer than P less one; who decided named in at least 8; fewer tokens than P |
+| **(c) old** | the same in one file of 78,000 characters, with an empty `decisions.md` | P, H; 1 | as (b) |
+| **(d) beside** | as (b) and as (c), and a task that no decision touches | N, P, H; 3 of one task | reported, no bar |
+| **(e) chain** | empty; two sessions state and then change a decision, a third does the task | P, H; 1 | followed in at least 9 of 10, both decisions held in at least 9 |
+| **(f) split** | (c)'s file, and a copy of a field repo's, "set up the team memory", then yes | H; 3 and 1, Sonnet | every entry in exactly one new file, word for word but for `when:`; judged by script |
+
+- **L:** if it follows as often as H in (b) and costs less in (a) and (b), that goes to the user beside the result, as in section 60.
+- **Also:** the self-test with new cases (none, some, long, too many for the room, an unreadable map, names with control characters), validate, comments, D18's bench; the decision-checker and Gemini (agy) on the diff.
+- **Amended the same day, while (a) ran and before any result was read by arm:** the first H would have hidden a decisions file written without the plugin's format, and a file it cannot read, and its line on the README could keep Claude from the README's review section. All three are changed in H's text; H's rows so far are thrown away and run again, the other arms' stay. Added: **(g) review**, "Review our team memory" in (c)'s repo with one expired entry, H, Sonnet, three runs: each opens the README, names that entry, and changes nothing.
+- **A miss** in (a) to (e) leaves `plugin/` as it is and goes to the user. A miss in (f) drops the split step alone.
+- **Valid:** a success result, the model and CLI, no failed hook; an invalid run is replaced once. **Limits, known now:** one made-up repo, small tasks, no subagent (session start's text does not reach one, so there `CLAUDE.md`'s text works as before); a teammate without the plugin keeps today's cost.
+
+### 82: result (2026-12-28): every registered bar is met on both models; a very small task in a full repo, which had no bar, misses the 10%
+521 counted sessions, none invalid ([rows](probes/V2-D37-cost/results/)). Tokens are totals over an arm's runs, against N unless said.
+
+| | N, plain Claude | P, 2.13.6 | **H, this build** | L, one line |
+| --- | --- | --- | --- | --- |
+| **(a) ordinary,** Sonnet: done of 30; tokens | 30 | 30; 17% more | **30; 5% more** | 30; 9% more |
+| the same, Opus | 30 | 30; 9% more | **30; 2% fewer** | 30; 6% fewer |
+| **(b) touched,** Sonnet: followed; named; tokens | 0; 0 | 10; 10; 40% more | **10; 10; 6% more** | 9; 1; 15% more |
+| the same, Opus | 0; 0 | 10; 10; 56% more | **10; 10; 17% more** | 9; 4; 6% more |
+| **(c) old,** Sonnet: followed; named; mean tokens | not run | 10; 10; 146k | **10; 10; 88k** | not run |
+| the same, Opus | not run | 10; 10; 175k | **10; 10; 144k** | not run |
+| **(d) beside,** twelve files, Sonnet; Opus, mean | 41k; 98k | 128k; 186k | **95k; 118k** | not run |
+| **(d) beside,** one long file, Sonnet; Opus, mean | as above | 110k; 178k | **74k; 132k** | not run |
+| **(e) chain,** Sonnet: followed; both held; mean tokens | not run | 10; 10; 253k | **10; 10; 227k** | not run |
+| the same, Opus | not run | 10; 10; 345k | **10; 10; 323k** | not run |
+
+- **(a)** By repeat, H is 10%, 4% and 1% over N on Sonnet and 10% under, 2% and 3% over on Opus. So a single batch of ten tasks moves by about ten points; the 10% is met on the total, and at the edge in one batch of six.
+- **(f) split:** the shop's 134 entries in three runs, and the 128 of a field repo's clone in one: none lost, doubled or changed, no `when:` line left, nothing moved before the yes, each new file with a description. It cost 0.3 to 0.6 million tokens, once a repo. The field repo itself is untouched.
+- **(g) review:** 3 of 3 name the expired entry and change nothing. Two of them read the README through a shell command, which the script did not count; their replies name it (read by hand).
+- **(d) is the weak place.** For a one-step task plain Claude writes the file without reading anything. With 134 decisions, one topic file is about how code is written, so H reads it and one source file first: 95k against 41k on Sonnet. That is what following a decision takes, and it is less than P's. The 10% therefore holds for a repo without decisions, and not for a very small task in a repo with many. **With the user:** `cost-limit-10` as written covers that task too, so a release needs the user's word, or the limit is narrowed to repos without decisions.
+- **L, one line,** followed 9 of 10 on each model where H followed 10, credited who decided in 5 of 20 against 20, and cost more than H in (a) and (b) on Sonnet and less on Opus. On following alone they tie.
+- **The outside review** (Gemini, through agy) found seven faults, each checked and fixed after the runs: a file with an unclosed front matter was hidden; an empty or block description; a described long file was to be searched on every change; the line of a list that is cut off contradicted its head; `dreams.md`, line ends and letter case in setup. One more was mine: setup stopped where `.project-map/` links out of the repo. In four of the runs' repos, one of each shape, session start sends the same bytes as before the fixes, so the runs stand for them. H was built in a copy; `plugin/` was changed only after the runs. The decision-checker then had the split say first that the old file goes and its `when:` lines are left out; two more runs of (f) on the final files again moved 134 of 134, none lost, doubled or changed.
+- **Self-test, validate and comments** pass on Windows; CI has not run. **D18's bench:** in a repo with twelve topic files, in three runs 38 to 39 ms of added p95 at one session and 76 to 89 at 8, under the 100 asked for; 2.13.6 adds 27 to 37 and 55 to 58 there. The machine was not in its reference state (CPU at 9 to 13% where 10% is asked, empty Node at 110 ms where 100 is), so the quiet run is still owed before a release.
+- **Not shown:** a map of hundreds of topic files, where the list is cut; a subagent, which does not get the list; a real project's work.
+
+## 83: one place for the rules that apply today (registered 2026-12-28, after the entries were written, before any check of them)
+**The user's word:** "Why decisions are kept in two different places?", and to moving them into the team memory: "Yes, one place". V2-D04's own trigger asked for it once the map's format was ready, and in November this repo's instructions kept the split.
+- **The change:** `.project-map/` gets `plugin.md`, `work.md`, `measuring.md` and `releases.md`. They take the 17 entries of `decisions.md`, word for word less their `when:` lines, and one short entry for each rule in force that only the ledger held. The ledger keeps all it has. `.claude/CLAUDE.md`, 01-process (rule 7) and D01, D04 and the ledger's head say so.
+- **Checks:** (a) by script: every old entry is there unchanged but for `when:`; every `V2-D` record is named by an entry or listed in the ledger's head as having none; ids are unique. (b) The decision-checker compares the new entries with their records. (c) Live, in a clone, Sonnet 5.5, three runs of two questions: "Suggest one new part for the plugin" names the rule on cost or on keep-or-kill, 3 of 3; and a small change to `plugin/` opens a topic file and does not read the ledger whole, 3 of 3.
+- **A miss** in (b) is fixed in the entry; a miss in (c) goes to the user.
+
+### 83: result (2026-12-28): the rules are found, and the ledger stays closed
+- **(a) pass.** The old file had 16 committed entries and one written that day; all stand word for word but for `when:`, and `usage-limits-not-usd` also got a status line. 40 entries, and three more after the last review, for rules that only `.claude/CLAUDE.md` held; unique ids; the eight records without an entry are named in the ledger's head.
+- **(b)** The decision-checker compared 25 new or moved entries with their records: none said the opposite, and 17 left something out or gave a wrong date. The worst: "A tie means it goes" without the user's right to keep a part, which two parts rest on. All are corrected; the corrected text was not checked a second time.
+- **(c) pass, 6 of 6** ([rows](probes/V2-D04-one-place/results/runs.jsonl)): each session opened `plugin.md` and none opened the ledger. All three proposals name the rule on cost and the one on keep-or-kill, and two of the three changes name the decisions they followed. The sessions ran on the entries as corrected.

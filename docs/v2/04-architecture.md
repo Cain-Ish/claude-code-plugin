@@ -1,6 +1,6 @@
 # v2 architecture
 
-**Status:** describes 2.13.6, released 2026-12-27. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
+**Status:** describes the build after 2.13.6 (06, section 82), not yet released. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -17,7 +17,7 @@ A Claude Code plugin with 1 hook event and 1 skill. It has no command, agent or 
    (V2-D20, D37).
 4. **Asked to review the team memory,** Claude follows a section of the map's README and changes nothing before the person's answer.
 
-Nothing lists the map or the repo's documents at session start: Claude finds them by its own search (V2-D21, D22). The files work with the
+Session start names the topic files that hold a decision, so that Claude reads the ones that fit together with the code (06, section 82); it lists none of the repo's documents (V2-D21, D22). The files work with the
 plugin off, for a teammate who does not have it (PM4).
 
 ## Files
@@ -31,7 +31,7 @@ plugin off, for a teammate who does not have it (PM4).
 | `.project-map/*.md` | topic files: `name` and `description`, then entries: a heading, the quote, `id`, `source` ending in a date, `verified`, and optionally `review` and `status` | Claude, as decisions are stated; people | D13, D14, D28, D30 |
 
 **Left by earlier versions, and still handled:** entries with `- proposed: dream <date>` and files ending in `.draft` under `.claude/` wait for a
-review; an entry's `when:` line is kept. `.project-map/dreams.md`, `evals/` and `drafts/` have no use any more. Per machine, a 2.7 dream that stopped
+review; an entry's `when:` line is kept, unless a long file is split. `.project-map/dreams.md`, `evals/` and `drafts/` have no use any more. Per machine, a 2.7 dream that stopped
 leaves `dream.lock` or `undone.txt` in the plugin's data folder; nothing reads them now (06, section 65).
 
 **Setup never commits.** It creates a file only when it is missing. It replaces one only when its text is an earlier version's template (listed by
@@ -46,6 +46,7 @@ the template's empty "Check your work" lines in `CLAUDE.md`, whether or not the 
 | What it sends | To whom | When |
 | --- | --- | --- |
 | each of the four texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds, an earlier version's counting as held; with the entry format from the README's template when the capture text is missing and the repo has no `.project-map/README.md`: up to 2 KB, and nothing once they hold all four | Claude | every start |
+| the topic files that hold a decision, with their descriptions, a file over 16,000 characters marked to be searched; or that there is none; within 2 KB with the texts above, and not beside the entry format (06, section 82) | Claude | every start in a repo that has `.project-map/` |
 | what waits for review (proposals, drafts) | the person | `startup` and `clear` |
 | that git is missing | the person | every start |
 
@@ -54,11 +55,11 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
 ## Budgets (PM8)
 
 - **Always on, per session:** 0.9 KB in `CLAUDE.md`, the whole section.
-- **On a task that no decision touches:** 44% more tokens on Sonnet 5.5 and 33% more on Opus 5.5 than plain Claude, over the 25% asked for beforehand (2.13.2; 06, section 70). Most of it is
-  the look into the map.
+- **Against plain Claude, in tokens** (06, section 82; Sonnet 5.5, Opus 5.5): 5% more and 2% fewer in a repo with no decision; 6% and 17% more on a task that one of 134 decisions covers, which plain Claude followed in 0 of 10.
+  A one-step task in such a repo costs up to 2.3 times as much, since Claude reads the decisions on code before it writes. 2.13.6 cost 17% and 9% more, then 40% and 56%.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
-  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8.
-- **Code:** 481 product lines.
+  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8; with section 82's list and twelve topic files, on a machine not quite quiet: 38 and up to 89.
+- **Code:** 512 product lines.
 
 ## Known weaknesses, each with its trigger
 

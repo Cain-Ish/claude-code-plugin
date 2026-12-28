@@ -8,7 +8,7 @@ import path from 'node:path';
 import { spawnSync as spawnRaw } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { EARLIER, FILES, sum, setup } from '../scripts/setup.mjs';
-import { INSTRUCTION, SOURCE, NAME, OFFER, TEXTS, leadOf, safeName, waiting, mapMd, entries } from '../scripts/map.mjs';
+import { INSTRUCTION, SOURCE, NAME, OFFER, TEXTS, leadOf, safeName, waiting, mapMd, entries, topics } from '../scripts/map.mjs';
 
 const PLUGIN = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOOK = path.join(PLUGIN, 'scripts', 'hook.mjs');
@@ -115,7 +115,7 @@ assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join(
 // that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984
 // 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa);
 // section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
-assert.equal(product.digest('hex').slice(0, 12), 'f3f68b989e7d', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), 'd7a9f32ccb6b', 'the product changed: record its hash with a new epoch (06)');
 
 // a repo: tracked documents in two directories, a non-document, an untracked document, a committed map entry
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
@@ -193,7 +193,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), FORMAT)
 assert.ok(FORMAT.includes('description: <what it covers') && FORMAT.includes('- status: <kind> <date>') && Buffer.byteLength(FORMAT) < 2048);
 fs.mkdirSync(path.join(bare, '.project-map'));
 fs.writeFileSync(path.join(bare, '.project-map', 'README.md'), '# Ours\n');
-assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
+const NONE = '`.project-map/` holds no decision yet, so do not look there before a change. Read its README only to record or review decisions.';
+assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), `${LEAD}\n\n${NONE}`);
 {
   const ins = path.join(tmp, 'instr');
   fs.mkdirSync(path.join(ins, '.claude'), { recursive: true });
@@ -472,7 +473,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
     assert.equal(/^Worded differently from this version's text, so kept and not added again \(1\): (.*?)\. /m.exec(out)?.[1], edited, name);
     if (edited) {
       assert.notEqual(want, TPL, name);
-      assert.equal(hook('session-start', { session_id: `${sid}-${name}` }, r), '', name);
+      assert.equal(hook('session-start', { session_id: `${sid}-${name}` }, r), NONE, name);
     }
     const after = snapshot(r);
     assert.match(plugin ? setup(r, plugin) : setupRun(r), /\nNothing was written\.\n?$/, name);
@@ -483,7 +484,8 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
   const T = path.join(tmp, 'setup-empty');
   for (const source of ['startup', 'clear', 'resume', 'compact', 'fork']) {
     const quiet = spawnSync('node', [HOOK, 'session-start'], { input: JSON.stringify({ cwd: T, session_id: `${sid}-setup`, source }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: T } });
-    assert.deepEqual([quiet.status, quiet.stdout], [0, ''], source);
+    assert.equal(quiet.status, 0, source);
+    assert.equal(JSON.parse(quiet.stdout).hookSpecificOutput.additionalContext, NONE, source);
   }
   assert.ok(fs.readFileSync(path.join(T, 'CLAUDE.md'), 'utf8').split('\n').length < 200);
   assert.ok(!fs.existsSync(path.join(T, '.claude/rules')));
@@ -559,6 +561,39 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), LEAD);
     o = run({ session_id: `s6f-${entry}`, cwd: r, source: 'clear', transcript_path: tp }, { CLAUDE_CODE_ENTRYPOINT: entry });
     assert.ok(!/dream (is|would be) due/i.test(`${o.systemMessage} ${o.hookSpecificOutput.additionalContext}`), entry);
   }
+}
+
+{
+  const r = path.join(tmp, 'topics'), w = (f, t) => { fs.mkdirSync(path.dirname(path.join(r, f)), { recursive: true }); fs.writeFileSync(path.join(r, f), t); };
+  const listed = () => topics(r, 2000).split('\n').filter((l) => l.startsWith('- '));
+  w('CLAUDE.md', `${leadOf(TEXTS)}\n`);
+  assert.equal(topics(r, 2000), '');
+  w('.project-map/README.md', '# Ours\n');
+  w('.project-map/decisions.md', '---\r\nname: decisions\r\ndescription: Read it before any change.\r\n---\r\n# Decisions\r\n');
+  w('.project-map/dreams.md', 'a log\n');
+  assert.equal(topics(r, 2000), NONE);
+  w('.project-map/orders.md', `\ufeff---\r\nname: orders\r\ndescription: Orders and their dates.\r\n---\r\n${entry('dates', 'A date is DD.MM.YYYY.', '2026-12-01')}`);
+  w('.project-map/ours.md', 'We never use blue.\n\n---\n\ndescription: not front matter\n\n---\n');
+  w('.project-map/captured.md', Array.from({ length: 200 }, (_, i) => entry(`area ${i}`, 'A rule that is long enough to count.', '2026-12-01')).join('\n'));
+  w('.project-map/huge.md', 'x'.repeat(5 << 20));
+  w('.project-map/open.md', `---\ndescription: >\n\n${entry('logins', 'We use tokens.', '2026-12-01')}\n---`);
+  w('.project-map/wide.md', `---\ndescription: Forms.\n---\n${'A form has one button. '.repeat(900)}`);
+  assert.deepEqual(listed().map((l) => l.replace(/ \(long: (before any change, )?search .* do not read it whole\)$/, (_, always) => (always ? ' ALWAYS' : ' LONG'))), ['- `.project-map/captured.md`: decisions on many areas ALWAYS', '- `.project-map/huge.md`: decisions on many areas', '- `.project-map/open.md`: decisions on many areas', '- `.project-map/orders.md`: Orders and their dates.', '- `.project-map/ours.md`: decisions on many areas', '- `.project-map/wide.md`: Forms. LONG']);
+  spawnSync('git', ['init', '-q'], { cwd: r });
+  assert.equal(hook('session-start', { session_id: `${sid}-topics` }, r), topics(r, 2000));
+  assert.match(setup(r, PLUGIN), /^For you: \.project-map\/captured\.md is long: 200 decisions in \d+ characters, .* It has to be committed first\.$/m);
+  for (let i = 0; i < 60; i++) w(`.project-map/z/${i}.md`, `---\ndescription: ${'é'.repeat(300)}\n---\nx\n`);
+  const many = topics(r, 2000);
+  assert.ok(Buffer.byteLength(many) <= 2000, `${Buffer.byteLength(many)} bytes`);
+  assert.match(many, /\n- 5\d more are not named here: if none above fits, list `\.project-map\/`$/);
+  assert.ok(!many.includes('do not look'));
+  assert.equal(topics(r, 600), '');
+  const linkedMap = path.join(tmp, 'topics-link'), away = path.join(tmp, 'topics-away');
+  fs.mkdirSync(linkedMap);
+  fs.mkdirSync(away);
+  spawnSync('git', ['init', '-q'], { cwd: linkedMap });
+  fs.symlinkSync(away, path.join(linkedMap, '.project-map'), 'junction');
+  assert.match(setup(linkedMap, PLUGIN), /^Refused, because a folder resolves outside the repo: \.project-map\/README\.md$/m);
 }
 
 // 06, section 3, S8: setup's refusals

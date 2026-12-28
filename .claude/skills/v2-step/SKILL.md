@@ -12,7 +12,7 @@ everything the next step needs. Step override from the user, if any: $ARGUMENTS
 
 ## 1. Orient
 
-Read, do not skim: `docs/v2/00-charter.md`, `docs/v2/01-process.md`, the status table in `docs/v2/DECISIONS.md`, the
+Read, do not skim: `docs/v2/00-charter.md`, `docs/v2/01-process.md`, the files of `.project-map/` that the step touches, the
 map issue (`gh issue list --label wayfinder:map --state open --json number,title,body`), and the last step's gate
 (`git log -1 --format=%B`). The step to run is the
 override above, otherwise the first unchecked item under **Next steps** in the map issue. Say in three lines: where
@@ -28,7 +28,7 @@ auth, `agy` for a second opinion). If something is missing, stop and say what. D
 Answer briefly, in writing, before any work:
 - Is this step still needed, or did an earlier result make it moot?
 - What is the smallest version of it that still settles the question? What would be over-built?
-- Does it touch a LOCKED decision? If so, which reopen trigger fired? None fired: the decision stands.
+- Does it touch a LOCKED decision? If so, which reopen trigger fired? None fired, and no word from the user: the decision stands.
 - What would make this step fail, and how will we notice?
 - Which assumptions does the step rest on? Name each with how it was verified (a check that ran, a primary source),
   or mark it unverified and verify the cheap ones now. Does the step still serve the main idea (charter, "What v2
@@ -50,7 +50,8 @@ If the doubt changes the step, say so and change it before starting.
 
 ## 5. Step gate
 
-Update `DECISIONS.md` (status, result, attempts). In the map issue (edit its body), tick the step under **Next
+Update `DECISIONS.md` (status, result, attempts), and the rule's entry in `.project-map/` where the step sets, changes or ends
+one. In the map issue (edit its body), tick the step under **Next
 steps**, add a line under **Decisions so far** for anything that locked, and add new open questions under **Fog**.
 Then commit with a conventional subject and this body, on a branch made from a freshly fetched `dev`. Push, open a pull
 request or merge only on the user's word:

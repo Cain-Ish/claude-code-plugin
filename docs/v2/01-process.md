@@ -22,9 +22,9 @@ rejected, and reopen triggers. What each field means:
 | check | Written **before** the result is known: what is run or read, and the pass condition. For a `user` decision, the check is the user's explicit answer, recorded with its date |
 | result | What the check showed, with a link (probe folder, research note, doc URL) |
 | choice / rejected | The chosen option, and each rejected option with its reason. The rejected half is what stops re-arguing |
-| reopen if | Observable events that reopen the decision, for example "a Claude Code release changes when path rules load". Nothing else reopens it |
+| reopen if | Observable events that reopen the decision, for example "a Claude Code release changes when path rules load". Nothing else reopens it but the user's word |
 | attempts | Number of failed checks (rule 4) |
-| status | `OPEN` → `CHECKING` → `LOCKED` or `REJECTED`; `DEFERRED` (with a trigger); `LOCKED` → `REOPENED` only when a trigger fires; `BLOCKED` after three strikes |
+| status | `OPEN` → `CHECKING` → `LOCKED` or `REJECTED`; `DEFERRED` (with a trigger); `LOCKED` → `REOPENED` only when a trigger fires, or on the user's word; `BLOCKED` after three strikes |
 
 ## Rules
 
@@ -34,7 +34,7 @@ rejected, and reopen triggers. What each field means:
    as a failed attempt.
 3. **Locked means settled.** Later work cites the id and builds on it. Reviews, new sessions and agents do not
    re-verify a LOCKED decision. They may only point at a reopen trigger that fired, with the observation.
-   Disagreement without a fired trigger goes in the map issue (or the decision's issue, if it has one) as a comment and changes nothing.
+   Disagreement without a fired trigger or the user's word goes in the map issue (or the decision's issue, if it has one) as a comment and changes nothing.
 4. **Three strikes, then go up a level.** When a check fails, change the option or the approach and try again. After
    the third failed attempt (a fourth only if the third was a near miss with a known cause), stop. Mark the decision
    BLOCKED and reopen its parent decision, or the assumption that made every option fail. The same rule applies to
@@ -43,7 +43,9 @@ rejected, and reopen triggers. What each field means:
 5. **Smallest check that can fail.** Prefer a primary-doc citation, then a probe (minutes), then a prototype
    (hours), then an eval (days). Use a bigger check only when a smaller one cannot tell the options apart.
 6. **Order by leverage.** Next, decide the open decision whose answer changes the most other decisions.
-7. **One home per fact.** Decisions live only in `DECISIONS.md`, research notes in `research/`, probes in `probes/`.
+7. **One home per fact.** A rule that applies today is an entry in `.project-map/` (user, 2026-12-28). `DECISIONS.md` holds how it
+   was decided and its history, research notes are in `research/`, probes in `probes/`. A decision that sets, changes or ends a
+   rule changes its entry in the same commit.
    GitHub issues hold the discussion and point at the ledger; they do not copy it.
 8. **Review at the phase boundary, not per decision.** At the end of the concept phase, the `devils-advocate`
    workflow runs once over the whole concept. Each surviving finding either fires a reopen trigger (it is new
@@ -69,7 +71,8 @@ email addresses or transcript quotes.
 | --- | --- |
 | The brief | `docs/v2/00-charter.md` |
 | This process | `docs/v2/01-process.md` |
-| Decision ledger | `docs/v2/DECISIONS.md` |
+| Rules that apply today | `.project-map/` |
+| How each was decided: the ledger | `docs/v2/DECISIONS.md` |
 | v1 post-mortem | `docs/v2/02-v1-postmortem.md` |
 | Next steps, open questions | The map issue (see below) |
 | Step journal (produced / doubted / next needs) | Commit bodies on branch `dev` |
@@ -81,11 +84,11 @@ email addresses or transcript quotes.
 
 ## Session protocol
 
-- **Start:** read `00-charter.md`, the status table in `DECISIONS.md` and the map issue. Take the frontier: the first
+- **Start:** read the files of `.project-map/` that the step touches, and the map issue; the status table in `DECISIONS.md` shows what is open. Take the frontier: the first
   OPEN decision whose parents are all LOCKED and that nobody is assigned to.
 - **During:** one decision at a time. Write the check before running it. Save research to `research/` as it is
   found, not at the end of the session.
-- **End:** update the decision record, tick the step and update "Decisions so far" and "Fog" in the map issue, and
+- **End:** update the decision record and the rule's entry in `.project-map/`, tick the step and update "Decisions so far" and "Fog" in the map issue, and
   commit with the step gate in the body (rule 9).
 
 ## GitHub mapping

@@ -6,13 +6,14 @@ How engineering skills should use this repo's domain documentation on branch `de
 
 - `docs/v2/GLOSSARY.md`, if it exists. If it does not, proceed silently; `/domain-modeling` creates it when a term
   actually gets resolved.
-- `docs/v2/DECISIONS.md`: the decisions that touch the area you are working in. A LOCKED decision is settled.
+- The files of `.project-map/` that touch the area you are working in: every rule that applies today. `docs/v2/DECISIONS.md`
+  holds how each was decided; look up one record by its id for the why. A LOCKED decision is settled.
 - `docs/v2/00-charter.md`: what v2 is and is not.
 
 ## Recording a decision
 
-This overrides the ADR format in `/domain-modeling`. Never create `docs/adr/`. A decision is a record in
-`docs/v2/DECISIONS.md`, in the format and under the rules of `docs/v2/01-process.md`.
+This overrides the ADR format in `/domain-modeling`. Never create `docs/adr/`. The rule is an entry in `.project-map/`, as its
+README shows; options, check and result are a record in `docs/v2/DECISIONS.md`, under the rules of `docs/v2/01-process.md`.
 
 ## Use the glossary's vocabulary
 
