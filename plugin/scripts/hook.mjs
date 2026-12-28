@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { INSTRUCTION, exe, rel, toplevel, missing, leadOf, waiting, safeName } from './map.mjs';
+import { INSTRUCTION, exe, rel, toplevel, missing, leadOf, waiting, safeName, topics, rules } from './map.mjs';
 import { setup, there } from './setup.mjs';
 
 const emit = (ev, text, note) => { if (text || note) process.stdout.write(JSON.stringify({ ...(note && { systemMessage: note }), hookSpecificOutput: { hookEventName: ev, additionalContext: text } })); };
@@ -41,7 +41,8 @@ if (old) {
   if (!off && ['startup', 'clear'].includes(input.source)) {
     try { const w = waiting(root); if (w) notes.push(w); } catch {}
   }
-  emit('SessionStart', off ? '' : lead(root), notes.length ? notes.join('\n') : undefined);
+  const first = off ? '' : lead(root);
+  emit('SessionStart', off ? '' : [first, rules(root, 9500 - first.length) || topics(root, 2000 - Buffer.byteLength(first))].filter(Boolean).join('\n\n'), notes.length ? notes.join('\n') : undefined);
 } else if (which === 'setup') {
   const wrote = [];
   try { console.log(setup(root, path.resolve(path.dirname(process.argv[1]), '..'), wrote)); } catch (e) { stopped(e, wrote); }

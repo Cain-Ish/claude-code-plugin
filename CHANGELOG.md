@@ -3,6 +3,17 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.13.6
+
+**Nothing to do for the main change:** at session start Claude now gets every decision in force as one line, so it opens no file to find them. That takes fewer steps, so fewer tokens. Where they do not fit (some 30 decisions as people write
+them, 9,500 characters), Claude gets the names of the files in `.project-map/` that hold decisions, and reads only those that fit the task.
+
+**If your repo has few decisions and Claude still opens the files,** look in `.project-map/` for text that is not an entry, such as a rule in plain sentences. One such text sends the whole repo to the file names, so that the rule is not
+overlooked. Ask Claude to turn it into an entry.
+
+**If all your decisions sit in one long file,** such as `captured.md` from an early version, commit it and run `/team-decisions:setup`. It offers to split the file by area. On your yes, Claude moves each decision word for word, without its old
+`- when:` line, which nothing reads, and then deletes the old file. Setup's other updates run as always. Review the diff, then commit it.
+
 ## From 2.13.5
 
 **Run `/team-decisions:setup` again, and commit what it changes:** `.project-map/README.md` and `.claude/agents/decision-checker.md`. They spoke of entries "proposed by a dream" without saying
