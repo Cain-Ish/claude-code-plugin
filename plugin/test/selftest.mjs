@@ -83,7 +83,7 @@ for (const p of files) {
 const product = crypto.createHash('sha256');
 for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).sort()) product.update(f).update(fs.readFileSync(path.join(PLUGIN, f), 'utf8').replace(/\r\n/g, '\n'));
 assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).filter((f) => f.startsWith('templates/')).sort(), FILES.map(([from]) => `templates/${from}`).sort(), 'a template that setup does not use');
-assert.equal(product.digest('hex').slice(0, 12), 'c9c285749eb2', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '98908c193830', 'the product changed: record its hash with a new epoch (06)');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
 const repo = path.join(tmp, 'repo');
@@ -563,6 +563,39 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), `${LEA
     if (!now) { assert.ok(last.length > 8000, `${last.length} characters`); break; }
     assert.ok(now.length <= 9500, `${now.length} characters`);
     last = now;
+  }
+}
+
+{
+  const at = (n) => path.join(tmp, 'wt', n), g = (dir, ...a) => { const x = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-C', dir, ...a], { encoding: 'utf8' }); assert.equal(x.status, 0, x.stderr); };
+  const decide = (dir, quote) => { fs.mkdirSync(path.join(dir, '.project-map'), { recursive: true }); fs.writeFileSync(path.join(dir, '.project-map', 'a.md'), entry('Colours', quote, '2026-12-01').replace(/- when:.*\n/, '')); };
+  const start = (dir) => { fs.mkdirSync(dir, { recursive: true }); g(dir, 'init', '-q'); };
+  start(at('main'));
+  fs.mkdirSync(path.join(at('main'), 'sub'));
+  fs.writeFileSync(path.join(at('main'), 'sub', 'x.txt'), 'x\n');
+  g(at('main'), 'add', '-A');
+  g(at('main'), 'commit', '-q', '-m', 'm');
+  for (const n of ['one', 'two', 'relative']) g(at('main'), 'worktree', 'add', '-q', '-b', n, at(n));
+  fs.rmSync(path.join(at('relative'), '.git'));
+  fs.writeFileSync(path.join(at('relative'), '.git'), `gitdir: ../main/.git/worktrees/relative\n`);
+  fs.mkdirSync(at('deep'));
+  fs.symlinkSync(at('relative'), path.join(at('deep'), 'link'), 'junction');
+  g(tmp, 'init', '-q', '--separate-git-dir', path.join(tmp, 'wt-git'), at('apart'));
+  g(at('apart'), 'commit', '-q', '--allow-empty', '-m', 'm');
+  g(at('apart'), 'worktree', 'add', '-q', '-b', 'three', at('three'));
+  start(at('other'));
+  start(path.join(at('main'), 'nested'));
+  fs.mkdirSync(at('plain'));
+  for (const n of ['main', 'one', 'two', 'relative', 'apart', 'three', 'other', 'main/nested', 'plain']) decide(at(n), `This is ${n}.`);
+  for (const [cwd, project, want] of [
+    ['one', 'main', 'one'], ['one/sub', 'main', 'one'], ['relative', 'main', 'relative'], ['deep/link', 'main', 'relative'], ['three', 'apart', 'three'], ['apart', 'three', 'apart'], ['three', 'main', 'main'], ['two', 'one', 'two'], ['main', 'one', 'main'], ['main/sub', 'main', 'main'],
+    ['other', 'main', 'main'], ['main/nested', 'main', 'main'], ['plain', 'main', 'main'], ['one', undefined, 'one'],
+  ]) {
+    const env = { ...process.env, CLAUDE_PROJECT_DIR: project && at(project) };
+    if (!project) delete env.CLAUDE_PROJECT_DIR;
+    const x = spawnSync('node', [HOOK, 'session-start'], { input: JSON.stringify({ cwd: at(cwd), source: 'compact' }), encoding: 'utf8', env });
+    assert.equal(x.status, 0, x.stderr);
+    assert.deepEqual(JSON.parse(x.stdout).hookSpecificOutput.additionalContext.match(/This is .*\./g), [`This is ${want}.`], `cwd ${cwd}, project ${project}`);
   }
 }
 
