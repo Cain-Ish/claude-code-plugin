@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 
 const [repo, ctl, cand, calls = '200'] = process.argv.slice(2).map((a, i) => (i < 3 ? path.resolve(a) : a));
 const N = Number(calls);
-const envOf = (data) => ({ ...process.env, CLAUDE_PROJECT_DIR: repo, ...(data ? { CLAUDE_PLUGIN_DATA: data } : {}) });
+const envOf = (data) => ({ ...process.env, CLAUDE_PROJECT_DIR: process.env.BENCH_PROJECT ?? repo, ...(data ? { CLAUDE_PLUGIN_DATA: data } : {}) });
 const KINDS = {
   'session-start': (i) => ['session-start', { session_id: `pb-${i}`, source: 'startup' }],
 };
