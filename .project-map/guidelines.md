@@ -1,6 +1,6 @@
 ---
 name: guidelines
-description: What research found about getting rules to Claude at low cost. Read it before new research, designing a part, or writing text for Claude.
+description: What research found on getting rules to Claude cheaply and on checking work. Read it before research, designing a part, writing for Claude or trusting a result.
 ---
 # Guidelines from research
 
@@ -67,3 +67,24 @@ description: What research found about getting rules to Claude at low cost. Read
 - id: mistake-made-impossible
 - source: docs/v2/research/2026-12-29-no-comments.md, 2026-12-29
 - verified: 2026-12-29 advice of Lauren Tan (`correct` in pstack); not measured here
+
+### showing that a change is safe
+> Name the one fact that makes a change safe, and prove it by running the real code; a finding against a change counts once a run shows it.
+
+- id: prove-by-running
+- source: docs/v2/research/2026-12-29-no-comments.md, 2026-12-30
+- verified: 2026-12-30 taken by the user; advice of Lauren Tan (`blast-radius` and `interrogate` in pstack), not measured here
+
+### trusting a measured number
+> Before a measured number is trusted, check that the work really ran, count the errors, and name what limits the result.
+
+- id: doubt-the-number
+- source: docs/v2/research/2026-12-29-no-comments.md, 2026-12-30
+- verified: 2026-12-30 taken by the user; advice of Lauren Tan (`benchmark-checklist` and `principle-explain-the-number` in pstack), not measured here
+
+### fixes that keep failing
+> When two fixes fail the same check, write down what both assumed and test that before a third.
+
+- id: question-the-premise
+- source: docs/v2/research/2026-12-29-no-comments.md, 2026-12-30
+- verified: 2026-12-30 taken by the user; advice of Lauren Tan (`principle-attack-the-premise` in pstack), not measured here
