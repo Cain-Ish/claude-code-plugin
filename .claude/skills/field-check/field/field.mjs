@@ -51,7 +51,7 @@ function scan(file) {
   const cwd = recs.find((r) => r.cwd)?.cwd;
   const S = { epochs: [], writes: [], entries: [], named: [], hookErrors: [], anyHookErrors: 0 };
   const corpus = [];
-  let ep = null; let turn = null; let pendingStart = null;
+  let ep = null; let turn = null;
   const commits = [];
   for (const r of recs) {
     const ms = Date.parse(r.timestamp);
@@ -69,7 +69,7 @@ function scan(file) {
       }
       continue;
     }
-    if (r.type === 'system' && r.subtype === 'compact_boundary') { pendingStart = ms; continue; }
+    if (r.type === 'system' && r.subtype === 'compact_boundary') continue;
     if (a?.type === 'hook_additional_context') {
       const c = (a.content ?? []).join('\n');
       corpus.push([ms, norm(c)]);
@@ -162,7 +162,6 @@ fs.writeFileSync(out, JSON.stringify(all, null, 1));
 
 for (const s of all) {
   const E = s.epochs.filter((e) => !e.excluded);
-  const firstHuman = (e) => e.turns.find((t) => t.kind === 'human');
   console.log(`\n${s.file.slice(0, 8)}: ${E.length} epochs (${s.epochs.length - E.length} excluded), sources ${JSON.stringify(E.reduce((m, e) => ({ ...m, [e.source]: (m[e.source] ?? 0) + 1 }), {}))}`);
   console.log(`  builds: ${JSON.stringify(E.reduce((m, e) => ({ ...m, [e.build]: (m[e.build] ?? 0) + 1 }), {}))}`);
   console.log(`  C1 arrival: plugin start ${E.filter((e) => e.pluginStart).length}/${E.length}, texts sent ${E.filter((e) => e.ctx).length}/${E.length}`);

@@ -4,7 +4,8 @@
 tests, results and history. Records with no rule there: D24 (its bar was met), D26, D27, D31, D32 and D35 (ended), D36 and D38 (deferred).
 
 The probes (`probes/...`, `docs/v2/probes/...`) were removed from the branch: those up to 2.7.0 on 2026-12-02 (06, section 12), at tag
-`probes-archive`; those of 2.8 to 2.13 on 2026-12-25 (06, section 65), at tag `probes-archive-2.13`. Where a link has no file here, read it at
+`probes-archive`; those of 2.8 to 2.13 on 2026-12-25 (06, section 65), at tag `probes-archive-2.13`; those up to 2.14.1 on
+2026-12-31 (06, section 89), at tag `probes-archive-2.14`. Where a link has no file here, read it at
 the tag, as `git show probes-archive-2.13:docs/v2/probes/<path>`.
 
 Branch `v2` is called `dev` since 2026-12-25 (V2-D03). Records before that say `v2`, and GitHub sends its old links on.
