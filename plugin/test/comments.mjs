@@ -5,7 +5,6 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const BASELINE = path.join(ROOT, 'plugin', 'test', 'comments-baseline.json');
 const EXCLUDE = /^docs\/v2\/probes\//;
 const JS = /\.(mjs|cjs|js|ts)$/;
 const HASH = /\.(ya?ml|sh)$/;
@@ -116,17 +115,12 @@ export function hashComments(src, yaml = false) {
 
 function scan(file) {
   const src = fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
-  const lines = src.split('\n');
   const found = JS.test(file) ? jsComments(src) : hashComments(src, /\.ya?ml$/.test(file));
-  return found.map((c) => {
-    const first = lines[c.start - 1];
-    const whole = first.trimStart().startsWith(c.text.split('\n')[0].trimStart()) && lines[c.end - 1].trimEnd().endsWith(c.text.split('\n').at(-1).trimEnd());
-    return { file, ...c, whole, lines: c.end - c.start + 1 };
-  });
+  return found.map((c) => ({ file, ...c }));
 }
 
 function files() {
-  const r = spawnSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' });
+  const r = spawnSync('git', ['ls-files', '-coz', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   return r.stdout.split('\0').filter((f) => f && !EXCLUDE.test(f) && (JS.test(f) || HASH.test(f)) && fs.existsSync(path.join(ROOT, f)));
 }
@@ -155,8 +149,6 @@ function selfCheck() {
   assert.ok(!same('body: |\n  a\n\n  b\n', 'body: |\n  a\n  b\n', 'a.yml'));
   assert.ok(same('a: 1 # x\n\nb: 2\n', 'a: 1\nb: 2\n', 'a.yml'));
 }
-
-const count = (cs) => cs.reduce((n, c) => n + c.lines, 0);
 
 export function stripped(src, file) {
   const s = src.replace(/\r\n/g, '\n');
@@ -189,26 +181,14 @@ function main(arg, rev) {
   selfCheck();
   if (arg === '--same-code') return sameCode(rev);
   const all = files().flatMap(scan);
-  const by = {};
-  for (const c of all) by[c.file] = (by[c.file] || 0) + c.lines;
   if (arg === '--list') return console.log(JSON.stringify(all, null, 1));
-  if (arg === '--estimate') {
-    const whole = all.filter((c) => c.whole);
-    return console.log(`${all.length} comments, ${count(all)} comment lines in ${Object.keys(by).length} files; deleting all sheds ${count(whole)} whole lines (${all.length - whole.length} trailing comments shed none)`);
-  }
-  const base = fs.existsSync(BASELINE) ? JSON.parse(fs.readFileSync(BASELINE, 'utf8')) : {};
-  if (arg === '--update') {
-    const next = {};
-    for (const f of Object.keys(by).sort()) if (f in base) next[f] = Math.min(base[f], by[f]);
-    else if (!fs.existsSync(BASELINE)) next[f] = by[f];
-    fs.writeFileSync(BASELINE, JSON.stringify(next, null, 1) + '\n');
-    return main();
-  }
-  const problems = [];
-  for (const [f, n] of Object.entries(by)) if (n > (base[f] || 0)) problems.push(`${f}: ${n} comment lines, the baseline allows ${base[f] || 0}. This codebase has no comments: put the why in docs/v2/DECISIONS.md or 06, or a known limit in an issue`);
-  for (const [f, n] of Object.entries(base)) if ((by[f] || 0) < n) problems.push(`${f}: ${by[f] || 0} comment lines, below the baseline's ${n}: run node plugin/test/comments.mjs --update to lock the drop in`);
-  if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
-  console.log(`comments: ${count(all)} lines in ${Object.keys(by).length} files, at the baseline`);
+  if (!all.length) return console.log('comments: none');
+  console.error(`${all.map((c) => `${c.file}:${c.start}: ${c.text.split('\n')[0]}`).join('\n')}\n\nThis repo has no code comments, with no exception. Do not reword or move one: delete it, and
+- where it explains a workaround, fix the code it excuses, or open an issue if the fix is out of scope;
+- where it says not to change something, write a test that fails when that is changed;
+- where it holds a reason, record that in docs/v2/06-first-slice.md.
+The steps are in .claude/skills/delete-comment/SKILL.md.`);
+  process.exit(1);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv[2], process.argv[3]);

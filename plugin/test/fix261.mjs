@@ -1,7 +1,3 @@
-// 06, section 9 (2.6.1, the audit's fixes AU-1 to AU-20; AU-4 is checked at the release): one case per item, each in
-// its own temp repo, run against the plugin folder given (default: this one). Every case prints pass or fail; the exit
-// code is the number of failures. Run on 2.6.0's product it shows which cases that build fails.
-//   node fix261.mjs [plugin folder]
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -20,17 +16,14 @@ const ostemp = path.join(tmp, 'ostemp');
 fs.mkdirSync(ostemp);
 let failed = 0;
 const check = (id, ok, why = '') => { console.log(`${ok ? 'pass' : 'FAIL'}  ${id}${ok ? '' : `: ${String(why).slice(0, 600)}`}`); if (!ok) failed++; };
-// FIX261_ONLY=<regex>: only the cases whose name it matches (the mutation run's)
 const only = process.env.FIX261_ONLY ? new RegExp(process.env.FIX261_ONLY) : null;
 const tryCheck = async (id, f) => { if (only && !only.test(`${id} `)) return; try { await f(); } catch (e) { check(id, false, e.message.split('\n')[0]); } };
 const text = (f) => { try { return fs.readFileSync(path.join(PLUGIN, f), 'utf8'); } catch { return ''; } };
 const saved = { cfg: process.env.CLAUDE_CONFIG_DIR, TEMP: process.env.TEMP, TMP: process.env.TMP, TMPDIR: process.env.TMPDIR };
 for (const k of ['TEMP', 'TMP', 'TMPDIR']) process.env[k] = ostemp;
-// children run as from a plain shell, never with the session's own plugin variables, project or config
 const clean = { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(NoDefaultCurrentDirectoryInExePath|CLAUDE_PLUGIN_DATA|CLAUDE_PLUGIN_ROOT|CLAUDE_PROJECT_DIR|CLAUDE_CONFIG_DIR|CLAUDE_CODE_ENTRYPOINT)$/i.test(k))), TEMP: ostemp, TMP: ostemp, TMPDIR: ostemp };
 let n = 0;
 const put = (r, f, t) => { fs.mkdirSync(path.dirname(path.join(r, f)), { recursive: true }); fs.writeFileSync(path.join(r, f), t); };
-// a repo with files committed, then the uncommitted ones written
 const repoWith = (files, uncommitted = {}) => {
   const r = path.join(tmp, `r${++n}`);
   const g = (...a) => { const x = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd: r, encoding: 'utf8' }); if (x.status) throw new Error(x.stderr); return x.stdout; };
@@ -47,7 +40,6 @@ const entry = (h, q, src = 'the lead developer, 2026-11-08') => `### ${h}\n> ${q
 const MAPF = '.project-map/decisions.md';
 console.log(`node ${process.version}; plugin ${PLUGIN === path.resolve(HERE, '..') ? 'this one' : 'given'}`);
 
-// AU-14: setup finds its section in a UTF-16 CLAUDE.md
 await tryCheck('AU-14 a UTF-16 CLAUDE.md', () => {
   const tpl = fs.readFileSync(path.join(PLUGIN, 'templates', 'CLAUDE.template.md'), 'utf8');
   const body = `# Project\n\n## Team memory${tpl.split('## Team memory')[1]}`;
@@ -60,7 +52,6 @@ await tryCheck('AU-14 a UTF-16 CLAUDE.md', () => {
   check('AU-14 a UTF-16 CLAUDE.md', !/has no team-memory section/.test(out), out);
 });
 
-// AU-19 (attempt 2): a staged draft is not team memory, so its entry is not counted as waiting
 await tryCheck('AU-19 a staged draft is not team memory', () => {
   const staged = `### staged\n> Staged words in a draft here.\n\n- id: staged\n- proposed: dream 2026-11-20\n- source: the lead developer, 2026-11-20\n- when: ["work"]\n`;
   const { r } = repoWith({ [MAPF]: entry('dates', 'Dates show as DD.MM.YYYY across the app.') }, { '.project-map/drafts/x/SKILL.md': staged });

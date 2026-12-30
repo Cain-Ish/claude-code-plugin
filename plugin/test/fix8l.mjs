@@ -1,7 +1,3 @@
-// 06, section 8, 8l (the text step): one case per item, run against the plugin folder given (default: this one). Every
-// case prints pass or fail; the exit code is the number of failures. Run on 8m's copy it shows which cases that build
-// fails. Hooks and scripts run on the Node that runs this file.
-//   node fix8l.mjs [plugin folder]
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -22,7 +18,6 @@ const front = (f) => /^---\n([\s\S]*?)\n---\n/.exec(text(f))?.[1] ?? '';
 const desc = (f) => /^description: (.*)$/m.exec(front(f))?.[1] ?? '';
 const SK = { setup: 'skills/setup/SKILL.md' };
 const README = 'templates/project-map/README.md';
-// children run without the session's own plugin variables or entry point; each case sets the entry point it needs
 const ostemp = path.join(tmp, 'ostemp');
 fs.mkdirSync(ostemp);
 const clean = { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(NoDefaultCurrentDirectoryInExePath|CLAUDE_PLUGIN_DATA|CLAUDE_PLUGIN_ROOT|CLAUDE_CODE_ENTRYPOINT|CLAUDE_PROJECT_DIR)$/i.test(k))), TEMP: ostemp, TMP: ostemp, TMPDIR: ostemp };
@@ -39,32 +34,25 @@ const repoWith = (files) => {
 };
 console.log(`node ${process.version}; children run on ${spawnSync(NODE, ['-p', 'process.version'], { encoding: 'utf8' }).stdout.trim()}`);
 
-// 1. the flag goes from the skills
 for (const [k, f] of Object.entries(SK)) await tryCheck(`1 no flag: ${k}`, () => check(`1 no flag: ${k}`, text(f).startsWith('---\n') && !text(f).includes('disable-model-invocation'), front(f)));
-// 2. each description says when Claude starts it, with no ": " inside, which a YAML parser refuses in a plain value
 const WHEN = {
   setup: "Use, after asking the person, when the layout is missing, and whenever someone asks to set it up or refresh it, also when it looks complete, since only this skill can tell whether its files are an earlier release's.",
 };
 for (const [k, w] of Object.entries(WHEN)) await tryCheck(`2 when Claude starts ${k}`, () => check(`2 when Claude starts ${k}`, desc(SK[k]).endsWith(w) && !desc(SK[k]).includes(': '), desc(SK[k])));
 
-// 4. the README says each skill's first start by Claude asks once, and how to allow them in advance
 await tryCheck('4 permissions in the README', () => check('4 permissions in the README', flat(text(README)).includes('Claude starts `/team-decisions:setup` when it fits. It asks your permission the first time. To allow it in advance, add `Skill(team-decisions:setup)` to `permissions.allow` in `.claude/settings.json`.'), text(README).slice(-400)));
 
-// 5. audit 6: setup's grant covers only its own command
 await tryCheck("5 setup's grant", () => {
   const grant = (f) => /^allowed-tools: (.*)$/m.exec(text(f))?.[1];
   check("5 setup's grant", grant(SK.setup) === 'Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup:*)', grant(SK.setup));
 });
 
-// 13. R-c: the README's 2.5.1 text is listed for setup's update
 await tryCheck("13 R-c 2.5.1's README", () => {
   const row = FILES.find(([from]) => from === 'project-map/README.md');
   check("13 R-c 2.5.1's README", (row?.[2] ?? []).includes('15a4bb133893f00e'), JSON.stringify(row));
 });
 
 
-// R. the two reviews of 8l (2026-11-26), one case per fix
-// a repo with a dream due, its data folder, and session start's output for an entry point
 const dueWorld = () => {
   const r = repoWith({ '.project-map/decisions.md': '### a\n> Dates show as DD.MM.YYYY.\n', 'README.md': '# r\n' });
   const data = path.join(tmp, `data${n}`);
@@ -78,7 +66,6 @@ const dueWorld = () => {
   };
   return { r, data, start };
 };
-// R2 (decision-checker 2): every SDK entry point is headless
 await tryCheck('R2 no due line for any sdk- entry point', () => {
   const w = dueWorld();
   const got = ['sdk-ts', 'sdk-py', 'sdk-cli', 'cli'].map((e) => { const s = w.start(e); return !/dream (is|would be) due/.test(s.ctx + s.msg); });
