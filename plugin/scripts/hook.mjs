@@ -12,7 +12,15 @@ const readInput = () => {
 };
 const old = which !== 'setup' && Number(process.versions.node.split('.')[0]) < 20;
 const input = old || which === 'setup' ? {} : JSON.parse(readInput());
-const root = toplevel(process.env.CLAUDE_PROJECT_DIR ?? input.cwd ?? process.cwd());
+const gitFolder = (top) => {
+  const base = fs.realpathSync.native(top), g = path.join(base, '.git');
+  if (fs.statSync(g).isDirectory()) return fs.realpathSync.native(g);
+  const own = path.resolve(base, /^gitdir: (.+)/.exec(fs.readFileSync(g, 'utf8'))[1]), common = path.join(own, 'commondir');
+  return fs.realpathSync.native(there(common) ? path.resolve(own, fs.readFileSync(common, 'utf8').trim()) : own);
+};
+const here = toplevel(input.cwd ?? process.cwd()), project = toplevel(process.env.CLAUDE_PROJECT_DIR ?? here);
+const sameRepo = () => { try { return gitFolder(here) === gitFolder(project); } catch { return false; } };
+const root = here === project || sameRepo() ? here : project;
 const stopped = (e, wrote) => {
   let at = e.path ?? root;
   while (!there(at) && path.dirname(at) !== at) at = path.dirname(at);

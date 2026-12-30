@@ -3,6 +3,10 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.14.0
+
+**Nothing to do.** A session that moves into a git worktree now gets the worktree's decisions at session start. Before, it got those of the folder where the session started.
+
 ## From 2.13.6
 
 **Nothing to do for the main change:** at session start Claude now gets every decision in force as one line, so it opens no file to find them. That takes fewer steps, so fewer tokens. Where they do not fit (some 30 decisions as people write

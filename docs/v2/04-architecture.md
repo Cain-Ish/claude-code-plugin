@@ -17,7 +17,7 @@ A Claude Code plugin with 1 hook event and 1 skill. It has no command, agent or 
    (V2-D20, D37).
 4. **Asked to review the team memory,** Claude follows a section of the map's README and changes nothing before the person's answer.
 
-Session start sends each decision in force as one line (06, section 84), or, where they do not all fit, names the topic files that hold one, so that Claude reads the ones that fit together with the code (section 82); it lists none of the repo's documents (V2-D21, D22). The files work with the
+Session start sends each decision in force as one line (06, section 84), or, where they do not all fit, names the topic files that hold one, so that Claude reads the ones that fit together with the code (section 82); it lists none of the repo's documents (V2-D21, D22). In a session that moved into a git worktree it reads that worktree's files (section 87, not released yet). The files work with the
 plugin off, for a teammate who does not have it (PM4).
 
 ## Files

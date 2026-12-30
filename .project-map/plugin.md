@@ -110,6 +110,13 @@ description: What the plugin is, what it does and what it leaves out. Read it be
 - source: the user's "Build it" and "Put it in", 2026-12-28
 - verified: 2026-12-28 measured in section 84 of docs/v2/06-first-slice.md, where one bar was missed, and a repeat did not confirm the miss
 
+### which checkout session start reads
+> Session start reads the checkout that holds the hook input's `cwd`, where it belongs to the same repository as `CLAUDE_PROJECT_DIR`; else the latter's.
+
+- id: checkout-by-cwd
+- source: the user's "fix the worktree bug", 2026-12-30
+- verified: 2026-12-30 run live in a worktree entered mid-session (docs/v2/06-first-slice.md, section 87)
+
 ### reviewing the map
 > A review of the map, and of drafts that old versions left, follows the section in the map's README, and changes nothing before the person's answer.
 
