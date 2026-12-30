@@ -24,6 +24,7 @@ description: How the plugin is measured: tests, probes, their systems and limits
 
 - id: cost-of-2-14-1
 - source: the user (answer to "Accept 2.14.0's extra token cost for 2.14.1 too?", shown with 19% more tokens on Sonnet and 9% on Opus for tiny tasks where the decisions fit, and 78% and 18% where they do not), 2026-12-30
+- status: done 2026-12-30: 2.14.1 is released
 - verified: 2026-12-30 stated by the user; it covers 2.14.1 only, and cost-limit-10 stands for later releases
 
 ### how value is shown

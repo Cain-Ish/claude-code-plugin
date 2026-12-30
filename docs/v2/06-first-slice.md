@@ -15041,14 +15041,14 @@ Ten sessions, none invalid ([rows](probes/V2-D14-priority/results/runs.jsonl)); 
 - **Build:** the folder is the checkout that holds `cwd`, where it belongs to the same repository as `CLAUDE_PROJECT_DIR`, else the latter's, as today: a `cd` into another repo or out of git must not swap the decisions or lose them. The two are compared by their common git folder, read from files, since session start starts no program (`one-hook`). Setup needs no change: a skill's command has no such variable, so it takes its working folder.
 - **Checks:** (a) in the self-test, a main checkout and a linked worktree hold different decisions: `cwd` in the worktree, and in a subfolder of it, sends the worktree's; also with a relative `gitdir`, and from one worktree to another; `cwd` in another repo, in a nested repo, or outside git sends the project's; back in the main checkout, main's; without the variable, `cwd`'s. The worktree cases are seen to fail on 2.14.0's hook. (b) Each part of the new condition, broken on purpose, fails the self-test. (c) The reproduction above with the fixed plugin: the compaction in the worktree is sent the worktree's decision. (d) Self-test, comments, validate; CI on three systems. (e) A reviewer that did not write it. (f) Before a release, `one-hook`'s time bench, since what session start reads changes.
 
-### 87: result (2026-12-30): built, not released
+### 87: result (2026-12-30): built, released as 2.14.1 (section 88)
 - **(a) pass:** 14 cases. On 2.14.0's hook the five worktree cases fail, and the five that must stay as they were pass; four were added after the review.
 - **(b) pass:** ten changes made on purpose, one for each part of the condition; each fails.
 - **(c) pass:** the same session on both versions, `EnterWorktree` and then `/compact`: 2.14.0 sends the main checkout's decision, the fixed plugin the worktree's; run again on the final code.
 - **(d)** Self-test (product `98908c193830`), comments and validate pass on Windows. CI: see the pull request.
 - **(e)** Gemini, through agy, found two gaps, now cases and fixed: a worktree of a submodule or of a repo made with `--separate-git-dir`, and a worktree with a relative `gitdir` reached through a link. Its other three need an empty `CLAUDE_PROJECT_DIR`, a deleted working folder, or a `cwd` that is not text, which Claude Code does not send.
   A second look at the final function found none.
-- **(f) owed before a release:** the time bench. A few files more are read, and only where the two folders differ.
+- **(f)** passed in section 88. A few files more are read, and only where the two folders differ.
 - **Not checked:** the desktop app itself with the fixed plugin, since it runs the installed release.
 - **Also:** the user asked which skills leading engineers use always: [the note](research/2026-12-30-always-on.md). Nothing was added to the rules.
 
@@ -15059,8 +15059,8 @@ Ten sessions, none invalid ([rows](probes/V2-D14-priority/results/runs.jsonl)); 
 - **The full status check and audit** asked for before a release: section 85's stands for 2.14.0; what was added since is section 87's change, which Gemini read twice there.
 - **Order:** as in section 85.
 
-### 88: result (2026-12-30)
-- **(a)** The self-test (product `a699236a1f77`), comments and validate pass on Windows.
+### 88: result (2026-12-30): 2.14.1 is released
+- **(a), (b) pass:** the self-test (product `a699236a1f77`), comments and validate on Windows, and all 8 checks on PR #194, merged into `dev` (`386f17b7`), its tree equal to the tested one. 16 files, `check1.mjs` passes, and the tag's archive equals the product. PR #195, `validate` and GitGuardian passed, merged into `main` (`39170f49`). Tag and GitHub release `v2.14.1`.
 - **(c) pass, all four at the first run that counts** ([rows](probes/V2-D18-worktree/runs.jsonl)), CPU at 7.8 to 9.5% before each, empty Node at 56 to 61 ms p95 at 8, no errors. Added p95 of 2.14.1, with 2.14.0 in brackets:
 
   | Map | Session's folder | 1 session | 8 at once |
@@ -15071,3 +15071,5 @@ Ten sessions, none invalid ([rows](probes/V2-D14-priority/results/runs.jsonl)); 
   | does not fit | a worktree | 24 ms (23) | 42 ms (40) |
 
   The driver waited 70 minutes for a quiet machine; then another session of the user's paused its tests, on the user's word.
+- **(d) pass, with section 85's one record left:** three installs are 2.14.1 and equal the product but for Claude Code's own `.in_use`; no repo changed; the hook exits 0 in each. This worktree's record still says 2.13.6, though the update answers "already at the latest version". In a throwaway repo with the plugin installed for it, one headless Haiku session was sent the main checkout's decision at its start, and the worktree's after `EnterWorktree` and `/compact`. No hook error.
+- **Not checked:** a session of the desktop app on 2.14.1 in a worktree; those running now loaded 2.14.0.
