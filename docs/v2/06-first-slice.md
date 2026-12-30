@@ -15058,3 +15058,16 @@ Ten sessions, none invalid ([rows](probes/V2-D14-priority/results/runs.jsonl)); 
 - **Cost (`cost-limit-10`):** what is sent is the same, byte for byte, in the bench's four cases, so 2.14.0's cost stands, and with it the miss on small tasks in a repo with many decisions. "Accept it" covered 2.14.0 only, so the merge into `main` waits for the user's word on that. *Given the same day, before the bench:* "Yes" (`cost-of-2-14-1`).
 - **The full status check and audit** asked for before a release: section 85's stands for 2.14.0; what was added since is section 87's change, which Gemini read twice there.
 - **Order:** as in section 85.
+
+### 88: result (2026-12-30)
+- **(a)** The self-test (product `a699236a1f77`), comments and validate pass on Windows.
+- **(c) pass, all four at the first run that counts** ([rows](probes/V2-D18-worktree/runs.jsonl)), CPU at 7.8 to 9.5% before each, empty Node at 56 to 61 ms p95 at 8, no errors. Added p95 of 2.14.1, with 2.14.0 in brackets:
+
+  | Map | Session's folder | 1 session | 8 at once |
+  | --- | --- | --- | --- |
+  | fits | the main checkout | 22 ms (23) | 40 ms (40) |
+  | fits | a worktree | 23 ms (24) | 37 ms (38) |
+  | does not fit | the main checkout | 23 ms (23) | 35 ms (32) |
+  | does not fit | a worktree | 24 ms (23) | 42 ms (40) |
+
+  The driver waited 70 minutes for a quiet machine; then another session of the user's paused its tests, on the user's word.
