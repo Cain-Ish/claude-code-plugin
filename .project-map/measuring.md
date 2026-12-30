@@ -19,6 +19,13 @@ description: How the plugin is measured: tests, probes, their systems and limits
 - status: done 2026-12-28: it covered 2.14.0, which is released
 - verified: 2026-12-28 stated by the user; it holds for the release after 2.13.6 only, and cost-limit-10 stands for later ones
 
+### the cost of 2.14.1
+> Yes
+
+- id: cost-of-2-14-1
+- source: the user (answer to "Accept 2.14.0's extra token cost for 2.14.1 too?", shown with 19% more tokens on Sonnet and 9% on Opus for tiny tasks where the decisions fit, and 78% and 18% where they do not), 2026-12-30
+- verified: 2026-12-30 stated by the user; it covers 2.14.1 only, and cost-limit-10 stands for later releases
+
 ### how value is shown
 > By running it: ten valid runs an arm, one CLI version and one model a comparison, checks that a script decides, and bars set before the first run. Plain Claude runs with auto memory on. Tokens are summed over `modelUsage`, so subagents count. The plugin claims no token saving over plain Claude; cost is a limit it has to meet.
 
