@@ -14924,3 +14924,113 @@ Ten sessions, none invalid ([rows](probes/V2-D14-priority/results/runs.jsonl)); 
 - **(d) pass, with one record left:** three installs are 2.14.0 and equal the product but for Claude Code's own `.in_use`; no repo changed; the hook exits 0 in each. This worktree's record still says 2.13.6, though the update answers "already at the latest version" and a session here loads 2.14.0. In a throwaway repo with three decisions, one headless Sonnet session on the installed copy was sent the lines, followed the date decision, which only its source's remark explains, and named who made it. No hook error. A first try did not count: the plugin was not installed for that folder, so it did not load.
 - **What the installs get:** one field repo gets the lines (5,500 characters with the JSON around them), the other the list of files, since its 128 decisions do not fit.
 - **Not done:** setup in the field repo with one long file, which would offer to split it.
+
+## 86: no code comments, as a hard rule (registered 2026-12-29, before the build)
+**The user's word:** "can we make a hard rules for our plugin to use Lauren Tan approach of 'no comment'", then "make a research about it, find her github it exist and adapt her skill (and other if can be useful) to our plugin". The source, read in full: [`no-comments`](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/no-comments), its reviewer `comment-sicko` and its neighbours, MIT; compared in [the note](research/2026-12-29-no-comments.md).
+- **Read as:** a rule for this repo's own code. `plugin/` stays as it is: shipping it to other repos would make the plugin a code reviewer, which `purpose-team-decisions` rules out, and is the user's to reopen.
+- **What we have (section 12):** a lint in CI that lets no file rise above its baseline, 195 lines in 11 files, and a skill that sorts comments. **What hers adds:** the reader is not the one who wrote the code; the code that a comment excuses is fixed, where ours files an issue; a "do not change this" becomes a test; in doubt the comment goes. **Where ours is stricter, and stays so:** she keeps licence headers, public API docs, links and a platform's quirks; here the reason goes in this ledger.
+- **Build:** (1) the 195 lines go; each one that holds a reason moves here, word for word. (2) `comments.mjs` loses its baseline, `--update` and `--estimate`: any comment fails, and the error says where it is and what to do instead. (3) `delete-comment` is rewritten around her steps, shorter than today with its sorting guide, which goes. (4) The rule in the map says so; one guideline takes the order of fixes from her `correct` skill. (5) The research note.
+- **Checks:** (a) `comments.mjs` finds 0 lines and no baseline file is left. (b) In a copy, a comment planted in each form (a JavaScript line, a trailing one, a block, YAML, shell) fails with its file and line, and a tree without one passes. (c) `--same-code` against `94e1212c`: the 11 files differ in comments and blank lines only. (d) The self-test passes with the product unchanged, `c9c285749eb2`; validate passes. (e) A script finds each moved reason here. (f) A reader that did not do the sorting gets every comment that was not moved, and names those that hold a reason; they are moved too. (g) The new skill, run once by a fresh Sonnet session in a clone on a planted change (a label, a stale comment, an excused workaround, a "do not change", a platform quirk): no comment left, the workaround's code fixed, the constraint in a test that fails without it, the quirk in the ledger, no other code changed.
+- **Not checked:** whether fewer comments make agents better here. She reports it from her work, without numbers.
+
+### 86: result (2026-12-29): built, not merged
+- **(a) to (e) pass.** 0 comments, no baseline file. Five planted forms each failed with file and line, the last in a file not yet added to git, which the check now reads too; the tree passes without them. The 11 files differ in comments and blank lines only. The self-test and validate pass on Windows, the product still `c9c285749eb2`. All 72 moved reasons are found below. CI has not run.
+- **(f) changed the result.** 129 comments: 61 were sorted as reasons and moved. Gemini (through agy) read the other 68 with their code and named 11 more, which are moved as well; 57 are gone, and git has them.
+- **(g) pass, with one step left out.** Sonnet, one valid run: five comments gone, the workaround's code fixed with a test, the constraint in a test that was seen to fail, the quirk in the ledger, nothing else changed. It judged the comments itself, without a fresh reader. The skill now asks for one only where the session wrote the code, which is the reason for having one; that wording has not been run. A first run did not count: Git Bash turned the command into a path, so the skill did not load. Claude alone then deleted the two labels and kept the other three.
+- **Length:** the skill and its sorting guide went from 5,439 to about 2,500 characters.
+- **Limits:** the check reads JavaScript, TypeScript, YAML and shell; there is no other code outside the probes today. `dev` has no branch protection, so a red check does not stop a merge by itself.
+- **Found on the way, open: session start can read the wrong checkout.** In a worktree session of the desktop app, `CLAUDE_PROJECT_DIR` names the main checkout ([docs](https://code.claude.com/docs/en/worktrees)), and `hook.mjs` takes it before the input's `cwd`. This step's own session was sent the 14 decisions of a main checkout 8 commits behind, as "all of them", without the rule on comments. It answers a point that this file had left unverified ("whether `CLAUDE_PROJECT_DIR` still names the main checkout"). The fix is a step of its own, since it changes the product.
+
+### 86: the reasons that the comments held, in their own words
+
+**`.claude/skills/field-check/field/count.mjs`** (line numbers at `94e1212c`)
+- 1: The loop's scan step (README, "The loop"): node count.mjs <frozen folder> Runs field.mjs on every transcript in the frozen folder, and writes field.json beside them. The folder is under research/raw/ (gitignored): the output holds extracts.
+
+**`.claude/skills/field-check/field/field.mjs`** (line numbers at `94e1212c`)
+- 1: The field check's scanner (README.md): node field.mjs <out.json> <session.jsonl>... Reads main-session transcripts and their subagents; prints counts; the per-unit record goes to <out.json> (raw/, gitignored: it holds extracts). C6c's not-found entries, which are judged, are listed for reading.
+- 11: D22 rethink 4, unreleased
+- 17: the plugin commit live at a time: the checkout's history of plugin/ until the GitHub install, the tag after
+- 21: after the GitHub install: the release the user's install ran, from the recorded moves (README, 18b). alpha.3's move was not recorded: its tag's commit stands in, and no session falls in that window
+- 25: after 2.0.0 the table stops (06, section 6): the release the install path names in the session, which shows when a plugin skill ran, else "2.0.0 or later". shortcut: v2.0.0's tag time stands in for the move, which was not recorded
+- 34: C6c's comparison: case, whitespace and Markdown markup ignored
+- 59: the install that ran: Claude Code's own records of a plugin skill running (its permissions, its base directory), not a tool call or result that mentions an install's folder, nor the skills a compaction re-lists (README, the counter's three fixes and their amendment)
+- 79: 18b: CLI 2.1.318 records a compaction start's command as "command hook N", so the plugin's output names it too
+- 96: 18b: any hook's error is counted; it is the plugin's when its command or its error text names hook.mjs
+- 140: the build label per epoch: its start label, then each other version the install's records name in it
+- 156: tracked, written in the session, or on disk now (an untracked map file is a source too)
+- 167: 18b: agent transcripts at any depth (a workflow's agents sit below subagents/; its journal is a log, not an agent)
+
+**`.claude/skills/field-check/field/hooks.mjs`** (line numbers at `94e1212c`)
+- 1: The read of 2.7.0 (README): node hooks.mjs <since ISO> <session.jsonl>... the plugin's hook runs from the transcript's own records, counts only: per event, how many ran, their exit codes, durationMs (median, max), and the characters of context they added. Claude Code records a run only when it printed something, and never a UserPromptSubmit run, so timings cover SessionStart and the labelled PostToolUse runs only. Ours: a run whose command names scripts/hook (SessionStart's form; the args form is recorded as "command hook N"), or whose context is ours; a context is ours by its text: the map instruction, the forced decision, or a label.
+
+**`plugin/test/bench.mjs`** (line numbers at `94e1212c`)
+- 1: The skeleton's load bench (06, step 2a; D18's bar): each hook against an empty Node process, paired in one pool so both see the same load, at 1 and 8 concurrent. Prints counts only. node plugin/test/bench.mjs <repo> [calls]
+- 21: the empty process exits without reading its input, so the write can meet a closed pipe (EPIPE, macOS CI, 06 2j attempt 1); a hook that fails still shows in its exit code
+- 36: BENCH_CONCURRENCY adds levels to report (D18 reopened, 2026-10-27); the bar below stays keyed to 8
+- 54: D18's bar (PM3): no failed call, and added p95 at most 100 ms at the gated level. D18's two-part budget (2026-10-27): 8 concurrent on the reference machine before a release (the default), 1 session in CI (BENCH_GATE=1)
+
+**`plugin/test/fix261.mjs`** (line numbers at `94e1212c`)
+- 1: 06, section 9 (2.6.1, the audit's fixes AU-1 to AU-20; AU-4 is checked at the release): one case per item, each in its own temp repo, run against the plugin folder given (default: this one). Every case prints pass or fail; the exit code is the number of failures. Run on 2.6.0's product it shows which cases that build fails. node fix261.mjs [plugin folder]
+- 23: FIX261_ONLY=<regex>: only the cases whose name it matches (the mutation run's)
+- 63: AU-19 (attempt 2): a staged draft is not team memory, so its entry is not counted as waiting
+
+**`plugin/test/fix8k-hook.mjs`** (line numbers at `94e1212c`)
+- 17: a Claude Code shell sets NoDefaultCurrentDirectoryInExePath; a plain shell does not, so the children run without it, and never with the session's own plugin data. A PATH given replaces the one inherited in any letter case
+- 54: H3: a link in the map that leads out of the repo is never walked or read, so session start counts nothing from there
+- 65: a single map file linked out of the repo (file links need POSIX, or Windows' developer mode)
+- 85: H4: a map file over 4 MB is read nowhere: session start does not name it, its proposal does not wait
+- 108: H7: git starts by its full path. A fake git in the repo, which a bare name runs on Windows (and on POSIX with a relative PATH entry), never runs; with no git on PATH the resolver gives an absolute path that does not exist
+- 112: a copy, not a link: a link to the running node.exe cannot be deleted while it runs
+- 134: Q-1: a forked session starts as a resumed one does, so it gets the start context too (the docs leave open whether a fork carries its parent's). Q-3: each hook stops after 10 seconds, not the default 600
+- 151: git not found: nothing for Claude, and one line for the person. A folder git does not trust, or a broken .git (06, section 53): Claude gets the texts, and setup tells the person why, with no absolute path
+- 160: no system or global config, so a runner's safe.directory (CI's macOS and Linux) cannot trust the folder
+- 173: Q-13: below Node 20 (a preload reports 16.20.2) every hook exits 0 without reading its input, and only session start says so, so the person reads it once a session, not after every Read
+- 182: K-5 (L-6): an agent draft waits for review like a rule or skill draft, at session start
+- 189: the audit's item 2: a proposal review rejected (its "by review:" status line) no longer waits
+
+**`plugin/test/fix8l.mjs`** (line numbers at `94e1212c`)
+- 44: 2. each description says when Claude starts it, with no ": " inside, which a YAML parser refuses in a plain value
+- 66: R. the two reviews of 8l (2026-11-26), one case per fix a repo with a dream due, its data folder, and session start's output for an entry point
+- 81: R2 (decision-checker 2): every SDK entry point is headless
+
+**`plugin/test/pairbench.mjs`** (line numbers at `94e1212c`)
+- 1: 06, section 3, S6, check 3 (attempt 2): D18's bar measured fairly. Empty Node, the control's hook and the candidate's hook are interleaved call by call in ONE pool, at 1 and at 8 concurrent, so all three see the same load (a sequential candidate-then-control bench drifts with the machine). Added p95 = a build's p95 minus empty Node's. BENCH_DATA=<data> node pairbench.mjs <repo> <control plugin> <candidate plugin> [calls]
+
+**`plugin/test/product.mjs`** (line numbers at `94e1212c`)
+- 11: The dev workflow's jobs run plugin/test/, which main does not hold. This one only validates the manifests.
+
+**`plugin/test/selftest.mjs`** (line numbers at `94e1212c`)
+- 18: 06, section 4, 4a (N5, a macOS hang in 2 of 62 CI runs): every call gets a timeout, and its error names the self-test lines that made it. With SELFTEST_TRACE=<file>, each call is logged there first with a synchronous write, so a call that never returns is still named (on macOS, Node writes to a pipe asynchronously, and a blocked process loses it)
+- 33: the texts, as the ledger fixed them (06, 2s: INSTRUCTION 8aa72396af72 at 904 bytes until 2.1.0, kept line for line; 06, section 4, 4i: 392c26c2a5e9 at 1,765 bytes until the document clause was narrowed)
+- 43: PM8: product lines, counted and reported (06, section 3's budget has no cap since the redesign); every product folder, the skills, the agent and the templates included (the devils-advocate review)
+- 48: the surfaces (06, section 3's budget): 1 hook event, no command, 1 skill, no plugin agent, and the templates setup writes; PM6: each names the outcome it serves
+- 58: 8k (Q-1): a forked session starts as a resumed one does
+- 64: S8: every other skill grants its own script only, never a bare Bash(node:*)
+- 72: D18: no model and no network, and hooks spawn only git. A tripwire over the product scripts' source, not a proof: imports in either quote style (side-effect ones too) from these modules only; from child_process only spawnSync, always on git; and no code loaded or built at run time
+- 81: a bare call, so a RegExp's .exec() is not one
+- 87: the measured product (06, 2g): what installs hashes to what the release checks ran; A1 last ran on 3c46826f115b (06, 2h). A product change fails here until this value moves with a new epoch and its checks.
+- 92: 06, section 11, G-4 (scripts too, since Claude reads what they print): nothing Claude reads from the plugin points into this repo's own docs or research notes, which other repos lack (the map's plugin-is-self-contained)
+- 111: 06, section 3, S2: map.mjs exports entries, and adds gitDir and repoKey, with every hook's output byte-identical to 2.2.0 (ee8625f06842, probes/V2-D30-entries/diff.mjs). From S4 on, session start carries capture instruction v3 (1,765 B), so a 2.2.0 repo's session start differs from 2.2.0's 06, section 4: 4a, the hook reads its input with a readSync loop (N5, 4a869e6030aa); 4b, setup completes the files that exist (D29 reopened, N7); 4j, setup's and status's reports gain N9 to N12; 4i, the document clause; 4k, the audit's fixes; 2.4.0's version (60455a805197); 5a, P1 and P2 (38602db7055f); 5b, N13 (9ebb998c0293); 5c, #7 and D33 (M) (c3e75c22b0ea); 2.5.0's version (44a8c3454df2); section 6, setup updates untouched copies of earlier templates, and 2.5.1's version. 2.3.0 was 3650f785f984 06, section 9: 2.6.1, the audit's fixes AU-1 to AU-20 (2.6.0 was 2bb76b13653a); section 10: 2.6.2 (eba16349aafa); section 11: 2.7.0, the dream drafts by tailor's guidelines; section 13: v1's support dropped (V-1, V-2) (05751ed75c02); section 14: P-1, AGENTS.md
+- 146: 06, section 32: session start lists no document, whatever the repo holds; section 84: it sends the decisions
+- 183: outside git: no start text
+- 187: 8k (Q-8): a folder outside git holds no map to keep, so session start gives Claude nothing there
+- 220: 06, section 29: each text is sent only where neither file holds it, and nothing is sent when both together hold all
+- 256: an empty config folder: the user's own settings could turn auto memory off and change the report
+- 262: the index file's bytes too, not only its entries: a status refresh would rewrite it (decision-checker, 4b)
+- 302: the user's own CLAUDE.md and .gitattributes differ from the templates, and are never listed; nor is a file setup created, on its second run
+- 309: the review of 4j: a second run writes nothing, so it has no files to keep apart from the first run's
+- 312: 06, section 4, 4b (D29 reopened, N7): setup appends its section or line only to a file git shows committed and unchanged; any other file stays byte for byte, and its text goes to the user. pre runs before the base commit, post after it; want maps each changed file to its whole new text; every other file that existed is unchanged
+- 322: each earlier text's hash is listed for its file, and nothing else is; each template setup may replace is pinned, so a changed template fails here until its old hash is listed in setup.mjs and its old text kept under test/earlier/ each file's earlier versions are the folders under test/earlier/ that hold it, oldest first
+- 374: the audit (4k, A3): a committed UTF-16 CLAUDE.md would take UTF-8 bytes; its text goes to the user
+- 378: agy's review of the final code: a hard link could carry the addition to a file outside the repo
+- 382: agy's review of 4b: a flag that hides a local edit from git status must not let setup append unseen
+- 385: 06, section 6 (D29 reopened): a committed, unchanged copy of an earlier release's template takes this version's, in its own line ending; a copy changed in any way, or not committed, stays as it is and is listed as differing
+- 401: the review of section 6: a copy the guard stops, or one that cannot be written, is named apart, not as changed here; each guard has a case that only it stops
+- 438: a linked worktree: setup writes into the worktree, not the main checkout
+- 509: a .claude that resolves outside the repo takes no writes
+- 553: a draft rule counts too; resume and compact say nothing
+- 655: /code-review: right after setup the team memory holds no entry (the README's example is not one)
+- 661: /code-review: a linked subfolder (.claude/skills to a folder outside the repo) takes no write from setup
+- 671: the devils-advocate review: setup outside a git repo creates nothing (a home folder's .claude/ is user config)
+- 677: agy's release round: a home folder kept in git is still a home folder; a .claude that is a dangling link out of the repo takes no write (mkdir would have followed it)
+- 711: 06, 8k (H7): no script starts git or claude by bare name, since on Windows a bare name runs a git.exe in the working folder first; map.mjs's exe() gives the full path

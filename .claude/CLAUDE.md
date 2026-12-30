@@ -22,7 +22,7 @@ written before it runs, and the step gate at the end of every step.
 ## Check your work
 - Test: `node plugin/test/selftest.mjs` (CI runs it on Linux, macOS and Windows)
 - Lint: `claude plugin validate plugin` (the manifests)
-- No code comments: `node plugin/test/comments.mjs` (CI runs it; its baseline only falls; `/delete-comment` lowers it)
+- No code comments: `node plugin/test/comments.mjs` (CI runs it, and any comment fails; `.claude/skills/delete-comment/SKILL.md` says what to do instead)
 
 ## Team memory (this repo runs its own plugin)
 `.project-map/` is the plugin's team memory here: `plugin.md`, `work.md`, `measuring.md`, `releases.md` and `guidelines.md` (what research found). To check a change

@@ -1,9 +1,3 @@
-// The read of 2.7.0 (README): node hooks.mjs <since ISO> <session.jsonl>...
-// the plugin's hook runs from the transcript's own records, counts only: per event, how many ran, their exit codes,
-// durationMs (median, max), and the characters of context they added. Claude Code records a run only when it printed
-// something, and never a UserPromptSubmit run, so timings cover SessionStart and the labelled PostToolUse runs only.
-// Ours: a run whose command names scripts/hook (SessionStart's form; the args form is recorded as "command hook N"),
-// or whose context is ours; a context is ours by its text: the map instruction, the forced decision, or a label.
 import fs from 'node:fs';
 
 const OURS = /^(This project keeps a map of its knowledge|This project's decisions are kept in|Before you start: for each directory)|\[project map\]/;
@@ -14,7 +8,7 @@ const med = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s
 for (const f of files) {
   const rows = fs.readFileSync(f, 'utf8').split('\n').flatMap((l) => { try { return l ? [JSON.parse(l)] : []; } catch { return []; } })
     .filter((r) => Date.parse(r.timestamp) >= from);
-  const ctx = new Map(); // toolUseID → our context's length
+  const ctx = new Map();
   for (const r of rows) {
     const a = r.attachment;
     if (a?.type === 'hook_additional_context') { const t = [].concat(a.content).join(''); if (OURS.test(t)) ctx.set(a.toolUseID ?? r.uuid, [a.hookName, t.length]); }

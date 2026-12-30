@@ -1,6 +1,3 @@
-// The loop's scan step (README, "The loop"): node count.mjs <frozen folder>
-// Runs field.mjs on every transcript in the frozen folder, and writes field.json beside them. The folder is under
-// research/raw/ (gitignored): the output holds extracts.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';

@@ -58,4 +58,12 @@ description: What research found about getting rules to Claude at low cost. Read
 
 - id: repeated-becomes-a-check
 - source: docs/v2/research/2026-12-28-tiny-task-cost.md, 2026-12-28
+- status: replaced 2026-12-29 by mistake-made-impossible
 - verified: 2026-12-28 advice of Lauren Tan; not measured here
+
+### a mistake or an instruction that comes back
+> A mistake made twice, or an instruction repeated, is made impossible at the highest level that works: the design, then types, then a lint whose error names the fix, then a test; text comes last. The check is shown to fail on the real mistake. The user agrees first.
+
+- id: mistake-made-impossible
+- source: docs/v2/research/2026-12-29-no-comments.md, 2026-12-29
+- verified: 2026-12-29 advice of Lauren Tan (`correct` in pstack); not measured here

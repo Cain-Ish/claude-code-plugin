@@ -1,4 +1,3 @@
-// 8n: writes the product (and only it) from a repo's HEAD commit into an empty folder. Usage: node product.mjs <repo> <out>
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -8,7 +7,6 @@ export const ALLOW = ['plugin', '.claude-plugin', 'README.md', 'CHANGELOG.md', '
 export const EXCLUDE = ['plugin/test'];
 const FROM_GIT = ALLOW.filter((p) => !p.startsWith('.github/'));
 
-// The dev workflow's jobs run plugin/test/, which main does not hold. This one only validates the manifests.
 const WORKFLOW = `name: main
 on:
   push:

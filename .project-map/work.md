@@ -84,7 +84,15 @@ description: How work is planned, decided, checked and recorded in this repo. Re
 
 - id: no-code-comments
 - source: the user, 2026-12-02
+- status: replaced 2026-12-29 by no-comments-at-all
 - verified: 2026-12-28 read in docs/v2/06-first-slice.md, section 12
+
+### code comments, as a hard rule
+> Code outside `docs/v2/probes/` has no comments, with no exception and no baseline: `node plugin/test/comments.mjs` fails on any. The code that a comment would excuse is fixed, a "do not change this" becomes a test, and a reason goes in `docs/v2/06-first-slice.md`.
+
+- id: no-comments-at-all
+- source: the user (after Lauren Tan's `no-comments`; that nothing may stay is ours, she keeps a short list), 2026-12-29
+- verified: 2026-12-29 the check was run here and finds none (section 86 of docs/v2/06-first-slice.md)
 
 ### what a public repo may hold
 > The repo is public: tracked files hold no secrets, session ids, absolute local paths, email addresses or transcript quotes.

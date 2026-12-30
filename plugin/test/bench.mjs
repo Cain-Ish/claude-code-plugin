@@ -1,5 +1,3 @@
-// The skeleton's load bench (06, step 2a; D18's bar): each hook against an empty Node process, paired in one pool so
-// both see the same load, at 1 and 8 concurrent. Prints counts only.   node plugin/test/bench.mjs <repo> [calls]
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -18,8 +16,6 @@ const time = (args, input) => new Promise((resolve) => {
   const c = spawn('node', args, { cwd: repo, env });
   c.stdout.resume();
   c.on('close', (code) => resolve({ ms: performance.now() - t, code }));
-  // the empty process exits without reading its input, so the write can meet a closed pipe (EPIPE, macOS CI, 06 2j
-  // attempt 1); a hook that fails still shows in its exit code
   c.stdin.on('error', () => {});
   c.stdin.end(input);
 });
@@ -33,7 +29,6 @@ async function pool(jobs, c) {
 }
 
 const result = { calls: N, platform: process.platform, node: process.version, cores: os.cpus().length };
-// BENCH_CONCURRENCY adds levels to report (D18 reopened, 2026-10-27); the bar below stays keyed to 8
 for (const c of (process.env.BENCH_CONCURRENCY ?? '1,8').split(',').map(Number)) {
   for (const [kind, make] of Object.entries(KINDS)) {
     const jobs = [];
@@ -51,7 +46,5 @@ for (const c of (process.env.BENCH_CONCURRENCY ?? '1,8').split(',').map(Number))
   }
 }
 console.log(JSON.stringify(result, null, 1));
-// D18's bar (PM3): no failed call, and added p95 at most 100 ms at the gated level. D18's two-part budget (2026-10-27):
-// 8 concurrent on the reference machine before a release (the default), 1 session in CI (BENCH_GATE=1)
 const gate = `@${process.env.BENCH_GATE ?? '8'}`;
 process.exitCode = Object.entries(result).some(([k, v]) => v.errors || (k.endsWith(gate) && v.addedP95 > 100)) ? 1 : 0;
