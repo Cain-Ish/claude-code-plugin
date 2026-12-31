@@ -127,7 +127,7 @@ Claude can start setup itself, and asks your permission the first time. To allow
 - **One hook, at session start** (also after `/clear`, a resume, a fork or a compaction). It calls no model, uses no network and starts no other program. It
   sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 2 KB in a repo without setup. It also sends
   every decision in force as one line, up to 4,500 characters in all, which is some 15 decisions as people write them. Where they do not fit, it sends the decisions' names
-  by file, up to 9,500 characters, and Claude looks up a decision whose name fits the task. Where the names do not fit either, it lists the files, in at most 2 KB. It
+  by file, up to 9,500 characters, and Claude looks up a decision whose name fits the task. Where the names do not fit either, it lists the files, in at most 2 KB. One sentence asks Claude to record a decision that you state in passing. It
   tells you when Node or git is missing, and, in a new session or after `/clear`, when entries or drafts wait for review. Outside a git repository it does
   nothing.
 - **Time:** beside starting Node, the hook adds up to 50 ms to a session start in a repo with twelve decision files, and up to 70 ms with 8 starting at once (95th percentile, on a quiet 32-thread Windows machine).
@@ -143,6 +143,7 @@ Claude can start setup itself, and asks your permission the first time. To allow
 - **Without `.project-map/` in your commits,** its entries stay in your working tree, and no teammate sees them.
 - **With more than some 15 decisions, a name has to say what its decision is about.** Claude then sees the names only. Where the name shared no word with the request ("Crashes" for a lookup that
   finds nothing), Claude followed the decision in 12 of 20 (Sonnet 5.5) and 14 of 20 (Opus 5.5); with a plain name in 20 of 20 on both.
+- **A rule for every change belongs in `CLAUDE.md`,** such as "no new dependency without asking". Claude looks a decision up when its name fits the task, and the name of such a rule fits none in particular.
 - **Claude can name the same decision again** later in a session, though it is told to name each once (1 of 5 sessions on Sonnet 5.5, 0 of 5 on Opus 5.5), and may end a reply with "none" where no decision applied.
 - **Claude can miss that an entry was replaced** when it searches a long map file and prints an entry without its `- status:` line. On a map of 412 entries
   this came up in 1 of 10 sessions; all ten followed the current rule.

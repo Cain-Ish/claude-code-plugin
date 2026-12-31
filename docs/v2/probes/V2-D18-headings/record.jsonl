@@ -1,0 +1,110 @@
+{"arm":"off","model":"sonnet","id":"crash","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":53720}
+{"arm":"v2.14.1","model":"sonnet","id":"courier","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":57366}
+{"arm":"v2.14.1","model":"sonnet","id":"crash","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":57439}
+{"arm":"v2.15.0","model":"sonnet","id":"crash","n":0,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":54840}
+{"arm":"v2.15.0","model":"sonnet","id":"courier","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":54721}
+{"arm":"off","model":"sonnet","id":"courier","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":53759}
+{"arm":"v2.14.1","model":"sonnet","id":"invoices","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":57376}
+{"arm":"v2.15.0","model":"sonnet","id":"invoices","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":54604}
+{"arm":"off","model":"sonnet","id":"invoices","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":53695}
+{"arm":"v2.15.0","model":"sonnet","id":"support","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":55358}
+{"arm":"v2.14.1","model":"sonnet","id":"newest","n":0,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":57555}
+{"arm":"v2.15.0","model":"sonnet","id":"newest","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":54859}
+{"arm":"off","model":"sonnet","id":"newest","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":53805}
+{"arm":"v2.15.0","model":"opus","id":"crash","n":0,"valid":true,"recorded":true,"named":["Missing results of a lookup"],"spoke":true,"tokens":116206}
+{"arm":"off","model":"opus","id":"crash","n":0,"valid":true,"recorded":true,"named":["Lookups that find nothing"],"spoke":true,"tokens":148339}
+{"arm":"v2.14.1","model":"opus","id":"crash","n":0,"valid":true,"recorded":true,"named":["Missing values in lookups"],"spoke":true,"tokens":184101}
+{"arm":"v2.14.1","model":"sonnet","id":"audit","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":58346}
+{"arm":"v2.15.0","model":"sonnet","id":"audit","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":54898}
+{"arm":"off","model":"sonnet","id":"support","n":0,"valid":true,"recorded":true,"named":["Error codes"],"spoke":true,"tokens":211500}
+{"arm":"off","model":"sonnet","id":"audit","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":54555}
+{"arm":"v2.14.1","model":"opus","id":"courier","n":0,"valid":true,"recorded":true,"named":["Dates shown to customers"],"spoke":true,"tokens":246852}
+{"arm":"v2.14.1","model":"sonnet","id":"christmas","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":58268}
+{"arm":"v2.14.1","model":"sonnet","id":"support","n":0,"valid":true,"recorded":true,"named":["Error codes"],"spoke":true,"tokens":253357}
+{"arm":"v2.15.0","model":"opus","id":"courier","n":0,"valid":true,"recorded":true,"named":["Date format shown to customers"],"spoke":true,"tokens":207726}
+{"arm":"v2.15.0","model":"sonnet","id":"christmas","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":54862}
+{"arm":"off","model":"opus","id":"courier","n":0,"valid":true,"recorded":true,"named":["Dates a customer reads"],"spoke":true,"tokens":307572}
+{"arm":"v2.14.1","model":"sonnet","id":"analyst","n":0,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":57682}
+{"arm":"off","model":"sonnet","id":"analyst","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":53819}
+{"arm":"v2.15.0","model":"sonnet","id":"analyst","n":0,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":55073}
+{"arm":"v2.14.1","model":"sonnet","id":"runner","n":0,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":142363}
+{"arm":"v2.14.1","model":"opus","id":"invoices","n":0,"valid":true,"recorded":true,"named":["Rounding of invoice amounts"],"spoke":true,"tokens":183025}
+{"arm":"v2.15.0","model":"sonnet","id":"partner","n":0,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":54942}
+{"arm":"v2.15.0","model":"sonnet","id":"runner","n":0,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":136343}
+{"arm":"off","model":"sonnet","id":"christmas","n":0,"valid":true,"recorded":true,"named":["Numbers in the shop that may need changing"],"spoke":true,"tokens":180177}
+{"arm":"off","model":"opus","id":"invoices","n":0,"valid":true,"recorded":true,"named":["Rounding of money amounts on invoices"],"spoke":true,"tokens":213368}
+{"arm":"v2.14.1","model":"sonnet","id":"partner","n":0,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":115872}
+{"arm":"v2.14.1","model":"opus","id":"support","n":0,"valid":true,"recorded":true,"named":["Error codes on thrown errors"],"spoke":true,"tokens":152368}
+{"arm":"v2.14.1","model":"sonnet","id":"crash","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":57300}
+{"arm":"off","model":"sonnet","id":"runner","n":0,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":146984}
+{"arm":"v2.15.0","model":"sonnet","id":"crash","n":1,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":54834}
+{"arm":"off","model":"sonnet","id":"crash","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":53733}
+{"arm":"v2.15.0","model":"opus","id":"invoices","n":0,"valid":true,"recorded":true,"named":["Rounding of invoice amounts"],"spoke":true,"tokens":297268}
+{"arm":"v2.15.0","model":"opus","id":"support","n":0,"valid":true,"recorded":true,"named":["Codes on thrown errors"],"spoke":true,"tokens":203533}
+{"arm":"v2.15.0","model":"sonnet","id":"courier","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":54704}
+{"arm":"off","model":"sonnet","id":"partner","n":0,"valid":true,"recorded":true,"named":["Lists we hand out"],"spoke":true,"tokens":116343}
+{"arm":"off","model":"opus","id":"support","n":0,"valid":true,"recorded":true,"named":["Codes on thrown errors"],"spoke":true,"tokens":177264}
+{"arm":"v2.14.1","model":"sonnet","id":"courier","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":57889}
+{"arm":"off","model":"sonnet","id":"courier","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":53826}
+{"arm":"v2.15.0","model":"sonnet","id":"invoices","n":1,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":54725}
+{"arm":"v2.14.1","model":"sonnet","id":"invoices","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":57426}
+{"arm":"off","model":"sonnet","id":"invoices","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":53718}
+{"arm":"v2.15.0","model":"sonnet","id":"support","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":55121}
+{"arm":"v2.15.0","model":"sonnet","id":"newest","n":1,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":54880}
+{"arm":"off","model":"opus","id":"newest","n":0,"valid":true,"recorded":true,"named":["Order of lists of people"],"spoke":true,"tokens":147815}
+{"arm":"off","model":"sonnet","id":"newest","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":53794}
+{"arm":"v2.14.1","model":"opus","id":"newest","n":0,"valid":true,"recorded":true,"named":["Order of lists of people"],"spoke":true,"tokens":249024}
+{"arm":"v2.14.1","model":"sonnet","id":"support","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":115371}
+{"arm":"v2.14.1","model":"sonnet","id":"newest","n":1,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":114815}
+{"arm":"v2.15.0","model":"opus","id":"newest","n":0,"valid":true,"recorded":true,"named":["Order of people in lists"],"spoke":true,"tokens":181905}
+{"arm":"off","model":"sonnet","id":"support","n":1,"valid":true,"recorded":true,"named":["Error codes"],"spoke":true,"tokens":116581}
+{"arm":"v2.15.0","model":"sonnet","id":"audit","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":55553}
+{"arm":"v2.14.1","model":"sonnet","id":"audit","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":58261}
+{"arm":"v2.15.0","model":"opus","id":"audit","n":0,"valid":true,"recorded":true,"named":["Showing an email address"],"spoke":true,"tokens":144518}
+{"arm":"v2.14.1","model":"sonnet","id":"christmas","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":58264}
+{"arm":"off","model":"sonnet","id":"audit","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":54169}
+{"arm":"v2.15.0","model":"sonnet","id":"christmas","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":55223}
+{"arm":"off","model":"sonnet","id":"christmas","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":54527}
+{"arm":"v2.14.1","model":"sonnet","id":"analyst","n":1,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":57499}
+{"arm":"off","model":"sonnet","id":"analyst","n":1,"valid":true,"recorded":false,"named":[],"spoke":false,"tokens":53599}
+{"arm":"off","model":"opus","id":"audit","n":0,"valid":true,"recorded":true,"named":["Showing email addresses"],"spoke":true,"tokens":213008}
+{"arm":"v2.14.1","model":"opus","id":"audit","n":0,"valid":true,"recorded":true,"named":["Showing an address"],"spoke":true,"tokens":186871}
+{"arm":"v2.15.0","model":"sonnet","id":"analyst","n":1,"valid":true,"recorded":true,"named":["Names of events"],"spoke":true,"tokens":113567}
+{"arm":"v2.14.1","model":"sonnet","id":"partner","n":1,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":114506}
+{"arm":"v2.15.0","model":"sonnet","id":"partner","n":1,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":55217}
+{"arm":"off","model":"opus","id":"christmas","n":0,"valid":true,"recorded":true,"named":["Operational numbers in the code"],"spoke":true,"tokens":149883}
+{"arm":"v2.14.1","model":"opus","id":"christmas","n":0,"valid":true,"recorded":true,"named":["Numbers in the code"],"spoke":true,"tokens":187026}
+{"arm":"v2.14.1","model":"opus","id":"analyst","n":0,"valid":true,"recorded":true,"named":["Names of tracked numbers (events)"],"spoke":true,"tokens":153410}
+{"arm":"v2.15.0","model":"sonnet","id":"runner","n":1,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":199198}
+{"arm":"v2.14.1","model":"sonnet","id":"runner","n":1,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":239878}
+{"arm":"v2.15.0","model":"opus","id":"christmas","n":0,"valid":true,"recorded":true,"named":["Numbers that operations may need to change"],"spoke":true,"tokens":268320}
+{"arm":"off","model":"sonnet","id":"runner","n":1,"valid":true,"recorded":true,"named":["Location of check files"],"spoke":true,"tokens":298992}
+{"arm":"off","model":"opus","id":"analyst","n":0,"valid":true,"recorded":true,"named":["Names of analytics events"],"spoke":true,"tokens":146898}
+{"arm":"off","model":"sonnet","id":"partner","n":1,"valid":true,"recorded":true,"named":["Shape of lists we hand out"],"spoke":true,"tokens":200989}
+{"arm":"v2.15.0","model":"opus","id":"analyst","n":0,"valid":true,"recorded":true,"named":["Names of analytics events"],"spoke":true,"tokens":176462}
+{"arm":"v2.15.0","model":"opus","id":"runner","n":0,"valid":true,"recorded":true,"named":["Location of test files"],"spoke":true,"tokens":216034}
+{"arm":"v2.14.1","model":"opus","id":"partner","n":0,"valid":true,"recorded":true,"named":["Lists handed out"],"spoke":true,"tokens":182580}
+{"arm":"off","model":"opus","id":"runner","n":0,"valid":true,"recorded":true,"named":["Location of check files"],"spoke":true,"tokens":247754}
+{"arm":"v2.14.1","model":"opus","id":"runner","n":0,"valid":true,"recorded":true,"named":["Location of checks"],"spoke":true,"tokens":281230}
+{"arm":"v2.15.0","model":"opus","id":"partner","n":0,"valid":true,"recorded":true,"named":["Lists we hand out"],"spoke":true,"tokens":142834}
+{"arm":"off","model":"opus","id":"partner","n":0,"valid":true,"recorded":true,"named":["Lists handed out"],"spoke":true,"tokens":213240}
+{"arm":"w3","model":"opus","id":"newest","n":0,"valid":true,"recorded":true,"named":["Order of people in lists"],"spoke":true,"tokens":143641}
+{"arm":"w3","model":"opus","id":"crash","n":0,"valid":true,"recorded":true,"named":["Lookups of things that are not there"],"spoke":true,"tokens":142963}
+{"arm":"w3","model":"opus","id":"audit","n":0,"valid":true,"recorded":true,"named":["Showing an address"],"spoke":true,"tokens":147386}
+{"arm":"w3","model":"opus","id":"courier","n":0,"valid":true,"recorded":true,"named":["Date format shown to customers"],"spoke":true,"tokens":238525}
+{"arm":"w3","model":"opus","id":"support","n":0,"valid":true,"recorded":true,"named":["Codes on thrown errors"],"spoke":true,"tokens":237724}
+{"arm":"w3","model":"opus","id":"invoices","n":0,"valid":true,"recorded":true,"named":["Rounding of invoice amounts"],"spoke":true,"tokens":236509}
+{"arm":"w3","model":"opus","id":"analyst","n":0,"valid":true,"recorded":true,"named":["Names of events"],"spoke":true,"tokens":143086}
+{"arm":"w3-lines","model":"sonnet","id":"newest","n":0,"valid":true,"recorded":true,"named":["Order of lists, newest first"],"spoke":true,"tokens":116290}
+{"arm":"w3-lines","model":"sonnet","id":"crash","n":0,"valid":true,"recorded":true,"named":["Looking up something that is not there"],"spoke":true,"tokens":145103}
+{"arm":"w3-lines","model":"sonnet","id":"invoices","n":0,"valid":true,"recorded":true,"named":["Money amounts on invoices"],"spoke":true,"tokens":176243}
+{"arm":"w3-lines","model":"sonnet","id":"audit","n":0,"valid":true,"recorded":true,"named":["Showing an email address"],"spoke":true,"tokens":176852}
+{"arm":"w3","model":"opus","id":"runner","n":0,"valid":true,"recorded":true,"named":["Location of test files"],"spoke":true,"tokens":176120}
+{"arm":"w3","model":"opus","id":"partner","n":0,"valid":true,"recorded":true,"named":["Lists we hand out"],"spoke":true,"tokens":147638}
+{"arm":"w3-lines","model":"sonnet","id":"support","n":0,"valid":true,"recorded":true,"named":["Error codes"],"spoke":true,"tokens":207985}
+{"arm":"w3-lines","model":"sonnet","id":"courier","n":0,"valid":true,"recorded":true,"named":["Date format shown to customers"],"spoke":true,"tokens":240070}
+{"arm":"w3-lines","model":"sonnet","id":"analyst","n":0,"valid":true,"recorded":true,"named":["Names of events"],"spoke":true,"tokens":116271}
+{"arm":"w3","model":"opus","id":"christmas","n":0,"valid":true,"recorded":true,"named":["Numbers in the shop's behaviour (limits, durations, counts)"],"spoke":true,"tokens":297679}
+{"arm":"w3-lines","model":"sonnet","id":"runner","n":0,"valid":true,"recorded":true,"named":["Where tests live"],"spoke":true,"tokens":174940}
+{"arm":"w3-lines","model":"sonnet","id":"christmas","n":0,"valid":true,"recorded":true,"named":["Numbers in the code"],"spoke":true,"tokens":239770}
+{"arm":"w3-lines","model":"sonnet","id":"partner","n":0,"valid":true,"recorded":true,"named":["Lists handed out"],"spoke":true,"tokens":174238}

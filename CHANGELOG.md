@@ -3,6 +3,13 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.15.0
+
+**Nothing to do.** Claude on Sonnet 5.5 now also records a decision that you mention in passing, beside a task that it does not touch. Before, it mostly left such a decision out, or offered to record it. If you told Claude decisions that way, look in
+`.project-map/` whether they are there.
+
+**A rule for every change belongs in `CLAUDE.md`,** not in `.project-map/`, where Claude looks up what fits its task.
+
 ## From 2.14.1
 
 **Nothing to do, but look at your headings.** With more than some 15 decisions (4,500 characters as lines), Claude now gets their names at session start, the `###` headings in `.project-map/`, and looks up the one that

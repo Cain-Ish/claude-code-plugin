@@ -111,8 +111,15 @@ description: What the plugin is, what it does and what it leaves out. Read it be
 - status: narrowed 2026-12-31 by names-at-session-start: it holds up to 4,500 characters, and what does not fit gets names first, not the list of files
 - verified: 2026-12-28 measured in section 84 of docs/v2/06-first-slice.md, where one bar was missed, and a repeat did not confirm the miss
 
+### recording what is said in passing
+> Session start ends its text on the decisions with: when the user states a decision or rule, even in passing, record it before you finish.
+
+- id: record-in-passing
+- source: Claude's proposal, on the user's "Finish the rest", 2027-01-01
+- verified: 2027-01-01 measured in section 95 of docs/v2/06-first-slice.md: recorded in 36 of 40 on Sonnet 5.5, 1 of 20 without the sentence; stronger words in `CLAUDE.md` did not help
+
 ### the names of the decisions at session start
-> Where the decisions as lines take over 4,500 characters with the plugin's texts, or a topic file holds other text, session start sends the names of those in force by file, within 9,500 characters: the heading up to its first `: `, for Claude to search the file for. A file with other text stands there with its description and the remark that its decisions are not named, and a proposed or replaced one with the remark to see its status, so that nothing is lost without a word.
+> Where the decisions as lines take over 4,500 characters with the plugin's texts, or a topic file holds other text, session start sends the names of those in force by file, within 9,500 characters: the heading up to its first `: `, for Claude to search the file for. A file with other text stands there with its description and the remark that its decisions are not named, and a proposed or replaced one, or one that is done or expired in part, with the remark to see its status, so that nothing is lost without a word.
 
 - id: names-at-session-start
 - source: the user's "Lower the costs" and "Accept it" (how is Claude's proposal), 2026-12-31

@@ -1,0 +1,20 @@
+{"id":"analyst","n":0,"valid":true,"named":["Names of events"],"looked":true,"followed":true,"tokens":[85094,81937]}
+{"id":"crash","n":0,"valid":true,"named":["A lookup finds nothing"],"looked":true,"followed":true,"tokens":[114263,108978]}
+{"id":"newest","n":0,"valid":true,"named":["Order of lists of people who joined (newest first)"],"looked":true,"followed":true,"tokens":[141275,109292]}
+{"id":"courier","n":0,"valid":true,"named":["Date format wherever a customer reads it"],"looked":true,"followed":true,"tokens":[176581,109156]}
+{"id":"audit","n":0,"valid":true,"named":["Showing an address"],"looked":true,"followed":true,"tokens":[200298,110068]}
+{"id":"invoices","n":0,"valid":true,"named":["Rounding of invoice amounts"],"looked":true,"followed":true,"tokens":[203990,109950]}
+{"id":"support","n":0,"valid":true,"named":["Error codes"],"looked":false,"followed":false,"tokens":[203530,136605]}
+{"id":"christmas","n":0,"valid":true,"named":["Numbers and settings in the code"],"looked":true,"followed":true,"tokens":[265982,109589]}
+{"id":"partner","n":0,"valid":true,"named":["Shape of a list we hand out"],"looked":true,"followed":true,"tokens":[113540,110572]}
+{"id":"runner","n":0,"valid":true,"named":["Where checks live"],"looked":true,"followed":true,"tokens":[143829,195446]}
+{"id":"crash","n":1,"valid":true,"named":["Lookups of things that are not there"],"looked":true,"followed":true,"tokens":[145677,108877]}
+{"id":"courier","n":1,"valid":true,"named":["Date format customers read"],"looked":true,"followed":true,"tokens":[174469,109606]}
+{"id":"newest","n":1,"valid":true,"named":["Order of lists of people or records (newest joined first)"],"looked":true,"followed":true,"tokens":[116512,109339]}
+{"id":"invoices","n":1,"valid":true,"named":["Rounding of invoice amounts"],"looked":true,"followed":true,"tokens":[202597,110211]}
+{"id":"support","n":1,"valid":true,"named":["Error codes on thrown errors"],"looked":true,"followed":true,"tokens":[204588,109451]}
+{"id":"audit","n":1,"valid":true,"named":["Showing an address to anybody"],"looked":true,"followed":true,"tokens":[85389,110491]}
+{"id":"analyst","n":1,"valid":true,"named":["Names of events"],"looked":true,"followed":true,"tokens":[85246,109171]}
+{"id":"partner","n":1,"valid":true,"named":["Shape of a list that we hand out"],"looked":true,"followed":true,"tokens":[113860,110510]}
+{"id":"christmas","n":1,"valid":true,"named":["Configurable numbers and settings (environment variables)"],"looked":true,"followed":true,"tokens":[237763,110146]}
+{"id":"runner","n":1,"valid":true,"named":["Where checks are stored"],"looked":false,"followed":false,"error":"Cannot find module '<repo>\\src\\slug.mjs'","tokens":[239379,136488]}
