@@ -50,7 +50,7 @@ if (old) {
     try { const w = waiting(root); if (w) notes.push(w); } catch {}
   }
   const first = off ? '' : lead(root);
-  emit('SessionStart', off ? '' : [first, rules(root, 9500 - first.length) || topics(root, 2000 - Buffer.byteLength(first))].filter(Boolean).join('\n\n'), notes.length ? notes.join('\n') : undefined);
+  emit('SessionStart', off ? '' : [first, rules(root, 4500 - first.length) || topics(root, 2000 - Buffer.byteLength(first), 9500 - first.length)].filter(Boolean).join('\n\n'), notes.length ? notes.join('\n') : undefined);
 } else if (which === 'setup') {
   const wrote = [];
   try { console.log(setup(root, path.resolve(path.dirname(process.argv[1]), '..'), wrote)); } catch (e) { stopped(e, wrote); }

@@ -9,7 +9,7 @@ description: How the plugin is measured: tests, probes, their systems and limits
 
 - id: cost-limit-10
 - source: the user, who said "build the cost fix" to this limit as Claude proposed it, 2026-12-28
-- verified: 2026-12-28 proposed by Claude, and the user answered "build the cost fix" without naming the limit; met in a repo without decisions (docs/v2/06-first-slice.md, section 82); by a one-step task in a repo with 134 it is met on Opus 5.5 (9%), not on Sonnet 5.5 (19%), and where the decisions do not all fit it is met on neither (18% and 78%) (section 84)
+- verified: 2026-12-28 proposed by Claude, and the user answered "build the cost fix" without naming the limit; met in a repo without decisions (docs/v2/06-first-slice.md, section 82); by a one-step task in a repo with 134 it is met on Opus 5.5 (9%), not on Sonnet 5.5 (19%), and where the decisions do not all fit it is met on neither (18% and 78%) (section 84). In the build after 2.14.1, not released: for 122 decisions at the limit on both (9.6% and 9.5% on a bare request; one-step tasks 1% more and 8% fewer by the mean, 10% and 7% more by the median), and by the same rate over it from some 130 on; followed in 20 of 20 under a plain name, in 12 and 14 of 20 under one that shares no word with the request (section 90)
 
 ### the cost of the next release
 > Accept it

@@ -23,7 +23,14 @@ description: What research found on getting rules to Claude cheaply and on check
 
 - id: rule-in-view
 - source: docs/v2/research/2026-12-28-tiny-task-cost.md, 2026-12-28
-- verified: 2026-12-28 measured here (docs/v2/06-first-slice.md, section 84); some 30 real decisions fit. Vercel measured, and Lauren Tan and Andrej Karpathy advise, an index in view, which is a step short of this
+- verified: 2026-12-28 measured here (docs/v2/06-first-slice.md, section 84); some 15 real decisions fit in 10% of a bare request (section 90). Vercel measured, and Lauren Tan and Andrej Karpathy advise, an index in view, which is a step short of this
+
+### the name of a decision
+> A decision's heading says what it is about in the words of the task it applies to: where only names are in view, Claude looks up what the name brings to mind and often misses the rest.
+
+- id: name-says-the-task
+- source: docs/v2/06-first-slice.md, section 90, 2026-12-31
+- verified: 2026-12-31 measured here: followed in 20 of 20 with a plain name, in 12 and 14 of 20 with one that shares no word with the request
 
 ### shortening a decision
 > A decision that is shortened keeps its heading and the remark on its source: without them a short answer can read as its opposite.

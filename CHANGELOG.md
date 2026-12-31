@@ -3,16 +3,23 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.14.1
+
+**Nothing to do, but look at your headings.** With more than some 15 decisions (4,500 characters as lines), Claude now gets their names at session start, the `###` headings in `.project-map/`, and looks up the one that
+fits its task. Before, it got lines up to some 30 decisions, and above that the names of the files, of which it often opened one for nothing: a one-line task in a repo with 122 decisions took twice the tokens of plain Claude on Sonnet 5.5, and now takes at most about 10% more.
+
+**So a heading should say what its decision is about,** in the words that someone would use for the task: "Lookups that find nothing", not "Crashes". Ask Claude to go through the headings in `.project-map/` if yours are short.
+
 ## From 2.14.0
 
 **Nothing to do.** A session that moves into a git worktree now gets the worktree's decisions at session start. Before, it got those of the folder where the session started.
 
 ## From 2.13.6
 
-**Nothing to do for the main change:** at session start Claude now gets every decision in force as one line, so it opens no file to find them. That takes fewer steps, so fewer tokens. Where they do not fit (some 30 decisions as people write
+**Nothing to do for the main change:** at session start Claude gets every decision in force as one line, so it opens no file to find them. That takes fewer steps, so fewer tokens. In 2.14.0 and 2.14.1, where they do not fit (some 30 decisions as people write
 them, 9,500 characters), Claude gets the names of the files in `.project-map/` that hold decisions, and reads only those that fit the task.
 
-**If your repo has few decisions and Claude still opens the files,** look in `.project-map/` for text that is not an entry, such as a rule in plain sentences. One such text sends the whole repo to the file names, so that the rule is not
+**If your repo has few decisions and Claude still opens the files,** look in `.project-map/` for text that is not an entry, such as a rule in plain sentences. One such text keeps the whole repo from getting lines, so that the rule is not
 overlooked. Ask Claude to turn it into an entry.
 
 **If all your decisions sit in one long file,** such as `captured.md` from an early version, commit it and run `/team-decisions:setup`. It offers to split the file by area. On your yes, Claude moves each decision word for word, without its old

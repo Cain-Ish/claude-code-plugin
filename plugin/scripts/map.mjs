@@ -92,21 +92,29 @@ export const leadOf = (texts) => texts.map(([, t]) => t).join('\n\n');
 export const entries = (text) => text.replace(/^﻿/, '').replace(/\r/g, '').split(/^(?=#{1,3} )/m).filter((b) => b.startsWith('### ') && /^>/m.test(b)).map((b) => b.trim());
 export const LONG = 16000;
 const plain = (b) => decode(b).replace(/^\ufeff/, '').replace(/\r/g, '');
-const FRONT = /^---\n[\s\S]*?\n---(?=\n|$)/;
+const FRONT = /^---\n(?:(?!#).*\n)*?---(?=\n|$)/;
 export const topicFiles = (root) => mapMd(root).filter((f) => ![`${MAP}/readme.md`, `${MAP}/dreams.md`].includes(f.toLowerCase())).sort();
-export function topics(root, room) {
-  if (room < 700) return '';
-  const lines = [];
+const ENDED = /^(expired|done)\b|:\s*nothing( of it)?\s*([.;].*)?$/i;
+export function topics(root, room, wide) {
+  const lines = [], names = [];
+  let named = false, gaps = '';
   try {
     for (const f of topicFiles(root)) {
       const b = readMapFile(root, f), text = b ? plain(b) : null;
-      const front = FRONT.exec(text ?? '')?.[0] ?? '';
-      if (text !== null && !entries(text).length && !text.slice(front.length).replace(/^#.*$/gm, '').trim()) continue;
+      const front = FRONT.exec(text ?? '')?.[0] ?? '', all = entries(text ?? '');
+      const other = all.reduce((t, e) => t.replace(e, () => ''), (text ?? '').slice(front.length)).replace(/^#.*$/gm, '').trim() || all.some((e) => /^####/m.test(e));
+      const now = all.filter((e) => ![...e.matchAll(/^- status:[ \t]*(.+)$/gm)].some(([, s]) => ENDED.test(s.trim())));
+      if (text !== null && !now.length && !other) continue;
       const about = /^description:[ \t]*([^\s>|].*)$/m.exec(front)?.[1];
       lines.push(`- \`${safeName(f)}\`: ${safeName(about ?? 'decisions on many areas').slice(0, 160)}${text?.length > LONG ? ` (long: ${about ? '' : 'before any change, '}search it for the words of that change and of its kind, such as "button" or "form", with the lines around them; do not read it whole)` : ''}`);
+      if (text === null || other) { names.push(`${lines.at(-1)} (its decisions are not named here)`); gaps = ' Where a file says that its decisions are not named here, read it if its description fits your change.'; }
+      else named = names.push(`- \`${safeName(f)}\`: ${[...new Set(now.map((e) => safeName(e.split('\n')[0].slice(4).trim().replace(/(?<=.): .*/, '')) + (/^- (proposed:|status:[ \t]*(replaced|superseded)\b)/m.test(e) ? ' (see its status)' : '')))].join('; ')}`);
     }
   } catch { return ''; }
   const readme = 'Read its README only to record or review decisions.';
+  const short = [`The names of this project's decisions in force, ${gaps ? '' : 'all of them, '}by file. Most changes touch none: then do the work at once, as you would without them, and look nothing up in \`${MAP}/\`. When a name fits your change, search its file for that name, with the 8 lines after each match, in parallel with anything else you read.${gaps} ${readme}`, ...names].join('\n');
+  if (named && short.length <= wide) return short;
+  if (room < 700) return '';
   if (!lines.length) return `\`${MAP}/\` holds no decision yet, so do not look there before a change. ${readme}`;
   const head = "These files hold this project's decisions. Read the ones that your change touches together with the code, in the same step";
   let n = 0;
@@ -127,7 +135,7 @@ export function rules(root, room) {
         const keys = body.flatMap((l) => /^- (\w+):/.exec(l)?.[1] ?? []);
         if (!body.every((l) => FIELD.test(l)) || new Set(keys).size < keys.length) return '';
         const status = field('status') ?? '';
-        if (/^(expired|done)\b|:\s*nothing( of it)?\s*([.;].*)?$/i.test(status)) continue;
+        if (ENDED.test(status)) continue;
         const [, from, said] = /^([^(]*)(.*)$/.exec((field('source') ?? '').replace(/,\s*\d{4}-\d{2}-\d{2}(?![\w-])/, '')), who = from.trim() || 'a source not named';
         const rule = body.filter((l) => l.startsWith('>')).map((l) => l.slice(1).trim()).join(' '), area = title.slice(4).trim();
         const starts = rule.toLowerCase().startsWith(area.toLowerCase()) && !/^[\p{L}\p{N}]/u.test(rule.slice(area.length));
