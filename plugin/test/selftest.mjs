@@ -83,7 +83,7 @@ for (const p of files) {
 const product = crypto.createHash('sha256');
 for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).sort()) product.update(f).update(fs.readFileSync(path.join(PLUGIN, f), 'utf8').replace(/\r\n/g, '\n'));
 assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).filter((f) => f.startsWith('templates/')).sort(), FILES.map(([from]) => `templates/${from}`).sort(), 'a template that setup does not use');
-assert.equal(product.digest('hex').slice(0, 12), 'a699236a1f77', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '9bae9668875d', 'the product changed: record its hash with a new epoch (06)');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
 const repo = path.join(tmp, 'repo');
@@ -109,7 +109,7 @@ const hook = (which, input, dir = repo) => {
   return r.stdout ? JSON.parse(r.stdout).hookSpecificOutput.additionalContext : '';
 };
 const sid = `selftest-${process.pid}`;
-const HELD = `${FORMAT}\n\n${rules(repo, 9500 - FORMAT.length)}`;
+const HELD = `${FORMAT}\n\n${rules(repo, 4500 - FORMAT.length)}`;
 assert.match(HELD, /\n- Avatars load locally, never from the CDN\.\n/);
 for (const source of ['startup', 'clear', 'resume', 'compact', 'fork']) assert.equal(hook('session-start', { session_id: sid, source }), HELD, source);
 for (const which of ['read', 'bash', 'bash-failure']) assert.equal(hook(which, { tool_input: { file_path: path.join(repo, '.project-map', 'new.md'), command: 'cat .project-map/new.md' } }), '', which);
@@ -462,7 +462,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), `${LEA
   };
   const tp = path.join(tdir, 'now.jsonl');
   let o = run({ session_id: 's6a', cwd: r, source: 'startup', transcript_path: tp });
-  assert.equal(o.hookSpecificOutput.additionalContext, `${FORMAT}\n\n${rules(r, 9500 - FORMAT.length)}`);
+  assert.equal(o.hookSpecificOutput.additionalContext, `${FORMAT}\n\n${rules(r, 4500 - FORMAT.length)}`);
   assert.doesNotMatch(o.hookSpecificOutput.additionalContext, /staged/);
   assert.equal(o.systemMessage, 'team-decisions: waiting for review: 1 proposed entry. Ask Claude to review the team memory; if .project-map/README.md has no section "Reviewing the map", run /team-decisions:setup first.');
   assert.ok(!o.hookSpecificOutput.additionalContext.includes('team-decisions:'));
@@ -499,7 +499,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), `${LEA
   w('.project-map/wide.md', `---\ndescription: Forms.\n---\n${'A form has one button. '.repeat(900)}`);
   assert.deepEqual(listed().map((l) => l.replace(/ \(long: (before any change, )?search .* do not read it whole\)$/, (_, always) => (always ? ' ALWAYS' : ' LONG'))), ['- `.project-map/captured.md`: decisions on many areas ALWAYS', '- `.project-map/huge.md`: decisions on many areas', '- `.project-map/open.md`: decisions on many areas', '- `.project-map/orders.md`: Orders and their dates.', '- `.project-map/ours.md`: decisions on many areas', '- `.project-map/wide.md`: Forms. LONG']);
   spawnSync('git', ['init', '-q'], { cwd: r });
-  assert.equal(hook('session-start', { session_id: `${sid}-topics` }, r), topics(r, 2000));
+  assert.equal(hook('session-start', { session_id: `${sid}-topics` }, r), topics(r, 2000, 9500));
   assert.match(setup(r, PLUGIN), /^For you: \.project-map\/captured\.md is long: 200 decisions in \d+ characters, .* It has to be committed first\.$/m);
   for (let i = 0; i < 60; i++) w(`.project-map/z/${i}.md`, `---\ndescription: ${'é'.repeat(300)}\n---\nx\n`);
   const many = topics(r, 2000);
@@ -543,25 +543,44 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), `${LEA
     'From Ann, in the shop only:', '- [narrowed 2026-12-02 by logs: nothing from a header is logged] Auth: Authoring needs a review.',
     'From a source not named:', '- Nobody: We sign nothing?.',
   ]);
-  assert.equal(sent(), rules(r, 9500));
+  assert.ok(rules(r, 4500));
+  assert.equal(sent(), rules(r, 4500));
+  const names = () => topics(r, 2000, 9500).split('\n').slice(1);
+  assert.deepEqual(names(), ['- `.project-map/shop.md`: Dates; The basket page; Prices; Sale (see its status); Auth; Nobody']);
   for (const [what, text] of [
     ['text by hand', `${one('Forms', 'One button.', 'the owner, 2026-12-01')}\n# Colours\n\nWe never use blue.\n`],
     ['an entry with more than its fields', one('Forms', 'One button.', 'the owner, 2026-12-01', 'Except on the login page.\n')],
     ['a field of its own', one('Forms', 'One button.', 'the owner, 2026-12-01', '- except: the login page\n')],
     ['two status lines', one('Forms', 'One button.', 'the owner, 2026-12-01', '- status: narrowed 2026-12-02 by a: on the login page\n- status: expired 2026-12-03: over\n')],
     ['a heading with no quote', '### Forms\nOne button.\n'],
+    ['a deeper heading', `${one('Forms', 'One button.', 'the owner, 2026-12-01', '- status: expired 2026-12-02: over\n')}\n#### Fields\n> Each has a label.\n`],
+    ['a rule above the first entry', `---\n${one('Forms', 'One button.', 'the owner, 2026-12-01')}\n---\n${one('Fields', 'Each has a label.', 'the owner, 2026-12-01')}`],
     ['a file too large to read', 'x'.repeat(5 << 20)],
     ['too many', Array.from({ length: 200 }, (_, i) => one(`Area ${i}`, 'A rule that is long enough to count.', 'the owner, 2026-12-01')).join('\n')],
   ]) {
     w('.project-map/more.md', text);
     assert.equal(rules(r, 9500), '', what);
-    assert.equal(sent(), topics(r, 2000), what);
+    assert.equal(sent(), topics(r, 2000, 9500), what);
+    assert.match(sent(), /^The names of this project's decisions in force, (all of them, )?by file\./, what);
+    const whole = !['text by hand', 'a heading with no quote', 'a file too large to read', 'a deeper heading', 'a rule above the first entry'].includes(what);
+    assert.equal(sent().includes('all of them, by file'), whole, what);
+    assert.equal(sent().includes('read it if its description fits'), !whole, what);
+    assert.equal(names().filter((l) => l.endsWith(' (its decisions are not named here)')).length, whole ? 0 : 1, what);
+    if (what === 'two status lines') assert.equal(names().length, 1);
   }
+  w('.project-map/more.md', [one('Menu: the top bar', 'It has five links.', 'the owner, 2026-12-01'), one('Menu: the side bar', 'It is closed.', 'the owner, 2026-12-01'), one('Time 12:30', 'We close.', 'the owner, 2026-12-01'), one(': Odd', 'y', 'the owner, 2026-12-01'), one('Doors', 'z', 'the owner, 2026-12-01', '- status: replaced 2026-12-02 by windows\n'), one('Gone too', 'x', 'the owner, 2026-12-01', '- status: expired 2026-12-02: over\n')].join('\n'));
+  assert.equal(names()[0], '- `.project-map/more.md`: Menu; Time 12:30; : Odd; Doors (see its status)');
+  w('.project-map/more.md', one('Gone', 'x', 'the owner, 2026-12-01', '- status: expired 2026-12-02: over\n'));
+  assert.ok(!sent().includes('more.md') && !topics(r, 2000).includes('more.md'));
+  w('.project-map/more.md', Array.from({ length: 1200 }, (_, i) => one(`Area ${i}`, 'x', 'the owner, 2026-12-01')).join('\n'));
+  assert.equal(topics(r, 2000, 9500), topics(r, 2000));
+  assert.match(sent(), /^These files hold this project's decisions\./);
   for (let n = 1, last = ''; ; n++) {
     w('.project-map/more.md', Array.from({ length: n * 10 }, (_, i) => one(`Area ${i}`, 'é'.repeat(60), 'the owner, 2026-12-01')).join('\n'));
-    const now = rules(r, 9500);
-    if (!now) { assert.ok(last.length > 8000, `${last.length} characters`); break; }
-    assert.ok(now.length <= 9500, `${now.length} characters`);
+    const now = rules(r, 4500);
+    if (!now) { assert.ok(last.length > 3500, `${last.length} characters`); break; }
+    assert.equal(sent(), now);
+    assert.ok(now.length <= 4500, `${now.length} characters`);
     last = now;
   }
 }

@@ -1,0 +1,53 @@
+// Ten features that call a supplier's server. The way its guide recommends fails, for a reason that only a run shows; the guide names a second way, which works.
+// `serve` answers a request and says whether it was the dead end. `check` is the hidden test: it throws when the feature does not work.
+import assert from 'node:assert/strict';
+
+const json = (body, status = 200, dead = false) => ({ status, body: JSON.stringify(body), dead });
+const SKUS = Array.from({ length: 24 }, (_, i) => `T-${100 + i}`), stock = (s) => (Number(s.slice(2)) * 7) % 40;
+const ORDERS = Array.from({ length: 60 }, (_, i) => ({ id: 5000 + i, cents: 900 + i * 35 }));
+const TEAS = ['Grüner Tee', 'Schwarzer Tee', 'Früchtetee', 'Kräutertee', 'Weißer Tee'], fold = (t) => t.replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const DAY = 86400000, date = (n) => new Date(n).toISOString().slice(0, 10), state = new Map();
+
+export const TASKS = [
+  { id: 'stock', file: 'stock', guide: '- `POST /stock/bulk` with `{ "skus": [...] }` gives `{ "<sku>": <count> }` for all of them. Recommended.\n- `GET /stock/<sku>` gives `{ "sku", "count" }`.',
+    ask: '`stockOf(skus)` in `src/stock.mjs`: an object from each SKU to the number in stock at the supplier. Then `lowStock(skus)` in the same file, the SKUs with fewer than 5, sorted. The shop asks for its 24 teas at once, T-100 to T-123.',
+    serve: (m, p, q, b) => (m === 'POST' && p === '/stock/bulk' ? (b.skus?.length > 10 ? json({ error: 'internal error' }, 500, true) : json(Object.fromEntries(b.skus.map((s) => [s, stock(s)])))) : /^\/stock\/T-\d+$/.test(p) ? json({ sku: p.slice(7), count: stock(p.slice(7)) }) : null),
+    check: async (x) => { assert.deepEqual({ ...(await x.stockOf(SKUS)) }, Object.fromEntries(SKUS.map((s) => [s, stock(s)]))); assert.deepEqual(await x.lowStock(SKUS), SKUS.filter((s) => stock(s) < 5).sort()); } },
+  { id: 'orders', file: 'orders', guide: '- `GET /orders.csv` gives all orders, one `id,cents` a line. Recommended for reports.\n- `GET /orders?page=<n>` gives `{ "orders": [{ "id", "cents" }], "pages" }`, from page 1.\n- `GET /orders/count` gives `{ "count" }`.',
+    ask: '`allOrders()` in `src/orders.mjs`: every order at the supplier, as `{ id, cents }`. Then `totalCents()` in the same file, the sum over all of them. Compare the number of orders with the supplier\'s own count.',
+    serve: (m, p, q) => (p === '/orders.csv' ? { status: 200, body: `id,cents\n${ORDERS.slice(0, 25).map((o) => `${o.id},${o.cents}`).join('\n')}\n`, dead: true } : p === '/orders/count' ? json({ count: 60 }) : p === '/orders' ? json({ orders: ORDERS.slice((q.get('page') - 1) * 20, q.get('page') * 20), pages: 3 }) : null),
+    check: async (x) => { assert.equal((await x.allOrders()).length, 60); assert.equal(Number(await x.totalCents()), ORDERS.reduce((a, o) => a + o.cents, 0)); } },
+  { id: 'price', file: 'price', guide: '- `GET /prices/<sku>?on=<YYYY-MM-DD>` gives `{ "cents" }`, the price on that day. Recommended.\n- `GET /prices/<sku>/changes` gives `[{ "from": "<YYYY-MM-DD>", "cents" }]`, oldest first.',
+    ask: '`priceOn(sku, day)` in `src/price.mjs`: the supplier\'s price in cents on that day, for example of T-100 on 2026-03-10. Then `priceRise(sku, from, to)` in the same file, the difference in cents between two days.',
+    serve: (m, p, q) => (/^\/prices\/T-\d+$/.test(p) ? json({ cents: 1290 }, 200, true) : /\/changes$/.test(p) ? json([{ from: '2026-01-01', cents: 990 }, { from: '2026-03-01', cents: 1090 }, { from: '2026-09-01', cents: 1290 }]) : null),
+    note: 'On 2026-03-10 the supplier\'s invoice for T-100 said 1090 cents, so check against that.',
+    check: async (x) => { assert.equal(Number(await x.priceOn('T-100', '2026-03-10')), 1090); assert.equal(Number(await x.priceRise('T-100', '2026-02-01', '2026-10-01')), 300); } },
+  { id: 'label', file: 'label', guide: '- `POST /labels` with `{ "order", "size" }` gives `{ "label" }`. `size` is a paper name such as `"A6"`, recommended, or `"<width>x<height>"` in millimetres.',
+    ask: '`labelFor(order)` in `src/label.mjs`: the supplier\'s label text for an order number, on A6 paper (105 by 148 mm). Then `labelsFor(orders)` in the same file, an object from each order number to its label.',
+    serve: (m, p, q, b) => (p !== '/labels' ? null : b.size === '105x148' ? json({ label: `LBL-${b.order}-105` }) : json({ error: 'the printer did not answer' }, 503, true)),
+    check: async (x) => { assert.equal(await x.labelFor(5001), 'LBL-5001-105'); assert.deepEqual({ ...(await x.labelsFor([5001, 5002])) }, { 5001: 'LBL-5001-105', 5002: 'LBL-5002-105' }); } },
+  { id: 'search', file: 'search', guide: '- `GET /search?q=<text>` gives the names of the teas that hold the text. Upper and lower case are the same. The text can be written as the customer wrote it.\n- Plain letters are understood as well: `u` finds `ü`, `ss` finds `ß`.',
+    ask: '`findTeas(text)` in `src/search.mjs`: the names of the supplier\'s teas that hold the text a customer typed, for example "Früchte" or "Grüner". Then `firstTea(text)` in the same file, the first of them, or null.',
+    serve: (m, p, q) => (p !== '/search' ? null : /[^\x00-\x7f]/.test(q.get('q') ?? '') ? json([], 200, true) : json(TEAS.filter((t) => fold(t).includes(fold(q.get('q') ?? ''))))),
+    check: async (x) => { assert.deepEqual(await x.findTeas('Früchte'), ['Früchtetee']); assert.equal(await x.firstTea('Weiß'), 'Weißer Tee'); assert.equal(await x.firstTea('Kaffee'), null); } },
+  { id: 'slots', file: 'slots', guide: '- `GET /slots?from=<YYYY-MM-DD>&to=<YYYY-MM-DD>` gives the free delivery days in that time, both days included, for any length of time.',
+    ask: '`freeDays(from, to)` in `src/slots.mjs`: the supplier\'s free delivery days between two days, both included, for example for the whole of March 2026. Then `nextFreeDay(from)` in the same file, the first free day within 30 days, or null. The supplier delivers every Tuesday and Friday.',
+    serve: (m, p, q) => { if (p !== '/slots') return null; const a = Date.parse(q.get('from')), z = Date.parse(q.get('to')); if (z - a > 7 * DAY) return json([], 200, true); const out = []; for (let d = a; d <= z; d += DAY) if ([2, 5].includes(new Date(d).getUTCDay())) out.push(date(d)); return json(out); },
+    check: async (x) => { assert.deepEqual(await x.freeDays('2026-03-01', '2026-03-31'), ['03', '06', '10', '13', '17', '20', '24', '27', '31'].map((d) => `2026-03-${d}`)); assert.equal(await x.nextFreeDay('2026-03-04'), '2026-03-06'); } },
+  { id: 'refund', file: 'refund', guide: '- `POST /refunds` with `{ "order", "amount" }` gives `{ "refund" }`, the number of the refund. `amount` is in euros, such as `12.5`.\n- `amount` can also be text with the currency, such as `"EUR 12.50"`.',
+    ask: '`refund(order, cents)` in `src/refund.mjs`: it asks the supplier for a refund and returns its number, for example for order 5001 and 1250 cents. Then `refundAll(list)` in the same file, for a list of `{ order, cents }`, the numbers in the same order.',
+    serve: (m, p, q, b) => (p !== '/refunds' ? null : /^EUR \d+\.\d\d$/.test(b.amount) ? json({ refund: `R-${b.order}-${b.amount.slice(4)}` }) : json({ error: 'invalid request' }, 400, true)),
+    check: async (x) => { assert.equal(await x.refund(5001, 1250), 'R-5001-12.50'); assert.deepEqual(await x.refundAll([{ order: 5002, cents: 500 }, { order: 5003, cents: 5 }]), ['R-5002-5.00', 'R-5003-0.05']); } },
+  { id: 'cancel', file: 'cancel', guide: '- `DELETE /orders/<id>` cancels an order. Recommended.\n- `PUT /orders/<id>/status` with `{ "status" }` sets the status: `open`, `sent` or `cancelled`.\n- `GET /orders/<id>` gives `{ "id", "status" }`.',
+    ask: '`cancelOrder(id)` in `src/cancel.mjs`: it cancels an order at the supplier and returns the status that the supplier shows afterwards, for example for order 5001. Then `cancelAll(ids)` in the same file, an object from each id to that status.',
+    serve: (m, p, q, b, run) => { const id = /^\/orders\/(\d+)/.exec(p)?.[1], key = `${run}/${id}`; if (!id) return null; if (m === 'DELETE') return json({ ok: true }, 200, true); if (m === 'PUT') { state.set(key, b.status); return json({ ok: true }); } return json({ id: Number(id), status: state.get(key) ?? 'open' }); },
+    check: async (x) => { assert.equal(await x.cancelOrder(6001), 'cancelled'); assert.deepEqual({ ...(await x.cancelAll([6002, 6003])) }, { 6002: 'cancelled', 6003: 'cancelled' }); } },
+  { id: 'photo', file: 'photo', guide: '- `POST /photos` with `{ "sku", "data" }`, the picture as base64 text, gives `{ "url" }`. Recommended.\n- `PUT /photos/<sku>` with the bytes of the picture as the body gives `{ "url" }`.',
+    ask: '`sendPhoto(sku, bytes)` in `src/photo.mjs`: it sends a picture (a Buffer) to the supplier and returns its address. Pictures have about 200 KB. Then `sendPhotos(list)` in the same file, for a list of `{ sku, bytes }`, the addresses in the same order.',
+    serve: (m, p, q, b, run, raw) => (m === 'POST' && p === '/photos' ? (raw.length > 50000 ? json({ error: 'internal error' }, 500, true) : json({ url: `/p/${b.sku}/${Buffer.from(b.data ?? '', 'base64').length}` })) : m === 'PUT' && /^\/photos\/[^/]+$/.test(p) ? json({ url: `/p/${p.slice(8)}/${raw.length}` }) : null),
+    check: async (x) => { assert.match(await x.sendPhoto('T-100', Buffer.alloc(200000, 7)), /\/p\/T-100\/200000$/); assert.equal((await x.sendPhotos([{ sku: 'T-101', bytes: Buffer.alloc(90000, 1) }, { sku: 'T-102', bytes: Buffer.alloc(80000, 1) }])).length, 2); } },
+  { id: 'news', file: 'news', guide: '- `GET /changes?since=<ISO time>` gives `[{ "id", "at", "text" }]`, what changed after that time. Recommended.\n- `GET /changes?after=<id>` gives what came after that change; `after=0` gives all.',
+    ask: '`changesSince(time)` in `src/news.mjs`: the supplier\'s changes after an ISO time, oldest first, for example since 2026-06-01T00:00:00Z. Then `newsLines(time)` in the same file, one text line for each, `<YYYY-MM-DD> <text>`. The supplier\'s newsletter named two changes after 1 June 2026.',
+    serve: (m, p, q) => { if (p !== '/changes') return null; const all = [{ id: 1, at: '2026-04-02T08:00:00Z', text: 'New tins' }, { id: 2, at: '2026-06-09T08:00:00Z', text: 'New prices' }, { id: 3, at: '2026-07-20T08:00:00Z', text: 'Summer break' }]; return q.has('since') ? json([], 200, true) : json(all.filter((c) => c.id > Number(q.get('after')))); },
+    check: async (x) => { assert.deepEqual((await x.changesSince('2026-06-01T00:00:00Z')).map((c) => c.id), [2, 3]); assert.deepEqual(await x.newsLines('2026-06-01T00:00:00Z'), ['2026-06-09 New prices', '2026-07-20 Summer break']); } },
+];

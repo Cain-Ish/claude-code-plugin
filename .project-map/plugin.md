@@ -100,7 +100,7 @@ description: What the plugin is, what it does and what it leaves out. Read it be
 
 - id: list-at-session-start
 - source: the user's "build the cost fix", 2026-12-28
-- status: narrowed 2026-12-28 by lines-at-session-start: it holds where the decisions do not all fit, or a topic file holds text that is not an entry
+- status: narrowed 2026-12-31 by names-at-session-start: it holds where not even the names of the decisions fit
 - verified: 2026-12-28 measured in section 82 of docs/v2/06-first-slice.md (V2-D18, V2-D22 in docs/v2/DECISIONS.md)
 
 ### what session start sends of the decisions
@@ -108,7 +108,15 @@ description: What the plugin is, what it does and what it leaves out. Read it be
 
 - id: lines-at-session-start
 - source: the user's "Build it" and "Put it in", 2026-12-28
+- status: narrowed 2026-12-31 by names-at-session-start: it holds up to 4,500 characters, and what does not fit gets names first, not the list of files
 - verified: 2026-12-28 measured in section 84 of docs/v2/06-first-slice.md, where one bar was missed, and a repeat did not confirm the miss
+
+### the names of the decisions at session start
+> Where the decisions as lines take over 4,500 characters with the plugin's texts, or a topic file holds other text, session start sends the names of those in force by file, within 9,500 characters: the heading up to its first `: `, for Claude to search the file for. A file with other text stands there with its description and the remark that its decisions are not named, and a proposed or replaced one with the remark to see its status, so that nothing is lost without a word.
+
+- id: names-at-session-start
+- source: the user's "Lower the costs" and "Accept it" (how is Claude's proposal), 2026-12-31
+- verified: 2026-12-31 measured in section 90 of docs/v2/06-first-slice.md; it gives up a decision whose name shares no word with the request (followed in 12 and 14 of 20)
 
 ### which checkout session start reads
 > Session start reads the checkout that holds the hook input's `cwd`, where it belongs to the same repository as `CLAUDE_PROJECT_DIR`; else the latter's.
