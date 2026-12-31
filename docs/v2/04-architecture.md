@@ -1,6 +1,6 @@
 # v2 architecture
 
-**Status:** describes 2.14.1 (06, sections 82 to 88) with section 90's change, which is not released. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
+**Status:** describes 2.15.0 (06, sections 82 to 94). Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -61,7 +61,7 @@ It starts no other program: git is looked for on `PATH`, not run (06, section 53
   19% and 9% more on a one-step task in such a repo. With the list of files, where the decisions do not fit, in the same batch: 18% and 4% more, and 78% and 18% more. 2.13.6 cost 17% and 9% more, then 40% and 56%.
   With names, in a repo with 122 decisions that do not fit as lines (section 90): 1% more and 8% fewer on a one-step task by the mean, 10% and 7% more by the median, where 2.14.1 took 105% and 11% more by the mean. A bare request takes 9.6% and 9.5% more, and 9.3% where the lines just fit; from some 130 names on it is over 10%, by the same rate.
 - **Time:** at most 100 ms of added p95 at 1 session on every CI machine, and at 8 concurrent on the reference machine in its reference state (a
-  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8; with section 82's list and twelve topic files, on a machine not quite quiet: 38 and up to 89; with section 84's build, in the reference state: 42 to 48 at 1 session and 65 to 66 at 8; 2.14.1, in the same state: 22 to 24 and 35 to 42.
+  CPU sample of at most 10% before each run, empty Node at most 100 ms p95) (V2-D18). Measured for 2.12.0: 19 ms at 1 session and 32 at 8; with section 82's list and twelve topic files, on a machine not quite quiet: 38 and up to 89; with section 84's build, in the reference state: 42 to 48 at 1 session and 65 to 66 at 8; 2.14.1, in the same state: 22 to 24 and 35 to 42; 2.15.0: 26 to 37 and 45 to 53 (section 93).
 - **Code:** 559 product lines.
 
 ## Known weaknesses, each with its trigger
