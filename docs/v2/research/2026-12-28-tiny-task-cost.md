@@ -26,7 +26,7 @@ The build of section 82 takes four: it reads the topic file on code, then a sour
 Gemini (through agy) gave the same picture on its own. A summary of a page on intent retrieval was not checked: the page refuses automated reading.
 
 ## What the pilot tried
-- **Rank the decisions by the words of the prompt** ([rank.mjs](../probes/V2-D37-tiny/rank.mjs), no model). For 2 of 10 tasks the right decision shares no word with the
+- **Rank the decisions by the words of the prompt** ([rank.mjs](https://github.com/Cain-Ish/claude-code-plugin/blob/probes-archive-2.14/docs/v2/probes/V2-D37-tiny/rank.mjs), no model). For 2 of 10 tasks the right decision shares no word with the
   request, and for 2 more it comes 11th and 17th. V2-D22 found the same in October. Dropped.
 - **Send every decision in force, one line each, under who made it.** In the test map 134 entries take 32,000 characters, but their rules only 6,700. With the
   ended ones left out, the text is about 7,000 characters. Claude Code shows a hook's text in full up to 10,000. No file has to be opened. This is one step past the
@@ -77,4 +77,4 @@ On the user's word of the same day, these are entries in [guidelines.md](../../.
 - Files written by hand, without the entry format. The pilot then falls back to the list for the whole repo.
 - Subagents get no session-start text; there `CLAUDE.md` works as before.
 
-[Runs, script and the change as a patch](../probes/V2-D37-tiny/).
+[Runs, script and the change as a patch](https://github.com/Cain-Ish/claude-code-plugin/tree/probes-archive-2.14/docs/v2/probes/V2-D37-tiny).

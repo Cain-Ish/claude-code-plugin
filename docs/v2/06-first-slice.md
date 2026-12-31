@@ -2,7 +2,7 @@
 
 **Status:** the build log. It began on 2026-10-22 as the plan of the first slice; every build step since is registered at its end before it is built, with its
 result after. What the plugin is today: [04-architecture.md](04-architecture.md). The text down to "Step 2 in four commits" is the first slice's plan, as it stood then.
-Its `probes/` links resolve at tag `probes-archive` (up to 2.7.0) or `probes-archive-2.13` (2.8 to 2.13).
+Its `probes/` links resolve at tag `probes-archive` (up to 2.7.0) `probes-archive-2.13` (2.8 to 2.13) or `probes-archive-2.14` (up to 2.14.1).
 
 ## Order (PM1: outcome before input)
 
@@ -15073,3 +15073,14 @@ Ten sessions, none invalid ([rows](probes/V2-D14-priority/results/runs.jsonl)); 
   The driver waited 70 minutes for a quiet machine; then another session of the user's paused its tests, on the user's word.
 - **(d) pass, with section 85's one record left:** three installs are 2.14.1 and equal the product but for Claude Code's own `.in_use`; no repo changed; the hook exits 0 in each. This worktree's record still says 2.13.6, though the update answers "already at the latest version". In a throwaway repo with the plugin installed for it, one headless Haiku session was sent the main checkout's decision at its start, and the worktree's after `EnterWorktree` and `/compact`. No hook error.
 - **Not checked:** a session of the desktop app on 2.14.1 in a worktree; those running now loaded 2.14.0.
+
+## 89: clean-up after 2.14.1 (registered 2026-12-31, before the probes and branches go)
+**The user's word:** "make sure all is merged in this repo and old branches are removed and old code clean up". No release: the product does not change.
+- **(a) Test code for parts that are gone:** `fix8l.mjs`'s case on the dream's due line, which no code can print since 2.8.0, with all that only it uses; four unused names in `fix261.mjs`; two in field-check's `field.mjs`. *Pass:* the self-test, comments and validate; the TypeScript compiler's check for unused names finds none but two placeholder parameters; the product's hash stays `a699236a1f77`.
+- **(b) The probes** since 2.13 go to tag `probes-archive-2.14` and leave the branch, as sections 12 and 65 did with those before. *Pass:* the tag holds every file removed; nothing that runs needs the folder; no link to it is dead.
+- **(c) Branches:** every branch whose commits are all on `dev` or `main` goes. `audit-2.7.0` stayed until now, since only it holds the full list of that audit's findings: it becomes a tag of the same name, so that what points to it still resolves. A local research branch goes too: `dev`'s history holds its files, taken out again on 2026-12-25. *Pass:* only `dev` and `main` are left on GitHub.
+
+### 89: result (2026-12-31)
+- **(a) pass:** 49 lines fewer; the self-test, comments and validate pass on Windows, the product is unchanged (`a699236a1f77`).
+- **(b) pass:** the tag, on `89041168`, holds the 53 files removed. The links of `results.md` and of the note on tiny tasks go to it; this file and the ledger name the tag at their head.
+- **(c)** The tag `audit-2.7.0` is on that branch's last commit, `e30f0dda`. The branches go once this is merged.

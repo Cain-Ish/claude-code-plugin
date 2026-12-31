@@ -1,14 +1,10 @@
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const PLUGIN = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const imp = (f) => import(pathToFileURL(path.join(PLUGIN, 'scripts', f)).href);
 const { FILES } = await imp('setup.mjs');
-const NODE = process.execPath;
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-fix8l-'));
 let failed = 0;
 const check = (id, ok, why = '') => { console.log(`${ok ? 'pass' : 'FAIL'}  ${id}${ok ? '' : `: ${why}`}`); if (!ok) failed++; };
 const tryCheck = async (id, f) => { try { await f(); } catch (e) { check(id, false, e.message.split('\n')[0]); } };
@@ -18,21 +14,7 @@ const front = (f) => /^---\n([\s\S]*?)\n---\n/.exec(text(f))?.[1] ?? '';
 const desc = (f) => /^description: (.*)$/m.exec(front(f))?.[1] ?? '';
 const SK = { setup: 'skills/setup/SKILL.md' };
 const README = 'templates/project-map/README.md';
-const ostemp = path.join(tmp, 'ostemp');
-fs.mkdirSync(ostemp);
-const clean = { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(NoDefaultCurrentDirectoryInExePath|CLAUDE_PLUGIN_DATA|CLAUDE_PLUGIN_ROOT|CLAUDE_CODE_ENTRYPOINT|CLAUDE_PROJECT_DIR)$/i.test(k))), TEMP: ostemp, TMP: ostemp, TMPDIR: ostemp };
-let n = 0;
-const repoWith = (files) => {
-  const r = path.join(tmp, `r${++n}`);
-  fs.mkdirSync(r, { recursive: true });
-  const g = (...a) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd: r, encoding: 'utf8' });
-  g('init', '-q');
-  for (const [f, t] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(r, f)), { recursive: true }); fs.writeFileSync(path.join(r, f), t); }
-  g('add', '-A');
-  g('commit', '-qm', 'base');
-  return r;
-};
-console.log(`node ${process.version}; children run on ${spawnSync(NODE, ['-p', 'process.version'], { encoding: 'utf8' }).stdout.trim()}`);
+console.log(`node ${process.version}`);
 
 for (const [k, f] of Object.entries(SK)) await tryCheck(`1 no flag: ${k}`, () => check(`1 no flag: ${k}`, text(f).startsWith('---\n') && !text(f).includes('disable-model-invocation'), front(f)));
 const WHEN = {
@@ -52,25 +34,5 @@ await tryCheck("13 R-c 2.5.1's README", () => {
   check("13 R-c 2.5.1's README", (row?.[2] ?? []).includes('15a4bb133893f00e'), JSON.stringify(row));
 });
 
-
-const dueWorld = () => {
-  const r = repoWith({ '.project-map/decisions.md': '### a\n> Dates show as DD.MM.YYYY.\n', 'README.md': '# r\n' });
-  const data = path.join(tmp, `data${n}`);
-  const tdir = path.join(tmp, `t${n}`);
-  fs.mkdirSync(tdir);
-  for (let k = 0; k < 10; k++) fs.writeFileSync(path.join(tdir, `s${k}.jsonl`), '{}\n');
-  const start = (entry) => {
-    const x = spawnSync(NODE, [path.join(PLUGIN, 'scripts', 'hook.mjs'), 'session-start'], { encoding: 'utf8', input: JSON.stringify({ session_id: 'fix8l', cwd: r, source: 'startup', transcript_path: path.join(tdir, 'now.jsonl') }), env: { ...clean, CLAUDE_PROJECT_DIR: r, CLAUDE_PLUGIN_DATA: data, BRAIN_DIR: path.join(tmp, 'no-v1'), CLAUDE_CODE_ENTRYPOINT: entry } });
-    const j = JSON.parse(x.stdout || '{}');
-    return { ctx: j.hookSpecificOutput?.additionalContext ?? '', msg: j.systemMessage ?? '' };
-  };
-  return { r, data, start };
-};
-await tryCheck('R2 no due line for any sdk- entry point', () => {
-  const w = dueWorld();
-  const got = ['sdk-ts', 'sdk-py', 'sdk-cli', 'cli'].map((e) => { const s = w.start(e); return !/dream (is|would be) due/.test(s.ctx + s.msg); });
-  check('R2 no due line for any sdk- entry point', got.every(Boolean), JSON.stringify(got));
-});
-fs.rmSync(tmp, { recursive: true, force: true });
 console.log(failed ? `${failed} case(s) failed` : 'fix8l ok');
 process.exitCode = failed;
