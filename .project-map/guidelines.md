@@ -18,6 +18,13 @@ description: What research found on getting rules to Claude cheaply and on check
 - source: docs/v2/research/2026-12-28-tiny-task-cost.md, 2026-12-28
 - verified: 2026-12-28 measured here, by requests and tokens (docs/v2/06-first-slice.md, sections 82 and 84)
 
+### the plugin's language
+> Stay with plain Node scripts. For speed, drop the shell in front of Node before anything else: it is a third of the hook's time, and a native program could save at most some 40 ms more, once a session.
+
+- id: stay-with-node
+- source: docs/v2/research/2027-01-01-language.md (Claude's reading; look again when a hook runs at every tool call, or many users lack Node), 2027-01-01
+- verified: 2027-01-01 measured here on Windows; Rust and Go only by the start of a native program
+
 ### how a rule reaches Claude
 > Where it all fits, what has to be followed stands in view as one short line that holds the rule itself; the rest is opened only when it is needed.
 
