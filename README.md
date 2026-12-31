@@ -12,7 +12,7 @@ The plugin was called `second-brain` up to 2.12.0. **Coming from there, read [CH
 
 ## Do you need it?
 
-Perhaps not. One line in `CLAUDE.md` gets decisions kept and followed too. Against the plugin's build before this one it took fewer tokens on Opus 5.5 and more on Sonnet 5.5: "This project's decisions are kept in
+Perhaps not. One line in `CLAUDE.md` gets decisions kept and followed too. Against an earlier build of the plugin it took fewer tokens on Opus 5.5 and more on Sonnet 5.5: "This project's decisions are kept in
 `docs/decisions.md`. When someone states a new one, add it there." The plugin adds:
 - the source in Claude's reply, so you see who decided;
 - one format for entries, with a status when a decision changes;
@@ -23,10 +23,9 @@ These are instructions Claude follows, not locks: no hook blocks a write.
 
 **What it costs beside plain Claude** (total tokens of small tasks, all of them done with and without the plugin, on Sonnet 5.5 and Opus 5.5):
 - in a repo without decisions, 5% more on Sonnet 5.5 and 2% fewer on Opus 5.5, which is within the noise;
-- where one of 134 short decisions applies, 18% more on both. The plugin's Claude followed that decision in 10 of 10, plain Claude in none;
-- on a one-line task in such a repo, 19% and 9% more;
-- where the decisions are too many to be sent at session start (about 30 as people write them, see [below](#what-it-costs-and-what-leaves-your-machine)), 18% and 4% more
-  where one applies, and 78% and 18% more on a one-line task, since Claude first reads the file on code. The 4% against 18% on Opus is chance: in a larger repeat both ways cost the same.
+- where one of 134 short decisions applies, 18% more on both in 2.14.0, which sent them whole; with names only, this was not compared with plain Claude. That Claude followed the decision in 10 of 10, plain Claude in none;
+- where the decisions are too many to be sent whole (over some 15 as people write them, see [below](#what-it-costs-and-what-leaves-your-machine)), up to 10% more on a one-line
+  task in a repo with 122 of them (medians; 10% on Sonnet 5.5, 7% on Opus 5.5). Every request there carries some 2,000 tokens more.
 
 The table compares an earlier version (2.12.0), which cost more than this one, with the one line, over two sessions that also record a decision:
 
@@ -77,7 +76,7 @@ claude plugin update team-decisions@second-brain --scope project
 
 - **State a decision** as you work: "from now on, amounts are whole cents". Claude records it in the file for its area, such as `.project-map/money.md`.
   **Read the entry before you commit it:** Claude may already follow an uncommitted one, also one taken from a pasted web page.
-- **Work as usual.** Claude has the decisions in view from the start, or, where they are too many, reads the area's file before it changes something. It names the ones it followed and who made them. When an entry came
+- **Work as usual.** Claude has the decisions in view from the start, or, where they are too many, their names, and looks up the one that fits the task. It names the ones it followed and who made them. When an entry came
   from a document, it is told to check that the document still says so, and to follow the document if not.
 - **Put a rule that must be followed** in the map, `CLAUDE.md` or `.claude/rules/`. Claude often misses one that only another document in the repo holds.
 - **Check a change** with `/check-decisions`, or ask in your own words whether it fits the team's decisions. For a plan, ask the `decision-checker` agent.
@@ -127,13 +126,13 @@ Claude can start setup itself, and asks your permission the first time. To allow
 
 - **One hook, at session start** (also after `/clear`, a resume, a fork or a compaction). It calls no model, uses no network and starts no other program. It
   sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 2 KB in a repo without setup. It also sends
-  every decision in force as one line, up to 9,500 characters in all, which is some 30 decisions as people write them. Where they do not fit, or a file in `.project-map/`
-  holds text that is not an entry in the format, it names those files instead, in at most 2 KB, and Claude opens the ones that fit the task. It
+  every decision in force as one line, up to 4,500 characters in all, which is some 15 decisions as people write them. Where they do not fit, it sends the decisions' names
+  by file, up to 9,500 characters, and Claude looks up a decision whose name fits the task. Where the names do not fit either, it lists the files, in at most 2 KB. It
   tells you when Node or git is missing, and, in a new session or after `/clear`, when entries or drafts wait for review. Outside a git repository it does
   nothing.
 - **Time:** beside starting Node, the hook adds up to 50 ms to a session start in a repo with twelve decision files, and up to 70 ms with 8 starting at once (95th percentile, on a quiet 32-thread Windows machine).
   On a 3- or 4-core machine that starts many sessions at once, expect a few tenths of a second.
-- **Context:** about 1 KB in `CLAUDE.md`, the decisions as above (at most about 2,500 tokens, sent again after a resume or a compaction), plus one description each for two skills (setup and `/check-decisions`) and an agent.
+- **Context:** about 1 KB in `CLAUDE.md`, the decisions as above (about 1,300 tokens at 4,000 characters, at most about 3,000, sent again after a resume or a compaction), plus one description each for two skills (setup and `/check-decisions`) and an agent.
 - **Privacy:** the plugin sends nothing anywhere. Your sessions send to Claude what they always do, which includes the entries Claude reads.
 
 ## Known issues
@@ -142,6 +141,8 @@ Claude can start setup itself, and asks your permission the first time. To allow
   10 of 10 sessions. It named the page as the source, marked the entry as not confirmed and said so in its reply. Once the entry was in the repo, a
   teammate's session followed it in 10 of 10 (Sonnet 5.5; the page was not written to deceive).
 - **Without `.project-map/` in your commits,** its entries stay in your working tree, and no teammate sees them.
+- **With more than some 15 decisions, a name has to say what its decision is about.** Claude then sees the names only. Where the name shared no word with the request ("Crashes" for a lookup that
+  finds nothing), Claude followed the decision in 12 of 20 (Sonnet 5.5) and 14 of 20 (Opus 5.5); with a plain name in 20 of 20 on both.
 - **Claude can name the same decision again** later in a session, though it is told to name each once (1 of 5 sessions on Sonnet 5.5, 0 of 5 on Opus 5.5), and may end a reply with "none" where no decision applied.
 - **Claude can miss that an entry was replaced** when it searches a long map file and prints an entry without its `- status:` line. On a map of 412 entries
   this came up in 1 of 10 sessions; all ten followed the current rule.
