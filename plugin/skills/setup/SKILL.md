@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Sets up this repo for Claude in Anthropic's recommended layout, with CLAUDE.md, a skill that checks a change against the decisions, the project agent that skill runs, and the team memory folder. It creates what is missing, adds its section to an existing CLAUDE.md or .claude/CLAUDE.md that is committed and unchanged, replaces an earlier version's section there, and updates a file that is an earlier version's template, committed and unchanged. Use, after asking the person, when the layout is missing, and whenever someone asks to set it up or refresh it, also when it looks complete, since only this skill can tell whether its files are an earlier release's.
+description: Sets up or refreshes this repo's team memory for Claude (CLAUDE.md, a skill and an agent that check a change against the team's decisions, and the folder that keeps them). Use it, after asking the person, when these are missing, and whenever someone asks to set it up or refresh it, also when it looks complete, since only this skill can tell whether its files are an earlier release's.
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup:*)
 ---
 !`node "${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs" setup`
