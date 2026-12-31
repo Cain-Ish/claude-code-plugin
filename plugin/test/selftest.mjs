@@ -83,7 +83,7 @@ for (const p of files) {
 const product = crypto.createHash('sha256');
 for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).sort()) product.update(f).update(fs.readFileSync(path.join(PLUGIN, f), 'utf8').replace(/\r\n/g, '\n'));
 assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).filter((f) => f.startsWith('templates/')).sort(), FILES.map(([from]) => `templates/${from}`).sort(), 'a template that setup does not use');
-assert.equal(product.digest('hex').slice(0, 12), '9bae9668875d', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), 'a97b4d6c5785', 'the product changed: record its hash with a new epoch (06)');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
 const repo = path.join(tmp, 'repo');

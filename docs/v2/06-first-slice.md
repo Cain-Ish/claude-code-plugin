@@ -15140,7 +15140,7 @@ CLI 2.1.353, no invalid run ([rows](probes/V2-D18-names/results), (i)'s in `star
 - **Larger maps:** 122 names take 1,948 tokens. By that rate a bare request is over 10% from some 130 on; at the most, 9,500 characters, about 18%. Not measured.
 - **Without sessions:** self-test (product `9bae9668875d`, 559 lines), comments and validate pass. Gemini read the diff once and the decision-checker twice; what they found is above or in the plan. The status remark was read by neither.
 - **The user's word, the same day:** "Accept it", to "Do you accept sending only the names of decisions in projects with more than about 15? The alternative is to keep 2.14.1's way." The loss in (c), the 9.6% and the two misses had been reported before the question. D22 is re-locked. This is not a word on a release.
-- **Owed before a release:** D18's quiet bench, with a map that gets lines, one that gets names and one that gets the list.
+- **Owed before a release:** D18's quiet bench, with a map that gets lines, one that gets names and one that gets the list. *Passed the same day, section 93.*
 
 ## 91: does a new session repeat a dead end when the one before it was stopped? (registered 2026-12-31, after a smoke run of ten sessions, before any counted run)
 **The user's word:** "Lower the costs then run test and all postpone items". The test is stage 1 of [the note on a leader and a board](research/2026-12-27-leader-and-board.md), section 5; the user's first question was what happens "when session failed in the mid work".
@@ -15178,3 +15178,33 @@ Sonnet 5.5, CLI 2.1.353 ([rows](probes/V2-D14-unfinished/results)). Clean: the h
 - **(a) pass:** a desktop app session on the installed 2.14.1, in a worktree of its own, quoted the list with the mark that only its branch has. It used no tool. The session started in the worktree; the case that 2.14.1 fixed, a move into one during a session, was not run in the app (section 87 ran it in the terminal).
 - **(b) pass, 3 of 3 on each model** ([rows](probes/V2-D18-parallel/results/runs.jsonl)): each worktree's next session is sent its own decision before any commit, and not the other's. After both commits Claude merged `main`, met a conflict in the topic file, kept both decisions and left no mark, and the next session was sent both. In two rows the script first said "not merged": it read line endings otherwise than the git that Claude used. Read again from the same folders they are clean and merged; the rows say so.
 - **So it stands as designed:** a decision reaches a parallel worktree with its commit and a merge, not before.
+
+## 93: the quiet bench for section 90's build (registered 2026-12-31, after a dry run of five calls a case, before any run that counts)
+**The user's word:** "Run it", to "Run the quiet timing test now, to prepare a release?". It is owed by D18 (`one-hook`), and D18 re-locks on it. Not a release, and no word on one.
+- **What runs** ([driver](probes/V2-D18-quiet/run.mjs)): `pairbench.mjs`, 100 calls a level, `dev` at `cfb53de6` against 2.14.1. Three made-up repos with setup done: 16 decisions, sent as lines by both; 122, sent as names, where 2.14.1 sends the list of files; 400, whose names do not fit, so the list by both. Each once in the main checkout and once with `cwd` in a linked worktree and `CLAUDE_PROJECT_DIR` at the main checkout. The driver checks what each repo is sent before it times it.
+- **A run counts** after a 10-second CPU sample of at most 10% and with empty Node at 100 ms p95 or less at 8; the first that counts decides. The driver samples each minute for at most 3 hours and stops no program of the user's.
+- **Pass:** at most 100 ms of added p95 at one session and at 8, no error, in all six. *A miss* goes to the user, and nothing is released on it.
+- **Known before:** the dry run, on a machine at 59 to 73% CPU, does not count; it added 30 to 89 ms.
+- **First window, 2026-12-31, 13:23 to 16:23 UTC: no result.** 180 samples, one a minute, the lowest at 19.4% CPU and the middle one at 43.9%, so no case was timed. It is neither a pass nor a miss, and D18 stays open. The limits stay; the next window runs on the same terms, when the user says that the machine is free.
+
+### 93: result (2026-12-31): pass, all six at the first run that counts
+Second window, from 18:52 UTC; the machine was quiet enough about an hour and a half later ([rows](probes/V2-D18-quiet/runs.jsonl)). CPU at 5.3 to 9.7% before each, empty Node at 70 to 75 ms p95 at 8, no errors. Added p95 of this build, with 2.14.1 in brackets:
+
+| What is sent | Session's folder | 1 session | 8 at once |
+| --- | --- | --- | --- |
+| lines | the main checkout | 26 ms (31) | 46 ms (46) |
+| lines | a worktree | 33 ms (33) | 48 ms (46) |
+| names (2.14.1: the list) | the main checkout | 33 ms (34) | 47 ms (45) |
+| names (2.14.1: the list) | a worktree | 35 ms (31) | 45 ms (47) |
+| the list, 400 decisions | the main checkout | 37 ms (34) | 52 ms (44) |
+| the list, 400 decisions | a worktree | 37 ms (35) | 53 ms (40) |
+
+- **The largest map** takes 8 and 13 ms more at 8 than on 2.14.1, one run each: this build makes the names before it finds that they do not fit. It is far under the limit.
+- **D18 is re-locked.** Between the windows the user had Claude close a game; no other program was stopped. This is no word on a release.
+
+## 94: 2.15.0 (registered 2026-12-31, before the merge)
+**The user's word:** "Release it", to "Release the lower-cost version as 2.15.0?", with its costs and its loss named (`cost-of-2-15-0`). **In:** section 90's change: beside the version, `hook.mjs`, `map.mjs` and the description in setup's `SKILL.md` differ from 2.14.1. D05: a minor number, since what session start sends changes; no tag of that name exists.
+- **Checks:** (a) the self-test, comments and validate here, and CI on three systems, on the commit that is merged; (b) `product.mjs`'s tree and `check1.mjs`; (c) no further bench or runs of the texts: only the version differs from what sections 90 and 93 ran and timed; (d) after the release, from GitHub: each of the user's installs is 2.15.0 and equals the product, the installed hook exits 0 in each, and in a throwaway repo with more decisions than fit as lines one headless session on the installed copy is sent their names, follows the decision that its task touches and names who made it, without a hook error.
+- **The full status check and audit** asked for before a release: section 85's stands for 2.14.0 and section 88's for 2.14.1; what was added since was read by Gemini and the decision-checker in section 90, but for the remark "(see its status)". Gemini reads that one, with the two files whole, before the merge. A real fault that it finds stops the release until it is mended or the user decides.
+- **Order:** as in section 85.
+- **Gemini's reading, before the merge** (agy, public text only; its first try gave no answer): nothing stops the release, by Claude's judgement, and the cases go to the plan. A status that starts with a capital ("Replaced") gets no remark; two entries of one name and different status stand there twice; a `#` line in a file's front matter makes the file count as one with other text, so its decisions are not named and Claude is told to read it where its description fits, which that file then lacks. In each, Claude sees the status or the rule once it opens the entry. That an ended entry is told by the first words of its status, or by `: nothing` at its end, is as in 2.14.1. A script with ten kinds of entry gave the remark where it belongs but for the capital, and both patterns took at most 25 ms on a file made to slow them.
