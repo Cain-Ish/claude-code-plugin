@@ -32,6 +32,7 @@ description: How the plugin is measured: tests, probes, their systems and limits
 
 - id: cost-of-2-15-0
 - source: the user (answer to "Release the lower-cost version as 2.15.0?", shown with 1% more tokens on Sonnet and 8% fewer on Opus for a small task in a repo with 122 decisions, over 10% on a very short request from about 130 on, calculated, and a decision followed in 12 and 14 of 20 where its name shares no word with the request), 2026-12-31
+- status: done 2026-12-31: 2.15.0 is released
 - verified: 2026-12-31 stated by the user; it covers 2.15.0 only, and cost-limit-10 stands for later releases
 
 ### how value is shown
