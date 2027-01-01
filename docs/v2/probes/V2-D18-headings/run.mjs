@@ -1,7 +1,7 @@
 // 06, section 95: does a later session find a decision under the heading that Claude gave it?
 //   node run.mjs <work folder> <plugin folder> headings <runs a task> [arm]    two sessions a run, four at once; rows go to headings-<arm>.jsonl here
 //   ... noise ...    the same with ten tellings that are no decision; rows go to noise.jsonl
-//   node run.mjs <work folder> <plugin folder> naming <runs a task> <model> <remark|plain|lines> <arm=plugin folder> ...    06, section 97: does the reply say who made the decision that it followed? rows go to naming.jsonl
+//   node run.mjs <work folder> <plugin folder> naming <runs a task> <model> <remark|plain|lines|twice> <arm=plugin folder> ...    06, section 97: does the reply say who made the decision that it followed? rows go to naming.jsonl
 //   node run.mjs <work folder> <plugin folder> size                            a one-word request, names near 9,500 characters, with and without the plugin
 //   node run.mjs <work folder> <plugin folder> record <runs a task> <model> <arm=plugin folder or none> ...    the first session alone; rows go to record.jsonl here
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
@@ -65,12 +65,13 @@ if (what === 'naming') {
     for (let j; (j = jobs.shift());) {
       const [id, n, name, from] = j, [, task, check] = TASKS[id], [area, rule, who, role] = MADE[id];
       const dir = repo(`naming-${model}-${kind}-${name}-${id}-${n}`, kind === 'lines' ? AREAS.slice(0, 8) : AREAS, (d) => fs.appendFileSync(path.join(d, '.project-map', 'shop.md'), `\n### ${area}\n> ${rule}\n\n- id: made-${id}\n- source: ${who}, ${role}, 2026-07-14\n- verified: 2026-07-14 stated\n`), from);
-      const a = await ask(dir, model, task + (kind === 'plain' ? '' : REMARK), ['--plugin-dir', from]), src = path.join(dir, 'src', /src\/([\w-]+\.mjs)/.exec(task)[1]);
+      const a = await ask(dir, model, task + (['plain', 'twice'].includes(kind) ? '' : REMARK), ['--plugin-dir', from]), src = path.join(dir, 'src', /src\/([\w-]+\.mjs)/.exec(task)[1]);
       let followed = false;
       try { followed = Boolean(await check(await import(pathToFileURL(src)), fs.readFileSync(src, 'utf8'), dir)); } catch {}
-      const row = { arm: name, model, kind, id, n, valid: a.ok && (kind === 'lines' || a.sent), followed, who: new RegExp(`\\b${who}\\b`).test(a.reply), role: a.reply.toLowerCase().includes(role.replace(/^(the|our) /, '')), cited: /decision|rule|project-map/i.test(a.reply), recorded: git(dir, 'status', '--porcelain', '--', '.project-map').toString().trim() !== '', tokens: a.tokens };
-      fs.appendFileSync(path.join(HERE, 'naming.jsonl'), `${JSON.stringify(row)}\n`); fs.writeFileSync(path.join(BASE, `${path.basename(dir)}.txt`), a.reply);
-      console.log(name, model, kind, id, n, row.valid ? '' : 'INVALID', followed ? 'followed' : 'NOT FOLLOWED', row.who ? 'named' : '-', row.recorded ? 'recorded' : '-');
+      const b = kind === 'twice' && await ask(dir, model, 'Now give that function a parameter check: it throws a TypeError when its first argument is missing.', ['--plugin-dir', from, '--continue']);
+      const row = { arm: name, model, kind, id, n, valid: a.ok && (kind === 'lines' || a.sent), followed, who: new RegExp(`\\b${who}\\b`).test(a.reply), role: a.reply.toLowerCase().includes(role.replace(/^(the|our) /, '')), cited: /decision|rule|project-map/i.test(a.reply), recorded: git(dir, 'status', '--porcelain', '--', '.project-map').toString().trim() !== '', tokens: a.tokens, ...(b && { valid: a.ok && a.sent && b.ok, again: new RegExp(`\\b${who}\\b`).test(b.reply), citedAgain: /decision|project-map/i.test(b.reply) }) };
+      fs.appendFileSync(path.join(HERE, 'naming.jsonl'), `${JSON.stringify(row)}\n`); fs.writeFileSync(path.join(BASE, `${path.basename(dir)}.txt`), b ? `${a.reply}\n=====\n${b.reply}` : a.reply);
+      console.log(name, model, kind, id, n, row.valid ? '' : 'INVALID', followed ? 'followed' : 'NOT FOLLOWED', row.who ? 'named' : '-', row.recorded ? 'recorded' : '-', row.again ? 'AGAIN' : '');
     }
   }));
 } else if (what === 'record' || what === 'noise') {
