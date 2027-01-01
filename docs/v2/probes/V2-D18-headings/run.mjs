@@ -1,3 +1,4 @@
+// PROBE_MEMORY=on leaves auto memory on
 // 06, section 95: does a later session find a decision under the heading that Claude gave it?
 //   node run.mjs <work folder> <plugin folder> headings <runs a task> [arm]    two sessions a run, four at once; rows go to headings-<arm>.jsonl here
 //   ... noise ...    the same with ten tellings that are no decision; rows go to noise.jsonl
@@ -36,7 +37,7 @@ function repo(name, areas, wrap = (t) => t, from = PLUGIN) {
   return dir;
 }
 const bare = (d) => { for (const f of ['CLAUDE.md', '.claude', '.project-map']) fs.rmSync(path.join(d, f), { recursive: true, force: true }); };
-const env = { ...process.env, CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' };
+const env = { ...process.env, CLAUDE_CODE_DISABLE_AUTO_MEMORY: process.env.PROBE_MEMORY === 'on' ? '0' : '1' };
 for (const k of Object.keys(env)) if (/^CLAUDE(CODE$|_CODE_(?!DISABLE_AUTO|GIT_BASH|OAUTH|USE_)|_PROJECT|_PLUGIN)/.test(k)) delete env[k];
 const ask = (dir, model, text, own = ['--plugin-dir', PLUGIN]) => new Promise((done) => {
   const p = spawn('claude', ['-p', '--model', MODELS[model], '--setting-sources', 'project,local', '--strict-mcp-config', '--permission-mode', 'acceptEdits', '--output-format', 'stream-json', '--include-hook-events', '--verbose', ...own], { cwd: dir, env });

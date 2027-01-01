@@ -15373,3 +15373,6 @@ Pilot, *twice:* *n4* repeated the name in 1 of 10 on Sonnet and 3 of 10 on Opus,
 | Opus 5.5 | 134.9k, 134.1k | 108.9k, 109.3k | 19% fewer, 18% fewer |
 
 It is one small task, so it shows that the limit holds there, not a saving (`measured-value`); why plain Claude takes more steps on it was not looked into. The first start stopped at once, since the harness looked for a map in plain Claude's repo; its one finished row was taken out. The most names with a one-word request (section 95: 12.6 and 12.4%) get 52 characters more and were not run again.
+
+### 97: the decision-checker's reading, and the plain runs again (registered 2027-01-01, before the runs)
+It found no fault in the text that is sent, and the counts right. The runs beside plain Claude had auto memory off in both arms, and `measured-value` wants it on for plain Claude. So they run again with it on in both, as a person has it: thirty each on both models, same task, same limit of 10% by the mean. This run decides, whatever the first said.
