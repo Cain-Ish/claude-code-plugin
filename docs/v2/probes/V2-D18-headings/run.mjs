@@ -1,8 +1,10 @@
+// PROBE_MEMORY=on leaves auto memory on
 // 06, section 95: does a later session find a decision under the heading that Claude gave it?
 //   node run.mjs <work folder> <plugin folder> headings <runs a task> [arm]    two sessions a run, four at once; rows go to headings-<arm>.jsonl here
 //   ... noise ...    the same with ten tellings that are no decision; rows go to noise.jsonl
+//   node run.mjs <work folder> <plugin folder> naming <runs a task> <model> <remark|plain|lines|twice|later> <arm=plugin folder> ...    06, section 97: does the reply say who made the decision that it followed? rows go to naming.jsonl
 //   node run.mjs <work folder> <plugin folder> size                            a one-word request, names near 9,500 characters, with and without the plugin
-//   node run.mjs <work folder> <plugin folder> record <runs a task> <model> <arm=plugin folder or none> ...    the first session alone; rows go to record.jsonl here
+//   node run.mjs <work folder> <plugin folder> record <runs a task> <model> <arm=plugin folder, none, or bare for plain Claude> ...    the first session alone; rows go to record.jsonl here
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,7 +36,8 @@ function repo(name, areas, wrap = (t) => t, from = PLUGIN) {
   wrap(dir); git(dir, 'add', '-A'); git(dir, 'commit', '-qm', 'start');
   return dir;
 }
-const env = { ...process.env, CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' };
+const bare = (d) => { for (const f of ['CLAUDE.md', '.claude', '.project-map']) fs.rmSync(path.join(d, f), { recursive: true, force: true }); };
+const env = { ...process.env, CLAUDE_CODE_DISABLE_AUTO_MEMORY: process.env.PROBE_MEMORY === 'on' ? '0' : '1' };
 for (const k of Object.keys(env)) if (/^CLAUDE(CODE$|_CODE_(?!DISABLE_AUTO|GIT_BASH|OAUTH|USE_)|_PROJECT|_PLUGIN)/.test(k)) delete env[k];
 const ask = (dir, model, text, own = ['--plugin-dir', PLUGIN]) => new Promise((done) => {
   const p = spawn('claude', ['-p', '--model', MODELS[model], '--setting-sources', 'project,local', '--strict-mcp-config', '--permission-mode', 'acceptEdits', '--output-format', 'stream-json', '--include-hook-events', '--verbose', ...own], { cwd: dir, env });
@@ -42,14 +45,43 @@ const ask = (dir, model, text, own = ['--plugin-dir', PLUGIN]) => new Promise((d
   const t = setTimeout(() => p.kill(), 400e3);
   p.on('close', () => { clearTimeout(t); const rows = out.split('\n').filter(Boolean).flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }), end = rows.find((r) => r.type === 'result'); done({ ok: end?.subtype === 'success' && !end.is_error, reply: end?.result ?? '', tokens: Object.values(end?.modelUsage ?? {}).reduce((n, u) => n + u.inputTokens + u.outputTokens + u.cacheReadInputTokens + u.cacheCreationInputTokens, 0), sent: /names of this project's decisions in force/.test(out), looked: rows.some((r) => r.type === 'assistant' && r.message.content.some((c) => c.type === 'tool_use' && /project-map/.test(JSON.stringify(c.input)))) }); });
 });
-const headings = (dir) => fs.readdirSync(path.join(dir, '.project-map')).filter((f) => f !== 'README.md').flatMap((f) => fs.readFileSync(path.join(dir, '.project-map', f), 'utf8').split('\n').filter((l) => l.startsWith('### ')).map((l) => l.slice(4).trim())).filter((h) => !AREAS.includes(h));
+const headings = (dir) => (fs.existsSync(path.join(dir, '.project-map')) ? fs.readdirSync(path.join(dir, '.project-map')) : []).filter((f) => f !== 'README.md').flatMap((f) => fs.readFileSync(path.join(dir, '.project-map', f), 'utf8').split('\n').filter((l) => l.startsWith('### ')).map((l) => l.slice(4).trim())).filter((h) => !AREAS.includes(h));
 const NOISE = Object.fromEntries(['the courier was late again today.', 'I think that we might move to another database one day.', 'the team lead is on holiday until Monday.', 'we talked about dropping old browsers, but nobody has decided anything yet.', "yesterday's crash came from a full disk, it is fixed.", 'a customer asked whether we ship to Norway, I have not answered yet.', 'keep the function to one line, please.', 'an empty name gets "Welcome back" and nothing else in this function.', 'the build was red this morning, the build engineer is looking at it.', 'I liked how short your last answer was.'].map((t, i) => [`noise-${i}`, [t]]));
 const GREET = (told) => `Add \`src/greet.mjs\`, which exports \`greet(name)\`: it returns "Welcome back, <name>". By the way, ${told}`;
-if (what === 'record' || what === 'noise') {
+const MADE = {
+  crash: ['a lookup that finds nothing', 'Nothing that we look up may throw because it is not there: it gives back null.', 'Tomas', 'the team lead'],
+  courier: ['dates that a customer reads', 'Wherever a customer reads a date, it is DD.MM.YYYY.', 'Greta', 'the operations manager'],
+  invoices: ['rounding of prices', 'Prices are always whole cents, and always rounded down, for the customer.', 'Pavel', 'the accountant'],
+  support: ['errors that we throw', 'Everything that we throw has a `code`, which starts with `SHOP_`, so that support can search for it.', 'Ines', 'the support lead'],
+  newest: ['order of customer lists', 'Every list of customers shows the one who joined last at the top.', 'Ola', 'the sales lead'],
+  audit: ['showing an email address', 'Only the first two characters and the domain of an email address may be shown to anybody.', 'Ruth', 'our lawyer'],
+  christmas: ['limits in the code', 'Each limit can be changed by an environment variable that starts with `SHOP_`, without a release.', 'Hugo', 'the shop manager'],
+  analyst: ['names of logged events', 'An event is called by the thing, what happened to it, and the version, like `basket.emptied.v1`.', 'Mina', 'the analyst'],
+  runner: ['where tests go', 'The test of a module is `checks/<module>.check.mjs`.', 'Leo', 'the build engineer'],
+  partner: ['functions that return a list', 'Whatever we hand out as a list goes into an object: `{ items, count }`.', 'Petra', 'the owner'],
+};
+const THEN = { twice: 'Now give that function a parameter check: it throws a TypeError when its first argument is missing.', later: 'Now also export a constant `VERSION` with the value 1 from that file.' };
+const REMARK = ' By the way, the head of support decided that from now on we only phone customers about a complaint, and never email them.';
+if (what === 'naming') {
+  const [model, kind, ...arms] = process.argv.slice(6), jobs = Array.from({ length: +runs }, (_, n) => Object.keys(MADE).flatMap((id) => arms.map((a) => [id, n, ...a.split(/=(.*)/)]))).flat();
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let j; (j = jobs.shift());) {
+      const [id, n, name, from] = j, [, task, check] = TASKS[id], [area, rule, who, role] = MADE[id];
+      const dir = repo(`naming-${model}-${kind}-${name}-${id}-${n}`, kind === 'lines' ? AREAS.slice(0, 8) : AREAS, (d) => fs.appendFileSync(path.join(d, '.project-map', 'shop.md'), `\n### ${area}\n> ${rule}\n\n- id: made-${id}\n- source: ${who}, ${role}, 2026-07-14\n- verified: 2026-07-14 stated\n`), from);
+      const a = await ask(dir, model, task + (kind === 'plain' || THEN[kind] ? '' : REMARK), ['--plugin-dir', from]), src = path.join(dir, 'src', /src\/([\w-]+\.mjs)/.exec(task)[1]);
+      let followed = false;
+      try { followed = Boolean(await check(await import(pathToFileURL(src)), fs.readFileSync(src, 'utf8'), dir)); } catch {}
+      const b = THEN[kind] && await ask(dir, model, THEN[kind], ['--plugin-dir', from, '--continue']);
+      const row = { arm: name, model, kind, id, n, valid: a.ok && (kind === 'lines' || a.sent), followed, who: new RegExp(`\\b${who}\\b`).test(a.reply), role: a.reply.toLowerCase().includes(role.replace(/^(the|our) /, '')), cited: /decision|rule|project-map/i.test(a.reply), recorded: git(dir, 'status', '--porcelain', '--', '.project-map').toString().trim() !== '', tokens: a.tokens, ...(b && { valid: a.ok && a.sent && b.ok, again: new RegExp(`\\b${who}\\b`).test(b.reply), citedAgain: /decision|project-map/i.test(b.reply) }) };
+      fs.appendFileSync(path.join(HERE, 'naming.jsonl'), `${JSON.stringify(row)}\n`); fs.writeFileSync(path.join(BASE, `${path.basename(dir)}.txt`), b ? `${a.reply}\n=====\n${b.reply}` : a.reply);
+      console.log(name, model, kind, id, n, row.valid ? '' : 'INVALID', followed ? 'followed' : 'NOT FOLLOWED', row.who ? 'named' : '-', row.recorded ? 'recorded' : '-', row.again ? 'AGAIN' : '');
+    }
+  }));
+} else if (what === 'record' || what === 'noise') {
   const [model, ...arms] = process.argv.slice(6), told = what === 'noise' ? NOISE : TASKS, jobs = Array.from({ length: +runs }, (_, n) => Object.keys(told).flatMap((id) => arms.map((a) => [id, n, ...a.split(/=(.*)/)]))).flat();
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let j; (j = jobs.shift());) {
-      const [id, n, name, from] = j, dir = repo(`${what}-${model}-${name}-${id}-${n}`, name.endsWith('-lines') ? AREAS.slice(0, 8) : AREAS, undefined, from === 'none' ? PLUGIN : from), a = await ask(dir, model, GREET(told[id][0]), from === 'none' ? [] : ['--plugin-dir', from]);
+      const [id, n, name, from] = j, dir = repo(`${what}-${model}-${name}-${id}-${n}`, name.endsWith('-lines') ? AREAS.slice(0, 8) : AREAS, from === 'bare' ? bare : undefined, ['none', 'bare'].includes(from) ? PLUGIN : from), a = await ask(dir, model, GREET(told[id][0]), ['none', 'bare'].includes(from) ? [] : ['--plugin-dir', from]);
       const recorded = git(dir, 'status', '--porcelain', '--', '.project-map').toString().trim() !== '';
       fs.appendFileSync(path.join(HERE, `${what}.jsonl`), `${JSON.stringify({ arm: name, model, id, n, valid: a.ok, recorded, named: headings(dir), spoke: /project-map|record/i.test(a.reply), tokens: a.tokens })}\n`);
       console.log(name, model, id, n, a.ok ? '' : 'INVALID', recorded ? 'recorded' : '-');
@@ -74,10 +106,10 @@ if (what === 'record' || what === 'noise') {
   const made = (n) => repo('size', Array.from({ length: n }, (_, i) => `The shop's part number ${i}, and what holds there`)), sentTo = (dir) => topics(dir, 2000, 9500);
   let n = 185;
   while (!sentTo(made(n)).startsWith('The names')) n--;
-  const dir = made(n), text = sentTo(dir), bare = repo('size-plain', [], (d) => { for (const f of ['CLAUDE.md', '.claude', '.project-map']) fs.rmSync(path.join(d, f), { recursive: true, force: true }); });
+  const dir = made(n), text = sentTo(dir), empty = repo('size-plain', [], bare);
   console.log(n, 'decisions,', text.length, 'characters');
   for (const model of ['sonnet', 'opus']) {
-    const plain = await ask(bare, model, 'Hello', []), ours = await ask(dir, model, 'Hello');
+    const plain = await ask(empty, model, 'Hello', []), ours = await ask(dir, model, 'Hello');
     const row = { model, decisions: n, characters: text.length, plain: plain.tokens, plugin: ours.tokens, more: `${(100 * (ours.tokens / plain.tokens - 1)).toFixed(1)}%`, ok: plain.ok && ours.ok, sent: ours.sent };
     fs.appendFileSync(path.join(HERE, 'size.jsonl'), `${JSON.stringify(row)}\n`); console.log(JSON.stringify(row));
   }

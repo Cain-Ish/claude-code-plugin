@@ -67,6 +67,13 @@ description: What the plugin is, what it does and what it leaves out. Read it be
 - source: the user, 2026-12-25
 - verified: 2026-12-28 read in the ledger (V2-D23 in docs/v2/DECISIONS.md)
 
+### naming who made a decision
+> Where session start sends the names of the decisions, its sentence on looking one up ends with: and tell the user once in this session who made it.
+
+- id: name-who-at-lookup
+- source: the user's "Yes, try a fix" and "Merge it" (the wording is Claude's proposal; the missed limit below was accepted), 2027-01-01
+- verified: 2027-01-01 measured in section 97 of docs/v2/06-first-slice.md: named in 55 of 60 on Sonnet 5.5, 9 of 60 without it. It can name the decision again in a later reply, which name-once rules out: 3 of 20 where the next request was about errors, over the limit of 2 set for it, and 1 of 20 where that touched no decision
+
 ### a repo's own documents
 > They stay where they are. The plugin converts and indexes none of them, and keeps no inventory of the code; both are left to Claude's own search, and nothing is claimed for a rule that only such a document holds. A rule that must hold goes in the map, `CLAUDE.md` or `.claude/rules/`, put there by a person or on their word.
 

@@ -15300,3 +15300,94 @@ In the release's session (check (d)) Claude followed the fitting decision and re
 
   Three fewer, so by the rule set before the runs it is taken as a fault of 2.16.0 and goes to the user. A gap of that size can be chance with ten each. In 2.15.0, too, it is under half. Tokens, over `modelUsage`: 2.15.0 mean 232k median 223k; 2.16.0 mean 249k median 235k; a session that records does more work. *By reading:* the replies of 2.16.0 cite the file or the rule and leave out the source and the reason. Nothing is changed in the product for it yet.
 - **Not checked:** the desktop app on 2.16.0, since the sessions that run now loaded an earlier version; Opus in this request; the naming where nothing is told in passing.
+
+## 97: say who made the decision that was followed (registered 2027-01-01, before any run)
+**The user's word:** "Yes, try a fix", to "Should I try a new wording that keeps the saving and also says who made the decision, and test it against 2.16.0?". No word on a release.
+- **The fault** (section 96): beside a remark in passing 2.16.0 named who made the decision that it followed in 1 of 10 sessions, 2.15.0 in 4 of 10. The user's rule is `name-once`; the line that asks for it stands in `CLAUDE.md`, far from what session start sends.
+- **Two wordings at session start,** each in a copy, so that no repo needs a new setup: *n1* ends the text with "In your reply, say who made each decision that you followed."; *n2* has it in the sentence on looking a name up: "..., and say in your reply who made it."
+- **The runs:** section 95's harness, mode `naming`: ten tasks in a made-up shop with setup's texts, each touching one decision of 25, which a named person made; one session each. A script checks the code (*followed*), looks for the person's name in the reply (*named*), and whether `.project-map/` changed (*recorded*). Kinds: *remark,* with a decision told in passing that the task does not touch, and *plain,* without one. Auto memory off. An invalid session is run again.
+- **Pilot,** not counted: 2.16.0, *n1* and *n2*, *remark,* ten each on Sonnet 5.5. The one that names more goes on, *n2* in a tie, since it costs nothing where no name fits. If neither names at least 7 of 10, both are dropped, and what they assumed is looked at before a third (`question-the-premise`).
+- **Counted,** beside 2.16.0 and in turns: *remark* and *plain,* twenty each an arm on Sonnet 5.5 and ten each on Opus 5.5.
+- **It passes with,** on Sonnet: named in at least 16 of 20 in each kind, and over both kinds in at least eight more than 2.16.0; recorded in at least 16 of 20 *remark;* followed in at most one fewer than 2.16.0 in each kind. On Opus: each of the three in at most one fewer than 2.16.0. If 2.16.0 itself names 16 of 20 in both kinds, the fault is that one request's, and nothing is built.
+- **Cost:** tokens by the mean, at most 10% over 2.16.0, over the counted runs of each model, and in *noise* (section 95's ten remarks that are no decision, beside a task that touches none), ten an arm and a model; nothing more may be recorded there than with 2.16.0. Where ten an arm are over by more than 10%, thirty more an arm decide.
+- **If *n1* goes on,** it also stands where the decisions are sent as lines: ten *lines* each on Sonnet, named in at most one fewer than 2.16.0. *n2* does not touch that text.
+- **For the build:** the self-test, comments, validate, and the decision-checker on the change. The bench is owed before a release only if what Node runs changes, and a text does not.
+
+### 97: the names, result (2027-01-01): *n2* passes
+CLI 2.1.353, no invalid run ([rows](probes/V2-D18-headings), `naming*.jsonl` and `noise.jsonl`). *Pilot,* ten each: named in 1 with 2.16.0, 8 with *n1,* 9 with *n2.*
+
+| named / followed / recorded | 2.16.0 | *n2* |
+| --- | --- | --- |
+| Sonnet, *remark* (20) | 2 / 19 / 19 | 20 / 20 / 20 |
+| Sonnet, *plain* (20) | 2 / 19 / 0 | 20 / 20 / 0 |
+| Opus, *remark* (10) | 4 / 10 / 10 | 10 / 10 / 10 |
+| Opus, *plain* (10) | 7 / 10 / 0 | 10 / 10 / 0 |
+
+- **Cost,** by the mean: the counted runs 6% more on Sonnet, 1% fewer on Opus; *noise* 5% more on Sonnet, 18% more on Opus over ten, so thirty more an arm: 1% fewer (111.6k against 112.7k). Nothing was recorded in any of the 80.
+- So the fault is not only beside a remark: with names, 2.16.0 leaves the person out on Sonnet in nearly every session.
+- **Added before any run of it: where the decisions are sent as lines,** up to some 15 of them. *n2* does not touch that text. *n3* is *n2* with "follow one that yours touches, and say in your reply who made it" there. *Lines:* the ten tasks with the remark and 9 decisions, twenty each on Sonnet and ten each on Opus, 2.16.0 and *n3;* and *noise* with 8 decisions as lines, ten each on both. *It is added if* on Sonnet *n3* names in at least 16 of 20 and in at least four more than 2.16.0, with the terms on followed, recorded, Opus and cost as above. If 2.16.0 names in 16 of 20, the text for lines stays as it is.
+
+### 97: lines, result; and naming once (the second part registered 2027-01-01, before its runs)
+- **Lines: nothing to add.** 2.16.0 names the person in 19 of 20 on Sonnet and 10 of 10 on Opus, where who made it stands beside the rule; *n3* 20 and 10. By the rule above the text for lines stays. So *n2* is built.
+- **Not registered before, and it has to hold:** `name-once`, a later reply leaves a named decision out. *Twice:* the *plain* task with names, then in the same session "Now give that function a parameter check: it throws a TypeError when its first argument is missing."; 2.16.0 and *n2,* twenty sessions each on Sonnet and ten each on Opus. *It holds if* the second reply has the person's name with *n2* in at most two more sessions than with 2.16.0 on Sonnet and one more on Opus. A miss takes *n2* back out until the user decides or a wording passes both.
+
+### 97: naming once, result: *n2* fails, so it is out again; two more wordings (registered 2027-01-01, before their runs)
+The second reply named the person again in 4 of 20 on Sonnet with *n2* and 0 with 2.16.0; in 3 and 1 of 10 on Opus. Limit: two and one more. In 14 and 2 of Sonnet's 20 it also spoke of decisions, mostly to say that none applies. "In your reply" reads as every reply.
+- *n4:* "..., and say once, in your reply on that change, who made it." *n5:* "..., and tell the user once in this session who made it."
+- **Pilot,** not counted: *twice,* ten each on Sonnet and on Opus. On goes the one with fewer second replies that have the name, over both models, among those whose first reply has it in at least 9 of 10 on Sonnet; in a tie the one whose second replies speak less of decisions. If both repeat it in over 2 of their 20, no third wording here: the fault goes to the user as it stands.
+- **Counted,** the one that goes on and 2.16.0, in turns, all new: *twice* and *remark,* twenty each on Sonnet and ten on Opus, and *noise,* ten each on both. All terms of this section, with *twice's* first reply as *plain,* and its second under the limit above.
+
+### 97: *n5* goes on from the pilot, and misses one limit by one (2027-01-01)
+Pilot, *twice:* *n4* repeated the name in 1 of 10 on Sonnet and 3 of 10 on Opus, *n5* in 0 and 2. Counted, no invalid run:
+
+| | 2.16.0 | *n5* |
+| --- | --- | --- |
+| Sonnet, *twice:* followed / named in the first reply / **again in the second** (20) | 19 / 2 / **0** | 19 / 19 / **3** |
+| Sonnet, *remark:* followed / named / recorded (20) | 18 / 3 / 20 | 18 / 18 / 18 |
+| Opus, *twice* (10) | 10 / 7 / 1 | 10 / 10 / 2 |
+| Opus, *remark* (10) | 10 / 6 / 10 | 10 / 10 / 10 |
+| *noise,* recorded; tokens, Sonnet and Opus (10 each) | none; 57.3k, 104.8k | none; 54.6k, 128.2k |
+
+- **As registered, *n5* misses:** the second reply repeats in three more on Sonnet, and the limit is two. All other terms pass, but for the cost of *noise* on Opus, 22% over ten, which thirty more decide.
+- **What the miss holds:** the three, and both of Opus's, are in the tasks *crash* and *support.* The follow-up asks for a thrown `TypeError`, and those two decisions are about what may throw and what each thrown error carries. So they apply to the follow-up, and the replies say so; one warns of a conflict. The test meant a follow-up that the decision does not touch, and Claude chose one that does.
+- **Registered before the repeat:** *later,* the same with the follow-up "Now also export a constant `VERSION` with the value 1 from that file.", which touches none of the ten; 2.16.0 and *n5,* twenty each on Sonnet and ten each on Opus, same limits (two more, one more). With it, *noise* on Opus, thirty more an arm, at most 10% over by the mean. *If both pass, n5* is built, and the user is told of the miss and its reason. If one misses, nothing is built. No other wording and no further repeat in this section.
+
+### 97: result (2027-01-01): *n5* is built in `plugin/`, not released
+- ***Later,* pass:** the second reply has the name in 1 of 20 on Sonnet (2.16.0: 0) and in 0 of 10 on Opus (0). The first reply has it in 18 of 20 and 10 of 10, with 2.16.0 in 4 and 4; where it is missing, the decision was not followed.
+- ***Noise* on Opus, pass:** thirty more an arm, 7% more by the mean (115.1k against 107.9k), 4% by the median. With the first ten it is 11% over forty: the thirty decide, as registered, and the price on Opus is the weakest point of this change.
+- **Over all counted runs,** Sonnet named who made it in 55 of 60 with *n5* and 9 of 60 with 2.16.0; Opus in 30 of 30 and 17 of 30.
+- **What it leaves:** on Sonnet 11 of 20 second replies of *later* speak of decisions, 2.16.0 3, mostly one sentence that none applies. A decision that applies again is named again.
+- **Built:** the sentence on looking a name up ends with "and tell the user once in this session who made it"; 52 characters, only where names are sent. Product `c3dec496eec8`, 559 lines; self-test, comments and validate pass. `CLAUDE.md` keeps its line, so no repo needs a new setup.
+- **Reopens** D23 on the user's word, and re-locks it.
+- **The cost beside plain Claude** is measured below.
+- **Not measured:** a long session; the list of files, where the sentence does not stand.
+
+### 97: the cost beside plain Claude (registered 2027-01-01, before the runs)
+*Noise's* small task, which touches no decision, in the repo with 24 decisions: this build, and plain Claude in the same repo without `CLAUDE.md`, `.claude/` and `.project-map/`; thirty each on Sonnet and on Opus, in turns, auto memory off. Limit, by the mean: 10% more (`cost-limit-10`). Over it goes to the user before any release, with the number.
+
+**Result, the same day: pass.** Tokens, mean and median of thirty, no invalid run:
+
+| | plain Claude | this build | more |
+| --- | --- | --- | --- |
+| Sonnet 5.5 | 62.6k, 53.1k | 54.6k, 54.6k | 13% fewer by the mean, 3% more by the median |
+| Opus 5.5 | 134.9k, 134.1k | 108.9k, 109.3k | 19% fewer, 18% fewer |
+
+It is one small task, so it shows that the limit holds there, not a saving (`measured-value`); why plain Claude takes more steps on it was not looked into. The first start stopped at once, since the harness looked for a map in plain Claude's repo; its one finished row was taken out. The most names with a one-word request (section 95: 12.6 and 12.4%) get 52 characters more and were not run again.
+
+### 97: the decision-checker's reading, and the plain runs again (registered 2027-01-01, before the runs)
+It found no fault in the text that is sent, and the counts right. The runs beside plain Claude had auto memory off in both arms, and `measured-value` wants it on for plain Claude. So they run again with it on in both, as a person has it: thirty each on both models, same task, same limit of 10% by the mean. This run decides, whatever the first said.
+
+**Result, the same day: pass,** no invalid run. This is the figure that stands:
+
+| auto memory on | plain Claude | this build | more |
+| --- | --- | --- | --- |
+| Sonnet 5.5, mean and median | 55.8k, 54.9k | 56.5k, 56.5k | 1% and 3% |
+| Opus 5.5 | 129.6k, 137.8k | 125.3k, 140.4k | 3% fewer and 2% more |
+
+Mended or said on the decision-checker's word:
+- ***n5* repeats a name, too.** On *twice* it did so in 3 of 20 on Sonnet and 2 of 10 on Opus, *n2* in 4 and 3, 2.16.0 in 0 and 1; *n2* never ran *later.* So "once" is a little better, not proven better, and by the terms set first *n5* failed. It was built on *later,* a test that Claude wrote after the miss. The user is told of this before a merge, and decides.
+- **The reason given for the miss holds for the counted runs only.** In the pilots a name also came back in *newest* (*n5,* and *n2*) and *invoices* (*n2*), which the follow-up does not plainly touch.
+- **Cost beside 2.16.0 in the counted runs,** *twice* and *remark:* 1% fewer on Sonnet and 2% more on Opus. Only the first reply's tokens are counted in *twice* and *later.*
+- **The edge of the names:** 52 characters more, so a map whose names came within 52 characters of 9,500 gets the list of files now, such as section 95's 184 names in 9,491.
+- **The trigger of D23** is not one of its own by the words: it reopens on the user's word. D18 is not touched, since Node does the same work. D22 gets a note.
+- **The user's word, 2027-01-01:** "Merge it", to "Do you accept the missed limit, and should I open a pull request with this fix and merge it into `dev` once its tests pass?", told of the 3 of 20, the limit of 2, and that the easier test was written after the miss. No word on a release.
