@@ -15408,7 +15408,7 @@ It found no fault in what is sent, the version or the entries' format.
 - **A wrong reason above:** "2.16.0 has the same gap or a larger one" does not hold for a name that comes back, where section 97 has 2.16.0 lower. So: a point of *long* on which this build does worse than 2.16.0 by three sessions or more stops the release and goes to the user.
 - **The full status check and audit** (`full-status-check-then-audit`): of what the plan (#115) has open, this change is the only part that is to be built, and it is in. Section 95's reading stands for the rest of the product, which differs from it by `hooks.json` (read in section 96) and 52 characters of text, so there is nothing new to make shorter.
 - **The cost of the most names: pass,** 12.6% on Sonnet 5.5 and 12.4% on Opus 5.5 (181 names, 9,496 characters), the same as in section 95. One run an arm, auto memory off in both: it counts what is sent, which hardly varies, and is no measure of value.
-- **`cost-limit-10` and `release-without-asking`** now say that a miss on following waits for the user, too, and the 14% stands in the entry.
+- **`cost-limit-10` and `release-without-asking`** now say that a miss on following waits for the user, too. The 14% above was Claude's and wider than what the user accepted, as a review on PR #206 found: the entry has "about 12.5%" alone, and that holds from now on.
 - The CHANGELOG names the models, says "is asked to", and names the edge.
 - **One self-test run failed** while the sessions ran: a `hook.mjs setup` process ended with Windows code 0xC0000005, a memory fault inside Node, as once before 2.9.0. Seven runs after it pass, and CI passes on three systems. Not explained; it goes to the plan as a watch point.
 
