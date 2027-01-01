@@ -72,7 +72,7 @@ description: What the plugin is, what it does and what it leaves out. Read it be
 
 - id: name-who-at-lookup
 - source: Claude's proposal, on the user's "Yes, try a fix", 2027-01-01
-- verified: 2027-01-01 measured in section 97 of docs/v2/06-first-slice.md: named in 55 of 60 on Sonnet 5.5, 9 of 60 without it; "say in your reply" repeats the name in later replies, which name-once rules out
+- verified: 2027-01-01 measured in section 97 of docs/v2/06-first-slice.md: named in 55 of 60 on Sonnet 5.5, 9 of 60 without it. It can name the decision again in a later reply, which name-once rules out: 3 of 20 where the next request was about errors, over the limit of 2 set for it, and 1 of 20 where that touched no decision
 
 ### a repo's own documents
 > They stay where they are. The plugin converts and indexes none of them, and keeps no inventory of the code; both are left to Claude's own search, and nothing is claimed for a rule that only such a document holds. A rule that must hold goes in the map, `CLAUDE.md` or `.claude/rules/`, put there by a person or on their word.

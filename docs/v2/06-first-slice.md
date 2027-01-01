@@ -15358,7 +15358,7 @@ Pilot, *twice:* *n4* repeated the name in 1 of 10 on Sonnet and 3 of 10 on Opus,
 - **Over all counted runs,** Sonnet named who made it in 55 of 60 with *n5* and 9 of 60 with 2.16.0; Opus in 30 of 30 and 17 of 30.
 - **What it leaves:** on Sonnet 11 of 20 second replies of *later* speak of decisions, 2.16.0 3, mostly one sentence that none applies. A decision that applies again is named again.
 - **Built:** the sentence on looking a name up ends with "and tell the user once in this session who made it"; 52 characters, only where names are sent. Product `c3dec496eec8`, 559 lines; self-test, comments and validate pass. `CLAUDE.md` keeps its line, so no repo needs a new setup.
-- **Reopens** D23 (its trigger: who decided is left out), and re-locks it.
+- **Reopens** D23 on the user's word, and re-locks it.
 - **The cost beside plain Claude** is measured below.
 - **Not measured:** a long session; the list of files, where the sentence does not stand.
 
@@ -15376,3 +15376,17 @@ It is one small task, so it shows that the limit holds there, not a saving (`mea
 
 ### 97: the decision-checker's reading, and the plain runs again (registered 2027-01-01, before the runs)
 It found no fault in the text that is sent, and the counts right. The runs beside plain Claude had auto memory off in both arms, and `measured-value` wants it on for plain Claude. So they run again with it on in both, as a person has it: thirty each on both models, same task, same limit of 10% by the mean. This run decides, whatever the first said.
+
+**Result, the same day: pass,** no invalid run. This is the figure that stands:
+
+| auto memory on | plain Claude | this build | more |
+| --- | --- | --- | --- |
+| Sonnet 5.5, mean and median | 55.8k, 54.9k | 56.5k, 56.5k | 1% and 3% |
+| Opus 5.5 | 129.6k, 137.8k | 125.3k, 140.4k | 3% fewer and 2% more |
+
+Mended or said on the decision-checker's word:
+- ***n5* repeats a name, too.** On *twice* it did so in 3 of 20 on Sonnet and 2 of 10 on Opus, *n2* in 4 and 3, 2.16.0 in 0 and 1; *n2* never ran *later.* So "once" is a little better, not proven better, and by the terms set first *n5* failed. It was built on *later,* a test that Claude wrote after the miss. The user is told of this before a merge, and decides.
+- **The reason given for the miss holds for the counted runs only.** In the pilots a name also came back in *newest* (*n5,* and *n2*) and *invoices* (*n2*), which the follow-up does not plainly touch.
+- **Cost beside 2.16.0 in the counted runs,** *twice* and *remark:* 1% fewer on Sonnet and 2% more on Opus. Only the first reply's tokens are counted in *twice* and *later.*
+- **The edge of the names:** 52 characters more, so a map whose names came within 52 characters of 9,500 gets the list of files now, such as section 95's 184 names in 9,491.
+- **The trigger of D23** is not one of its own by the words: it reopens on the user's word. D18 is not touched, since Node does the same work. D22 gets a note.
