@@ -144,7 +144,7 @@ Claude can start setup itself, and asks your permission the first time. To allow
 - **With more than some 15 decisions, a name has to say what its decision is about.** Claude then sees the names only. Where the name shared no word with the request ("Crashes" for a lookup that
   finds nothing), Claude followed the decision in 12 of 20 (Sonnet 5.5) and 14 of 20 (Opus 5.5); with a plain name in 20 of 20 on both.
 - **A rule for every change belongs in `CLAUDE.md`,** such as "no new dependency without asking". Claude looks a decision up when its name fits the task, and the name of such a rule fits none in particular.
-- **Claude can name the same decision again** later in a session, though it is told to name each once (1 of 5 sessions on Sonnet 5.5, 0 of 5 on Opus 5.5), and may end a reply with "none" where no decision applied.
+- **Claude can name the same decision again** later in a session, though it is told to name each once (3 of 20 sessions on Sonnet 5.5 and 2 of 10 on Opus 5.5, mostly where it applied again), and may end a reply with "none" where no decision applied.
 - **Claude can miss that an entry was replaced** when it searches a long map file and prints an entry without its `- status:` line. On a map of 412 entries
   this came up in 1 of 10 sessions; all ten followed the current rule.
 - **A rule in `.claude/rules/` with `paths:`** reaches Claude when it reads or edits a matching file. After a compaction, an edit made without reading the file

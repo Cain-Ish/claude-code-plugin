@@ -3,6 +3,10 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.16.0
+
+**Nothing to do.** With more than some 15 decisions, where Claude looks a decision up by its name, it is now asked to tell you once in a session who made it. 2.16.0 left that out in most sessions on Sonnet 5.5, and in nearly half on Opus 5.5. Only a project whose names were within 52 characters of the limit (9,500, about 180 decisions) notices anything else: Claude gets the list of its files in place of the names.
+
 ## From 2.15.0
 
 **Check your Claude Code:** the plugin now needs 2.1.139 or later (`claude --version`), since session start runs Node directly, without a shell before it. On an older one expect a hook error at each session start, and no decisions sent; update Claude Code. On Windows that takes about a third off its time, 66 ms in place of 100. Where Node is missing, Claude Code now reports
