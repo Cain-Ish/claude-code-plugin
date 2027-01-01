@@ -43,7 +43,7 @@ runs we had asked for a lead of 4, so it missed that by one. Asked the same thin
 
 ## Requirements
 
-- Claude Code, Node 20 or later, and git. On Windows also Git Bash.
+- Claude Code 2.1.139 or later, Node 20 or later, and git. On Windows also Git Bash. Without Node, each session start shows a hook error, `Executable not found in $PATH: "node"`, and Claude gets no decisions.
 - Live sessions were tested on Windows only, on Claude Code 2.1.305 to 2.1.353. On macOS, only the self-test and a speed test run, in CI. They run on
   Linux too, but Linux is not a target for now.
 

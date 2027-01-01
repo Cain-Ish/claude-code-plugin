@@ -19,7 +19,7 @@ description: What research found on getting rules to Claude cheaply and on check
 - verified: 2026-12-28 measured here, by requests and tokens (docs/v2/06-first-slice.md, sections 82 and 84)
 
 ### the plugin's language
-> Stay with plain Node scripts. For speed, drop the shell in front of Node before anything else: it is a third of the hook's time, and a native program could save at most some 40 ms more, once a session.
+> Stay with plain Node scripts, started without a shell. A native program could save at most some 40 ms more, once a session.
 
 - id: stay-with-node
 - source: docs/v2/research/2027-01-01-language.md (Claude's reading; look again when a hook runs at every tool call, or many users lack Node; at Blood at its 1.0), 2027-01-01

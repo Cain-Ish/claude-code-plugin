@@ -44,7 +44,6 @@ const OUTCOME_S = {
 };
 assert.deepEqual([...['skills', 'templates'].flatMap((d) => fs.readdirSync(path.join(PLUGIN, d)).map((f) => `${d}/${f}`))].sort(), Object.keys(OUTCOME_S).sort());
 assert.equal(hooks.SessionStart[0].matcher, 'startup|clear|resume|compact|fork');
-assert.ok(hooks.SessionStart[0].hooks[0].command.includes('The project map needs Node 20 or later; install it, or disable the plugin.'));
 assert.ok(!fs.existsSync(path.join(PLUGIN, 'commands')));
 assert.ok(!fs.existsSync(path.join(PLUGIN, '.mcp.json')));
 assert.ok(!fs.existsSync(path.join(PLUGIN, 'agents')));
@@ -83,7 +82,7 @@ for (const p of files) {
 const product = crypto.createHash('sha256');
 for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).sort()) product.update(f).update(fs.readFileSync(path.join(PLUGIN, f), 'utf8').replace(/\r\n/g, '\n'));
 assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).filter((f) => f.startsWith('templates/')).sort(), FILES.map(([from]) => `templates/${from}`).sort(), 'a template that setup does not use');
-assert.equal(product.digest('hex').slice(0, 12), '1fb66f56b0e4', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '9651f0a24e89', 'the product changed: record its hash with a new epoch (06)');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
 const repo = path.join(tmp, 'repo');
@@ -131,15 +130,13 @@ assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), HELD);
   fs.rmSync(path.join(repo, '.project-map', 'bom.md'));
 }
 
-const noNode = { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^path$/i.test(k))),
-  PATH: process.env.PATH.split(path.delimiter).filter((d) => !['node', 'node.exe'].some((n) => fs.existsSync(path.join(d, n)))).join(path.delimiter) };
-const shell = (env) => {
-  const r = spawnSync('bash', ['-c', hooks.SessionStart[0].hooks[0].command], { input: JSON.stringify({ cwd: repo, session_id: `${sid}-sh` }), encoding: 'utf8', env: { ...env, CLAUDE_PLUGIN_ROOT: PLUGIN, CLAUDE_PROJECT_DIR: repo } });
+{
+  const { command, args } = hooks.SessionStart[0].hooks[0], installed = path.join(tmp, 'a folder');
+  for (const d of ['scripts', 'templates']) fs.cpSync(path.join(PLUGIN, d), path.join(installed, d), { recursive: true });
+  const r = spawnSync(command, args.map((a) => a.replaceAll('${CLAUDE_PLUGIN_ROOT}', installed)), { input: JSON.stringify({ cwd: repo, session_id: `${sid}-start` }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: repo } });
   assert.equal(r.status, 0, r.stderr);
-  return JSON.parse(r.stdout);
-};
-assert.equal(shell(process.env).hookSpecificOutput.additionalContext, HELD);
-assert.deepEqual(shell(noNode), { systemMessage: 'The project map needs Node 20 or later; install it, or disable the plugin.' });
+  assert.equal(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, HELD);
+}
 
 const loose = path.join(tmp, 'loose');
 fs.mkdirSync(path.join(loose, '.project-map'), { recursive: true });

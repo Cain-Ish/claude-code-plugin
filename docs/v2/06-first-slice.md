@@ -15264,3 +15264,16 @@ CLI 2.1.353, no invalid run ([rows](probes/V2-D18-headings)). Built and run in a
 - **No further bench:** D18's measures what Node runs, which is section 95's build to the byte.
 - **Checks on the release:** as in section 94 (a), (b) and (d), from GitHub; its throwaway session also tells a decision in passing, which has to be in `.project-map/` at the end. **The full status check and audit:** section 95 was read by Gemini and the decision-checker; (d) adds this change.
 - **Order:** as in section 85; the version goes into PR #202.
+
+### 96: the build's checks (2027-01-01): pass, (d) below
+- **(a)** The self-test passes here (product `9651f0a24e89`, 559 lines). Its new case first failed for a fault of its own, since it copied the scripts without the templates.
+- **(b) Time from outside,** median and p95, no errors:
+
+| Start | 40 alone | 8 at once |
+| --- | --- | --- |
+| 2.15.0, through the shell | 100 ms (106) | 153 ms (168) |
+| this build, through 2.15.0's shell | 100 ms (108) | 151 ms (163) |
+| **this build, without a shell** | **66 ms (71)** | **92 ms (102)** |
+
+  The text is the same to the byte as this build's through the shell, 2,290 characters; 2.15.0 sends 2,187, by section 95's sentence.
+- **(c) Two real sessions,** the plugin in a folder with a space: with Node the decision arrives and the hook exits 0. Without Node the session answers, no decision arrives, and the hook fails with `Executable not found in $PATH: "node"`. *Not seen:* how the app or the terminal draws that, since both ran headless.

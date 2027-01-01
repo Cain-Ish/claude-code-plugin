@@ -95,6 +95,13 @@ description: What the plugin is, what it does and what it leaves out. Read it be
 - source: the user (the time budget of 2026-10-27; the rest since), 2026-12-24
 - verified: 2026-12-28 read in the ledger (V2-D18 in docs/v2/DECISIONS.md)
 
+### how the hook is started
+> Release it with the faster start
+
+- id: no-shell-before-node
+- source: the user (so `hooks.json` names `node` with `args` and no shell, which needs Claude Code 2.1.139; without Node, Claude Code's own error shows), 2027-01-01
+- verified: 2027-01-01 measured here on Windows: 66 ms in place of 100 (docs/v2/06-first-slice.md, section 96)
+
 ### how Claude finds a decision
 > Session start lists the topic files that hold a decision, with their descriptions, so that Claude reads the ones that fit together with the code and looks nowhere when none does. Nothing else of the map, and none of the repo's documents, is sent.
 
