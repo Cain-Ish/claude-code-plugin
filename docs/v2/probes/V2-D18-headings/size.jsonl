@@ -1,2 +1,4 @@
 {"model":"sonnet","decisions":184,"characters":9491,"plain":25590,"plugin":28812,"more":"12.6%","ok":true,"sent":true}
 {"model":"opus","decisions":184,"characters":9491,"plain":25687,"plugin":28879,"more":"12.4%","ok":true,"sent":true}
+{"model":"sonnet","decisions":181,"characters":9496,"plain":25592,"plugin":28805,"more":"12.6%","ok":true,"sent":true}
+{"model":"opus","decisions":181,"characters":9496,"plain":25700,"plugin":28875,"more":"12.4%","ok":true,"sent":true}

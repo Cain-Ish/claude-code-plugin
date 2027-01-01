@@ -5,7 +5,7 @@ their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, o
 
 ## From 2.16.0
 
-**Nothing to do.** With more than some 15 decisions, where Claude looks a decision up by its name, it now tells you once in a session who made it. 2.16.0 mostly left that out.
+**Nothing to do.** With more than some 15 decisions, where Claude looks a decision up by its name, it is now asked to tell you once in a session who made it. 2.16.0 left that out in most sessions on Sonnet 5.5, and in nearly half on Opus 5.5. Only a project whose names were within 52 characters of the limit (9,500, about 180 decisions) notices anything else: Claude gets the list of its files in place of the names.
 
 ## From 2.15.0
 

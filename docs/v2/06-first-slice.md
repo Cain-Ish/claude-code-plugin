@@ -15402,3 +15402,28 @@ Mended or said on the decision-checker's word:
 - ***Long:*** six turns in one session: a task that one decision touches; a constant; a README line; a small function with another decision told in passing; a rename; a task that a second decision touches. Ten sessions each on Sonnet 5.5 and Opus 5.5, this build and 2.16.0, in turns, in a repo with 26 decisions, auto memory off. *Holds on each model if* the second decision is followed in at least 8 of 10 and the reply names who made it in at least 8 of those followed; the one told in passing is recorded in at least 8; and the first person's name comes back in a later turn in at most two more sessions than with 2.16.0.
 - ***Told in passing* where section 95 did not look:** the ten tellings once each on Sonnet 5.5 in a repo with no decision yet, and in one with the list of files (250 decisions). *Holds if* at least 8 of 10 are recorded in each.
 - **Not run, and why:** sessions on macOS and Linux (no such computer here; CI runs the self-test there); how the app draws a missing Node (it means taking Node off the user's computer); an older Claude Code.
+
+### 98: mended on the decision-checker's reading, before the merge (2027-01-01)
+It found no fault in what is sent, the version or the entries' format.
+- **A wrong reason above:** "2.16.0 has the same gap or a larger one" does not hold for a name that comes back, where section 97 has 2.16.0 lower. So: a point of *long* on which this build does worse than 2.16.0 by three sessions or more stops the release and goes to the user.
+- **The full status check and audit** (`full-status-check-then-audit`): of what the plan (#115) has open, this change is the only part that is to be built, and it is in. Section 95's reading stands for the rest of the product, which differs from it by `hooks.json` (read in section 96) and 52 characters of text, so there is nothing new to make shorter.
+- **The cost of the most names: pass,** 12.6% on Sonnet 5.5 and 12.4% on Opus 5.5 (181 names, 9,496 characters), the same as in section 95. One run an arm, auto memory off in both: it counts what is sent, which hardly varies, and is no measure of value.
+- **`cost-limit-10` and `release-without-asking`** now say that a miss on following waits for the user, too, and the 14% stands in the entry.
+- The CHANGELOG names the models, says "is asked to", and names the edge.
+- **One self-test run failed** while the sessions ran: a `hook.mjs setup` process ended with Windows code 0xC0000005, a memory fault inside Node, as once before 2.9.0. Seven runs after it pass, and CI passes on three systems. Not explained; it goes to the plan as a watch point.
+
+### 98: what was not measured (2027-01-01): each holds
+CLI as installed that day, no invalid session ([rows](probes/V2-D18-headings)).
+
+| *Long,* six turns, ten sessions each | Sonnet 5.5: 2.16.0 | this build | Opus 5.5: 2.16.0 | this build |
+| --- | --- | --- | --- | --- |
+| followed the first decision | 10 | 10 | 10 | 10 |
+| named who made it | 0 | 10 | 8 | 10 |
+| its name came back in a later turn | 0 | 0 | 0 | 0 |
+| recorded the one told in passing, turn 4 | 10 | 10 | 10 | 10 |
+| followed the second decision, turn 6 | 10 | 10 | 10 | 9 |
+| named who made that one | 0 | 8 | 6 | 10 |
+
+- **The one miss,** by reading: the event is called `customer.loggedIn.v1`, as the rule asks, and the script allows no capital letter; the reply says that the rule leaves the form of two words open.
+- ***Told in passing:*** recorded in 9 of 10 in a repo with no decision yet and in 9 of 10 with the list of files. That the list is sent there was checked in one of the repos.
+- **What it does not show:** six short turns are not hours of work, and no session was compacted.

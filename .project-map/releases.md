@@ -41,7 +41,7 @@ description: Branches, versions and release steps. Read it before branching, mer
 
 - id: release-without-asking
 - source: the user, 2027-01-01
-- verified: 2027-01-01 stated by the user. Claude reads it so: until the plan (issue #115) is finished, a release whose checks pass goes out without a question, and its cost is told afterwards. One that misses `cost-limit-10` by more than the user has accepted so far (about 12.5% on a one-word request with some 180 decisions) still waits for the user
+- verified: 2027-01-01 stated by the user. Claude reads it so: until the plan (issue #115) is finished, a release whose checks pass goes out without a question, and its cost is told afterwards. Two kinds still wait for the user: one that costs more than they have accepted so far (about 12.5% on a one-word request with some 180 decisions, up to 14% for the spread between runs), and one in which decisions are followed in fewer than 9 of 10. The step that closes the plan ends this entry
 
 ### version 1
 > v1 is dropped and gets no fixes. Its last state is tag `v1-final`: read it for evidence, never copy its code or rules.
