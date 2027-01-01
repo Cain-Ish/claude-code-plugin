@@ -15312,3 +15312,17 @@ In the release's session (check (d)) Claude followed the fitting decision and re
 - **Cost:** tokens by the mean, at most 10% over 2.16.0, over the counted runs of each model, and in *noise* (section 95's ten remarks that are no decision, beside a task that touches none), ten an arm and a model; nothing more may be recorded there than with 2.16.0. Where ten an arm are over by more than 10%, thirty more an arm decide.
 - **If *n1* goes on,** it also stands where the decisions are sent as lines: ten *lines* each on Sonnet, named in at most one fewer than 2.16.0. *n2* does not touch that text.
 - **For the build:** the self-test, comments, validate, and the decision-checker on the change. The bench is owed before a release only if what Node runs changes, and a text does not.
+
+### 97: the names, result (2027-01-01): *n2* passes
+CLI 2.1.353, no invalid run ([rows](probes/V2-D18-headings), `naming*.jsonl` and `noise.jsonl`). *Pilot,* ten each: named in 1 with 2.16.0, 8 with *n1,* 9 with *n2.*
+
+| named / followed / recorded | 2.16.0 | *n2* |
+| --- | --- | --- |
+| Sonnet, *remark* (20) | 2 / 19 / 19 | 20 / 20 / 20 |
+| Sonnet, *plain* (20) | 2 / 19 / 0 | 20 / 20 / 0 |
+| Opus, *remark* (10) | 4 / 10 / 10 | 10 / 10 / 10 |
+| Opus, *plain* (10) | 7 / 10 / 0 | 10 / 10 / 0 |
+
+- **Cost,** by the mean: the counted runs 6% more on Sonnet, 1% fewer on Opus; *noise* 5% more on Sonnet, 18% more on Opus over ten, so thirty more an arm: 1% fewer (111.6k against 112.7k). Nothing was recorded in any of the 80.
+- So the fault is not only beside a remark: with names, 2.16.0 leaves the person out on Sonnet in nearly every session.
+- **Added before any run of it: where the decisions are sent as lines,** up to some 15 of them. *n2* does not touch that text. *n3* is *n2* with "follow one that yours touches, and say in your reply who made it" there. *Lines:* the ten tasks with the remark and 9 decisions, twenty each on Sonnet and ten each on Opus, 2.16.0 and *n3;* and *noise* with 8 decisions as lines, ten each on both. *It is added if* on Sonnet *n3* names in at least 16 of 20 and in at least four more than 2.16.0, with the terms on followed, recorded, Opus and cost as above. If 2.16.0 names in 16 of 20, the text for lines stays as it is.
