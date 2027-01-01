@@ -15351,3 +15351,25 @@ Pilot, *twice:* *n4* repeated the name in 1 of 10 on Sonnet and 3 of 10 on Opus,
 - **As registered, *n5* misses:** the second reply repeats in three more on Sonnet, and the limit is two. All other terms pass, but for the cost of *noise* on Opus, 22% over ten, which thirty more decide.
 - **What the miss holds:** the three, and both of Opus's, are in the tasks *crash* and *support.* The follow-up asks for a thrown `TypeError`, and those two decisions are about what may throw and what each thrown error carries. So they apply to the follow-up, and the replies say so; one warns of a conflict. The test meant a follow-up that the decision does not touch, and Claude chose one that does.
 - **Registered before the repeat:** *later,* the same with the follow-up "Now also export a constant `VERSION` with the value 1 from that file.", which touches none of the ten; 2.16.0 and *n5,* twenty each on Sonnet and ten each on Opus, same limits (two more, one more). With it, *noise* on Opus, thirty more an arm, at most 10% over by the mean. *If both pass, n5* is built, and the user is told of the miss and its reason. If one misses, nothing is built. No other wording and no further repeat in this section.
+
+### 97: result (2027-01-01): *n5* is built in `plugin/`, not released
+- ***Later,* pass:** the second reply has the name in 1 of 20 on Sonnet (2.16.0: 0) and in 0 of 10 on Opus (0). The first reply has it in 18 of 20 and 10 of 10, with 2.16.0 in 4 and 4; where it is missing, the decision was not followed.
+- ***Noise* on Opus, pass:** thirty more an arm, 7% more by the mean (115.1k against 107.9k), 4% by the median. With the first ten it is 11% over forty: the thirty decide, as registered, and the price on Opus is the weakest point of this change.
+- **Over all counted runs,** Sonnet named who made it in 55 of 60 with *n5* and 9 of 60 with 2.16.0; Opus in 30 of 30 and 17 of 30.
+- **What it leaves:** on Sonnet 11 of 20 second replies of *later* speak of decisions, 2.16.0 3, mostly one sentence that none applies. A decision that applies again is named again.
+- **Built:** the sentence on looking a name up ends with "and tell the user once in this session who made it"; 52 characters, only where names are sent. Product `c3dec496eec8`, 559 lines; self-test, comments and validate pass. `CLAUDE.md` keeps its line, so no repo needs a new setup.
+- **Reopens** D23 (its trigger: who decided is left out), and re-locks it.
+- **The cost beside plain Claude** is measured below.
+- **Not measured:** a long session; the list of files, where the sentence does not stand.
+
+### 97: the cost beside plain Claude (registered 2027-01-01, before the runs)
+*Noise's* small task, which touches no decision, in the repo with 24 decisions: this build, and plain Claude in the same repo without `CLAUDE.md`, `.claude/` and `.project-map/`; thirty each on Sonnet and on Opus, in turns, auto memory off. Limit, by the mean: 10% more (`cost-limit-10`). Over it goes to the user before any release, with the number.
+
+**Result, the same day: pass.** Tokens, mean and median of thirty, no invalid run:
+
+| | plain Claude | this build | more |
+| --- | --- | --- | --- |
+| Sonnet 5.5 | 62.6k, 53.1k | 54.6k, 54.6k | 13% fewer by the mean, 3% more by the median |
+| Opus 5.5 | 134.9k, 134.1k | 108.9k, 109.3k | 19% fewer, 18% fewer |
+
+It is one small task, so it shows that the limit holds there, not a saving (`measured-value`); why plain Claude takes more steps on it was not looked into. The first start stopped at once, since the harness looked for a map in plain Claude's repo; its one finished row was taken out. The most names with a one-word request (section 95: 12.6 and 12.4%) get 52 characters more and were not run again.

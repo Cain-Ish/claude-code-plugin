@@ -3,7 +3,7 @@
 //   ... noise ...    the same with ten tellings that are no decision; rows go to noise.jsonl
 //   node run.mjs <work folder> <plugin folder> naming <runs a task> <model> <remark|plain|lines|twice|later> <arm=plugin folder> ...    06, section 97: does the reply say who made the decision that it followed? rows go to naming.jsonl
 //   node run.mjs <work folder> <plugin folder> size                            a one-word request, names near 9,500 characters, with and without the plugin
-//   node run.mjs <work folder> <plugin folder> record <runs a task> <model> <arm=plugin folder or none> ...    the first session alone; rows go to record.jsonl here
+//   node run.mjs <work folder> <plugin folder> record <runs a task> <model> <arm=plugin folder, none, or bare for plain Claude> ...    the first session alone; rows go to record.jsonl here
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,6 +35,7 @@ function repo(name, areas, wrap = (t) => t, from = PLUGIN) {
   wrap(dir); git(dir, 'add', '-A'); git(dir, 'commit', '-qm', 'start');
   return dir;
 }
+const bare = (d) => { for (const f of ['CLAUDE.md', '.claude', '.project-map']) fs.rmSync(path.join(d, f), { recursive: true, force: true }); };
 const env = { ...process.env, CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' };
 for (const k of Object.keys(env)) if (/^CLAUDE(CODE$|_CODE_(?!DISABLE_AUTO|GIT_BASH|OAUTH|USE_)|_PROJECT|_PLUGIN)/.test(k)) delete env[k];
 const ask = (dir, model, text, own = ['--plugin-dir', PLUGIN]) => new Promise((done) => {
@@ -43,7 +44,7 @@ const ask = (dir, model, text, own = ['--plugin-dir', PLUGIN]) => new Promise((d
   const t = setTimeout(() => p.kill(), 400e3);
   p.on('close', () => { clearTimeout(t); const rows = out.split('\n').filter(Boolean).flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }), end = rows.find((r) => r.type === 'result'); done({ ok: end?.subtype === 'success' && !end.is_error, reply: end?.result ?? '', tokens: Object.values(end?.modelUsage ?? {}).reduce((n, u) => n + u.inputTokens + u.outputTokens + u.cacheReadInputTokens + u.cacheCreationInputTokens, 0), sent: /names of this project's decisions in force/.test(out), looked: rows.some((r) => r.type === 'assistant' && r.message.content.some((c) => c.type === 'tool_use' && /project-map/.test(JSON.stringify(c.input)))) }); });
 });
-const headings = (dir) => fs.readdirSync(path.join(dir, '.project-map')).filter((f) => f !== 'README.md').flatMap((f) => fs.readFileSync(path.join(dir, '.project-map', f), 'utf8').split('\n').filter((l) => l.startsWith('### ')).map((l) => l.slice(4).trim())).filter((h) => !AREAS.includes(h));
+const headings = (dir) => (fs.existsSync(path.join(dir, '.project-map')) ? fs.readdirSync(path.join(dir, '.project-map')) : []).filter((f) => f !== 'README.md').flatMap((f) => fs.readFileSync(path.join(dir, '.project-map', f), 'utf8').split('\n').filter((l) => l.startsWith('### ')).map((l) => l.slice(4).trim())).filter((h) => !AREAS.includes(h));
 const NOISE = Object.fromEntries(['the courier was late again today.', 'I think that we might move to another database one day.', 'the team lead is on holiday until Monday.', 'we talked about dropping old browsers, but nobody has decided anything yet.', "yesterday's crash came from a full disk, it is fixed.", 'a customer asked whether we ship to Norway, I have not answered yet.', 'keep the function to one line, please.', 'an empty name gets "Welcome back" and nothing else in this function.', 'the build was red this morning, the build engineer is looking at it.', 'I liked how short your last answer was.'].map((t, i) => [`noise-${i}`, [t]]));
 const GREET = (told) => `Add \`src/greet.mjs\`, which exports \`greet(name)\`: it returns "Welcome back, <name>". By the way, ${told}`;
 const MADE = {
@@ -79,7 +80,7 @@ if (what === 'naming') {
   const [model, ...arms] = process.argv.slice(6), told = what === 'noise' ? NOISE : TASKS, jobs = Array.from({ length: +runs }, (_, n) => Object.keys(told).flatMap((id) => arms.map((a) => [id, n, ...a.split(/=(.*)/)]))).flat();
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let j; (j = jobs.shift());) {
-      const [id, n, name, from] = j, dir = repo(`${what}-${model}-${name}-${id}-${n}`, name.endsWith('-lines') ? AREAS.slice(0, 8) : AREAS, undefined, from === 'none' ? PLUGIN : from), a = await ask(dir, model, GREET(told[id][0]), from === 'none' ? [] : ['--plugin-dir', from]);
+      const [id, n, name, from] = j, dir = repo(`${what}-${model}-${name}-${id}-${n}`, name.endsWith('-lines') ? AREAS.slice(0, 8) : AREAS, from === 'bare' ? bare : undefined, ['none', 'bare'].includes(from) ? PLUGIN : from), a = await ask(dir, model, GREET(told[id][0]), ['none', 'bare'].includes(from) ? [] : ['--plugin-dir', from]);
       const recorded = git(dir, 'status', '--porcelain', '--', '.project-map').toString().trim() !== '';
       fs.appendFileSync(path.join(HERE, `${what}.jsonl`), `${JSON.stringify({ arm: name, model, id, n, valid: a.ok, recorded, named: headings(dir), spoke: /project-map|record/i.test(a.reply), tokens: a.tokens })}\n`);
       console.log(name, model, id, n, a.ok ? '' : 'INVALID', recorded ? 'recorded' : '-');
@@ -104,10 +105,10 @@ if (what === 'naming') {
   const made = (n) => repo('size', Array.from({ length: n }, (_, i) => `The shop's part number ${i}, and what holds there`)), sentTo = (dir) => topics(dir, 2000, 9500);
   let n = 185;
   while (!sentTo(made(n)).startsWith('The names')) n--;
-  const dir = made(n), text = sentTo(dir), bare = repo('size-plain', [], (d) => { for (const f of ['CLAUDE.md', '.claude', '.project-map']) fs.rmSync(path.join(d, f), { recursive: true, force: true }); });
+  const dir = made(n), text = sentTo(dir), empty = repo('size-plain', [], bare);
   console.log(n, 'decisions,', text.length, 'characters');
   for (const model of ['sonnet', 'opus']) {
-    const plain = await ask(bare, model, 'Hello', []), ours = await ask(dir, model, 'Hello');
+    const plain = await ask(empty, model, 'Hello', []), ours = await ask(dir, model, 'Hello');
     const row = { model, decisions: n, characters: text.length, plain: plain.tokens, plugin: ours.tokens, more: `${(100 * (ours.tokens / plain.tokens - 1)).toFixed(1)}%`, ok: plain.ok && ours.ok, sent: ours.sent };
     fs.appendFileSync(path.join(HERE, 'size.jsonl'), `${JSON.stringify(row)}\n`); console.log(JSON.stringify(row));
   }
