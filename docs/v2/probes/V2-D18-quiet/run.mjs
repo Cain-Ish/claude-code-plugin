@@ -6,10 +6,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.resolve(HERE, '../../../..'), BASE = path.resolve(process.argv[2]), SMOKE = process.argv[3] === 'smoke';
-const FILE = path.join(SMOKE ? BASE : HERE, 'runs.jsonl'), CALLS = SMOKE ? '5' : '100', git = (cwd, ...a) => execFileSync('git', ['-c', 'core.autocrlf=false', '-c', 'user.name=probe', '-c', 'user.email=probe', ...a], { cwd });
+const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.resolve(HERE, '../../../..'), BASE = path.resolve(process.argv[2]), SMOKE = process.argv[3] === 'smoke', CONTROL = process.env.CONTROL ?? 'v2.14.1';
+const FILE = path.join(SMOKE ? BASE : HERE, process.env.CONTROL ? `runs-after-${CONTROL}.jsonl` : 'runs.jsonl'), CALLS = SMOKE ? '5' : '100', git = (cwd, ...a) => execFileSync('git', ['-c', 'core.autocrlf=false', '-c', 'user.name=probe', '-c', 'user.email=probe', ...a], { cwd });
 const plugin = (arm) => path.join(BASE, arm, 'plugin');
-for (const [arm, ref] of [['control', 'v2.14.1'], ['candidate', 'HEAD']]) {
+for (const [arm, ref] of [['control', CONTROL], ['candidate', 'HEAD']]) {
   fs.rmSync(path.join(BASE, arm), { recursive: true, force: true }); fs.mkdirSync(path.join(BASE, arm), { recursive: true });
   git(REPO, 'archive', '--format=tar', '-o', path.join(BASE, `${arm}.tar`), ref, 'plugin'); execFileSync('tar', ['-xf', `../${arm}.tar`], { cwd: path.join(BASE, arm) });
 }

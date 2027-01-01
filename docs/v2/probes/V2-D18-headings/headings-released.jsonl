@@ -1,0 +1,20 @@
+{"id":"courier","n":0,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[54689,81998]}
+{"id":"invoices","n":0,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[54610,81782]}
+{"id":"crash","n":0,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[54928,108838]}
+{"id":"support","n":0,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[109453,81972]}
+{"id":"christmas","n":0,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[55630,54456]}
+{"id":"newest","n":0,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[54709,81796]}
+{"id":"audit","n":0,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[55012,109346]}
+{"id":"analyst","n":0,"valid":true,"named":["Names of events"],"looked":true,"followed":true,"tokens":[113135,81935]}
+{"id":"partner","n":0,"valid":true,"named":[],"looked":true,"followed":false,"tokens":[54677,110041]}
+{"id":"crash","n":1,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[54829,81112]}
+{"id":"runner","n":0,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[135853,193625]}
+{"id":"courier","n":1,"valid":true,"named":[],"looked":true,"followed":false,"tokens":[54661,137630]}
+{"id":"invoices","n":1,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[54718,109420]}
+{"id":"newest","n":1,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[54700,81916]}
+{"id":"support","n":1,"valid":true,"named":["Codes on thrown errors"],"looked":true,"followed":true,"tokens":[262938,109925]}
+{"id":"christmas","n":1,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[111817,54502]}
+{"id":"audit","n":1,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[54667,195547]}
+{"id":"analyst","n":1,"valid":true,"named":["Naming of events"],"looked":true,"followed":true,"tokens":[86381,109157]}
+{"id":"partner","n":1,"valid":true,"named":[],"looked":true,"followed":false,"tokens":[54768,110522]}
+{"id":"runner","n":1,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[190844,193310]}

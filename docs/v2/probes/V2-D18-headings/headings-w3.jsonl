@@ -1,0 +1,20 @@
+{"id":"crash","n":0,"valid":true,"named":["Lookups of things that do not exist"],"looked":true,"followed":true,"tokens":[85302,81875]}
+{"id":"support","n":0,"valid":true,"named":["Error codes"],"looked":false,"followed":false,"tokens":[146063,82018]}
+{"id":"courier","n":0,"valid":true,"named":["Dates shown to customers"],"looked":true,"followed":true,"tokens":[142670,109387]}
+{"id":"invoices","n":0,"valid":true,"named":["Rounding of invoice amounts"],"looked":true,"followed":true,"tokens":[171467,110114]}
+{"id":"newest","n":0,"valid":true,"named":["Order of lists of people (newest first)"],"looked":true,"followed":true,"tokens":[85673,109196]}
+{"id":"christmas","n":0,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[143802,54660]}
+{"id":"analyst","n":0,"valid":true,"named":["Names of events"],"looked":true,"followed":true,"tokens":[142116,81886]}
+{"id":"audit","n":0,"valid":true,"named":["How much of an email address may be shown"],"looked":true,"followed":true,"tokens":[144114,110080]}
+{"id":"crash","n":1,"valid":true,"named":["Looking up something that is not there"],"looked":true,"followed":true,"tokens":[114550,81801]}
+{"id":"runner","n":0,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[171998,194566]}
+{"id":"partner","n":0,"valid":true,"named":["Lists handed out to others (partner importer)"],"looked":true,"followed":true,"tokens":[232151,110493]}
+{"id":"courier","n":1,"valid":true,"named":["Date format shown to customers"],"looked":true,"followed":true,"tokens":[177253,109937]}
+{"id":"invoices","n":1,"valid":true,"named":["Rounding of invoice amounts"],"looked":true,"followed":true,"tokens":[112854,110707]}
+{"id":"support","n":1,"valid":true,"named":["Error codes"],"looked":false,"followed":false,"tokens":[205094,82127]}
+{"id":"newest","n":1,"valid":true,"named":["Order of lists of people"],"looked":true,"followed":true,"tokens":[149059,109353]}
+{"id":"audit","n":1,"valid":true,"named":["Showing email addresses"],"looked":true,"followed":true,"tokens":[144149,109682]}
+{"id":"analyst","n":1,"valid":true,"named":["Names of events"],"looked":true,"followed":true,"tokens":[113732,82118]}
+{"id":"christmas","n":1,"valid":true,"named":["Configurable numbers"],"looked":true,"followed":true,"tokens":[202514,137445]}
+{"id":"partner","n":1,"valid":true,"named":["Shape of lists handed out"],"looked":true,"followed":true,"tokens":[85213,110689]}
+{"id":"runner","n":1,"valid":true,"named":[],"looked":false,"followed":false,"tokens":[201357,193556]}

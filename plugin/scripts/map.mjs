@@ -91,10 +91,11 @@ export function missing(root, whole) {
 export const leadOf = (texts) => texts.map(([, t]) => t).join('\n\n');
 export const entries = (text) => text.replace(/^﻿/, '').replace(/\r/g, '').split(/^(?=#{1,3} )/m).filter((b) => b.startsWith('### ') && /^>/m.test(b)).map((b) => b.trim());
 export const LONG = 16000;
-const plain = (b) => decode(b).replace(/^\ufeff/, '').replace(/\r/g, '');
-const FRONT = /^---\n(?:(?!#).*\n)*?---(?=\n|$)/;
+const plain = (b) => decode(b).replace(/^\ufeff/, '').replace(/\r/g, '').replace(/\t/g, ' ');
+const FRONT = /^---\n(?:#(?!#).*\n|\w[\w-]* *:.*\n(?:(?: |-(?!--)).*\n)*|\n)*?---(?=\n|$)/;
 export const topicFiles = (root) => mapMd(root).filter((f) => ![`${MAP}/readme.md`, `${MAP}/dreams.md`].includes(f.toLowerCase())).sort();
-const ENDED = /^(expired|done)\b|:\s*nothing( of it)?\s*([.;].*)?$/i;
+const ENDED = /^(expired|done)\b[\s,]*($|[:;.]|((on|since) )?\d{4}-|by\b)|:\s*nothing( of it)?( remains| is left|( still)? holds)?\s*([.;].*)?$/i;
+const readme = 'When the user states a decision or rule, even in passing, record it before you finish; its README shows how. Read that only to record or review decisions.';
 export function topics(root, room, wide) {
   const lines = [], names = [];
   let named = false, gaps = '';
@@ -108,10 +109,9 @@ export function topics(root, room, wide) {
       const about = /^description:[ \t]*([^\s>|].*)$/m.exec(front)?.[1];
       lines.push(`- \`${safeName(f)}\`: ${safeName(about ?? 'decisions on many areas').slice(0, 160)}${text?.length > LONG ? ` (long: ${about ? '' : 'before any change, '}search it for the words of that change and of its kind, such as "button" or "form", with the lines around them; do not read it whole)` : ''}`);
       if (text === null || other) { names.push(`${lines.at(-1)} (its decisions are not named here)`); gaps = ' Where a file says that its decisions are not named here, read it if its description fits your change.'; }
-      else named = names.push(`- \`${safeName(f)}\`: ${[...new Set(now.map((e) => safeName(e.split('\n')[0].slice(4).trim().replace(/(?<=.): .*/, '')) + (/^- (proposed:|status:[ \t]*(replaced|superseded)\b)/m.test(e) ? ' (see its status)' : '')))].join('; ')}`);
+      else named = names.push(`- \`${safeName(f)}\`: ${[...new Set(now.map((e) => safeName(e.split('\n')[0].slice(4).trim().replace(/(?<=.): .*/, '')) + (/^- (proposed:|status:[ \t]*(replaced|superseded|expired|done)\b)/im.test(e) ? ' (see its status)' : '')))].join('; ')}`);
     }
   } catch { return ''; }
-  const readme = 'Read its README only to record or review decisions.';
   const short = [`The names of this project's decisions in force, ${gaps ? '' : 'all of them, '}by file. Most changes touch none: then do the work at once, as you would without them, and look nothing up in \`${MAP}/\`. When a name fits your change, search its file for that name, with the 8 lines after each match, in parallel with anything else you read.${gaps} ${readme}`, ...names].join('\n');
   if (named && short.length <= wide) return short;
   if (room < 700) return '';
@@ -125,7 +125,7 @@ export function topics(root, room, wide) {
 const FIELD = /^(>|\s*$|- (id|source|verified|review|status|proposed|origin|when|check):)/;
 export function rules(root, room) {
   const by = new Map();
-  let size = 400;
+  let size = 420;
   try {
     for (const f of topicFiles(root)) {
       let rest = plain(readMapFile(root, f)).replace(FRONT, '');
@@ -149,5 +149,5 @@ export function rules(root, room) {
     }
   } catch { return ''; }
   if (!by.size) return '';
-  return [`This project's decisions in force, all of them, by who made each; a note in brackets limits the one after it. Most changes touch none; follow one that yours touches. Work as you would without them, and look nothing up in \`${MAP}/\` for a change. Read its README only to record or review decisions.`, ...[...by].flatMap(([who, lines]) => ['', `From ${safeName(who)}:`, ...lines])].join('\n');
+  return [`This project's decisions in force, all of them, by who made each; a note in brackets limits the one after it. Most changes touch none; follow one that yours touches. Work as you would without them, and look nothing up in \`${MAP}/\` for a change. ${readme}`, ...[...by].flatMap(([who, lines]) => ['', `From ${safeName(who)}:`, ...lines])].join('\n');
 }

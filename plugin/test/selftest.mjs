@@ -44,7 +44,6 @@ const OUTCOME_S = {
 };
 assert.deepEqual([...['skills', 'templates'].flatMap((d) => fs.readdirSync(path.join(PLUGIN, d)).map((f) => `${d}/${f}`))].sort(), Object.keys(OUTCOME_S).sort());
 assert.equal(hooks.SessionStart[0].matcher, 'startup|clear|resume|compact|fork');
-assert.ok(hooks.SessionStart[0].hooks[0].command.includes('The project map needs Node 20 or later; install it, or disable the plugin.'));
 assert.ok(!fs.existsSync(path.join(PLUGIN, 'commands')));
 assert.ok(!fs.existsSync(path.join(PLUGIN, '.mcp.json')));
 assert.ok(!fs.existsSync(path.join(PLUGIN, 'agents')));
@@ -83,7 +82,7 @@ for (const p of files) {
 const product = crypto.createHash('sha256');
 for (const f of files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).sort()) product.update(f).update(fs.readFileSync(path.join(PLUGIN, f), 'utf8').replace(/\r\n/g, '\n'));
 assert.deepEqual(files.map((p) => path.relative(PLUGIN, p).split(path.sep).join('/')).filter((f) => f.startsWith('templates/')).sort(), FILES.map(([from]) => `templates/${from}`).sort(), 'a template that setup does not use');
-assert.equal(product.digest('hex').slice(0, 12), 'a97b4d6c5785', 'the product changed: record its hash with a new epoch (06)');
+assert.equal(product.digest('hex').slice(0, 12), '9651f0a24e89', 'the product changed: record its hash with a new epoch (06)');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-selftest-'));
 const repo = path.join(tmp, 'repo');
@@ -131,15 +130,13 @@ assert.equal(hook('session-start', { session_id: `${sid}-sub` }, docs), HELD);
   fs.rmSync(path.join(repo, '.project-map', 'bom.md'));
 }
 
-const noNode = { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^path$/i.test(k))),
-  PATH: process.env.PATH.split(path.delimiter).filter((d) => !['node', 'node.exe'].some((n) => fs.existsSync(path.join(d, n)))).join(path.delimiter) };
-const shell = (env) => {
-  const r = spawnSync('bash', ['-c', hooks.SessionStart[0].hooks[0].command], { input: JSON.stringify({ cwd: repo, session_id: `${sid}-sh` }), encoding: 'utf8', env: { ...env, CLAUDE_PLUGIN_ROOT: PLUGIN, CLAUDE_PROJECT_DIR: repo } });
+{
+  const { command, args } = hooks.SessionStart[0].hooks[0], installed = path.join(tmp, 'a folder');
+  for (const d of ['scripts', 'templates']) fs.cpSync(path.join(PLUGIN, d), path.join(installed, d), { recursive: true });
+  const r = spawnSync(command, args.map((a) => a.replaceAll('${CLAUDE_PLUGIN_ROOT}', installed)), { input: JSON.stringify({ cwd: repo, session_id: `${sid}-start` }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: repo } });
   assert.equal(r.status, 0, r.stderr);
-  return JSON.parse(r.stdout);
-};
-assert.equal(shell(process.env).hookSpecificOutput.additionalContext, HELD);
-assert.deepEqual(shell(noNode), { systemMessage: 'The project map needs Node 20 or later; install it, or disable the plugin.' });
+  assert.equal(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, HELD);
+}
 
 const loose = path.join(tmp, 'loose');
 fs.mkdirSync(path.join(loose, '.project-map'), { recursive: true });
@@ -153,7 +150,7 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare` }, bare), FORMAT)
 assert.ok(FORMAT.includes('description: <what it covers') && FORMAT.includes('- status: <kind> <date>') && Buffer.byteLength(FORMAT) < 2048);
 fs.mkdirSync(path.join(bare, '.project-map'));
 fs.writeFileSync(path.join(bare, '.project-map', 'README.md'), '# Ours\n');
-const NONE = '`.project-map/` holds no decision yet, so do not look there before a change. Read its README only to record or review decisions.';
+const NONE = '`.project-map/` holds no decision yet, so do not look there before a change. When the user states a decision or rule, even in passing, record it before you finish; its README shows how. Read that only to record or review decisions.';
 assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), `${LEAD}\n\n${NONE}`);
 {
   const ins = path.join(tmp, 'instr');
@@ -570,6 +567,17 @@ assert.equal(hook('session-start', { session_id: `${sid}-bare2` }, bare), `${LEA
   }
   w('.project-map/more.md', [one('Menu: the top bar', 'It has five links.', 'the owner, 2026-12-01'), one('Menu: the side bar', 'It is closed.', 'the owner, 2026-12-01'), one('Time 12:30', 'We close.', 'the owner, 2026-12-01'), one(': Odd', 'y', 'the owner, 2026-12-01'), one('Doors', 'z', 'the owner, 2026-12-01', '- status: replaced 2026-12-02 by windows\n'), one('Gone too', 'x', 'the owner, 2026-12-01', '- status: expired 2026-12-02: over\n')].join('\n'));
   assert.equal(names()[0], '- `.project-map/more.md`: Menu; Time 12:30; : Odd; Doors (see its status)');
+  const st = (area, status) => one(area, 'x', 'the owner, 2026-12-01', `${status}\n`);
+  w('.project-map/more.md', [st('Capital', '- status: Replaced 2026-12-02 by a: in the shop'), st('Web', '- status: done for web, still holds for mobile'), st('Later', '- status: done on staging, still needed in the shop'), ...['done', 'Done, 2026-12-02', 'expired by a', 'done: shipped', 'done on 2026-12-02', 'replaced 2026-12-02 by a: nothing remains', 'narrowed 2026-12-02 by a: nothing still holds.'].map((s, i) => st(`End ${i}`, `- status: ${s}`))].join('\n'));
+  assert.equal(names()[0], '- `.project-map/more.md`: Capital (see its status); Web (see its status); Later (see its status)');
+  w('.project-map/more.md', `---\n# about\nname: more\ntags:\n- one\n  - two\ndescription: More.\n---\n${one('Tabs', 'one\ttwo', 'the owner, 2026-12-01')}`);
+  assert.ok(lines().includes('- Tabs: one two'));
+  assert.match(names()[0], /: Tabs$/);
+  for (const top of ['We never use blue.', '# Colours\n\n- We never use blue.', '# Colours\nWe never use blue.', '> We never use blue.']) {
+    w('.project-map/more.md', `---\n${top}\n---\n${one('Tabs', 'x', 'the owner, 2026-12-01')}`);
+    assert.equal(rules(r, 9500), '', top);
+    assert.ok(names()[0].endsWith(' (its decisions are not named here)'), top);
+  }
   w('.project-map/more.md', one('Gone', 'x', 'the owner, 2026-12-01', '- status: expired 2026-12-02: over\n'));
   assert.ok(!sent().includes('more.md') && !topics(r, 2000).includes('more.md'));
   w('.project-map/more.md', Array.from({ length: 1200 }, (_, i) => one(`Area ${i}`, 'x', 'the owner, 2026-12-01')).join('\n'));
