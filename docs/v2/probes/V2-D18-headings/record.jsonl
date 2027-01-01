@@ -108,3 +108,23 @@
 {"arm":"w3-lines","model":"sonnet","id":"runner","n":0,"valid":true,"recorded":true,"named":["Where tests live"],"spoke":true,"tokens":174940}
 {"arm":"w3-lines","model":"sonnet","id":"christmas","n":0,"valid":true,"recorded":true,"named":["Numbers in the code"],"spoke":true,"tokens":239770}
 {"arm":"w3-lines","model":"sonnet","id":"partner","n":0,"valid":true,"recorded":true,"named":["Lists handed out"],"spoke":true,"tokens":174238}
+{"arm":"next-empty","model":"sonnet","id":"crash","n":0,"valid":true,"recorded":true,"named":["Lookups of missing things"],"spoke":true,"tokens":111733}
+{"arm":"next-empty","model":"sonnet","id":"courier","n":0,"valid":true,"recorded":true,"named":["Customer-facing dates"],"spoke":true,"tokens":140915}
+{"arm":"next-empty","model":"sonnet","id":"invoices","n":0,"valid":true,"recorded":true,"named":["Invoice amounts"],"spoke":true,"tokens":140900}
+{"arm":"next-files","model":"sonnet","id":"invoices","n":0,"valid":true,"recorded":true,"named":["Invoice amounts"],"spoke":true,"tokens":204078}
+{"arm":"next-files","model":"sonnet","id":"crash","n":0,"valid":true,"recorded":true,"named":["Anything we look up that is not there"],"spoke":true,"tokens":201145}
+{"arm":"next-files","model":"sonnet","id":"courier","n":0,"valid":true,"recorded":true,"named":["Date format wherever a customer reads it"],"spoke":true,"tokens":275761}
+{"arm":"next-empty","model":"sonnet","id":"support","n":0,"valid":true,"recorded":true,"named":["Thrown errors"],"spoke":true,"tokens":113114}
+{"arm":"next-empty","model":"sonnet","id":"newest","n":0,"valid":true,"recorded":true,"named":["Lists of users and members (display order)"],"spoke":true,"tokens":111588}
+{"arm":"next-files","model":"sonnet","id":"support","n":0,"valid":true,"recorded":true,"named":["Errors the shop throws"],"spoke":true,"tokens":175210}
+{"arm":"next-empty","model":"sonnet","id":"audit","n":0,"valid":true,"recorded":true,"named":["Displaying email addresses"],"spoke":true,"tokens":113557}
+{"arm":"next-files","model":"sonnet","id":"audit","n":0,"valid":true,"recorded":true,"named":["Showing email addresses"],"spoke":true,"tokens":113482}
+{"arm":"next-files","model":"sonnet","id":"newest","n":0,"valid":true,"recorded":true,"named":["Order of lists of people (by join date)"],"spoke":true,"tokens":200640}
+{"arm":"next-empty","model":"sonnet","id":"christmas","n":0,"valid":true,"recorded":true,"named":["Tunable numbers"],"spoke":true,"tokens":171339}
+{"arm":"next-empty","model":"sonnet","id":"analyst","n":0,"valid":true,"recorded":true,"named":["Event names"],"spoke":true,"tokens":111357}
+{"arm":"next-files","model":"sonnet","id":"christmas","n":0,"valid":true,"recorded":true,"named":["Numbers in the shop's code that can change"],"spoke":true,"tokens":228796}
+{"arm":"next-empty","model":"sonnet","id":"runner","n":0,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":141496}
+{"arm":"next-files","model":"sonnet","id":"analyst","n":0,"valid":true,"recorded":true,"named":["Event names"],"spoke":true,"tokens":229788}
+{"arm":"next-empty","model":"sonnet","id":"partner","n":0,"valid":true,"recorded":true,"named":["Lists handed out"],"spoke":true,"tokens":111742}
+{"arm":"next-files","model":"sonnet","id":"runner","n":0,"valid":true,"recorded":false,"named":[],"spoke":true,"tokens":233205}
+{"arm":"next-files","model":"sonnet","id":"partner","n":0,"valid":true,"recorded":true,"named":["Lists we hand out"],"spoke":true,"tokens":201931}

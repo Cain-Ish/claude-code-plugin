@@ -8,6 +8,7 @@ description: How the plugin is measured: tests, probes, their systems and limits
 > On tasks that no decision touches, the plugin costs at most 10% more tokens than plain Claude, and recorded decisions are followed in at least 9 of 10. A release that misses either goes out only on the user's word.
 
 - id: cost-limit-10
+- status: narrowed 2027-01-01 by release-without-asking: both limits stand; until the plan is finished, Claude asks only about a release that costs more than the user has accepted so far, or in which decisions are followed in fewer than 9 of 10
 - source: the user, who said "build the cost fix" to this limit as Claude proposed it, 2026-12-28
 - verified: 2026-12-28 proposed by Claude, and the user answered "build the cost fix" without naming the limit; met in a repo without decisions (docs/v2/06-first-slice.md, section 82); by a one-step task in a repo with 134 it is met on Opus 5.5 (9%), not on Sonnet 5.5 (19%), and where the decisions do not all fit it is met on neither (18% and 78%) (section 84). In 2.15.0: for 122 decisions at the limit on both (9.6% and 9.5% on a bare request; one-step tasks 1% more and 8% fewer by the mean, 10% and 7% more by the median), and by the same rate over it from some 130 on; followed in 20 of 20 under a plain name, in 12 and 14 of 20 under one that shares no word with the request (section 90)
 
@@ -42,6 +43,13 @@ description: How the plugin is measured: tests, probes, their systems and limits
 - source: the user (answer to "Do you accept this cost and want me to release 2.16.0 to `main`?", shown with about 12.5% more tokens than plain Claude on a one-word request in a project with about 180 decisions, as in 2.15.0), 2027-01-01
 - status: done 2027-01-01: 2.16.0 is released
 - verified: 2027-01-01 stated by the user; it covers 2.16.0 only, and cost-limit-10 stands for later releases
+
+### the cost of 2.17.0
+> Yes
+
+- id: cost-of-2-17-0
+- source: the user (answer to "Do you accept that cost and want me to release 2.17.0 to `main` and update your three installs?", shown with about 12.5% more tokens than plain Claude on a one-word request in a project with about 180 decisions, measured before this change and not rerun), 2027-01-01
+- verified: 2027-01-01 stated by the user; it covers 2.17.0 only
 
 ### how value is shown
 > By running it: ten valid runs an arm, one CLI version and one model a comparison, checks that a script decides, and bars set before the first run. Plain Claude runs with auto memory on. Tokens are summed over `modelUsage`, so subagents count. The plugin claims no token saving over plain Claude; cost is a limit it has to meet.

@@ -36,6 +36,13 @@ description: Branches, versions and release steps. Read it before branching, mer
 - status: narrowed 2026-12-09 by release-copies-product-to-main: holds whenever `v2` is merged into `main` by a pull request, which a release no longer does; the branch is called `dev` since 2026-12-25 (branch-v2-is-dev)
 - verified: 2026-11-23 seen: the branch was deleted and PR #118 was retargeted to main
 
+### releasing without asking
+> continue till end and don't ask me each release. I sow the plan so finish it
+
+- id: release-without-asking
+- source: the user, 2027-01-01
+- verified: 2027-01-01 stated by the user. Claude reads it so: until the plan (issue #115) is finished, a release whose checks pass goes out without a question, and its cost is told afterwards. Two kinds still wait for the user: one that costs more than they have accepted so far (about 12.5% on a one-word request with some 180 decisions), and one in which decisions are followed in fewer than 9 of 10. The step that closes the plan ends this entry
+
 ### version 1
 > v1 is dropped and gets no fixes. Its last state is tag `v1-final`: read it for evidence, never copy its code or rules.
 
