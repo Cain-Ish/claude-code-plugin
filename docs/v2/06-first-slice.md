@@ -15390,3 +15390,4 @@ Mended or said on the decision-checker's word:
 - **Cost beside 2.16.0 in the counted runs,** *twice* and *remark:* 1% fewer on Sonnet and 2% more on Opus. Only the first reply's tokens are counted in *twice* and *later.*
 - **The edge of the names:** 52 characters more, so a map whose names came within 52 characters of 9,500 gets the list of files now, such as section 95's 184 names in 9,491.
 - **The trigger of D23** is not one of its own by the words: it reopens on the user's word. D18 is not touched, since Node does the same work. D22 gets a note.
+- **The user's word, 2027-01-01:** "Merge it", to "Do you accept the missed limit, and should I open a pull request with this fix and merge it into `dev` once its tests pass?", told of the 3 of 20, the limit of 2, and that the easier test was written after the miss. No word on a release.

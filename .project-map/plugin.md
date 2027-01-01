@@ -71,7 +71,7 @@ description: What the plugin is, what it does and what it leaves out. Read it be
 > Where session start sends the names of the decisions, its sentence on looking one up ends with: and tell the user once in this session who made it.
 
 - id: name-who-at-lookup
-- source: Claude's proposal, on the user's "Yes, try a fix", 2027-01-01
+- source: the user's "Yes, try a fix" and "Merge it" (the wording is Claude's proposal; the missed limit below was accepted), 2027-01-01
 - verified: 2027-01-01 measured in section 97 of docs/v2/06-first-slice.md: named in 55 of 60 on Sonnet 5.5, 9 of 60 without it. It can name the decision again in a later reply, which name-once rules out: 3 of 20 where the next request was about errors, over the limit of 2 set for it, and 1 of 20 where that touched no decision
 
 ### a repo's own documents
