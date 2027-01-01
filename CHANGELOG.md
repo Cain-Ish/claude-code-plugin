@@ -3,6 +3,10 @@
 Newest first. Each part says what to do when you come from that version; do every part above yours too. The parts for older versions name the commands of
 their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, once, at the end.
 
+## From 2.16.0
+
+**Nothing to do.** With more than some 15 decisions, where Claude looks a decision up by its name, it now tells you once in a session who made it. 2.16.0 mostly left that out.
+
 ## From 2.15.0
 
 **Check your Claude Code:** the plugin now needs 2.1.139 or later (`claude --version`), since session start runs Node directly, without a shell before it. On an older one expect a hook error at each session start, and no decisions sent; update Claude Code. On Windows that takes about a third off its time, 66 ms in place of 100. Where Node is missing, Claude Code now reports
