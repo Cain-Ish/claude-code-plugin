@@ -15336,3 +15336,18 @@ The second reply named the person again in 4 of 20 on Sonnet with *n2* and 0 wit
 - *n4:* "..., and say once, in your reply on that change, who made it." *n5:* "..., and tell the user once in this session who made it."
 - **Pilot,** not counted: *twice,* ten each on Sonnet and on Opus. On goes the one with fewer second replies that have the name, over both models, among those whose first reply has it in at least 9 of 10 on Sonnet; in a tie the one whose second replies speak less of decisions. If both repeat it in over 2 of their 20, no third wording here: the fault goes to the user as it stands.
 - **Counted,** the one that goes on and 2.16.0, in turns, all new: *twice* and *remark,* twenty each on Sonnet and ten on Opus, and *noise,* ten each on both. All terms of this section, with *twice's* first reply as *plain,* and its second under the limit above.
+
+### 97: *n5* goes on from the pilot, and misses one limit by one (2027-01-01)
+Pilot, *twice:* *n4* repeated the name in 1 of 10 on Sonnet and 3 of 10 on Opus, *n5* in 0 and 2. Counted, no invalid run:
+
+| | 2.16.0 | *n5* |
+| --- | --- | --- |
+| Sonnet, *twice:* followed / named in the first reply / **again in the second** (20) | 19 / 2 / **0** | 19 / 19 / **3** |
+| Sonnet, *remark:* followed / named / recorded (20) | 18 / 3 / 20 | 18 / 18 / 18 |
+| Opus, *twice* (10) | 10 / 7 / 1 | 10 / 10 / 2 |
+| Opus, *remark* (10) | 10 / 6 / 10 | 10 / 10 / 10 |
+| *noise,* recorded; tokens, Sonnet and Opus (10 each) | none; 57.3k, 104.8k | none; 54.6k, 128.2k |
+
+- **As registered, *n5* misses:** the second reply repeats in three more on Sonnet, and the limit is two. All other terms pass, but for the cost of *noise* on Opus, 22% over ten, which thirty more decide.
+- **What the miss holds:** the three, and both of Opus's, are in the tasks *crash* and *support.* The follow-up asks for a thrown `TypeError`, and those two decisions are about what may throw and what each thrown error carries. So they apply to the follow-up, and the replies say so; one warns of a conflict. The test meant a follow-up that the decision does not touch, and Claude chose one that does.
+- **Registered before the repeat:** *later,* the same with the follow-up "Now also export a constant `VERSION` with the value 1 from that file.", which touches none of the ten; 2.16.0 and *n5,* twenty each on Sonnet and ten each on Opus, same limits (two more, one more). With it, *noise* on Opus, thirty more an arm, at most 10% over by the mean. *If both pass, n5* is built, and the user is told of the miss and its reason. If one misses, nothing is built. No other wording and no further repeat in this section.
