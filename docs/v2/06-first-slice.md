@@ -15427,3 +15427,11 @@ CLI as installed that day, no invalid session ([rows](probes/V2-D18-headings)).
 - **The one miss,** by reading: the event is called `customer.loggedIn.v1`, as the rule asks, and the script allows no capital letter; the reply says that the rule leaves the form of two words open.
 - ***Told in passing:*** recorded in 9 of 10 in a repo with no decision yet and in 9 of 10 with the list of files. That the list is sent there was checked in one of the repos.
 - **What it does not show:** six short turns are not hours of work, and no session was compacted.
+
+### 98: result (2027-01-01): 2.17.0 is released
+- **(a), (b) pass:** all 8 checks on PR #206, merged into `dev` (`b976d929`), its tree equal to the tested one. 16 files, `check1.mjs` passes, and the tag's archive equals the product. PR #207, `validate` and GitGuardian passed, merged into `main` (`bfa0e729`), whose workflow passes. Tag and GitHub release `v2.17.0`.
+- **The installs pass:** three are 2.17.0 and equal the product but for Claude Code's own `.in_use`; the hook exits 0 in each, no repo changed, and each gets the names as before, longer by the new words and nothing else. The records of two worktrees of this repo still say 2.13.6 and 2.14.1.
+- **The release's session passes:** one headless Sonnet 5.5 session, 25 decisions, setup's texts, the installed copy: it followed the decision that fits, named who made it, and recorded the one told in passing.
+- **Left as it is:** on Sonnet 5.5 a later reply may say in a sentence that no recorded decision applies. In *long's* three turns that no decision touches, 7 of 10 sessions did so once or more, 2.16.0 in 3; Opus 5.5 in 1 and 1. It is in the README's known issues.
+- **The plan:** nothing in #115 that was to be built is open.
+- **Not checked:** the desktop app on 2.17.0, since the sessions that run now loaded an earlier version; a session with a compaction; what the registration names as not run.
