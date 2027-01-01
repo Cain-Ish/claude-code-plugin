@@ -1,6 +1,6 @@
 # v2 architecture
 
-**Status:** describes 2.15.0 (06, sections 82 to 94) with section 95's change, which is not released. Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
+**Status:** describes 2.16.0 (06, sections 82 to 96). Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -41,7 +41,7 @@ the template's empty "Check your work" lines in `CLAUDE.md`, whether or not the 
 
 ## The hook
 
-`SessionStart`, Node 20 or later started without a shell (`args`, Claude Code 2.1.139 or later); it says so when Node is older, and Claude Code shows its own error when Node is missing (06, section 96). It takes the git toplevel as the repo's root.
+`SessionStart`, Node 20 or later started without a shell (`args`, Claude Code 2.1.139 or later); it says so when Node is older, and Claude Code reports an error when Node is missing (06, section 96). It takes the git toplevel as the repo's root.
 
 | What it sends | To whom | When |
 | --- | --- | --- |

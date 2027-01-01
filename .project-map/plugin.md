@@ -99,7 +99,7 @@ description: What the plugin is, what it does and what it leaves out. Read it be
 > Release it with the faster start
 
 - id: no-shell-before-node
-- source: the user (so `hooks.json` names `node` with `args` and no shell, which needs Claude Code 2.1.139; without Node, Claude Code's own error shows), 2027-01-01
+- source: the user (so `hooks.json` names `node` with `args` and no shell, which needs Claude Code 2.1.139; without Node, Claude Code reports its own error), 2027-01-01
 - verified: 2027-01-01 measured here on Windows: 66 ms in place of 100 (docs/v2/06-first-slice.md, section 96)
 
 ### how Claude finds a decision

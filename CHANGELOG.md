@@ -5,7 +5,7 @@ their time: where one says `/second-brain:setup`, run `/team-decisions:setup`, o
 
 ## From 2.15.0
 
-**Check your Claude Code:** the plugin now needs 2.1.139 or later (`claude --version`), since session start runs Node directly, without a shell before it. On Windows that takes about a third off its time, 66 ms in place of 100. Where Node is missing, you now see Claude Code's own error,
+**Check your Claude Code:** the plugin now needs 2.1.139 or later (`claude --version`), since session start runs Node directly, without a shell before it. On an older one expect a hook error at each session start, and no decisions sent; update Claude Code. On Windows that takes about a third off its time, 66 ms in place of 100. Where Node is missing, Claude Code now reports
 `Executable not found in $PATH: "node"`, in place of the plugin's message.
 
 **Nothing else to do.** Claude on Sonnet 5.5 now also records a decision that you mention in passing, beside a task that it does not touch. Before, it mostly left such a decision out, or offered to record it. If you told Claude decisions that way, look in

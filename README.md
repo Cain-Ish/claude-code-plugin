@@ -43,7 +43,7 @@ runs we had asked for a lead of 4, so it missed that by one. Asked the same thin
 
 ## Requirements
 
-- Claude Code 2.1.139 or later, Node 20 or later, and git. On Windows also Git Bash. Without Node, each session start shows a hook error, `Executable not found in $PATH: "node"`, and Claude gets no decisions.
+- Claude Code 2.1.139 or later, Node 20 or later, and git. On Windows also Git Bash. Without Node, Claude Code reports a hook error, `Executable not found in $PATH: "node"`, and Claude gets no decisions at session start.
 - Live sessions were tested on Windows only, on Claude Code 2.1.305 to 2.1.353. On macOS, only the self-test and a speed test run, in CI. They run on
   Linux too, but Linux is not a target for now.
 
@@ -128,7 +128,7 @@ Claude can start setup itself, and asks your permission the first time. To allow
   sends Claude those of the four instructions that your `CLAUDE.md` lacks: nothing once they are all there, about 2 KB in a repo without setup. It also sends
   every decision in force as one line, up to 4,500 characters in all, which is some 15 decisions as people write them. Where they do not fit, it sends the decisions' names
   by file, up to 9,500 characters, and Claude looks up a decision whose name fits the task. Where the names do not fit either, it lists the files, in at most 2 KB. One sentence asks Claude to record a decision that you state in passing. It
-  tells you when Node or git is missing, and, in a new session or after `/clear`, when entries or drafts wait for review. Outside a git repository it does
+  tells you when Node is too old or git is missing, and, in a new session or after `/clear`, when entries or drafts wait for review. Outside a git repository it does
   nothing.
 - **Time:** beside starting Node, the hook adds up to 50 ms to a session start in a repo with twelve decision files, and up to 70 ms with 8 starting at once (95th percentile, on a quiet 32-thread Windows machine).
   On a 3- or 4-core machine that starts many sessions at once, expect a few tenths of a second.
@@ -152,7 +152,7 @@ Claude can start setup itself, and asks your permission the first time. To allow
 - **`/check-decisions` from a subfolder** asks before it reads files above it. Without your yes it gives no verdict.
 - **Git problems:** on a Mac without the Command Line Tools, session start does not notice that git is missing, since a placeholder named `git` is there. When
   git cannot read the repo, or does not trust its folder, only setup says so.
-- **Without Node or git,** session start says so each time, and does nothing else.
+- **Without git, or with Node below 20,** session start says so each time, and does nothing else. Without Node it cannot run, and Claude Code reports a hook error.
 - **For contributors:** a copy from a local checkout and one from GitHub share the marketplace name, so only one can be registered on a machine.
 
 ## Uninstall
