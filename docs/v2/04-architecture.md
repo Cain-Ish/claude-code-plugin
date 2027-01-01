@@ -1,6 +1,6 @@
 # v2 architecture
 
-**Status:** describes 2.16.0 (06, sections 82 to 96). Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
+**Status:** describes 2.17.0 (06, sections 82 to 98). Why each removed part went: D37 in [DECISIONS.md](DECISIONS.md), and the sections of 06 it names. Earlier versions of this page are in git
 history. One page by design (charter, definition of done item 3).
 
 ## What runs
@@ -47,7 +47,7 @@ the template's empty "Check your work" lines in `CLAUDE.md`, whether or not the 
 | --- | --- | --- |
 | each of the four texts that neither `CLAUDE.md` nor `.claude/CLAUDE.md` holds, an earlier version's counting as held; with the entry format from the README's template when the capture text is missing and the repo has no `.project-map/README.md`: up to 2 KB, and nothing once they hold all four | Claude | every start |
 | each decision in force as one line, by who made it, with its heading, the remark on its source, its status, review date or `proposed`; within 4,500 characters with the texts above, which is about 10% of a bare request (06, sections 84 and 90) | Claude | every start where all of them fit and every topic file holds entries only |
-| otherwise the names of the decisions in force by file, a heading up to its first `: `; a file with other text stands there with its description and a remark that its decisions are not named; Claude is asked to tell the user once who made one that it looked up (section 97, after 2.16.0); within 9,500 characters with the texts above, since Claude Code shows a hook's text whole up to 10,000 (06, section 90) | Claude | every start where the names fit |
+| otherwise the names of the decisions in force by file, a heading up to its first `: `; a file with other text stands there with its description and a remark that its decisions are not named; Claude is asked to tell the user once who made one that it looked up (section 97); within 9,500 characters with the texts above, since Claude Code shows a hook's text whole up to 10,000 (06, section 90) | Claude | every start where the names fit |
 | otherwise the topic files that hold a decision, with their descriptions, a file over 16,000 characters marked to be searched; or that there is none; within 2 KB with the texts above, and not beside the entry format, as names can be (06, section 82) | Claude | every start in a repo that has `.project-map/` |
 | what waits for review (proposals, drafts) | the person | `startup` and `clear` |
 | that git is missing | the person | every start |

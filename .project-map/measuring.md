@@ -48,6 +48,7 @@ description: How the plugin is measured: tests, probes, their systems and limits
 > Yes
 
 - id: cost-of-2-17-0
+- status: done 2027-01-01: 2.17.0 is released; run again before it, 12.6% on Sonnet 5.5 and 12.4% on Opus 5.5
 - source: the user (answer to "Do you accept that cost and want me to release 2.17.0 to `main` and update your three installs?", shown with about 12.5% more tokens than plain Claude on a one-word request in a project with about 180 decisions, measured before this change and not rerun), 2027-01-01
 - verified: 2027-01-01 stated by the user; it covers 2.17.0 only
 
