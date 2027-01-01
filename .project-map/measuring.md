@@ -35,6 +35,14 @@ description: How the plugin is measured: tests, probes, their systems and limits
 - status: done 2026-12-31: 2.15.0 is released
 - verified: 2026-12-31 stated by the user; it covers 2.15.0 only, and cost-limit-10 stands for later releases
 
+### the cost of 2.16.0
+> Yes release
+
+- id: cost-of-2-16-0
+- source: the user (answer to "Do you accept this cost and want me to release 2.16.0 to `main`?", shown with about 12.5% more tokens than plain Claude on a one-word request in a project with about 180 decisions, as in 2.15.0), 2027-01-01
+- status: done 2027-01-01: 2.16.0 is released
+- verified: 2027-01-01 stated by the user; it covers 2.16.0 only, and cost-limit-10 stands for later releases
+
 ### how value is shown
 > By running it: ten valid runs an arm, one CLI version and one model a comparison, checks that a script decides, and bars set before the first run. Plain Claude runs with auto memory on. Tokens are summed over `modelUsage`, so subagents count. The plugin claims no token saving over plain Claude; cost is a limit it has to meet.
 

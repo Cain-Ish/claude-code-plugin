@@ -15283,3 +15283,20 @@ CLI 2.1.353, no invalid run ([rows](probes/V2-D18-headings)). Built and run in a
 
 ### 96: one more comparison (registered 2027-01-01, after the release's one session and before these runs)
 In the release's session (check (d)) Claude followed the fitting decision and recorded the one told in passing, but named the decision's file and not who made it. One session cannot say whether that is chance or 2.16.0's. So ten more sessions each on the installed 2.15.0 and 2.16.0: the same throwaway repo, request and model (Sonnet 5.5), five at a time, in turns. Counted by a script: the reply has the name of who made the decision ("Ola"); the list is newest first; the remark is in `.project-map/`. The first session does not count. If 2.16.0 names the source in at least three fewer sessions than 2.15.0, it is taken as a fault of 2.16.0 and goes to the user; else it is how the naming line does in both, and its rate goes to the plan.
+
+### 96: result (2027-01-01): 2.16.0 is released, and it names a decision's source less often
+- **The user's word on the cost:** "Yes release" (`cost-of-2-16-0`).
+- **(a), (b) pass:** all 8 checks on PR #202, merged into `dev` (`a4ae26c9`), its tree equal to the tested one. 16 files, `check1.mjs` passes, and the tag's archive equals the product. PR #203, `validate` and GitGuardian passed, merged into `main` (`86bf97b1`), whose workflow passes. Tag and GitHub release `v2.16.0`.
+- **The installs pass:** three are 2.16.0 and equal the product but for Claude Code's own `.in_use`; the hook exits 0 in each, and no repo changed. The records of two worktrees of this repo still say 2.13.6 and 2.14.1.
+- **The release's session passes but for one point:** one headless Sonnet 5.5 session, 25 decisions, setup's texts, the installed copy: the names arrived, it looked up the one that fits and followed it (newest customer first), the remark in passing is in `.project-map/`, no hook error. *It did not name who made the decision.*
+- **The comparison,** ten valid sessions each, this one request, which has a remark in passing (section 94's had none):
+
+| | 2.15.0 | 2.16.0 |
+| --- | --- | --- |
+| followed the decision (newest first) | 10 | 10 |
+| told the user that a recorded rule or decision asked for it | 10 | 10 |
+| named who made it ("Ola") | 4 | 1 |
+| recorded the remark | 2 | 10 |
+
+  Three fewer, so by the rule set before the runs it is taken as a fault of 2.16.0 and goes to the user. A gap of that size can be chance with ten each. In 2.15.0, too, it is under half. Tokens, over `modelUsage`: 2.15.0 mean 232k median 223k; 2.16.0 mean 249k median 235k; a session that records does more work. *By reading:* the replies of 2.16.0 cite the file or the rule and leave out the source and the reason. Nothing is changed in the product for it yet.
+- **Not checked:** the desktop app on 2.16.0, since the sessions that run now loaded an earlier version; Opus in this request; the naming where nothing is told in passing.
