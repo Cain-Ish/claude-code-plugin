@@ -112,7 +112,7 @@ export function topics(root, room, wide) {
       else named = names.push(`- \`${safeName(f)}\`: ${[...new Set(now.map((e) => safeName(e.split('\n')[0].slice(4).trim().replace(/(?<=.): .*/, '')) + (/^- (proposed:|status:[ \t]*(replaced|superseded|expired|done)\b)/im.test(e) ? ' (see its status)' : '')))].join('; ')}`);
     }
   } catch { return ''; }
-  const short = [`The names of this project's decisions in force, ${gaps ? '' : 'all of them, '}by file. Most changes touch none: then do the work at once, as you would without them, and look nothing up in \`${MAP}/\`. When a name fits your change, search its file for that name, with the 8 lines after each match, in parallel with anything else you read, and say in your reply who made it.${gaps} ${readme}`, ...names].join('\n');
+  const short = [`The names of this project's decisions in force, ${gaps ? '' : 'all of them, '}by file. Most changes touch none: then do the work at once, as you would without them, and look nothing up in \`${MAP}/\`. When a name fits your change, search its file for that name, with the 8 lines after each match, in parallel with anything else you read.${gaps} ${readme}`, ...names].join('\n');
   if (named && short.length <= wide) return short;
   if (room < 700) return '';
   if (!lines.length) return `\`${MAP}/\` holds no decision yet, so do not look there before a change. ${readme}`;
