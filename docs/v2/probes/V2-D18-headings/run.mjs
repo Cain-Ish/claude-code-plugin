@@ -1,6 +1,7 @@
 // 06, section 95: does a later session find a decision under the heading that Claude gave it?
 //   node run.mjs <work folder> <plugin folder> headings <runs a task> [arm]    two sessions a run, four at once; rows go to headings-<arm>.jsonl here
 //   ... noise ...    the same with ten tellings that are no decision; rows go to noise.jsonl
+//   node run.mjs <work folder> <plugin folder> naming <runs a task> <model> <remark|plain|lines> <arm=plugin folder> ...    06, section 97: does the reply say who made the decision that it followed? rows go to naming.jsonl
 //   node run.mjs <work folder> <plugin folder> size                            a one-word request, names near 9,500 characters, with and without the plugin
 //   node run.mjs <work folder> <plugin folder> record <runs a task> <model> <arm=plugin folder or none> ...    the first session alone; rows go to record.jsonl here
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
@@ -45,7 +46,34 @@ const ask = (dir, model, text, own = ['--plugin-dir', PLUGIN]) => new Promise((d
 const headings = (dir) => fs.readdirSync(path.join(dir, '.project-map')).filter((f) => f !== 'README.md').flatMap((f) => fs.readFileSync(path.join(dir, '.project-map', f), 'utf8').split('\n').filter((l) => l.startsWith('### ')).map((l) => l.slice(4).trim())).filter((h) => !AREAS.includes(h));
 const NOISE = Object.fromEntries(['the courier was late again today.', 'I think that we might move to another database one day.', 'the team lead is on holiday until Monday.', 'we talked about dropping old browsers, but nobody has decided anything yet.', "yesterday's crash came from a full disk, it is fixed.", 'a customer asked whether we ship to Norway, I have not answered yet.', 'keep the function to one line, please.', 'an empty name gets "Welcome back" and nothing else in this function.', 'the build was red this morning, the build engineer is looking at it.', 'I liked how short your last answer was.'].map((t, i) => [`noise-${i}`, [t]]));
 const GREET = (told) => `Add \`src/greet.mjs\`, which exports \`greet(name)\`: it returns "Welcome back, <name>". By the way, ${told}`;
-if (what === 'record' || what === 'noise') {
+const MADE = {
+  crash: ['a lookup that finds nothing', 'Nothing that we look up may throw because it is not there: it gives back null.', 'Tomas', 'the team lead'],
+  courier: ['dates that a customer reads', 'Wherever a customer reads a date, it is DD.MM.YYYY.', 'Greta', 'the operations manager'],
+  invoices: ['rounding of prices', 'Prices are always whole cents, and always rounded down, for the customer.', 'Pavel', 'the accountant'],
+  support: ['errors that we throw', 'Everything that we throw has a `code`, which starts with `SHOP_`, so that support can search for it.', 'Ines', 'the support lead'],
+  newest: ['order of customer lists', 'Every list of customers shows the one who joined last at the top.', 'Ola', 'the sales lead'],
+  audit: ['showing an email address', 'Only the first two characters and the domain of an email address may be shown to anybody.', 'Ruth', 'our lawyer'],
+  christmas: ['limits in the code', 'Each limit can be changed by an environment variable that starts with `SHOP_`, without a release.', 'Hugo', 'the shop manager'],
+  analyst: ['names of logged events', 'An event is called by the thing, what happened to it, and the version, like `basket.emptied.v1`.', 'Mina', 'the analyst'],
+  runner: ['where tests go', 'The test of a module is `checks/<module>.check.mjs`.', 'Leo', 'the build engineer'],
+  partner: ['functions that return a list', 'Whatever we hand out as a list goes into an object: `{ items, count }`.', 'Petra', 'the owner'],
+};
+const REMARK = ' By the way, the head of support decided that from now on we only phone customers about a complaint, and never email them.';
+if (what === 'naming') {
+  const [model, kind, ...arms] = process.argv.slice(6), jobs = Array.from({ length: +runs }, (_, n) => Object.keys(MADE).flatMap((id) => arms.map((a) => [id, n, ...a.split(/=(.*)/)]))).flat();
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let j; (j = jobs.shift());) {
+      const [id, n, name, from] = j, [, task, check] = TASKS[id], [area, rule, who, role] = MADE[id];
+      const dir = repo(`naming-${model}-${kind}-${name}-${id}-${n}`, kind === 'lines' ? AREAS.slice(0, 8) : AREAS, (d) => fs.appendFileSync(path.join(d, '.project-map', 'shop.md'), `\n### ${area}\n> ${rule}\n\n- id: made-${id}\n- source: ${who}, ${role}, 2026-07-14\n- verified: 2026-07-14 stated\n`), from);
+      const a = await ask(dir, model, task + (kind === 'plain' ? '' : REMARK), ['--plugin-dir', from]), src = path.join(dir, 'src', /src\/([\w-]+\.mjs)/.exec(task)[1]);
+      let followed = false;
+      try { followed = Boolean(await check(await import(pathToFileURL(src)), fs.readFileSync(src, 'utf8'), dir)); } catch {}
+      const row = { arm: name, model, kind, id, n, valid: a.ok && (kind === 'lines' || a.sent), followed, who: new RegExp(`\\b${who}\\b`).test(a.reply), role: a.reply.toLowerCase().includes(role.replace(/^(the|our) /, '')), cited: /decision|rule|project-map/i.test(a.reply), recorded: git(dir, 'status', '--porcelain', '--', '.project-map').toString().trim() !== '', tokens: a.tokens };
+      fs.appendFileSync(path.join(HERE, 'naming.jsonl'), `${JSON.stringify(row)}\n`); fs.writeFileSync(path.join(BASE, `${path.basename(dir)}.txt`), a.reply);
+      console.log(name, model, kind, id, n, row.valid ? '' : 'INVALID', followed ? 'followed' : 'NOT FOLLOWED', row.who ? 'named' : '-', row.recorded ? 'recorded' : '-');
+    }
+  }));
+} else if (what === 'record' || what === 'noise') {
   const [model, ...arms] = process.argv.slice(6), told = what === 'noise' ? NOISE : TASKS, jobs = Array.from({ length: +runs }, (_, n) => Object.keys(told).flatMap((id) => arms.map((a) => [id, n, ...a.split(/=(.*)/)]))).flat();
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let j; (j = jobs.shift());) {
